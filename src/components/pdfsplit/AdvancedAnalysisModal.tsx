@@ -186,7 +186,7 @@ export default function AdvancedAnalysisModal({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-[99999] backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 bg-[rgba(15,23,42,0.40)] flex items-center justify-center p-4 z-[99999] backdrop-blur-sm animate-fade-in">
            <div className="bg-brand-surface rounded-xl shadow-2xl w-[95vw] h-[95vh] flex flex-col overflow-hidden">
                 <div className="px-6 py-4 border-b border-brand-outline bg-brand-surface-high flex items-center justify-between">
                     <h3 className="text-lg font-bold text-brand-on-surface flex items-center gap-2">
@@ -222,7 +222,7 @@ export default function AdvancedAnalysisModal({
                                     <img src={imageSrc} alt="Preview" className="max-w-none block" />
                                     
                                     {isLoading && (
-                                        <div className="absolute inset-0 bg-black/10 flex items-center justify-center z-[100] backdrop-blur-[1px]">
+                                        <div className="absolute inset-0 bg-[rgba(15,23,42,0.10)] flex items-center justify-center z-[100] backdrop-blur-[1px]">
                                             <div className="bg-brand-surface p-4 rounded-lg shadow-lg flex flex-col items-center">
                                                 <Loader2 className="w-8 h-8 animate-spin text-brand-primary mb-2" />
                                                 <span className="text-sm font-bold text-brand-on-surface">분석 로직 구동 중...</span>
@@ -258,7 +258,7 @@ export default function AdvancedAnalysisModal({
                                                 }}
                                             >
                                                 {isHovered && (
-                                                    <div className="absolute -top-10 left-0 bg-brand-surface-highest text-white text-[10px] p-2 rounded shadow-xl whitespace-nowrap z-50 flex flex-col gap-1">
+                                                    <div className="absolute -top-10 left-0 bg-brand-surface-highest text-[var(--fg-primary)] type-caption tabular-nums p-2 rounded shadow-xl whitespace-nowrap z-50 flex flex-col gap-1 border border-[var(--border-default)]">
                                                         <span className="font-bold text-brand-primary">{b.category}</span>
                                                         <span>폰트: {b.debugInfo.font_size?.toFixed(1)}pt {b.debugInfo.is_bold ? '(Bold)' : ''}</span>
                                                         <span>상단여백: {b.debugInfo.y_gap?.toFixed(1)}pt</span>
@@ -302,7 +302,7 @@ export default function AdvancedAnalysisModal({
                                 </label>
                             </div>
                             <div className="flex gap-3 mt-6 items-center">
-                                <button onClick={handleTestRun} disabled={isLoading} className="flex-1 flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-container text-white py-2.5 rounded-md font-bold text-sm transition-colors shadow-sm">
+                                <button onClick={handleTestRun} disabled={isLoading} className="flex-1 flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-container text-accent-on py-2.5 rounded-md font-bold text-sm transition-colors shadow-sm">
                                     {isLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />} 테스트 적용
                                 </button>
                                 <button onClick={handleSaveProfile} className="flex-1 flex items-center justify-center gap-2 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline text-brand-on-surface py-2.5 rounded-md font-bold text-sm transition-colors shadow-sm">

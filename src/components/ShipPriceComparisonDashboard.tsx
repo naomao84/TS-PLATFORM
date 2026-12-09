@@ -124,7 +124,7 @@ import {
 
 // CE 대시보드(Spreadsheet.tsx)와 동일한 셀/제목열 배경색·테두리·텍스트 컬러 팔레트
 const PALETTE_BG_COLORS = [
-  { label: "기본", value: "transparent", preview: "bg-slate-800 border-slate-600" },
+  { label: "기본", value: "transparent", preview: "bg-[var(--sys-surface-subtle)] border-[var(--sys-border-default)]" },
   { label: "슬레이트", value: "#1e293b", preview: "bg-[#1e293b]" },
   { label: "인디고", value: "#1e1b4b", preview: "bg-[#1e1b4b]" },
   { label: "에메랄드", value: "#064e3b", preview: "bg-[#064e3b]" },
@@ -135,7 +135,7 @@ const PALETTE_BG_COLORS = [
 ];
 
 const PALETTE_BORDER_COLORS = [
-  { label: "기본", value: "transparent", preview: "bg-slate-800 border-slate-600" },
+  { label: "기본", value: "transparent", preview: "bg-[var(--sys-surface-subtle)] border-[var(--sys-border-default)]" },
   { label: "슬레이트", value: "#64748b", preview: "bg-[#64748b]" },
   { label: "인디고", value: "#6366f1", preview: "bg-[#6366f1]" },
   { label: "에메랄드", value: "#10b981", preview: "bg-[#10b981]" },
@@ -146,13 +146,13 @@ const PALETTE_BORDER_COLORS = [
 ];
 
 const PALETTE_TEXT_COLORS = [
-  { label: "기본", value: "", preview: "bg-slate-200" },
-  { label: "화이트", value: "#ffffff", preview: "bg-white" },
-  { label: "앰버", value: "#fbbf24", preview: "bg-amber-400" },
-  { label: "에메랄드", value: "#34d399", preview: "bg-emerald-400" },
-  { label: "로즈", value: "#fb7185", preview: "bg-rose-400" },
-  { label: "시안", value: "#22d3ee", preview: "bg-cyan-400" },
-  { label: "인디고", value: "#818cf8", preview: "bg-indigo-400" },
+  { label: "기본", value: "", preview: "bg-[var(--sys-fg-secondary)]" },
+  { label: "화이트", value: "#ffffff", preview: "bg-[var(--surface-default)]" },
+  { label: "앰버", value: "#fbbf24", preview: "bg-[var(--status-warning-fg)]" },
+  { label: "에메랄드", value: "#34d399", preview: "bg-[var(--status-success-fg)]" },
+  { label: "로즈", value: "#fb7185", preview: "bg-[var(--status-danger-fg)]" },
+  { label: "시안", value: "#22d3ee", preview: "bg-[var(--chart-1)]" },
+  { label: "인디고", value: "#818cf8", preview: "bg-[var(--sys-accent)]" },
 ];
 
 const DEFAULT_NOTE_CAT_LABELS: Record<NoteBreakdownCategory, string> = {
@@ -269,7 +269,7 @@ function AutoResizeNoteTextarea({
         ...(fontSize ? { fontSize: `${fontSize}px` } : {}),
       }}
       className={`w-full resize-none overflow-hidden bg-transparent text-sm leading-relaxed placeholder:text-brand-on-surface-variant/35 outline-none focus:bg-brand-surface-lowest px-1.5 py-0.5 rounded border border-transparent focus:border-brand-primary transition-colors font-sans ${
-        isDarkened ? "text-slate-500" : "text-brand-on-surface"
+        isDarkened ? "text-[var(--sys-fg-muted)]" : "text-brand-on-surface"
       }`}
     />
   );
@@ -3774,12 +3774,12 @@ export default function ShipPriceComparisonDashboard({
   //   3) 방산 제조원가 핵심 비율 적정성 비교 (평행 좌표 차트)
   // ============================================================================
   const CHART_PROJECT_COLORS = [
-    "#38bdf8",
-    "#34d399",
-    "#fbbf24",
-    "#a78bfa",
-    "#fb7185",
-    "#2dd4bf",
+    "var(--chart-1)",
+    "var(--chart-2)",
+    "var(--chart-3)",
+    "var(--chart-4)",
+    "var(--chart-5)",
+    "var(--chart-6)",
   ];
 
   // 1) 프로젝트별 제조원가 구성비 비교 (100% 누적 막대)
@@ -4351,7 +4351,8 @@ export default function ShipPriceComparisonDashboard({
   return (
     <div
       ref={dashboardRootRef}
-      className="flex flex-col gap-3.5 w-full min-w-0 text-brand-on-surface font-sans"
+      data-ui-v2="ship-price-comparison-dashboard"
+      className="flex flex-col gap-3.5 w-full min-w-0 bg-[var(--surface-canvas)] text-[var(--fg-primary)] font-sans"
     >
       {/* 요구사항 1: 스프레드시트 내 구역별 폰트 크기 차이를 유지하면서 기준 폰트(12px) 대비 전체 일괄 증감하는 스타일 */}
       <style>{`
@@ -4367,11 +4368,11 @@ export default function ShipPriceComparisonDashboard({
         #spreadsheet-table-container .text-xs {
           font-size: calc(12px + var(--spc-font-delta, 0px)) !important;
         }
-        #spreadsheet-table-container .text-\\[11px\\] {
+        #spreadsheet-table-container .type-caption {
           font-size: calc(11px + var(--spc-font-delta, 0px)) !important;
         }
-        #spreadsheet-table-container .text-\\[10px\\] {
-          font-size: calc(10px + var(--spc-font-delta, 0px)) !important;
+        #spreadsheet-table-container .type-grid-cell {
+          font-size: calc(13px + var(--spc-font-delta, 0px)) !important;
         }
       `}</style>
       {/* 숨겨진 JSON 번들 업로더 */}
@@ -4433,7 +4434,7 @@ export default function ShipPriceComparisonDashboard({
                   onClick={() => handleSelectSheet(sh.id)}
                   className={`px-2.5 py-1 rounded-md border font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-brand-primary text-white border-brand-primary"
+                      ? "bg-brand-primary text-accent-on border-brand-primary"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -4468,7 +4469,7 @@ export default function ShipPriceComparisonDashboard({
             <button
               type="button"
               onClick={() => toggleSpreadsheetOnlyFocus(false)}
-              className="px-3 py-1 rounded-md bg-brand-primary hover:bg-brand-primary-container text-white font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+              className="px-3 py-1 rounded-md bg-brand-primary hover:bg-brand-primary-container text-accent-on font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
               title="숨겨진 상단 툴바, 시트 구성 바, 차트 및 브리핑 패널을 다시 모두 표시합니다"
             >
               <Minimize2 className="w-3.5 h-3.5" />
@@ -4535,7 +4536,7 @@ export default function ShipPriceComparisonDashboard({
             className="flex items-center bg-brand-surface rounded-lg border border-brand-outline-variant px-1.5 py-0.5 gap-0.5"
             title="상단 기능항목 영역(툴바·시트탭·차트·브리핑 위젯)만 독립적으로 확대/축소합니다 (상단 영역 위에서 Ctrl + 마우스 휠)"
           >
-            <span className="text-[11px] font-semibold text-brand-on-surface-variant px-1 whitespace-nowrap">
+            <span className="type-caption font-semibold text-brand-on-surface-variant px-1 whitespace-nowrap">
               상단영역
             </span>
             <button
@@ -4549,7 +4550,7 @@ export default function ShipPriceComparisonDashboard({
             <button
               type="button"
               onClick={() => handleUpperZoomChange(100)}
-              className="px-1.5 py-0.5 text-xs font-mono tabular-nums font-bold text-sky-400 hover:text-sky-300 cursor-pointer"
+              className="px-1.5 py-0.5 text-xs font-mono tabular-nums font-bold text-[var(--sys-accent)] hover:opacity-85 cursor-pointer"
               title="클릭하여 상단 기능영역 100% 초기화"
             >
               {upperZoomPercent}%
@@ -4569,7 +4570,7 @@ export default function ShipPriceComparisonDashboard({
             className="flex items-center bg-brand-surface rounded-lg border border-brand-outline-variant px-1.5 py-0.5 gap-0.5"
             title="하단 스프레드시트 비교표 영역만 독립적으로 확대/축소합니다 (스프레드시트 위에서 Ctrl + 마우스 휠)"
           >
-            <span className="text-[11px] font-semibold text-brand-on-surface-variant px-1 whitespace-nowrap">
+            <span className="type-caption font-semibold text-brand-on-surface-variant px-1 whitespace-nowrap">
               시트영역
             </span>
             <button
@@ -4710,7 +4711,7 @@ export default function ShipPriceComparisonDashboard({
           <button
             type="button"
             onClick={() => toggleSpreadsheetOnlyFocus(true)}
-            className="px-3 py-1.5 border rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-brand-primary/15 text-brand-primary border-brand-primary/50 hover:bg-brand-primary hover:text-white shadow-2xs"
+            className="px-3 py-1.5 border rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-brand-primary/15 text-brand-primary border-brand-primary/50 hover:bg-brand-primary hover:text-accent-on shadow-2xs"
             title="상단 툴바·차트·브리핑 위젯 등 스프레드시트 외의 전체 영역을 숨기고 스프레드시트만 집중하여 넓게 봅니다"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -4786,12 +4787,12 @@ export default function ShipPriceComparisonDashboard({
             onClick={handleToggleExpertChart}
             className={`px-3 py-1.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
               isExpertChartVisible
-                ? "bg-sky-500/20 text-sky-300 border-sky-400"
+                ? "bg-[var(--accent-soft)] text-[var(--sys-accent)] border-[var(--sys-accent)]"
                 : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high hover:text-brand-on-surface"
             }`}
             title="10인 전문가 에이전트 기반 3D 입체 차트 위젯 및 PPT(.pptx) 추출 스튜디오 열기/닫기"
           >
-            <BarChart3 className="w-4 h-4 text-sky-400" />
+            <BarChart3 className="w-4 h-4 text-[var(--sys-accent)]" />
             <span>3D 전문가 차트 · PPT</span>
           </button>
 
@@ -4881,8 +4882,8 @@ export default function ShipPriceComparisonDashboard({
               onClick={() => setIsExcelAuditModalOpen(true)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                 excelAuditReport.passed
-                  ? "bg-emerald-500/15 border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25"
-                  : "bg-amber-500/15 border-amber-500/45 text-amber-300 hover:bg-amber-500/25"
+                  ? "bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)] hover:opacity-90"
+                  : "bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)] hover:opacity-90"
               }`}
               title="앱 화면과 추출된 엑셀 간 7대 디자인·구조 유사도 검수 전문가 AGENT 감독 리포트를 확인합니다"
             >
@@ -4898,7 +4899,7 @@ export default function ShipPriceComparisonDashboard({
           <button
             type="button"
             onClick={handleAddDiffColumn}
-            className="px-3.5 py-1.5 bg-emerald-600/90 hover:bg-emerald-500 text-white rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-sm"
+            className="px-3.5 py-1.5 bg-[var(--status-success-soft-bg)] hover:opacity-90 text-[var(--status-success-fg)] border border-[var(--status-success-border)] rounded-lg text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-sm"
             title="두 프로젝트 간 항목별 차이금액($) 및 증감률(%)을 자동 계산하는 분석(차이) 열을 추가합니다"
           >
             <Plus className="w-4 h-4" />
@@ -4908,7 +4909,7 @@ export default function ShipPriceComparisonDashboard({
           <button
             type="button"
             onClick={() => setIsAddProjectModalOpen(true)}
-            className="px-3.5 py-1.5 bg-brand-primary text-white rounded-lg text-sm font-semibold hover:bg-brand-primary-container transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+            className="px-3.5 py-1.5 bg-brand-primary text-accent-on rounded-lg text-sm font-semibold hover:bg-brand-primary-container transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>프로젝트 추가</span>
@@ -4978,10 +4979,10 @@ export default function ShipPriceComparisonDashboard({
                 }}
                 className={`group px-3 py-1.5 rounded-lg border transition-all flex items-center gap-2 cursor-pointer select-none ${
                   isActive
-                    ? "bg-brand-primary text-white border-brand-primary font-bold shadow-sm"
+                    ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-sm"
                     : "bg-brand-surface-low text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high hover:text-brand-on-surface"
                 } ${isDragging ? "opacity-45 scale-95" : ""} ${
-                  isDragOver ? "ring-2 ring-amber-400 border-amber-400" : ""
+                  isDragOver ? "ring-2 ring-[var(--status-warning-fg)] border-[var(--status-warning-fg)]" : ""
                 }`}
                 title={`${sh.name} (연동 프로젝트: ${linkedProjNames.join(", ") || "없음"}) — 드래그하여 시트 순서 변경, 더블클릭하여 시트명 수정`}
               >
@@ -5009,16 +5010,16 @@ export default function ShipPriceComparisonDashboard({
                       <GripHorizontal
                         className={`w-3.5 h-3.5 shrink-0 cursor-grab active:cursor-grabbing ${
                           isActive
-                            ? "text-white/75"
+                            ? "text-[var(--fg-secondary)]"
                             : "text-brand-on-surface-variant/60 group-hover:text-brand-on-surface"
                         }`}
                       />
                     )}
                     <span className="text-xs leading-none">{sh.name}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
+                      className={`type-caption px-1.5 py-0.5 rounded font-mono tabular-nums ${
                         isActive
-                          ? "bg-white/20 text-white"
+                          ? "bg-[var(--surface-subtle)] text-[var(--fg-primary)]"
                           : "bg-brand-surface text-brand-on-surface-variant"
                       }`}
                     >
@@ -5033,7 +5034,7 @@ export default function ShipPriceComparisonDashboard({
                       }}
                       className={`p-0.5 rounded opacity-70 hover:opacity-100 cursor-pointer ${
                         isActive
-                          ? "hover:bg-white/20 text-white"
+                          ? "hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)]"
                           : "hover:bg-brand-surface text-brand-on-surface-variant"
                       }`}
                       title="시트 이름 수정"
@@ -5049,8 +5050,8 @@ export default function ShipPriceComparisonDashboard({
                         }}
                         className={`p-0.5 rounded opacity-70 hover:opacity-100 cursor-pointer ${
                           isActive
-                            ? "hover:bg-rose-500/40 text-white"
-                            : "hover:bg-rose-500/20 hover:text-rose-400"
+                            ? "hover:bg-[var(--status-danger-soft-bg)] text-[var(--fg-primary)]"
+                            : "hover:bg-[var(--status-danger-soft-bg)] hover:text-[var(--status-danger-fg)]"
                         }`}
                         title="이 비교 시트 삭제 (프로젝트 원본 데이터는 유지됨)"
                       >
@@ -5066,7 +5067,7 @@ export default function ShipPriceComparisonDashboard({
           <button
             type="button"
             onClick={handleOpenAddSheetModal}
-            className="px-3 py-1.5 rounded-lg bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-white border border-brand-primary/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-accent-on border border-brand-primary/40 text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
             title="기존 프로젝트들을 원하는 조합(예: A-B, A-C, B-C)으로 연동하여 새로운 비교 시트를 추가합니다"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -5083,7 +5084,7 @@ export default function ShipPriceComparisonDashboard({
             );
             if (unlinkedProjects.length === 0) {
               return (
-                <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                <span className="text-xs text-[var(--status-success-fg)] font-medium flex items-center gap-1">
                   <Link2 className="w-3.5 h-3.5" />
                   <span>시트 간 동일 프로젝트 데이터 실시간 자동 연동 중</span>
                 </span>
@@ -5092,7 +5093,7 @@ export default function ShipPriceComparisonDashboard({
             return (
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs text-brand-on-surface-variant flex items-center gap-1 font-medium">
-                  <Link2 className="w-3.5 h-3.5 text-sky-400" />
+                  <Link2 className="w-3.5 h-3.5 text-[var(--sys-accent)]" />
                   <span>타 시트 프로젝트 연동 가져오기:</span>
                 </span>
                 {unlinkedProjects.map((up) => (
@@ -5100,7 +5101,7 @@ export default function ShipPriceComparisonDashboard({
                     key={up.id}
                     type="button"
                     onClick={() => handleLinkExistingProjectToSheet(up.id)}
-                    className="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-500/40 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] hover:bg-[var(--sys-accent)] text-[var(--sys-accent)] hover:text-[var(--fg-primary)] border border-accent/40 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
                     title={`기존 시트에 있는 [${up.name}] 프로젝트를 현재 시트(${activeSheet?.name})에 그대로 연동하여 추가합니다`}
                   >
                     <Plus className="w-3 h-3" />
@@ -5175,7 +5176,7 @@ export default function ShipPriceComparisonDashboard({
                       <div
                         className={`w-3.5 h-3.5 rounded border flex items-center justify-center ${
                           isChecked
-                            ? "bg-brand-primary border-brand-primary text-white"
+                            ? "bg-brand-primary border-brand-primary text-accent-on"
                             : "border-brand-outline"
                         }`}
                       >
@@ -5183,7 +5184,7 @@ export default function ShipPriceComparisonDashboard({
                       </div>
                       <span>{p.name}</span>
                       {p.isBaseProject && (
-                        <span className="text-[10px] px-1 py-0.2 rounded bg-brand-primary text-white">
+                        <span className="type-caption px-1 py-0.2 rounded bg-brand-primary text-accent-on">
                           본함
                         </span>
                       )}
@@ -5205,7 +5206,7 @@ export default function ShipPriceComparisonDashboard({
             <button
               type="button"
               onClick={handleCreateNewSheet}
-              className="px-3.5 py-1.5 rounded-lg bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-container cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-lg bg-brand-primary text-accent-on text-xs font-bold hover:bg-brand-primary-container cursor-pointer flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
               <span>시트 생성 및 연동 적용</span>
@@ -5244,9 +5245,9 @@ export default function ShipPriceComparisonDashboard({
                 }
               >
                 {isHidden ? (
-                  <EyeOff className="w-4 h-4 text-amber-400" />
+                  <EyeOff className="w-4 h-4 text-[var(--status-warning-fg)]" />
                 ) : (
-                  <Eye className="w-4 h-4 text-emerald-400" />
+                  <Eye className="w-4 h-4 text-[var(--status-success-fg)]" />
                 )}
                 <span className={isHidden ? "line-through" : "font-semibold"}>
                   {p.name}
@@ -5254,7 +5255,7 @@ export default function ShipPriceComparisonDashboard({
                 <span
                   className={`text-xs px-1.5 py-0.5 rounded ${
                     isHidden
-                      ? "bg-amber-500/20 text-amber-300 font-semibold"
+                      ? "bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] font-semibold"
                       : "bg-brand-surface text-brand-on-surface-variant"
                   }`}
                 >
@@ -5268,7 +5269,7 @@ export default function ShipPriceComparisonDashboard({
             <button
               type="button"
               onClick={clearAllHiddenProjects}
-              className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-lg bg-[var(--status-warning-soft-bg)] hover:opacity-90 border border-[var(--status-warning-border)] text-[var(--status-warning-fg)] text-xs font-semibold cursor-pointer transition-colors"
             >
               숨겨진 프로젝트 모두 펼침
             </button>
@@ -5280,7 +5281,7 @@ export default function ShipPriceComparisonDashboard({
           {diffColumns.map((dc) => (
             <div
               key={dc.id}
-              className="flex items-center gap-1.5 bg-emerald-950/30 border border-emerald-500/40 rounded-lg px-2.5 py-1 text-xs text-emerald-200"
+              className="flex items-center gap-1.5 bg-[var(--status-success-soft-bg)] border border-[var(--status-success-border)] rounded-lg px-2.5 py-1 text-xs text-[var(--status-success-fg)]"
             >
               <button
                 type="button"
@@ -5291,18 +5292,18 @@ export default function ShipPriceComparisonDashboard({
                 title={dc.isHidden ? "클릭하여 차이 분석 열 펼침" : "클릭하여 차이 분석 열 숨김"}
               >
                 {dc.isHidden ? (
-                  <EyeOff className="w-3.5 h-3.5 text-slate-400" />
+                  <EyeOff className="w-3.5 h-3.5 text-[var(--sys-fg-muted)]" />
                 ) : (
-                  <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                  <Eye className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
                 )}
-                <span className={dc.isHidden ? "line-through text-slate-400" : "font-semibold"}>
+                <span className={dc.isHidden ? "line-through text-[var(--sys-fg-muted)]" : "font-semibold"}>
                   {dc.name}
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => handleDeleteDiffColumn(dc.id)}
-                className="p-0.5 hover:text-rose-400 cursor-pointer"
+                className="p-0.5 hover:text-[var(--status-danger-fg)] cursor-pointer"
                 title="분석(차이) 열 삭제"
               >
                 <X className="w-3.5 h-3.5" />
@@ -5337,7 +5338,7 @@ export default function ShipPriceComparisonDashboard({
               onClick={() =>
                 handleApplyBatchProjectColumnWidth(batchProjectWidthInput)
               }
-              className="px-2 py-0.5 rounded bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-white font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2 py-0.5 rounded bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-accent-on font-semibold transition-colors cursor-pointer whitespace-nowrap"
               title="입력한 숫자(px)로 모든 프로젝트 열 너비를 일괄 변경합니다"
             >
               일괄적용
@@ -5371,7 +5372,7 @@ export default function ShipPriceComparisonDashboard({
                 }
                 className={`px-3.5 py-1.5 rounded-lg text-sm font-medium border transition-colors cursor-pointer flex items-center gap-2 ${
                   simulationConfig.isNormalizedExchangeRate
-                    ? "bg-brand-primary text-white border-brand-primary"
+                    ? "bg-brand-primary text-accent-on border-brand-primary"
                     : "bg-brand-surface-low text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                 }`}
               >
@@ -5441,7 +5442,7 @@ export default function ShipPriceComparisonDashboard({
                 <span className="text-sm font-semibold text-brand-on-surface">
                   비교항목별 내자/외자 비율 (합계 100% 슬라이더):
                 </span>
-                <span className="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-md px-2 py-0.5">
+                <span className="text-xs text-[var(--sys-accent)] bg-[var(--accent-soft)] border border-accent/30 rounded-md px-2 py-0.5">
                   장비·자재 비용은 내자(%)와 외자(%)로 구성되며, 환율 변동 시 외자 비율(%)만큼만 연동됩니다.
                 </span>
               </div>
@@ -5469,12 +5470,12 @@ export default function ShipPriceComparisonDashboard({
                         <span className="text-brand-on-surface font-semibold truncate">
                           {ci.label}
                         </span>
-                        <div className="flex items-center gap-1 shrink-0 tabular-nums text-[11px]">
-                          <span className="text-emerald-300 font-semibold">
+                        <div className="flex items-center gap-1 shrink-0 tabular-nums type-caption">
+                          <span className="text-[var(--status-success-fg)] font-semibold">
                             내자 {domPct}%
                           </span>
-                          <span className="text-slate-500">:</span>
-                          <span className="text-sky-300 font-bold">
+                          <span className="text-[var(--sys-fg-muted)]">:</span>
+                          <span className="text-[var(--sys-accent)] font-bold">
                             외자 {forPct}%
                           </span>
                         </div>
@@ -5494,7 +5495,7 @@ export default function ShipPriceComparisonDashboard({
                               true
                             )
                           }
-                          className="flex-1 h-1.5 accent-emerald-400 cursor-pointer"
+                          className="flex-1 h-1.5 accent-[var(--status-success-fg)] cursor-pointer"
                           title={`내자 ${domPct}% / 외자(환율연동) ${forPct}%`}
                         />
                         <input
@@ -5514,7 +5515,7 @@ export default function ShipPriceComparisonDashboard({
                           className="w-12 text-right tabular-nums font-semibold bg-brand-surface border border-brand-outline-variant rounded px-1 py-0.5 text-brand-on-surface outline-none focus:border-brand-primary"
                           title="내자 비율(%) 입력 (외자 = 100 - 내자)"
                         />
-                        <span className="text-[11px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           %
                         </span>
                       </div>
@@ -5560,7 +5561,7 @@ export default function ShipPriceComparisonDashboard({
                   onClick={() => setActiveChartTab(tab.id)}
                   className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     activeChartTab === tab.id
-                      ? "bg-brand-primary text-white font-semibold shadow-sm"
+                      ? "bg-brand-primary text-accent-on font-semibold shadow-sm"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -5617,11 +5618,11 @@ export default function ShipPriceComparisonDashboard({
                   />
                   <XAxis
                     dataKey="name"
-                    tick={{ fontSize: 13, fill: "#cbd5e1", fontWeight: 600 }}
+                    tick={{ fontSize: 13, fill: "var(--sys-fg-primary)", fontWeight: 600 }}
                   />
                   <YAxis
                     domain={[0, 100]}
-                    tick={{ fontSize: 12, fill: "#94a3b8" }}
+                    tick={{ fontSize: 12, fill: "var(--sys-fg-secondary)" }}
                     unit="%"
                   />
                   <Tooltip
@@ -5637,19 +5638,19 @@ export default function ShipPriceComparisonDashboard({
                       ];
                     }}
                     contentStyle={{
-                      backgroundColor: "var(--color-brand-surface)",
-                      borderColor: "var(--color-brand-outline-variant)",
+                      backgroundColor: "var(--sys-brand-surface)",
+                      borderColor: "var(--sys-brand-outline-variant)",
                       borderRadius: "10px",
                       fontSize: "13px",
-                      color: "var(--color-brand-on-surface)",
+                      color: "var(--sys-brand-on-surface)",
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: "13px" }} />
-                  <Bar dataKey="재료비" stackId="mfg100" fill="#38bdf8" />
-                  <Bar dataKey="노무비" stackId="mfg100" fill="#34d399" />
-                  <Bar dataKey="경비" stackId="mfg100" fill="#a78bfa" />
-                  <Bar dataKey="보증수리비" stackId="mfg100" fill="#fbbf24" />
-                  <Bar dataKey="중개수수료" stackId="mfg100" fill="#fb7185" />
+                  <Bar dataKey="재료비" stackId="mfg100" fill="var(--chart-1)" />
+                  <Bar dataKey="노무비" stackId="mfg100" fill="var(--chart-2)" />
+                  <Bar dataKey="경비" stackId="mfg100" fill="var(--chart-4)" />
+                  <Bar dataKey="보증수리비" stackId="mfg100" fill="var(--chart-3)" />
+                  <Bar dataKey="중개수수료" stackId="mfg100" fill="var(--chart-5)" />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -5665,10 +5666,10 @@ export default function ShipPriceComparisonDashboard({
                     />
                     <XAxis
                       dataKey="name"
-                      tick={{ fontSize: 13, fill: "var(--color-brand-on-surface)", fontWeight: 600 }}
+                      tick={{ fontSize: 13, fill: "var(--sys-brand-on-surface)", fontWeight: 600 }}
                     />
                     <YAxis
-                      tick={{ fontSize: 12, fill: "var(--color-brand-on-surface-variant)" }}
+                      tick={{ fontSize: 12, fill: "var(--sys-brand-on-surface-variant)" }}
                       unit="억"
                     />
                     <Tooltip
@@ -5677,30 +5678,30 @@ export default function ShipPriceComparisonDashboard({
                         name,
                       ]}
                       contentStyle={{
-                        backgroundColor: "var(--color-brand-surface)",
-                        borderColor: "var(--color-brand-outline-variant)",
+                        backgroundColor: "var(--sys-brand-surface)",
+                        borderColor: "var(--sys-brand-outline-variant)",
                         borderRadius: "10px",
                         fontSize: "13px",
-                        color: "var(--color-brand-on-surface)",
+                        color: "var(--sys-brand-on-surface)",
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: "13px" }} />
-                    <Bar dataKey="재료비" stackId="absEok" fill="#38bdf8" />
-                    <Bar dataKey="노무비" stackId="absEok" fill="#34d399" />
-                    <Bar dataKey="경비" stackId="absEok" fill="#a78bfa" />
-                    <Bar dataKey="보증수리비" stackId="absEok" fill="#fbbf24" />
-                    <Bar dataKey="중개수수료" stackId="absEok" fill="#fb7185" />
-                    <Bar dataKey="환차손/이자" stackId="absEok" fill="#64748b" />
+                    <Bar dataKey="재료비" stackId="absEok" fill="var(--chart-1)" />
+                    <Bar dataKey="노무비" stackId="absEok" fill="var(--chart-2)" />
+                    <Bar dataKey="경비" stackId="absEok" fill="var(--chart-4)" />
+                    <Bar dataKey="보증수리비" stackId="absEok" fill="var(--chart-3)" />
+                    <Bar dataKey="중개수수료" stackId="absEok" fill="var(--chart-5)" />
+                    <Bar dataKey="환차손/이자" stackId="absEok" fill="var(--chart-6)" />
                     <Line
                       type="monotone"
                       dataKey="제조원가합계"
-                      stroke="#0ea5e9"
+                      stroke="var(--chart-1)"
                       strokeWidth={2.5}
                     />
                     <Line
                       type="monotone"
                       dataKey="총원가누적"
-                      stroke="#f43f5e"
+                      stroke="var(--chart-5)"
                       strokeWidth={2.5}
                     />
                   </ComposedChart>
@@ -5714,10 +5715,10 @@ export default function ShipPriceComparisonDashboard({
                     />
                     <XAxis
                       dataKey="itemLabel"
-                      tick={{ fontSize: 13, fill: "var(--color-brand-on-surface)", fontWeight: 600 }}
+                      tick={{ fontSize: 13, fill: "var(--sys-brand-on-surface)", fontWeight: 600 }}
                     />
                     <YAxis
-                      tick={{ fontSize: 12, fill: "var(--color-brand-on-surface-variant)" }}
+                      tick={{ fontSize: 12, fill: "var(--sys-brand-on-surface-variant)" }}
                       unit="억"
                     />
                     <Tooltip
@@ -5726,11 +5727,11 @@ export default function ShipPriceComparisonDashboard({
                         name,
                       ]}
                       contentStyle={{
-                        backgroundColor: "var(--color-brand-surface)",
-                        borderColor: "var(--color-brand-outline-variant)",
+                        backgroundColor: "var(--sys-brand-surface)",
+                        borderColor: "var(--sys-brand-outline-variant)",
                         borderRadius: "10px",
                         fontSize: "13px",
-                        color: "var(--color-brand-on-surface)",
+                        color: "var(--sys-brand-on-surface)",
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: "13px" }} />
@@ -5760,12 +5761,12 @@ export default function ShipPriceComparisonDashboard({
                   />
                   <XAxis
                     dataKey="axisLabel"
-                    tick={{ fontSize: 12, fill: "var(--color-brand-on-surface)", fontWeight: 600 }}
+                    tick={{ fontSize: 12, fill: "var(--sys-brand-on-surface)", fontWeight: 600 }}
                     interval={0}
                   />
                   <YAxis
                     domain={[0, 100]}
-                    tick={{ fontSize: 12, fill: "var(--color-brand-on-surface-variant)" }}
+                    tick={{ fontSize: 12, fill: "var(--sys-brand-on-surface-variant)" }}
                     unit="%"
                   />
                   <Tooltip
@@ -5774,11 +5775,11 @@ export default function ShipPriceComparisonDashboard({
                       name,
                     ]}
                     contentStyle={{
-                      backgroundColor: "var(--color-brand-surface)",
-                      borderColor: "var(--color-brand-outline-variant)",
+                      backgroundColor: "var(--sys-brand-surface)",
+                      borderColor: "var(--sys-brand-outline-variant)",
                       borderRadius: "10px",
                       fontSize: "13px",
-                      color: "var(--color-brand-on-surface)",
+                      color: "var(--sys-brand-on-surface)",
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: "13px" }} />
@@ -5981,7 +5982,7 @@ export default function ShipPriceComparisonDashboard({
                         onClick={() => toggleSpreadsheetOnlyFocus()}
                         className={`px-1.5 py-0.5 rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-0.5 ${
                           isSpreadsheetOnlyFocus
-                            ? "bg-brand-primary text-white"
+                            ? "bg-brand-primary text-accent-on"
                             : "bg-brand-surface-high hover:bg-brand-primary/20 text-brand-on-surface-variant hover:text-brand-primary"
                         }`}
                         title={
@@ -6000,7 +6001,7 @@ export default function ShipPriceComparisonDashboard({
                       <button
                         type="button"
                         onClick={() => handleAddCustomMetaRow()}
-                        className="px-2 py-0.5 rounded bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-0.5"
+                        className="px-2 py-0.5 rounded bg-brand-primary/15 hover:bg-brand-primary text-brand-primary hover:text-accent-on text-xs font-semibold transition-colors cursor-pointer flex items-center gap-0.5"
                         title="비교 항목과 적용 환율 사이에 사용자 정의 기본사항 행을 추가합니다"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -6099,7 +6100,7 @@ export default function ShipPriceComparisonDashboard({
                           }
                           className={`flex-1 min-w-0 bg-transparent font-bold text-base leading-snug outline-none focus:bg-brand-surface hover:bg-brand-surface/50 px-1.5 py-0.5 rounded border border-transparent focus:border-brand-primary transition-colors ${
                             projHeaderStyle?.isDarkenedText
-                              ? "text-slate-500"
+                              ? "text-[var(--sys-fg-muted)]"
                               : "text-brand-on-surface"
                           }`}
                         />
@@ -6111,7 +6112,7 @@ export default function ShipPriceComparisonDashboard({
                           onClick={() => handleSetBaseProject(p.id)}
                           className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors cursor-pointer shrink-0 ${
                             p.isBaseProject
-                              ? "bg-brand-primary text-white"
+                              ? "bg-brand-primary text-accent-on"
                               : "bg-brand-surface text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant"
                           }`}
                           title={
@@ -6145,7 +6146,7 @@ export default function ShipPriceComparisonDashboard({
                           <button
                             type="button"
                             onClick={() => toggleProjectVisibility(p.id)}
-                            className="p-1 rounded text-brand-on-surface-variant hover:text-amber-400 cursor-pointer"
+                            className="p-1 rounded text-brand-on-surface-variant hover:text-[var(--status-warning-fg)] cursor-pointer"
                             title="이 프로젝트 열 숨김 (상단 바에서 언제든 펼침 가능)"
                           >
                             <EyeOff className="w-3.5 h-3.5" />
@@ -6155,7 +6156,7 @@ export default function ShipPriceComparisonDashboard({
                             onClick={() =>
                               handleCopyColumnToExcel({ project: p })
                             }
-                            className="p-1 rounded text-brand-on-surface-variant hover:text-sky-400 cursor-pointer"
+                            className="p-1 rounded text-brand-on-surface-variant hover:text-[var(--sys-accent)] cursor-pointer"
                             title="이 프로젝트 열 엑셀 복사"
                           >
                             <ClipboardCopy className="w-3.5 h-3.5" />
@@ -6188,7 +6189,7 @@ export default function ShipPriceComparisonDashboard({
                         startResizeColumn(e, amtKey, amtW, 75, 520)
                       }
                       style={{ left: `${amtW - 4}px` }}
-                      className="absolute bottom-0 w-2 h-5 z-20 cursor-col-resize hover:bg-sky-400/80 transition-colors"
+                      className="absolute bottom-0 w-2 h-5 z-20 cursor-col-resize hover:bg-accent/80 transition-colors"
                       title="드래그하여 금액열 너비 조절"
                     />
 
@@ -6256,7 +6257,7 @@ export default function ShipPriceComparisonDashboard({
                         "header_box"
                       ),
                     }}
-                    className="sticky top-0 z-30 px-3 py-2.5 text-sm font-medium text-emerald-200 border-r-2 border-b-2 border-brand-outline-variant bg-brand-surface-lowest align-top relative select-none shadow-xs"
+                    className="sticky top-0 z-30 px-3 py-2.5 text-sm font-medium text-[var(--status-success-fg)] border-r-2 border-b-2 border-brand-outline-variant bg-brand-surface-lowest align-top relative select-none shadow-xs"
                   >
                     <div className="flex flex-col gap-1.5">
                       {/* 1단: 좌측 분석(차이) 타이틀 + 우측 '기준⇄비교 전환' 및 기능 아이콘 배치 (요구사항 4) */}
@@ -6270,7 +6271,7 @@ export default function ShipPriceComparisonDashboard({
                             })
                           }
                           textAlign={diffHeaderStyle?.textAlign || "left"}
-                          className="flex-1 min-w-0 bg-transparent font-bold text-base text-emerald-300 outline-none focus:bg-brand-surface px-1 py-0.5 rounded"
+                          className="flex-1 min-w-0 bg-transparent font-bold text-base text-[var(--status-success-fg)] outline-none focus:bg-brand-surface px-1 py-0.5 rounded"
                         />
 
                         <div className="flex items-center gap-0.5 shrink-0">
@@ -6282,7 +6283,7 @@ export default function ShipPriceComparisonDashboard({
                                 targetProjectId: dc.baseProjectId,
                               });
                             }}
-                            className="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+                            className="px-1.5 py-0.5 rounded bg-[var(--status-success-soft-bg)] hover:opacity-85 text-[var(--status-success-fg)] type-caption font-semibold cursor-pointer whitespace-nowrap"
                             title="기준 프로젝트와 비교 프로젝트 순서 맞바꾸기 (A ⇄ B)"
                           >
                             기준⇄비교 전환
@@ -6292,7 +6293,7 @@ export default function ShipPriceComparisonDashboard({
                             onClick={() =>
                               handleCopyColumnToExcel({ diffCol: dc })
                             }
-                            className="p-1 rounded text-emerald-300/80 hover:text-emerald-200 cursor-pointer"
+                            className="p-1 rounded text-success/80 hover:text-[var(--status-success-fg)] cursor-pointer"
                             title="이 차이분석 열 엑셀 복사"
                           >
                             <ClipboardCopy className="w-3.5 h-3.5" />
@@ -6302,7 +6303,7 @@ export default function ShipPriceComparisonDashboard({
                             onClick={() =>
                               handleUpdateDiffColumn(dc.id, { isHidden: true })
                             }
-                            className="p-1 rounded text-emerald-300/80 hover:text-amber-300 cursor-pointer"
+                            className="p-1 rounded text-success/80 hover:text-[var(--status-warning-fg)] cursor-pointer"
                             title="이 차이분석 열 숨김"
                           >
                             <EyeOff className="w-3.5 h-3.5" />
@@ -6310,7 +6311,7 @@ export default function ShipPriceComparisonDashboard({
                           <button
                             type="button"
                             onClick={() => handleDeleteDiffColumn(dc.id)}
-                            className="p-1 rounded text-emerald-300/80 hover:text-rose-400 cursor-pointer"
+                            className="p-1 rounded text-success/80 hover:text-[var(--status-danger-fg)] cursor-pointer"
                             title="이 차이분석 열 삭제"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -6319,7 +6320,7 @@ export default function ShipPriceComparisonDashboard({
                       </div>
 
                       {/* 2단: 비교 대상 프로젝트(B - A) 선택 드롭다운 */}
-                      <div className="flex items-center gap-1 pt-1 border-t border-emerald-500/30 text-xs">
+                      <div className="flex items-center gap-1 pt-1 border-t border-[var(--status-success-border)] text-xs">
                         <select
                           value={dc.targetProjectId}
                           onChange={(e) =>
@@ -6336,7 +6337,7 @@ export default function ShipPriceComparisonDashboard({
                             </option>
                           ))}
                         </select>
-                        <span className="text-emerald-400 font-bold shrink-0">
+                        <span className="text-[var(--status-success-fg)] font-bold shrink-0">
                           -
                         </span>
                         <select
@@ -6429,7 +6430,7 @@ export default function ShipPriceComparisonDashboard({
                           title="비교 시트 중 어떤 시트의 노트 제목열 데이터를 가져와서 보여줄지 선택합니다"
                         >
                           <Layers className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                          <span className="text-[11px] text-brand-on-surface-variant font-medium whitespace-nowrap">
+                          <span className="type-caption text-brand-on-surface-variant font-medium whitespace-nowrap">
                             {isIntegratedSheet ? "비교시트 노트 선택:" : "노트 연동:"}
                           </span>
                           <select
@@ -6469,7 +6470,7 @@ export default function ShipPriceComparisonDashboard({
                         className="flex items-center gap-1 bg-brand-surface border border-brand-outline-variant rounded px-1.5 py-0.5 text-xs shrink-0 shadow-2xs"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <span className="text-[11px] text-brand-on-surface-variant font-medium">
+                        <span className="type-caption text-brand-on-surface-variant font-medium">
                           전체글자:
                         </span>
                         <select
@@ -6506,7 +6507,7 @@ export default function ShipPriceComparisonDashboard({
                       <button
                         type="button"
                         onClick={() => handleToggleAllNoteCategoriesCollapse(true)}
-                        className="px-1.5 py-0.5 rounded bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-[10px] font-semibold text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
+                        className="px-1.5 py-0.5 rounded bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant type-caption font-semibold text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
                         title="노트열의 모든 추가금액/미반영금액/기타금액 세부 내역을 숨기고 타이틀과 합계만 표시합니다"
                       >
                         세부 모두 숨김
@@ -6514,7 +6515,7 @@ export default function ShipPriceComparisonDashboard({
                       <button
                         type="button"
                         onClick={() => handleToggleAllNoteCategoriesCollapse(false)}
-                        className="px-1.5 py-0.5 rounded bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-[10px] font-semibold text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
+                        className="px-1.5 py-0.5 rounded bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant type-caption font-semibold text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
                         title="노트열의 모든 추가금액/미반영금액/기타금액 세부 내역을 펼칩니다"
                       >
                         세부 모두 펼침
@@ -6595,7 +6596,7 @@ export default function ShipPriceComparisonDashboard({
                     style={getInlineStyleFromConfig(titleCellStyle, rowStyle)}
                     className={`sticky left-0 z-10 bg-brand-surface-low px-4 py-2 text-xs font-semibold border-r-2 border-brand-outline-variant align-middle ${
                       isRowDarkened
-                        ? "text-slate-500"
+                        ? "text-[var(--sys-fg-muted)]"
                         : "text-brand-on-surface-variant"
                     }`}
                   >
@@ -6604,7 +6605,7 @@ export default function ShipPriceComparisonDashboard({
                       <button
                         type="button"
                         onClick={() => handleAddCustomMetaRow()}
-                        className="opacity-0 hover:opacity-100 focus:opacity-100 px-1 py-0.5 rounded bg-brand-surface-high text-[10px] text-brand-primary font-semibold cursor-pointer transition-opacity"
+                        className="opacity-0 hover:opacity-100 focus:opacity-100 px-1 py-0.5 rounded bg-brand-surface-high type-caption text-brand-primary font-semibold cursor-pointer transition-opacity"
                         title="비교항목~적용환율 사이에 행 추가"
                       >
                         +행
@@ -6666,7 +6667,7 @@ export default function ShipPriceComparisonDashboard({
                             metaRow.field === "name" ? "font-semibold" : ""
                           } ${
                             isDarkened
-                              ? "text-slate-500"
+                              ? "text-[var(--sys-fg-muted)]"
                               : "text-brand-on-surface"
                           }`}
                         />
@@ -6711,14 +6712,14 @@ export default function ShipPriceComparisonDashboard({
                           false,
                           false
                         )}
-                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-emerald-950/10 text-xs text-emerald-200/90"
+                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-[var(--status-success-soft-bg)] text-xs text-[var(--status-success-fg)]"
                       >
                         {metaRow.field === "name" ? (
                           <span className="font-semibold">
                             {targetP?.name || "-"} vs {baseP?.name || "-"}
                           </span>
                         ) : (
-                          <span className="text-brand-on-surface-variant text-[11px]">
+                          <span className="text-brand-on-surface-variant type-caption">
                             {targetP?.[metaRow.field] || "-"} /{" "}
                             {baseP?.[metaRow.field] || "-"}
                           </span>
@@ -6816,7 +6817,7 @@ export default function ShipPriceComparisonDashboard({
                         }
                         className={`flex-1 min-w-0 bg-transparent text-xs font-semibold outline-none focus:bg-brand-surface px-1 py-0.5 rounded ${
                           isRowDarkened
-                            ? "text-slate-500"
+                            ? "text-[var(--sys-fg-muted)]"
                             : "text-brand-on-surface"
                         }`}
                       />
@@ -6889,7 +6890,7 @@ export default function ShipPriceComparisonDashboard({
                           }
                           className={`w-full bg-transparent text-sm outline-none focus:bg-brand-surface px-1.5 py-0.5 rounded ${
                             isDarkened
-                              ? "text-slate-500"
+                              ? "text-[var(--sys-fg-muted)]"
                               : "text-brand-on-surface"
                           }`}
                         />
@@ -6944,14 +6945,14 @@ export default function ShipPriceComparisonDashboard({
                           false,
                           false
                         )}
-                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-emerald-950/10 text-xs text-emerald-200/90 tabular-nums"
+                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-[var(--status-success-soft-bg)] text-xs text-[var(--status-success-fg)] tabular-nums"
                       >
                         {isBothNumeric ? (
                           <span>
                             {nB - nA > 0 ? `+${(nB - nA).toLocaleString()}` : (nB - nA).toLocaleString()}
                           </span>
                         ) : (
-                          <span className="text-brand-on-surface-variant text-[11px]">
+                          <span className="text-brand-on-surface-variant type-caption">
                             {vB || "-"} / {vA || "-"}
                           </span>
                         )}
@@ -7029,7 +7030,7 @@ export default function ShipPriceComparisonDashboard({
                     style={getInlineStyleFromConfig(titleCellStyle, rowStyle)}
                     className={`sticky left-0 z-10 bg-brand-surface-low px-4 py-2 text-xs font-semibold border-r-2 border-brand-outline-variant align-middle ${
                       isRowDarkened
-                        ? "text-slate-500"
+                        ? "text-[var(--sys-fg-muted)]"
                         : "text-brand-on-surface-variant"
                     }`}
                   >
@@ -7038,7 +7039,7 @@ export default function ShipPriceComparisonDashboard({
                       <button
                         type="button"
                         onClick={() => handleAddCustomMetaRow()}
-                        className="px-1.5 py-0.5 rounded bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface-variant hover:text-white text-[10px] font-semibold cursor-pointer transition-colors"
+                        className="px-1.5 py-0.5 rounded bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface-variant hover:text-accent-on type-caption font-semibold cursor-pointer transition-colors"
                         title="적용 환율 바로 위에 기본사항 행 추가"
                       >
                         +행추가
@@ -7107,7 +7108,7 @@ export default function ShipPriceComparisonDashboard({
                               }
                               className={`w-24 bg-transparent text-sm tabular-nums font-semibold outline-none focus:bg-brand-surface px-1.5 py-0.5 rounded ${
                                 isDarkened
-                                  ? "text-slate-500"
+                                  ? "text-[var(--sys-fg-muted)]"
                                   : "text-brand-on-surface"
                               }`}
                             />
@@ -7123,7 +7124,7 @@ export default function ShipPriceComparisonDashboard({
                           ) ? (
                             <span
                               title="본함 적용 환율은 CE 대시보드 및 벌크재 분석의 공통 견적환율과 실시간 연동됩니다."
-                              className="text-[10px] px-1.5 py-0.5 rounded bg-blue-950/45 border border-blue-900/50 text-blue-400/60 font-medium whitespace-nowrap"
+                              className="type-caption px-1.5 py-0.5 rounded bg-[var(--accent-soft)] border border-accent/35 text-[var(--sys-accent)] font-medium whitespace-nowrap"
                             >
                               CE연동중
                             </span>
@@ -7139,9 +7140,9 @@ export default function ShipPriceComparisonDashboard({
                                   ? "현재 CE 대시보드 공통 견적환율과 실시간 연동 중입니다 (클릭하여 독립 환율로 해제)"
                                   : "클릭하여 이 비교 프로젝트의 환율도 CE 대시보드 견적환율과 실시간 연동합니다"
                               }
-                              className={`text-[10px] px-1.5 py-0.5 rounded border font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                              className={`type-caption px-1.5 py-0.5 rounded border font-medium whitespace-nowrap cursor-pointer transition-colors ${
                                 p.syncCeExchangeRate
-                                  ? "bg-blue-950/45 border-blue-900/50 text-blue-400/60 hover:bg-blue-950/70"
+                                  ? "bg-[var(--accent-soft)] border-accent/35 text-[var(--sys-accent)] hover:opacity-85"
                                   : "bg-brand-surface hover:bg-brand-surface-high border-brand-outline-variant text-brand-on-surface-variant hover:text-brand-on-surface"
                               }`}
                             >
@@ -7201,7 +7202,7 @@ export default function ShipPriceComparisonDashboard({
                           false,
                           false
                         )}
-                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-emerald-950/10 text-xs tabular-nums font-semibold text-emerald-300"
+                        className="px-3 py-1.5 border-r-2 border-brand-outline-variant align-middle bg-[var(--status-success-soft-bg)] text-xs tabular-nums font-semibold text-[var(--status-success-fg)]"
                       >
                         {fxDelta > 0 ? `+${fxDelta}` : fxDelta} 원/$
                       </td>
@@ -7287,7 +7288,7 @@ export default function ShipPriceComparisonDashboard({
                     )}
                     <span>제조원가 분석</span>
                   </button>
-                  <span className="text-[11px] px-1.5 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-semibold shrink-0">
+                  <span className="type-caption px-1.5 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-semibold shrink-0">
                     하위 총괄
                   </span>
                 </div>
@@ -7345,7 +7346,7 @@ export default function ShipPriceComparisonDashboard({
                           false
                         ),
                       }}
-                      className="px-3.5 py-2.5 font-semibold text-right border-r border-brand-outline-variant relative select-none"
+                      className="px-3.5 py-2.5 font-semibold text-right border-r border-brand-outline-variant relative select-none truncate"
                     >
                       <span>
                         {simulationConfig.isNormalizedExchangeRate
@@ -7433,14 +7434,14 @@ export default function ShipPriceComparisonDashboard({
                           false
                         ),
                       }}
-                      className="px-3.5 py-2.5 font-semibold text-right border-r-2 border-brand-outline-variant relative select-none text-emerald-300 bg-emerald-950/20"
+                      className="px-3.5 py-2.5 font-semibold text-right border-r-2 border-brand-outline-variant relative select-none text-[var(--status-success-fg)] bg-[var(--status-success-soft-bg)]"
                     >
                       <span>차이 금액 ({scaleUnitShort})</span>
                       <div
                         onMouseDown={(e) =>
                           startResizeColumn(e, dAmtKey, dAmtW, 85, 520)
                         }
-                        className="absolute top-0 -right-1 w-2.5 h-full z-30 cursor-col-resize hover:bg-emerald-400/80 transition-colors"
+                        className="absolute top-0 -right-1 w-2.5 h-full z-30 cursor-col-resize hover:bg-success/80 transition-colors"
                         title="드래그하여 차이 금액 열 너비 독립 조절"
                       />
                     </td>
@@ -7527,9 +7528,9 @@ export default function ShipPriceComparisonDashboard({
                     sumUsd: addSumUsd,
                     count: (currentRowNote.additionalItems || []).length,
                     activeTone:
-                      "bg-indigo-500/10 border-indigo-500/40 text-indigo-200",
-                    headerBg: "bg-indigo-950/50 border-indigo-500/30",
-                    badgeColor: "text-indigo-300",
+                      "bg-[var(--accent-soft)] border-accent/40 text-[var(--sys-accent)]",
+                    headerBg: "bg-[var(--sys-surface-subtle)] border-accent/30",
+                    badgeColor: "text-[var(--sys-accent)]",
                   },
                   {
                     cat: "unreflected" as NoteBreakdownCategory,
@@ -7538,9 +7539,9 @@ export default function ShipPriceComparisonDashboard({
                     sumUsd: unrefSumUsd,
                     count: (currentRowNote.unreflectedItems || []).length,
                     activeTone:
-                      "bg-amber-500/10 border-amber-500/40 text-amber-200",
-                    headerBg: "bg-amber-950/50 border-amber-500/30",
-                    badgeColor: "text-amber-300",
+                      "bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)]",
+                    headerBg: "bg-[var(--sys-surface-subtle)] border-[var(--status-warning-border)]",
+                    badgeColor: "text-[var(--status-warning-fg)]",
                   },
                   {
                     cat: "other" as NoteBreakdownCategory,
@@ -7549,9 +7550,9 @@ export default function ShipPriceComparisonDashboard({
                     sumUsd: otherSumUsd,
                     count: (currentRowNote.otherItems || []).length,
                     activeTone:
-                      "bg-emerald-500/10 border-emerald-500/40 text-emerald-200",
-                    headerBg: "bg-emerald-950/50 border-emerald-500/30",
-                    badgeColor: "text-emerald-300",
+                      "bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)]",
+                    headerBg: "bg-[var(--sys-surface-subtle)] border-[var(--status-success-border)]",
+                    badgeColor: "text-[var(--status-success-fg)]",
                   },
                 ] as const
               ).filter(
@@ -7654,9 +7655,9 @@ export default function ShipPriceComparisonDashboard({
                         <span
                           className={`text-sm truncate ${
                             isRowDarkened
-                              ? "!text-slate-500"
+                              ? "!text-[var(--sys-fg-muted)]"
                               : isHighlightedCategoryGroup
-                              ? "font-bold text-amber-400"
+                              ? "font-bold text-[var(--status-warning-fg)]"
                               : pres.textWeight
                           }`}
                         >
@@ -7669,7 +7670,7 @@ export default function ShipPriceComparisonDashboard({
                             item.id === "labor_rate" ||
                             item.id === "exp_design_rate") && (
                             <span
-                              className="text-[11px] tabular-nums px-1.5 py-0.5 rounded bg-brand-surface-high text-brand-on-surface-variant shrink-0"
+                              className="type-caption tabular-nums px-1.5 py-0.5 rounded bg-brand-surface-high text-brand-on-surface-variant shrink-0"
                               title="내자/외자 비율 (환율 변동 시 외자 비율만큼 연동)"
                             >
                               내자{itemDomPct}%·외자{itemForPct}%
@@ -7708,9 +7709,9 @@ export default function ShipPriceComparisonDashboard({
                                     );
                                     setExternalLinkModalItem(item);
                                   }}
-                                  className={`px-1.5 py-0.5 rounded border text-[10px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
+                                  className={`px-1.5 py-0.5 rounded border type-caption font-medium transition-colors cursor-pointer flex items-center gap-1 ${
                                     isRowLinked
-                                      ? "bg-blue-950/45 text-blue-400/60 border-blue-900/50 hover:bg-blue-950/70 hover:text-blue-300/80"
+                                      ? "bg-[var(--accent-soft)] text-[var(--sys-accent)] border-accent/35 hover:opacity-85"
                                       : "bg-brand-surface-low/70 hover:bg-brand-surface-high text-brand-on-surface-variant/65 hover:text-brand-on-surface-variant border-brand-outline-variant/40"
                                   }`}
                                   title={
@@ -7745,7 +7746,7 @@ export default function ShipPriceComparisonDashboard({
                                   focusType: item.allowChargeRatePopup || "prod",
                                 });
                               }}
-                              className="px-1.5 py-0.5 rounded border border-brand-outline-variant/40 bg-brand-surface-low/70 hover:bg-brand-surface-high text-brand-on-surface-variant/65 hover:text-brand-on-surface-variant text-[10px] font-medium transition-colors cursor-pointer"
+                              className="px-1.5 py-0.5 rounded border border-brand-outline-variant/40 bg-brand-surface-low/70 hover:bg-brand-surface-high text-brand-on-surface-variant/65 hover:text-brand-on-surface-variant type-caption font-medium transition-colors cursor-pointer"
                               title="연도별 연동비(USD/MH) 선택 팝업"
                             >
                               연동비선택
@@ -7819,13 +7820,13 @@ export default function ShipPriceComparisonDashboard({
                       "right";
 
                     const numberColorClass = isAmtDarkened
-                      ? "!text-slate-500"
+                      ? "!text-[var(--sys-fg-muted)]"
                       : item.id === "profit_loss"
                       ? displayUsdOrVal >= 0
                         ? "text-brand-success font-bold"
                         : "text-brand-error font-bold"
                       : isHighlightedCategoryGroup
-                      ? "text-amber-400 font-bold"
+                      ? "text-[var(--status-warning-fg)] font-bold"
                       : item.id === "total_cost" ||
                         item.id === "contract_price"
                       ? "text-brand-on-surface font-bold"
@@ -7966,7 +7967,7 @@ export default function ShipPriceComparisonDashboard({
                                       setExternalLinkTargetProject(p);
                                       setExternalLinkModalItem(item);
                                     }}
-                                    className="px-1.5 py-0.5 rounded border text-[10px] font-medium bg-blue-950/45 text-blue-400/60 border-blue-900/50 hover:bg-blue-950/70 hover:text-blue-300/80 transition-colors cursor-pointer shrink-0 flex items-center gap-1"
+                                    className="px-1.5 py-0.5 rounded border type-caption font-medium bg-[var(--accent-soft)] text-[var(--sys-accent)] border-accent/35 hover:opacity-85 transition-colors cursor-pointer shrink-0 flex items-center gap-1"
                                     title={`현재 [${cellData.externalLink?.sourceColumnLabel || "외부 탭"}] 연동중 · 마우스를 올리면 상세 확인, 클릭하면 [${p.name}] 연동 설정 변경`}
                                   >
                                     <Link2 className="w-2.5 h-2.5 opacity-60" />
@@ -7985,7 +7986,7 @@ export default function ShipPriceComparisonDashboard({
                                       setExternalLinkTargetProject(p);
                                       setExternalLinkModalItem(item);
                                     }}
-                                    className="px-1.5 py-0.5 rounded border text-[10px] font-medium bg-brand-surface-low/80 text-brand-on-surface-variant/65 border-brand-outline-variant/50 hover:bg-brand-surface-high hover:text-brand-on-surface transition-colors cursor-pointer shrink-0 flex items-center gap-0.5"
+                                    className="px-1.5 py-0.5 rounded border type-caption font-medium bg-brand-surface-low/80 text-brand-on-surface-variant/65 border-brand-outline-variant/50 hover:bg-brand-surface-high hover:text-brand-on-surface transition-colors cursor-pointer shrink-0 flex items-center gap-0.5"
                                     title={`현재 미연동 상태 · 클릭하여 [${p.name}] 프로젝트의 '${item.label}' 항목을 CE 대시보드 또는 벌크재 분석 데이터와 연동합니다.`}
                                   >
                                     <Link2 className="w-2.5 h-2.5 opacity-60" />
@@ -8097,13 +8098,13 @@ export default function ShipPriceComparisonDashboard({
                               <span
                                 className={`text-xs ${
                                   isRatDarkened
-                                    ? "!text-slate-500"
+                                    ? "!text-[var(--sys-fg-muted)]"
                                     : item.id === "profit_loss"
                                     ? displayRatio >= 0
                                       ? "text-brand-success font-bold"
                                       : "text-brand-error font-bold"
                                     : isHighlightedCategoryGroup
-                                    ? "text-amber-400 font-semibold"
+                                    ? "text-[var(--status-warning-fg)] font-semibold"
                                     : pres.isHighlightedSummary || isGroupRow
                                     ? "font-semibold text-brand-on-surface"
                                     : "text-brand-on-surface-variant"
@@ -8113,9 +8114,9 @@ export default function ShipPriceComparisonDashboard({
                               </span>
                             ) : (
                               <span
-                                className={`text-[11px] ${
+                                className={`type-caption ${
                                   isRatDarkened
-                                    ? "!text-slate-500"
+                                    ? "!text-[var(--sys-fg-muted)]"
                                     : "text-brand-on-surface-variant"
                                 }`}
                               >
@@ -8187,11 +8188,11 @@ export default function ShipPriceComparisonDashboard({
                         : item.id === "profit_loss" ||
                           item.id === "contract_price"
                         ? diffVal > 0
-                          ? "text-emerald-400 font-semibold"
-                          : "text-rose-400 font-semibold"
+                          ? "text-[var(--status-success-fg)] font-semibold"
+                          : "text-[var(--status-danger-fg)] font-semibold"
                         : diffVal > 0
-                        ? "text-rose-300 font-semibold"
-                        : "text-emerald-300 font-semibold";
+                        ? "text-[var(--status-danger-fg)] font-semibold"
+                        : "text-[var(--status-success-fg)] font-semibold";
 
                     return (
                       <React.Fragment key={`diff-${dc.id}-${item.id}`}>
@@ -8218,7 +8219,7 @@ export default function ShipPriceComparisonDashboard({
                             false,
                             isLastCostRow
                           )}
-                          className={`px-3.5 py-2 border-r-2 border-brand-outline-variant align-top bg-emerald-950/10 text-right font-sans tabular-nums text-sm ${diffToneClass}`}
+                          className={`px-3.5 py-2 border-r-2 border-brand-outline-variant align-top bg-[var(--status-success-soft-bg)] text-right font-sans tabular-nums text-sm ${diffToneClass}`}
                         >
                           <div className="min-h-[26px] flex items-center justify-end">
                             {signedDiffStr}
@@ -8326,7 +8327,7 @@ export default function ShipPriceComparisonDashboard({
                                               slot.cat
                                             );
                                           }}
-                                          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-black/20 hover:bg-black/35 text-current text-xs font-semibold cursor-pointer shrink-0 transition-colors"
+                                          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[rgba(15,23,42,0.20)] hover:bg-[rgba(15,23,42,0.35)] text-current text-xs font-semibold cursor-pointer shrink-0 transition-colors"
                                           title={
                                             isCatCollapsed
                                               ? `[${customLabel}] 세부 내역 펼치기`
@@ -8336,12 +8337,12 @@ export default function ShipPriceComparisonDashboard({
                                           {isCatCollapsed ? (
                                             <>
                                               <ChevronRight className="w-3.5 h-3.5" />
-                                              <span className="text-[10px]">펼치기</span>
+                                              <span className="type-caption">펼치기</span>
                                             </>
                                           ) : (
                                             <>
                                               <ChevronDown className="w-3.5 h-3.5" />
-                                              <span className="text-[10px]">접기</span>
+                                              <span className="type-caption">접기</span>
                                             </>
                                           )}
                                         </button>
@@ -8370,7 +8371,7 @@ export default function ShipPriceComparisonDashboard({
                                               false
                                             );
                                           }}
-                                          className="p-0.5 rounded hover:bg-black/30 text-current/70 hover:text-current cursor-pointer ml-0.5"
+                                          className="p-0.5 rounded hover:bg-[rgba(15,23,42,0.30)] text-current/70 hover:text-current cursor-pointer ml-0.5"
                                           title="이 행에서 숨기기"
                                         >
                                           <X className="w-3.5 h-3.5" />
@@ -8391,7 +8392,7 @@ export default function ShipPriceComparisonDashboard({
                                           return (
                                             <div
                                               key={entry.id || eIdx}
-                                              className="flex items-center justify-between gap-3 text-[13px] leading-snug hover:bg-black/15 rounded px-1.5 py-0.5"
+                                              className="flex items-center justify-between gap-3 type-grid-cell leading-snug hover:bg-[rgba(15,23,42,0.15)] rounded px-1.5 py-0.5"
                                               title={
                                                 entry.remark
                                                   ? `${itemTitle} (${entry.remark})`
@@ -8406,7 +8407,7 @@ export default function ShipPriceComparisonDashboard({
                                               </div>
 
                                               {/* 우측: $ 000,000 (개별 금액) */}
-                                              <div className="shrink-0 text-right font-mono tabular-nums font-semibold text-brand-on-surface opacity-95 text-[13px]">
+                                              <div className="shrink-0 text-right font-mono tabular-nums font-semibold text-brand-on-surface opacity-95 type-grid-cell">
                                                 {formatShipPriceValue(
                                                   entry.amountUsd,
                                                   "USD",
@@ -8454,7 +8455,7 @@ export default function ShipPriceComparisonDashboard({
               <div
                 className={`fixed z-[9998] pointer-events-none -translate-x-1/2 ${
                   isNearTop ? "" : "-translate-y-full"
-                } bg-slate-950/95 border border-sky-500/45 rounded-xl shadow-2xl px-4 py-3 w-[340px] text-xs text-slate-100 font-sans backdrop-blur-md space-y-2.5`}
+                } bg-surface/95 border border-accent/45 rounded-xl shadow-2xl px-4 py-3 w-[340px] text-xs text-[var(--sys-fg-primary)] font-sans backdrop-blur-md space-y-2.5`}
                 style={{
                   left: Math.max(
                     180,
@@ -8465,60 +8466,60 @@ export default function ShipPriceComparisonDashboard({
                     : Math.max(20, hoveredReasonTooltip.y),
                 }}
               >
-                <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
-                  <span className="font-bold text-sm text-sky-300 truncate">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--sys-border-default)] pb-1.5">
+                  <span className="font-bold text-sm text-[var(--sys-accent)] truncate">
                     {hoveredReasonTooltip.projectName} ·{" "}
                     {hoveredReasonTooltip.itemLabel}
                   </span>
                   {ext && (
-                    <span className="px-2 py-0.5 rounded border text-[11px] font-semibold bg-sky-500/15 text-sky-300 border-sky-500/35 shrink-0">
+                    <span className="px-2 py-0.5 rounded border type-caption font-semibold bg-[var(--accent-soft)] text-[var(--sys-accent)] border-accent/35 shrink-0">
                       실시간 연동됨
                     </span>
                   )}
                 </div>
 
                 {ext && (
-                  <div className="space-y-1.5 bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+                  <div className="space-y-1.5 bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-lg p-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-400">연동 원천 탭</span>
-                      <span className="font-semibold text-slate-100">
+                      <span className="text-[var(--sys-fg-secondary)]">연동 원천 탭</span>
+                      <span className="font-semibold text-[var(--sys-fg-primary)]">
                         {ext.sourceTabLabel}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-400">연동된 제목열</span>
-                      <span className="font-bold text-sky-300 truncate max-w-[190px]">
+                      <span className="text-[var(--sys-fg-secondary)]">연동된 제목열</span>
+                      <span className="font-bold text-[var(--sys-accent)] truncate max-w-[190px]">
                         [{ext.sourceColumnLabel}]
                       </span>
                     </div>
                     {ext.sourceTab === "ce_dashboard" && (
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-400">집계 대상</span>
-                        <span className="text-slate-200 font-medium">
+                        <span className="text-[var(--sys-fg-secondary)]">집계 대상</span>
+                        <span className="text-[var(--sys-fg-primary)] font-medium">
                           {ext.onlyAppliedItems
                             ? "적용(체크)된 항목만 합산"
                             : "전체 항목 합산"}
                         </span>
                       </div>
                     )}
-                    <div className="border-t border-slate-800/80 my-1 pt-1.5 flex items-center justify-between gap-2">
-                      <span className="text-slate-400">원본 합계 금액</span>
-                      <span className="font-semibold tabular-nums text-slate-200">
+                    <div className="border-t border-[var(--sys-border-default)] my-1 pt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-[var(--sys-fg-secondary)]">원본 합계 금액</span>
+                      <span className="font-semibold tabular-nums text-[var(--sys-fg-primary)]">
                         {ext.sourceCurrencyMode === "KRW"
                           ? `₩${Math.round(ext.rawColumnSum).toLocaleString()} (KRW)`
                           : `$${Math.round(ext.rawColumnSum).toLocaleString()} (USD)`}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-400">적용 환율</span>
-                      <span className="font-bold tabular-nums text-amber-300">
+                      <span className="text-[var(--sys-fg-secondary)]">적용 환율</span>
+                      <span className="font-bold tabular-nums text-[var(--status-warning-fg)]">
                         1 USD = {ext.appliedExchangeRate.toLocaleString()} KRW
                         {ext.sourceCurrencyMode === "USD" ? " (USD 직결)" : ""}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-slate-400">최종 반영 금액</span>
-                      <span className="font-bold text-sm tabular-nums text-emerald-400">
+                      <span className="text-[var(--sys-fg-secondary)]">최종 반영 금액</span>
+                      <span className="font-bold text-sm tabular-nums text-[var(--status-success-fg)]">
                         ${Math.round(ext.convertedUsdValue).toLocaleString()}{" "}
                         {hoveredReasonTooltip.displayFormattedUsd
                           ? `(${hoveredReasonTooltip.displayFormattedUsd})`
@@ -8530,10 +8531,10 @@ export default function ShipPriceComparisonDashboard({
 
                 {hoveredReasonTooltip.reasonText && (
                   <div className="space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-400">
+                    <div className="type-caption font-semibold text-[var(--sys-fg-secondary)]">
                       증감 사유 / 비고
                     </div>
-                    <div className="text-slate-100 whitespace-pre-wrap leading-relaxed bg-slate-900/60 rounded-lg px-2.5 py-1.5 border border-slate-800">
+                    <div className="text-[var(--sys-fg-primary)] whitespace-pre-wrap leading-relaxed bg-[var(--sys-surface-subtle)] rounded-lg px-2.5 py-1.5 border border-[var(--sys-border-default)]">
                       {hoveredReasonTooltip.reasonText}
                     </div>
                   </div>
@@ -8578,7 +8579,7 @@ export default function ShipPriceComparisonDashboard({
                 </span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="text-[10px] text-brand-on-surface-variant px-1.5 py-0.5 rounded bg-brand-surface">
+                <span className="type-caption text-brand-on-surface-variant px-1.5 py-0.5 rounded bg-brand-surface">
                   드래그 이동
                 </span>
                 <button
@@ -8602,10 +8603,10 @@ export default function ShipPriceComparisonDashboard({
                     handleAddCustomMetaRow(contextMenu.customMetaRow?.id);
                     setContextMenu(null);
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--status-success-soft-bg)] hover:opacity-85 border border-[var(--status-success-border)] text-[var(--status-success-fg)] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span className="flex items-center gap-1.5">
-                    <Plus className="w-3.5 h-3.5 text-emerald-400" />
+                    <Plus className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
                     <span>상단 기본항목 행 추가 (비교항목~적용환율 사이)</span>
                   </span>
                 </button>
@@ -8617,10 +8618,10 @@ export default function ShipPriceComparisonDashboard({
                       handleDeleteCustomMetaRow(contextMenu.customMetaRow!.id);
                       setContextMenu(null);
                     }}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--status-danger-soft-bg)] hover:opacity-85 border border-[var(--status-danger-border)] text-[var(--status-danger-fg)] text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                      <Trash2 className="w-3.5 h-3.5 text-[var(--status-danger-fg)]" />
                       <span>이 추가 행 삭제 ({contextMenu.customMetaRow.label})</span>
                     </span>
                   </button>
@@ -8632,7 +8633,7 @@ export default function ShipPriceComparisonDashboard({
             {contextMenu.targetType === "cell" &&
               contextMenu.item &&
               !contextMenu.cellKey?.endsWith("__note") && (
-              <div className="px-3.5 py-2.5 border-b border-brand-outline space-y-2 bg-slate-900/60">
+              <div className="px-3.5 py-2.5 border-b border-brand-outline space-y-2 bg-[var(--sys-surface-subtle)]">
                 {(() => {
                   const targetProj =
                     contextMenu.project || baseProject || projects[0];
@@ -8676,7 +8677,7 @@ export default function ShipPriceComparisonDashboard({
                             <RotateCcw className="w-3.5 h-3.5 text-brand-primary" />
                             <span>자동수식을 적용 (기본 자동 합산/산출)</span>
                           </span>
-                          <span className="text-[10px] text-brand-primary font-bold">
+                          <span className="type-caption text-brand-primary font-bold">
                             {liveCell?.formulaExpr ||
                             liveCell?.isManualOverride ||
                             liveCell?.useContractRatioFormula === false
@@ -8687,12 +8688,12 @@ export default function ShipPriceComparisonDashboard({
                       )}
 
                       {isContractRatioRow && (
-                        <div className="space-y-1.5 pb-1.5 border-b border-slate-800">
+                        <div className="space-y-1.5 pb-1.5 border-b border-[var(--sys-border-default)]">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-amber-300">
+                            <span className="font-bold text-[var(--status-warning-fg)]">
                               계약금액(추정) 대비 비율(%) 설정
                             </span>
-                            <span className="text-[11px] text-slate-400">
+                            <span className="type-caption text-[var(--sys-fg-secondary)] tabular-nums">
                               기본 {defaultPct}%
                             </span>
                           </div>
@@ -8708,9 +8709,9 @@ export default function ShipPriceComparisonDashboard({
                                   Number(e.target.value)
                                 )
                               }
-                              className="w-24 bg-slate-950 border border-amber-500/40 rounded-lg px-2 py-1 text-xs font-bold tabular-nums text-amber-200 text-right outline-none focus:border-amber-400"
+                              className="w-24 bg-[var(--sys-surface-default)] border border-[var(--status-warning-border)] rounded-lg px-2 py-1 text-xs font-bold tabular-nums text-[var(--status-warning-fg)] text-right outline-none focus:border-[var(--status-warning-fg)]"
                             />
-                            <span className="text-xs font-semibold text-amber-300">
+                            <span className="text-xs font-semibold text-[var(--status-warning-fg)]">
                               %
                             </span>
                             <button
@@ -8722,7 +8723,7 @@ export default function ShipPriceComparisonDashboard({
                                   defaultPct
                                 )
                               }
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 cursor-pointer ml-auto"
+                              className="px-2 py-1 rounded bg-[var(--sys-surface-default)] hover:bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] type-caption text-[var(--sys-fg-primary)] cursor-pointer ml-auto tabular-nums"
                             >
                               기본값({defaultPct}%) 복원
                             </button>
@@ -8732,7 +8733,7 @@ export default function ShipPriceComparisonDashboard({
 
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-indigo-300">
+                          <span className="font-semibold text-[var(--sys-accent)]">
                             셀 간단 수식 입력 ({liveProj.name})
                           </span>
                           {liveCell?.formulaExpr && (
@@ -8744,7 +8745,7 @@ export default function ShipPriceComparisonDashboard({
                                   contextMenu.item!.id
                                 )
                               }
-                              className="text-[11px] text-rose-300 hover:underline cursor-pointer"
+                              className="type-caption text-[var(--status-danger-fg)] hover:underline cursor-pointer"
                             >
                               수식 해제
                             </button>
@@ -8770,7 +8771,7 @@ export default function ShipPriceComparisonDashboard({
                               );
                             }
                           }}
-                          className="w-full bg-slate-950 border border-indigo-500/40 rounded-lg px-2.5 py-1.5 text-xs font-mono text-indigo-200 outline-none focus:border-indigo-400"
+                          className="w-full bg-[var(--sys-surface-default)] border border-accent/40 rounded-lg px-2.5 py-1.5 text-xs font-mono text-[var(--sys-accent)] outline-none focus:border-[var(--sys-accent)]"
                         />
                       </div>
                     </>
@@ -8786,9 +8787,9 @@ export default function ShipPriceComparisonDashboard({
                 contextMenu.headerKey === "hdr_item_title" ||
                 contextMenu.headerKey === "hdr_note_col") && (
               <div className="px-3.5 py-2.5 border-b border-brand-outline space-y-2 bg-brand-surface-low/60">
-                <div className="text-[11px] font-semibold text-brand-on-surface flex items-center justify-between">
+                <div className="type-caption font-semibold text-brand-on-surface flex items-center justify-between">
                   <span>열 너비 숫자 직접 입력 (px)</span>
-                  <span className="text-[10px] text-brand-on-surface-variant">
+                  <span className="type-caption text-brand-on-surface-variant">
                     Enter 또는 포커스 해제 시 반영
                   </span>
                 </div>
@@ -8814,7 +8815,7 @@ export default function ShipPriceComparisonDashboard({
                   return (
                     <div className="grid grid-cols-3 gap-1.5 text-xs">
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           전체 열 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8833,13 +8834,13 @@ export default function ShipPriceComparisonDashboard({
                             }
                             className="w-full bg-transparent font-mono font-bold tabular-nums text-brand-primary outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           금액열 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8853,13 +8854,13 @@ export default function ShipPriceComparisonDashboard({
                             }
                             className="w-full bg-transparent font-mono font-bold tabular-nums text-brand-on-surface outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           비율열 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8873,7 +8874,7 @@ export default function ShipPriceComparisonDashboard({
                             }
                             className="w-full bg-transparent font-mono font-bold tabular-nums text-brand-on-surface outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
@@ -8903,7 +8904,7 @@ export default function ShipPriceComparisonDashboard({
                   return (
                     <div className="grid grid-cols-3 gap-1.5 text-xs">
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           전체 열 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8920,15 +8921,15 @@ export default function ShipPriceComparisonDashboard({
                                 curRatW
                               )
                             }
-                            className="w-full bg-transparent font-mono font-bold tabular-nums text-emerald-400 outline-none"
+                            className="w-full bg-transparent font-mono font-bold tabular-nums text-[var(--status-success-fg)] outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           차이금액 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8942,13 +8943,13 @@ export default function ShipPriceComparisonDashboard({
                             }
                             className="w-full bg-transparent font-mono font-bold tabular-nums text-brand-on-surface outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col gap-1 bg-brand-surface border border-brand-outline-variant rounded-lg p-1.5">
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           증감% 너비
                         </span>
                         <div className="flex items-center gap-1">
@@ -8962,7 +8963,7 @@ export default function ShipPriceComparisonDashboard({
                             }
                             className="w-full bg-transparent font-mono font-bold tabular-nums text-brand-on-surface outline-none"
                           />
-                          <span className="text-[10px] text-brand-on-surface-variant">
+                          <span className="type-caption text-brand-on-surface-variant">
                             px
                           </span>
                         </div>
@@ -9017,9 +9018,9 @@ export default function ShipPriceComparisonDashboard({
             <div className="px-3.5 py-2.5 border-b border-brand-outline space-y-2.5">
               {/* 요구사항 5: 우클릭을 통한 글자 정렬 기능 (좌, 가운데, 우) */}
               <div>
-                <div className="text-[11px] font-medium text-brand-on-surface-variant mb-1.5 flex items-center justify-between">
+                <div className="type-caption font-medium text-brand-on-surface-variant mb-1.5 flex items-center justify-between">
                   <span>글자 정렬 (좌 · 가운데 · 우)</span>
-                  <span className="text-[10px]">
+                  <span className="type-caption">
                     {contextMenu.targetType === "header"
                       ? "열 전체 적용"
                       : contextMenu.targetType === "row_title"
@@ -9086,7 +9087,7 @@ export default function ShipPriceComparisonDashboard({
                         }}
                         className={`px-2 py-1.5 rounded-lg border text-xs font-medium flex items-center justify-center gap-1 cursor-pointer transition-colors ${
                           isActive
-                            ? "bg-brand-primary text-white border-brand-primary font-semibold"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-semibold"
                             : "bg-brand-surface-low hover:bg-brand-surface-high border-brand-outline-variant text-brand-on-surface"
                         }`}
                       >
@@ -9149,7 +9150,7 @@ export default function ShipPriceComparisonDashboard({
                       (contextMenu.targetType === "cell" &&
                         contextMenu.cellKey &&
                         sheetStyles.cells?.[contextMenu.cellKey]?.isDarkenedText)
-                        ? "bg-slate-800 border-brand-primary text-slate-300"
+                        ? "bg-[var(--sys-surface-subtle)] border-brand-primary text-[var(--sys-fg-secondary)]"
                         : "bg-brand-surface-low hover:bg-brand-surface-high border-brand-outline-variant text-brand-on-surface"
                     }`}
                   >
@@ -9167,7 +9168,7 @@ export default function ShipPriceComparisonDashboard({
 
               {/* 배경색 팔레트 */}
               <div>
-                <div className="text-[11px] font-medium text-brand-on-surface-variant mb-1.5 flex items-center justify-between">
+                <div className="type-caption font-medium text-brand-on-surface-variant mb-1.5 flex items-center justify-between">
                   <span>
                     {contextMenu.targetType === "header"
                       ? "제목열 배경 색상"
@@ -9204,7 +9205,7 @@ export default function ShipPriceComparisonDashboard({
                           });
                         }
                       }}
-                      className={`w-6 h-6 rounded border border-white/15 hover:scale-110 transition-transform cursor-pointer ${c.preview}`}
+                      className={`w-6 h-6 rounded border border-[var(--border-default)] hover:scale-110 transition-transform cursor-pointer ${c.preview}`}
                       title={`배경: ${c.label}`}
                     />
                   ))}
@@ -9213,7 +9214,7 @@ export default function ShipPriceComparisonDashboard({
 
               {/* 요구사항 4 & 5: 제목열 바깥 테두리만 적용되는 테두리 팔레트 (제목셀 하단 테두리 없음) */}
               <div>
-                <div className="text-[11px] font-medium text-brand-on-surface-variant mb-1.5">
+                <div className="type-caption font-medium text-brand-on-surface-variant mb-1.5">
                   <span>
                     {contextMenu.targetType === "header"
                       ? "제목열 전체 외곽 테두리 색상 (제목셀 아래 테두리 제외)"
@@ -9250,7 +9251,7 @@ export default function ShipPriceComparisonDashboard({
                           });
                         }
                       }}
-                      className={`w-6 h-6 rounded border-2 border-white/20 hover:scale-110 transition-transform cursor-pointer ${c.preview}`}
+                      className={`w-6 h-6 rounded border-2 border-[var(--border-default)] hover:scale-110 transition-transform cursor-pointer ${c.preview}`}
                       title={`테두리: ${c.label}`}
                     />
                   ))}
@@ -9259,9 +9260,9 @@ export default function ShipPriceComparisonDashboard({
 
               {/* 폰트 크기 조절 (10px, 11px, 12px, 13px, 14px, 15px, 16px) */}
               <div>
-                <div className="text-[11px] font-medium text-brand-on-surface-variant mb-1 flex items-center justify-between">
+                <div className="type-caption font-medium text-brand-on-surface-variant mb-1 flex items-center justify-between">
                   <span>폰트 크기</span>
-                  <span className="text-[10px] text-brand-on-surface-variant opacity-75">
+                  <span className="type-caption text-brand-on-surface-variant opacity-75">
                     {contextMenu.targetType === "header"
                       ? "열 전체 적용"
                       : contextMenu.targetType === "row_title"
@@ -9315,9 +9316,9 @@ export default function ShipPriceComparisonDashboard({
                             );
                           }
                         }}
-                        className={`flex-1 py-1 rounded text-[11px] font-semibold border cursor-pointer transition-colors ${
+                        className={`flex-1 py-1 rounded type-caption tabular-nums font-semibold border cursor-pointer transition-colors ${
                           curSize === sz
-                            ? "bg-brand-primary text-white border-brand-primary"
+                            ? "bg-brand-primary text-accent-on border-brand-primary"
                             : "bg-brand-surface-low border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-high"
                         }`}
                       >
@@ -9360,7 +9361,7 @@ export default function ShipPriceComparisonDashboard({
                           });
                         }
                       }}
-                      className={`w-5 h-5 rounded-full border border-white/20 hover:scale-110 transition-transform cursor-pointer ${tc.preview}`}
+                      className={`w-5 h-5 rounded-full border border-[var(--border-default)] hover:scale-110 transition-transform cursor-pointer ${tc.preview}`}
                       title={`글자색: ${tc.label}`}
                     />
                   ))}
@@ -9399,7 +9400,7 @@ export default function ShipPriceComparisonDashboard({
                     }
                     setContextMenu(null);
                   }}
-                  className="px-2 py-0.5 rounded bg-brand-surface-low hover:bg-brand-surface-high border border-brand-outline-variant text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
+                  className="px-2 py-0.5 rounded bg-brand-surface-low hover:bg-brand-surface-high border border-brand-outline-variant type-caption text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
                 >
                   서식 초기화
                 </button>
@@ -9426,7 +9427,7 @@ export default function ShipPriceComparisonDashboard({
                           <MessageSquareText className="w-3.5 h-3.5 text-brand-primary" />
                           <span>증감 사유 입력 ({targetProj.name})</span>
                         </span>
-                        <span className="text-[11px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           호버 시 팝업 표시
                         </span>
                       </div>
@@ -9455,7 +9456,7 @@ export default function ShipPriceComparisonDashboard({
               <div className="px-3.5 py-2.5 border-b border-brand-outline space-y-1.5">
                 <div className="text-xs font-semibold text-brand-on-surface flex items-center justify-between">
                   <span>노트 내부 금액항목 행 추가/표시</span>
-                  <span className="text-[11px] font-normal text-brand-on-surface-variant">
+                  <span className="type-caption font-normal text-brand-on-surface-variant">
                     노트 전용 메뉴
                   </span>
                 </div>
@@ -9537,7 +9538,7 @@ export default function ShipPriceComparisonDashboard({
                             });
                             setContextMenu(null);
                           }}
-                          className="px-2 py-1 rounded bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface hover:text-white text-xs font-medium cursor-pointer shrink-0"
+                          className="px-2 py-1 rounded bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface hover:text-accent-on text-xs font-medium cursor-pointer shrink-0"
                         >
                           산출팝업
                         </button>
@@ -9603,11 +9604,11 @@ export default function ShipPriceComparisonDashboard({
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5 text-xs tabular-nums">
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-[var(--status-success-soft-bg)] border border-[var(--status-success-border)] text-[var(--status-success-fg)] font-bold">
                               내자 {domPct}%
                             </span>
                             <span className="text-brand-on-surface-variant">:</span>
-                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-400 font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-[var(--accent-soft)] border border-accent/35 text-[var(--sys-accent)] font-bold">
                               외자 {forPct}%
                             </span>
                             {isContextMenuFxDetailOpen ? (
@@ -9625,7 +9626,7 @@ export default function ShipPriceComparisonDashboard({
                             className="px-3.5 pb-3 pt-1.5 bg-brand-surface-low border-t border-brand-outline/60 space-y-2"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-[11px] text-emerald-400 font-semibold shrink-0">
+                              <span className="type-caption text-[var(--status-success-fg)] font-semibold shrink-0">
                                 내자
                               </span>
                               <input
@@ -9643,7 +9644,7 @@ export default function ShipPriceComparisonDashboard({
                                 }
                                 className="flex-1 h-2 accent-brand-primary cursor-pointer"
                               />
-                              <span className="text-[11px] text-sky-400 font-semibold shrink-0">
+                              <span className="type-caption text-[var(--sys-accent)] font-semibold shrink-0">
                                 외자
                               </span>
                               <input
@@ -9662,18 +9663,18 @@ export default function ShipPriceComparisonDashboard({
                                 className="w-12 text-right tabular-nums text-xs font-semibold bg-brand-surface border border-brand-outline-variant rounded px-1 py-0.5 text-brand-on-surface"
                                 title="내자 비율(%) 입력 (외자 = 100 - 내자)"
                               />
-                              <span className="text-[11px] text-brand-on-surface-variant">
+                              <span className="type-caption text-brand-on-surface-variant">
                                 %
                               </span>
                             </div>
 
-                            <p className="text-[11px] text-brand-on-surface-variant leading-snug">
+                            <p className="type-caption text-brand-on-surface-variant leading-snug">
                               [{liveProj?.name || "현재 열"}]의{" "}
                               <strong className="text-brand-on-surface">
                                 적용 환율(원/$)
                               </strong>{" "}
                               변경 시{" "}
-                              <span className="text-sky-400 font-semibold">
+                              <span className="text-[var(--sys-accent)] font-semibold">
                                 외자 비율({forPct}%)
                               </span>
                               만큼 해당 셀 금액이 즉시 연동되어 변경됩니다.
@@ -9867,7 +9868,7 @@ export default function ShipPriceComparisonDashboard({
       {pendingFxChangeModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 font-sans"
+            className="fixed inset-0 z-[9999] bg-[rgba(15,23,42,0.70)] backdrop-blur-xs flex items-center justify-center p-4 font-sans"
             onClick={() => setPendingFxChangeModal(null)}
           >
             <div
@@ -9885,11 +9886,11 @@ export default function ShipPriceComparisonDashboard({
                     </h3>
                     <p className="text-xs text-brand-on-surface-variant">
                       기존{" "}
-                      <strong className="text-brand-on-surface">
+                      <strong className="text-brand-on-surface tabular-nums">
                         {pendingFxChangeModal.prevFx.toLocaleString()}원/$
                       </strong>{" "}
                       → 변경{" "}
-                      <strong className="text-brand-primary">
+                      <strong className="text-brand-primary tabular-nums">
                         {pendingFxChangeModal.nextFx.toLocaleString()}원/$
                       </strong>
                     </p>
@@ -9929,7 +9930,7 @@ export default function ShipPriceComparisonDashboard({
                       <Check className="w-4 h-4 text-brand-primary" />
                       1. 현재 제조원가 숫자 유지 (기준 환율만 재설정 · 오기 수정)
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-primary text-white font-bold">
+                    <span className="type-caption px-2 py-0.5 rounded-full bg-brand-primary text-accent-on font-bold">
                       권장
                     </span>
                   </div>
@@ -9980,17 +9981,17 @@ export default function ShipPriceComparisonDashboard({
         excelAuditReport &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 font-sans"
+            className="fixed inset-0 z-[9999] bg-[rgba(15,23,42,0.75)] backdrop-blur-xs flex items-center justify-center p-4 font-sans"
             onClick={() => setIsExcelAuditModalOpen(false)}
           >
             <div
-              className="bg-brand-surface border-2 border-emerald-500/50 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden"
+              className="bg-brand-surface border-2 border-[var(--status-success-border)] rounded-2xl shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-5 py-4 bg-brand-surface-lowest border-b border-brand-outline-variant flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                  <div className="w-9 h-9 rounded-xl bg-[var(--status-success-soft-bg)] border border-[var(--status-success-border)] flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5 text-[var(--status-success-fg)]" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -9998,10 +9999,10 @@ export default function ShipPriceComparisonDashboard({
                         선가 비교 분석 엑셀 추출 · 검수 전문가 AGENT 감독 리포트
                       </h3>
                       <span
-                        className={`px-2.5 py-0.5 rounded-md text-xs font-extrabold border ${
+                        className={`px-2.5 py-0.5 rounded-md text-xs font-bold border tabular-nums ${
                           excelAuditReport.passed
-                            ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/45"
-                            : "bg-amber-500/20 text-amber-300 border-amber-500/45"
+                            ? "bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] border-[var(--status-success-border)]"
+                            : "bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] border-[var(--status-warning-border)]"
                         }`}
                       >
                         {excelAuditReport.passed ? "PASS 승인" : "재검수 필요"} · 유사도{" "}
@@ -10034,11 +10035,11 @@ export default function ShipPriceComparisonDashboard({
                     <div className="text-xs text-brand-on-surface-variant">
                       전체 시트 추출 완결성
                     </div>
-                    <div className="text-lg font-extrabold text-brand-on-surface mt-1">
+                    <div className="text-lg font-bold tabular-nums text-brand-on-surface mt-1">
                       {excelAuditReport.totalExportedComparisonSheets} /{" "}
                       {excelAuditReport.totalAppSheets}개 시트 (100%)
                     </div>
-                    <div className="text-[11px] text-emerald-400 mt-0.5">
+                    <div className="type-caption text-[var(--status-success-fg)] mt-0.5">
                       모든 비교 시트·통합 시트 누락 없음
                     </div>
                   </div>
@@ -10046,11 +10047,11 @@ export default function ShipPriceComparisonDashboard({
                     <div className="text-xs text-brand-on-surface-variant">
                       '적용수식' 명칭 및 기본 열숨김
                     </div>
-                    <div className="text-lg font-extrabold text-brand-on-surface mt-1 flex items-center gap-1.5">
-                      <EyeOffIcon className="w-4 h-4 text-sky-400" />
+                    <div className="text-lg font-bold text-brand-on-surface mt-1 flex items-center gap-1.5">
+                      <EyeOffIcon className="w-4 h-4 text-[var(--sys-accent)]" />
                       <span>'적용수식' 열 기본 숨김</span>
                     </div>
-                    <div className="text-[11px] text-sky-300 mt-0.5">
+                    <div className="type-caption text-[var(--sys-accent)] mt-0.5">
                       엑셀 상단 [+] 그룹 펼침 또는 열 숨기기 해제로 즉시 열람
                     </div>
                   </div>
@@ -10058,10 +10059,10 @@ export default function ShipPriceComparisonDashboard({
                     <div className="text-xs text-brand-on-surface-variant">
                       앱 ↔ 엑셀 디자인 유사도 총점
                     </div>
-                    <div className="text-lg font-extrabold text-emerald-400 mt-1">
+                    <div className="text-lg font-bold tabular-nums text-[var(--status-success-fg)] mt-1">
                       {excelAuditReport.overallSimilarityPercent}% (PASS)
                     </div>
-                    <div className="text-[11px] text-brand-on-surface-variant mt-0.5">
+                    <div className="type-caption text-brand-on-surface-variant mt-0.5">
                       Pretendard 11pt+ 차등 · 5대 강조 · 열너비 · 우클릭 색상 동기화
                     </div>
                   </div>
@@ -10079,11 +10080,11 @@ export default function ShipPriceComparisonDashboard({
                       >
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-[var(--status-success-fg)] shrink-0" />
                             <span className="text-xs font-bold text-brand-on-surface">
                               {dim.title}
                             </span>
-                            <span className="text-[11px] px-2 py-0.5 rounded bg-brand-surface border border-brand-outline-variant text-brand-on-surface-variant font-medium">
+                            <span className="type-caption px-2 py-0.5 rounded bg-brand-surface border border-brand-outline-variant text-brand-on-surface-variant font-medium">
                               {dim.agentName}
                             </span>
                           </div>
@@ -10092,10 +10093,10 @@ export default function ShipPriceComparisonDashboard({
                           </p>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-extrabold text-emerald-400">
+                          <span className="text-xs font-bold tabular-nums text-[var(--status-success-fg)]">
                             {dim.score} / {dim.weight}점 ({dim.similarityPercent}%)
                           </span>
-                          <div className="text-[10px] text-emerald-300 font-semibold">
+                          <div className="type-caption text-[var(--status-success-fg)] font-semibold">
                             {dim.passed ? "PASS" : "CHECK"}
                           </div>
                         </div>
@@ -10129,14 +10130,14 @@ export default function ShipPriceComparisonDashboard({
                             <td className="py-2 px-3 font-bold text-brand-on-surface">
                               {s.excelSheetName}
                             </td>
-                            <td className="py-2 px-3 text-center">{s.projectCount}개</td>
-                            <td className="py-2 px-3 text-center">{s.diffColumnCount}개</td>
-                            <td className="py-2 px-3 text-center">{s.metaRowCount}행</td>
-                            <td className="py-2 px-3 text-center">{s.costRowCount}행</td>
-                            <td className="py-2 px-3 text-center text-sky-300 font-semibold">
+                            <td className="py-2 px-3 text-center tabular-nums">{s.projectCount}개</td>
+                            <td className="py-2 px-3 text-center tabular-nums">{s.diffColumnCount}개</td>
+                            <td className="py-2 px-3 text-center tabular-nums">{s.metaRowCount}행</td>
+                            <td className="py-2 px-3 text-center tabular-nums">{s.costRowCount}행</td>
+                            <td className="py-2 px-3 text-center tabular-nums text-[var(--sys-accent)] font-semibold">
                               {s.hiddenFormulaColCount}열 숨김 완료
                             </td>
-                            <td className="py-2 px-3 text-center text-emerald-400 font-bold">
+                            <td className="py-2 px-3 text-center tabular-nums text-[var(--status-success-fg)] font-bold">
                               {s.passed ? `PASS (${s.similarityPercent}%)` : "재검수"}
                             </td>
                           </tr>
@@ -10156,7 +10157,7 @@ export default function ShipPriceComparisonDashboard({
                 <button
                   type="button"
                   onClick={() => setIsExcelAuditModalOpen(false)}
-                  className="px-4 py-1.5 rounded-lg bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-container cursor-pointer"
+                  className="px-4 py-1.5 rounded-lg bg-brand-primary text-accent-on text-xs font-bold hover:bg-brand-primary-container cursor-pointer"
                 >
                   확인
                 </button>

@@ -18,6 +18,7 @@ import {
   PenTool,
 } from "lucide-react";
 import { ChargeRateYearItem, ShipPriceProject } from "./shipPriceTypes";
+import { FullWorkspaceOverlay, Button } from "../../shared/ui";
 
 interface ChargeRateModalProps {
   isOpen: boolean;
@@ -169,52 +170,52 @@ export default function ChargeRateModal({
     onUpdateChargeRateTable(updated);
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans">
-      <div className="bg-brand-surface border border-brand-outline rounded-2xl shadow-2xl w-full max-w-7xl max-h-[92vh] flex flex-col overflow-hidden text-brand-on-surface">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-brand-outline bg-brand-surface-low">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-primary/15 border border-brand-primary/35 flex items-center justify-center text-brand-primary">
-              <Calculator className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-brand-on-surface">
-                연도별 연동비 (생산 / 설계 독립 구성) 및 현재 환율 기준 추정
-              </h2>
-              <p className="text-sm text-brand-on-surface-variant">
-                현재 환율(원/$)을 입력하면 연도별 원화 단가(KRW/MH)를 나누어 현재 연동비($/MH)를 즉시 추정하고, 생산연동비와 설계연동비를 각각 독립적으로 관리·적용합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <div className="flex items-center gap-2 min-w-0">
+          <Calculator className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span className="truncate">
+            연도별 연동비 (생산 / 설계 독립 구성) 및 현재 환율 기준 추정
+          </span>
         </div>
-
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-3">
+          <span className="type-caption text-[var(--sys-fg-secondary)] truncate">
+            상단 환율 입력 시 생산·설계 추정 연동비($/MH)가 실시간 계산되며, [생산 적용] 또는 [설계 적용] 버튼으로 즉시 반영됩니다.
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="primary" size="sm" onClick={onClose}>
+              닫기
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-4 text-[var(--sys-fg-primary)]">
         {/* Simplified Top Bar: 1) 현재 환율 입력 (즉시 연동비 추정) + 2) 적용 대상 프로젝트 선택 */}
-        <div className="px-6 py-4 bg-brand-surface-high/40 border-b border-brand-outline flex flex-wrap items-center justify-between gap-4">
+        <div className="p-3.5 rounded-lg bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] flex flex-wrap items-center justify-between gap-3">
           {/* Step 1: 현재 환율 입력 */}
-          <div className="flex flex-wrap items-center gap-3 bg-brand-surface border border-sky-500/40 rounded-xl px-4 py-2.5 shadow-sm">
+          <div className="flex flex-wrap items-center gap-3 bg-brand-surface border border-accent/40 rounded-xl px-4 py-2.5 shadow-sm">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-300 flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-accent-soft text-accent flex items-center justify-center font-bold text-xs">
                 1
               </div>
               <div>
-                <div className="text-xs font-bold text-sky-300">
+                <div className="text-xs font-bold text-accent">
                   현재 환율 입력 (연동비 즉시 추정)
                 </div>
-                <div className="text-[11px] text-brand-on-surface-variant">
+                <div className="text-xs text-brand-on-surface-variant">
                   원화단가(₩/MH) ÷ 입력환율 = 추정 연동비($/MH)
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-brand-surface-low border border-sky-400/50 rounded-lg px-3 py-1.5">
-              <DollarSign className="w-4 h-4 text-sky-400" />
+            <div className="flex items-center gap-1.5 bg-brand-surface-low border border-accent/50 rounded-lg px-3 py-1.5">
+              <DollarSign className="w-4 h-4 text-accent" />
               <span className="text-xs text-brand-on-surface-variant">1$ =</span>
               <input
                 type="number"
@@ -226,7 +227,7 @@ export default function ChargeRateModal({
                     Math.max(500, Number(e.target.value) || 1380)
                   )
                 }
-                className="w-20 text-right text-base font-mono tabular-nums font-bold bg-transparent outline-none text-sky-300"
+                className="w-20 text-right text-base font-mono tabular-nums font-bold bg-transparent outline-none text-accent"
               />
               <span className="text-xs font-semibold text-brand-on-surface">원</span>
             </div>
@@ -239,7 +240,7 @@ export default function ChargeRateModal({
                   onClick={() => onChangeEstimatedExchangeRate(preset)}
                   className={`px-2.5 py-1 text-xs font-mono tabular-nums rounded-lg border transition-colors cursor-pointer ${
                     currentEstimatedExchangeRate === preset
-                      ? "bg-sky-500 text-white border-sky-400 font-bold"
+                      ? "bg-accent text-accent-on border-accent/35 font-bold"
                       : "bg-brand-surface-low text-brand-on-surface-variant border-brand-outline hover:text-brand-on-surface"
                   }`}
                 >
@@ -252,7 +253,7 @@ export default function ChargeRateModal({
                   onClick={() =>
                     onChangeEstimatedExchangeRate(selectedProject.exchangeRate)
                   }
-                  className="px-2.5 py-1 text-xs rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer font-medium"
+                  className="px-2.5 py-1 text-xs rounded-lg border border-warning/40 bg-warning-soft text-warning hover:bg-warning-soft transition-colors cursor-pointer font-medium"
                   title="선택된 프로젝트의 적용 환율을 현재 환율 입력란에 가져옵니다"
                 >
                   프로젝트 환율({selectedProject.exchangeRate.toLocaleString()}원) 불러오기
@@ -297,7 +298,7 @@ export default function ChargeRateModal({
                   onClick={() => setFocusSection(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     focusSection === tab.id
-                      ? "bg-brand-primary text-white"
+                      ? "bg-brand-primary text-accent-on"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -309,7 +310,7 @@ export default function ChargeRateModal({
             <button
               type="button"
               onClick={handleAddYearRow}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-brand-primary text-white rounded-xl text-sm font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-brand-primary text-accent-on rounded-xl text-sm font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>연도 추가</span>
@@ -318,7 +319,7 @@ export default function ChargeRateModal({
         </div>
 
         {/* Main Content: Two Independent Panels (생산 연동비 / 설계 연동비) */}
-        <div className="flex-1 overflow-auto p-6">
+        <div>
           <div
             className={`grid gap-6 ${
               focusSection === "all"
@@ -328,25 +329,25 @@ export default function ChargeRateModal({
           >
             {/* ==================== 1. 생산 연동비 독립 패널 ==================== */}
             {(focusSection === "all" || focusSection === "prod") && (
-              <div className="border border-sky-500/35 rounded-xl bg-brand-surface flex flex-col overflow-hidden shadow-md">
-                <div className="px-4 py-3 bg-sky-950/40 border-b border-sky-500/30 flex flex-wrap items-center justify-between gap-2">
+              <div className="border border-accent/35 rounded-xl bg-brand-surface flex flex-col overflow-hidden shadow-md">
+                <div className="px-4 py-3 bg-accent-soft border-b border-accent/30 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                    <div className="w-7 h-7 rounded-lg bg-accent-soft border border-accent/40 flex items-center justify-center text-accent">
                       <Wrench className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-sky-200">
+                      <h3 className="text-sm font-bold text-accent">
                         생산 연동비 마스터 (노무비 &gt; 연동비)
                       </h3>
-                      <p className="text-xs text-sky-300/80">
+                      <p className="text-xs text-accent">
                         현재 환율(₩{activeExchangeRate.toLocaleString()}/$) 기준 생산 연동비($/MH) 자동 추정
                       </p>
                     </div>
                   </div>
 
                   {/* 생산 연동비 독립 상승률 추정 */}
-                  <div className="flex items-center gap-1.5 bg-brand-surface-low border border-sky-500/30 rounded-lg px-2.5 py-1">
-                    <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
+                  <div className="flex items-center gap-1.5 bg-brand-surface-low border border-accent/30 rounded-lg px-2.5 py-1">
+                    <TrendingUp className="w-3.5 h-3.5 text-accent" />
                     <span className="text-xs text-brand-on-surface-variant">
                       생산 상승률:
                     </span>
@@ -357,13 +358,13 @@ export default function ChargeRateModal({
                       onChange={(e) =>
                         setProdAutoEsc(Number(e.target.value) || 0)
                       }
-                      className="w-12 text-right text-xs font-mono tabular-nums font-bold bg-transparent outline-none text-sky-300 border-b border-sky-400/40"
+                      className="w-12 text-right text-xs font-mono tabular-nums font-bold bg-transparent outline-none text-accent border-b border-accent/40"
                     />
                     <span className="text-xs text-brand-on-surface-variant">%</span>
                     <button
                       type="button"
                       onClick={handleRecalculateProdEscalation}
-                      className="ml-1 px-2 py-0.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                      className="ml-1 px-2 py-0.5 bg-accent-soft hover:bg-accent-soft text-accent rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>초년도 기준 추정</span>
@@ -384,9 +385,9 @@ export default function ChargeRateModal({
                         <th className="py-2.5 px-3 font-semibold text-right w-20">
                           상승률(%)
                         </th>
-                        <th className="py-2.5 px-3 font-semibold text-right bg-sky-500/10 text-sky-300">
+                        <th className="py-2.5 px-3 font-semibold text-right bg-accent-soft text-accent">
                           <div>현재 추정 생산연동비</div>
-                          <div className="text-[11px] font-normal">
+                          <div className="text-xs font-normal">
                             (@₩{activeExchangeRate.toLocaleString()} → $/MH)
                           </div>
                         </th>
@@ -413,7 +414,7 @@ export default function ChargeRateModal({
                           <tr
                             key={`prod_${row.year}`}
                             className={`hover:bg-brand-surface-high/40 transition-colors ${
-                              isProdLinked ? "bg-sky-500/15" : ""
+                              isProdLinked ? "bg-accent-soft" : ""
                             }`}
                           >
                             <td className="py-2 px-2.5 text-center">
@@ -456,7 +457,7 @@ export default function ChargeRateModal({
                                 className="w-14 text-right text-xs font-mono tabular-nums bg-brand-surface-low border border-brand-outline rounded px-1.5 py-1 text-brand-on-surface"
                               />
                             </td>
-                            <td className="py-2 px-3 text-right font-mono tabular-nums font-bold text-sky-300 bg-sky-500/10 text-base">
+                            <td className="py-2 px-3 text-right font-mono tabular-nums font-bold text-accent bg-accent-soft text-base">
                               ${estProdUsd.toFixed(2)}
                               <span className="text-xs font-normal text-brand-on-surface-variant ml-0.5">
                                 /MH
@@ -491,8 +492,8 @@ export default function ChargeRateModal({
                                   }
                                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                                     isProdLinked
-                                      ? "bg-sky-500 text-white shadow-sm"
-                                      : "bg-brand-surface-high text-brand-on-surface hover:bg-sky-500 hover:text-white border border-brand-outline"
+                                      ? "bg-accent text-accent-on shadow-sm"
+                                      : "bg-brand-surface-high text-brand-on-surface hover:bg-accent-hover hover:text-[var(--fg-primary)] border border-brand-outline"
                                   }`}
                                   title="현재 환율로 추정된 생산 연동비를 시트에 즉시 반영합니다"
                                 >
@@ -522,25 +523,25 @@ export default function ChargeRateModal({
 
             {/* ==================== 2. 설계 연동비 독립 패널 ==================== */}
             {(focusSection === "all" || focusSection === "design") && (
-              <div className="border border-emerald-500/35 rounded-xl bg-brand-surface flex flex-col overflow-hidden shadow-md">
-                <div className="px-4 py-3 bg-emerald-950/40 border-b border-emerald-500/30 flex flex-wrap items-center justify-between gap-2">
+              <div className="border border-success/35 rounded-xl bg-brand-surface flex flex-col overflow-hidden shadow-md">
+                <div className="px-4 py-3 bg-success-soft border-b border-success/30 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <div className="w-7 h-7 rounded-lg bg-success-soft border border-success/40 flex items-center justify-center text-success">
                       <PenTool className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-emerald-200">
+                      <h3 className="text-sm font-bold text-success">
                         설계 연동비 마스터 (경비 &gt; 설계비 &gt; 연동비)
                       </h3>
-                      <p className="text-xs text-emerald-300/80">
+                      <p className="text-xs text-success">
                         현재 환율(₩{activeExchangeRate.toLocaleString()}/$) 기준 설계 연동비($/MH) 자동 추정
                       </p>
                     </div>
                   </div>
 
                   {/* 설계 연동비 독립 상승률 추정 */}
-                  <div className="flex items-center gap-1.5 bg-brand-surface-low border border-emerald-500/30 rounded-lg px-2.5 py-1">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="flex items-center gap-1.5 bg-brand-surface-low border border-success/30 rounded-lg px-2.5 py-1">
+                    <TrendingUp className="w-3.5 h-3.5 text-success" />
                     <span className="text-xs text-brand-on-surface-variant">
                       설계 상승률:
                     </span>
@@ -551,13 +552,13 @@ export default function ChargeRateModal({
                       onChange={(e) =>
                         setDesignAutoEsc(Number(e.target.value) || 0)
                       }
-                      className="w-12 text-right text-xs font-mono tabular-nums font-bold bg-transparent outline-none text-emerald-300 border-b border-emerald-400/40"
+                      className="w-12 text-right text-xs font-mono tabular-nums font-bold bg-transparent outline-none text-success border-b border-success/40"
                     />
                     <span className="text-xs text-brand-on-surface-variant">%</span>
                     <button
                       type="button"
                       onClick={handleRecalculateDesignEscalation}
-                      className="ml-1 px-2 py-0.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                      className="ml-1 px-2 py-0.5 bg-success-soft hover:bg-success-soft text-success rounded text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>초년도 기준 추정</span>
@@ -578,9 +579,9 @@ export default function ChargeRateModal({
                         <th className="py-2.5 px-3 font-semibold text-right w-20">
                           상승률(%)
                         </th>
-                        <th className="py-2.5 px-3 font-semibold text-right bg-emerald-500/10 text-emerald-300">
+                        <th className="py-2.5 px-3 font-semibold text-right bg-success-soft text-success">
                           <div>현재 추정 설계연동비</div>
-                          <div className="text-[11px] font-normal">
+                          <div className="text-xs font-normal">
                             (@₩{activeExchangeRate.toLocaleString()} → $/MH)
                           </div>
                         </th>
@@ -607,7 +608,7 @@ export default function ChargeRateModal({
                           <tr
                             key={`design_${row.year}`}
                             className={`hover:bg-brand-surface-high/40 transition-colors ${
-                              isDesignLinked ? "bg-emerald-500/15" : ""
+                              isDesignLinked ? "bg-success-soft" : ""
                             }`}
                           >
                             <td className="py-2 px-2.5 text-center">
@@ -650,7 +651,7 @@ export default function ChargeRateModal({
                                 className="w-14 text-right text-xs font-mono tabular-nums bg-brand-surface-low border border-brand-outline rounded px-1.5 py-1 text-brand-on-surface"
                               />
                             </td>
-                            <td className="py-2 px-3 text-right font-mono tabular-nums font-bold text-emerald-300 bg-emerald-500/10 text-base">
+                            <td className="py-2 px-3 text-right font-mono tabular-nums font-bold text-success bg-success-soft text-base">
                               ${estDesignUsd.toFixed(2)}
                               <span className="text-xs font-normal text-brand-on-surface-variant ml-0.5">
                                 /MH
@@ -685,8 +686,8 @@ export default function ChargeRateModal({
                                   }
                                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                                     isDesignLinked
-                                      ? "bg-emerald-500 text-white shadow-sm"
-                                      : "bg-brand-surface-high text-brand-on-surface hover:bg-emerald-500 hover:text-white border border-brand-outline"
+                                      ? "bg-success text-accent-on shadow-sm"
+                                      : "bg-brand-surface-high text-brand-on-surface hover:bg-success hover:text-[var(--fg-primary)] border border-brand-outline"
                                   }`}
                                   title="현재 환율로 추정된 설계 연동비를 시트에 즉시 반영합니다"
                                 >
@@ -715,22 +716,7 @@ export default function ChargeRateModal({
             )}
           </div>
         </div>
-
-        {/* Footer */}
-        <div className="px-6 py-4 bg-brand-surface-low border-t border-brand-outline flex items-center justify-between gap-3">
-          <div className="text-xs text-brand-on-surface-variant">
-            💡 상단에 <strong>현재 환율(원/$)</strong>을 입력하면 생산·설계 각각의 <strong>현재 추정 연동비($/MH)</strong>가 실시간으로 계산되며, <strong>[생산 적용]</strong> 또는 <strong>[설계 적용]</strong> 버튼으로 독립 반영할 수 있습니다.
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-5 py-2 bg-brand-primary text-white rounded-xl text-sm font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer"
-          >
-            확인 및 닫기
-          </button>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }

@@ -297,14 +297,20 @@ export default function SettingsPage({
 
   if (isLoading) {
     return (
-      <div className="p-8 text-brand-on-surface-variant text-sm">
+      <div
+        data-ui-v2="settings-page"
+        className="p-8 text-[var(--fg-secondary)] type-body"
+      >
         설정 불러오는 중...
       </div>
     );
   }
 
   return (
-    <div className="flex-1 overflow-auto bg-brand-surface-lowest">
+    <div
+      data-ui-v2="settings-page"
+      className="flex-1 overflow-auto bg-[var(--surface-canvas)]"
+    >
       <div
         className={`p-6 md:p-8 mx-auto animate-fade-in ${
           settingsSection === "data_governance" || settingsSection === "stress_test"
@@ -314,7 +320,7 @@ export default function SettingsPage({
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-brand-outline-variant">
           <div>
-            <h2 className="text-2xl font-bold text-brand-on-surface mb-1 font-title-md">
+            <h2 className="text-2xl font-bold tabular-nums text-brand-on-surface mb-1 font-title-md">
               환경 설정
             </h2>
             <p className="text-sm text-brand-on-surface-variant">
@@ -416,7 +422,7 @@ export default function SettingsPage({
               </button>
             </div>
             {config.cwd && (
-              <p className="text-[10px] text-brand-on-surface-variant mt-2">
+              <p className="type-caption text-brand-on-surface-variant mt-2">
                 기본 실행 경로:{" "}
                 <code className="bg-brand-surface-lowest px-1 rounded">
                   {config.cwd}
@@ -428,7 +434,7 @@ export default function SettingsPage({
           {/* Excel Export Path */}
           <div className="bg-brand-surface border border-brand-outline-variant p-5 rounded-xl">
             <h3 className="text-sm font-semibold flex items-center gap-2 mb-4">
-              <FileSpreadsheet className="w-4 h-4 text-emerald-500" />
+              <FileSpreadsheet className="w-4 h-4 text-success" />
               Excel 추출 기본 위치
             </h3>
             <p className="text-xs text-brand-on-surface-variant mb-3">
@@ -443,7 +449,7 @@ export default function SettingsPage({
                   handleChange("excelExportPath", e.target.value)
                 }
                 placeholder="예: C:\Users\Username\Documents"
-                className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant px-3 py-2.5 rounded-lg text-sm text-brand-on-surface focus:outline-none focus:border-emerald-500"
+                className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant px-3 py-2.5 rounded-lg text-sm text-brand-on-surface focus:outline-none focus:border-success"
               />
               <button
                 onClick={() => handleBrowse("excelExportPath", true)}
@@ -524,7 +530,7 @@ export default function SettingsPage({
           {/* WebView2 & Offline Desktop Diagnosis Card */}
           <div className="bg-brand-surface border border-brand-outline-variant p-5 rounded-xl">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 className="text-sm font-semibold flex items-center gap-2 text-sky-400">
+              <h3 className="text-sm font-semibold flex items-center gap-2 text-accent">
                 <Monitor className="w-4 h-4" />
                 Microsoft Edge WebView2 및 오프라인 환경 진단
               </h3>
@@ -539,7 +545,7 @@ export default function SettingsPage({
                 </button>
                 <button
                   onClick={() => setShowWebviewGuide(true)}
-                  className="px-2.5 py-1 text-xs bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+                  className="px-2.5 py-1 text-xs bg-accent/15 hover:bg-accent/25 text-accent border border-accent/30 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   미인식 해결 & Fixed Version 가이드
@@ -553,27 +559,27 @@ export default function SettingsPage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
               <div className="bg-brand-surface-lowest p-3.5 rounded-lg border border-brand-outline-variant">
-                <div className="text-[11px] text-brand-on-surface-variant font-medium mb-1">
+                <div className="type-caption text-brand-on-surface-variant font-medium mb-1">
                   배포 런타임 상태
                 </div>
                 <div className="flex items-center gap-2">
                   {webview2Diag?.has_fixed_runtime_dir ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-success/15 text-success border border-success/30">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       Fixed Version 정상 배치됨 (오프라인 100% 실행 보장)
                     </span>
                   ) : webview2Diag?.nested_folder_warning ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-warning/15 text-warning border border-warning/30">
                       <AlertCircle className="w-3.5 h-3.5" />
                       2중 폴더 감지 (하위 파일 꺼내기 필요)
                     </span>
                   ) : webview2Diag?.detected_system_runtime ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/30">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       시스템 Evergreen 런타임 사용 중
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-warning/15 text-warning border border-warning/30">
                       <AlertCircle className="w-3.5 h-3.5" />
                       Fixed Version 폴더 미배치 (오프라인 배포 시 필수)
                     </span>
@@ -582,7 +588,7 @@ export default function SettingsPage({
               </div>
 
               <div className="bg-brand-surface-lowest p-3.5 rounded-lg border border-brand-outline-variant">
-                <div className="text-[11px] text-brand-on-surface-variant font-medium mb-1">
+                <div className="type-caption text-brand-on-surface-variant font-medium mb-1">
                   빌드 및 배치 안내
                 </div>
                 <div className="text-xs text-brand-on-surface">
@@ -599,19 +605,19 @@ export default function SettingsPage({
               <div className="text-xs bg-brand-surface-high/50 border border-brand-outline-variant p-3 rounded-lg text-brand-on-surface mb-2 flex items-start gap-2">
                 <Cpu className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <div className="font-semibold text-brand-on-surface text-[11px] mb-0.5">런타임 상태 진단:</div>
+                  <div className="font-semibold text-brand-on-surface type-caption mb-0.5">런타임 상태 진단:</div>
                   <div className="text-brand-on-surface-variant leading-relaxed">{webview2Diag.message}</div>
                 </div>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-brand-on-surface-variant mt-2 font-mono bg-brand-surface-lowest p-2 rounded border border-brand-outline-variant">
+            <div className="flex flex-wrap items-center justify-between gap-2 type-caption text-brand-on-surface-variant mt-2 font-mono tabular-nums bg-brand-surface-lowest p-2 rounded border border-brand-outline-variant">
               <span className="truncate">표준 배치 경로: {webview2Diag?.expected_fixed_path || "src-tauri/WebView2FixedRuntime"}</span>
               <button
                 onClick={() => handleCopy("path", webview2Diag?.expected_fixed_path || "src-tauri/WebView2FixedRuntime")}
                 className="px-2 py-0.5 bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface rounded border border-brand-outline-variant transition-colors cursor-pointer flex items-center gap-1"
               >
-                {copiedKey === "path" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedKey === "path" ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
                 경로 복사
               </button>
             </div>
@@ -620,11 +626,11 @@ export default function SettingsPage({
 
         {/* WebView2 Fixed Version Deployment Modal */}
         {showWebviewGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.55)] backdrop-blur-sm p-4 animate-fade-in">
             <div className="bg-brand-surface border border-brand-outline-variant rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
               <div className="flex items-center justify-between px-6 py-4 border-b border-brand-outline-variant bg-brand-surface-high">
                 <div className="flex items-center gap-2">
-                  <Monitor className="w-5 h-5 text-sky-400" />
+                  <Monitor className="w-5 h-5 text-accent" />
                   <h3 className="text-base font-bold text-brand-on-surface font-title-sm">
                     WebView2 오프라인 Fixed Version 구성 및 선택 빌드 가이드
                   </h3>
@@ -639,12 +645,12 @@ export default function SettingsPage({
 
               <div className="p-6 overflow-y-auto space-y-6 text-sm text-brand-on-surface">
                 {/* 1. 핵심 질문 답변 요약 */}
-                <div className="bg-sky-500/10 border border-sky-500/20 p-4 rounded-lg space-y-2">
-                  <h4 className="font-bold text-sky-300 text-xs flex items-center gap-1.5">
+                <div className="bg-accent/10 border border-accent/20 p-4 rounded-lg space-y-2">
+                  <h4 className="font-bold text-accent text-xs flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4" />
                     오프라인 개발 환경 핵심 정리
                   </h4>
-                  <ul className="text-xs text-sky-100/90 space-y-1.5 list-disc pl-4 leading-relaxed">
+                  <ul className="text-xs text-accent/90 space-y-1.5 list-disc pl-4 leading-relaxed">
                     <li><strong>CDN 다운로드 불필요:</strong> 이미 보관 중인 Fixed Version 폴더를 바로 활용하므로 외부 인터넷 연결이 일체 필요 없습니다.</li>
                     <li><strong>배치 위치 기준:</strong> <code>src-tauri/tauri.conf.json</code> 기준 상대 경로이므로 <strong><code>src-tauri/WebView2FixedRuntime/</code></strong> 에 폴더를 두시면 됩니다.</li>
                     <li><strong>빌드 모드 선택:</strong> <code>npm run tauri:build:fixed</code> (내장형) vs <code>npm run tauri:build</code> (기본형)으로 명령어를 통해 즉시 선택 빌드할 수 있습니다.</li>
@@ -654,14 +660,14 @@ export default function SettingsPage({
                 {/* 2. 폴더 배치 위치 및 2중 폴더 주의사항 */}
                 <div className="space-y-2">
                   <h4 className="font-bold text-brand-on-surface flex items-center gap-2 text-xs">
-                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center text-[11px] font-bold">1</span>
+                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center type-caption font-bold">1</span>
                     Fixed Version 폴더는 어디에 배치해야 하나요?
                   </h4>
                   <p className="text-xs text-brand-on-surface-variant leading-relaxed">
                     Tauri 빌더는 <code>src-tauri/</code> 디렉토리를 기준으로 상대 경로를 탐색합니다. 따라서 프로젝트 루트 기준 아래 경로에 파일을 넣으시면 됩니다:
                   </p>
-                  <div className="bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant font-mono text-xs">
-                    <div className="text-emerald-400 font-semibold mb-1">📁 올바른 배치 구조:</div>
+                  <div className="bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant font-mono tabular-nums text-xs">
+                    <div className="text-success font-semibold mb-1">📁 올바른 배치 구조:</div>
                     <pre className="text-brand-on-surface-variant leading-relaxed">{`프로젝트루트/
   ├── src-tauri/
   │   ├── WebView2FixedRuntime/
@@ -670,7 +676,7 @@ export default function SettingsPage({
   │   │   └── ... (기타 런타임 파일 및 폴더)
   │   └── tauri.conf.json`}</pre>
                   </div>
-                  <div className="p-2.5 rounded bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200">
+                  <div className="p-2.5 rounded bg-warning/10 border border-warning/20 type-caption text-warning">
                     ⚠️ <strong>주의 (2중 폴더 방지):</strong> <code>WebView2FixedRuntime/126.0.2592.87/msedgewebview2.exe</code> 처럼 하위 폴더로 한 번 더 감싸져 있으면 Tauri가 런타임을 인식하지 못합니다. 반드시 내부 파일들을 <code>WebView2FixedRuntime/</code> 바로 아래로 꺼내주세요.
                   </div>
                 </div>
@@ -678,20 +684,20 @@ export default function SettingsPage({
                 {/* 3. 자동 배치 스크립트 (이미 보유한 로컬 폴더 연동) */}
                 <div className="space-y-2">
                   <h4 className="font-bold text-brand-on-surface flex items-center gap-2 text-xs">
-                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center text-[11px] font-bold">2</span>
+                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center type-caption font-bold">2</span>
                     보관 중인 로컬 폴더 원클릭 연동 스크립트
                   </h4>
                   <p className="text-xs text-brand-on-surface-variant">
                     터미널에서 보유 중인 폴더 경로를 지정하면, 2중 폴더 여부를 자동 판별하여 표준 위치로 복사해 줍니다:
                   </p>
-                  <div className="relative bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant font-mono text-xs text-brand-on-surface">
+                  <div className="relative bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant font-mono tabular-nums text-xs text-brand-on-surface">
                     <code>scripts\link_webview2_fixed.bat "D:\보관폴더\126.0.2592.87"</code>
                     <button
                       onClick={() => handleCopy("link_cmd", `scripts\\link_webview2_fixed.bat "D:\\보관폴더\\126.0.2592.87"`)}
                       className="absolute right-2 top-2 p-1.5 rounded bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
                       title="복사"
                     >
-                      {copiedKey === "link_cmd" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === "link_cmd" ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
@@ -699,97 +705,97 @@ export default function SettingsPage({
                 {/* 4. 평상시 빌드 vs 필요시 폐쇄망 빌드 선택 방법 */}
                 <div className="space-y-3">
                   <h4 className="font-bold text-brand-on-surface flex items-center gap-2 text-xs">
-                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center text-[11px] font-bold">3</span>
+                    <span className="w-5 h-5 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center type-caption font-bold">3</span>
                     평상시 빌드와 필요시 폐쇄망 빌드 선택 방법
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     {/* 모드 1: 평상시 표준 빌드 */}
-                    <div className="bg-brand-surface-lowest p-3.5 rounded-lg border border-sky-500/30">
-                      <div className="font-bold text-sky-400 mb-1 flex items-center justify-between">
+                    <div className="bg-brand-surface-lowest p-3.5 rounded-lg border border-accent/30">
+                      <div className="font-bold text-accent mb-1 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Activity className="w-4 h-4" />
                           [모드 1] 평상시 표준 빌드
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">약 30MB / 초고속</span>
+                        <span className="type-caption px-1.5 py-0.5 rounded bg-accent/20 text-accent">약 30MB / 초고속</span>
                       </div>
-                      <p className="text-brand-on-surface-variant text-[11px] mb-2 leading-relaxed">
+                      <p className="text-brand-on-surface-variant type-caption mb-2 leading-relaxed">
                         Fixed Version 미포함. 일상적인 개발 및 일반 Windows PC 배포 시 사용합니다.
                       </p>
-                      <div className="relative bg-black/40 p-2 rounded border border-brand-outline-variant font-mono text-[11px]">
+                      <div className="relative bg-[var(--surface-subtle)] p-2 rounded border border-[var(--border-default)] font-mono tabular-nums type-caption text-[var(--fg-primary)]">
                         <code>npm run tauri:build</code>
                         <button
                           onClick={() => handleCopy("cmd_std", "npm run tauri:build")}
-                          className="absolute right-1.5 top-1.5 p-1 rounded hover:bg-white/10"
+                          className="absolute right-1.5 top-1.5 p-1 rounded hover:bg-[var(--surface-default)] text-[var(--fg-secondary)]"
                           title="명령어 복사"
                         >
-                          {copiedKey === "cmd_std" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          {copiedKey === "cmd_std" ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
                         </button>
                       </div>
                     </div>
 
                     {/* 모드 2: 필요시 폐쇄망 빌드 */}
-                    <div className="bg-brand-surface-lowest p-3.5 rounded-lg border border-emerald-500/30">
-                      <div className="font-bold text-emerald-400 mb-1 flex items-center justify-between">
+                    <div className="bg-[var(--surface-subtle)] p-3.5 rounded-lg border border-success/30">
+                      <div className="font-bold text-success mb-1 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <ShieldCheck className="w-4 h-4" />
                           [모드 2] 필요시 폐쇄망 빌드
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">약 200MB / 100% 실행</span>
+                        <span className="type-caption px-1.5 py-0.5 rounded bg-success/20 text-success tabular-nums">약 200MB / 100% 실행</span>
                       </div>
-                      <p className="text-brand-on-surface-variant text-[11px] mb-2 leading-relaxed">
+                      <p className="text-[var(--fg-secondary)] type-caption mb-2 leading-relaxed">
                         Fixed Version 내장. 사내 망분리/비인가 PC 배포 시 무조건 실행을 보장합니다.
                       </p>
-                      <div className="relative bg-black/40 p-2 rounded border border-brand-outline-variant font-mono text-[11px]">
+                      <div className="relative bg-[var(--surface-subtle)] p-2 rounded border border-[var(--border-default)] font-mono tabular-nums type-caption text-[var(--fg-primary)]">
                         <code>npm run tauri:build:fixed</code>
                         <button
                           onClick={() => handleCopy("cmd_fixed", "npm run tauri:build:fixed")}
-                          className="absolute right-1.5 top-1.5 p-1 rounded hover:bg-white/10"
+                          className="absolute right-1.5 top-1.5 p-1 rounded hover:bg-[var(--surface-default)] text-[var(--fg-secondary)]"
                           title="명령어 복사"
                         >
-                          {copiedKey === "cmd_fixed" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          {copiedKey === "cmd_fixed" ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
                         </button>
                       </div>
                     </div>
                   </div>
 
                   {/* 원클릭 대화형 선택기 안내 */}
-                  <div className="p-3 bg-brand-surface-high/60 border border-brand-outline-variant rounded-lg flex items-center justify-between gap-2 text-xs">
+                  <div className="p-3 bg-[var(--surface-subtle)] border border-[var(--border-default)] rounded-lg flex items-center justify-between gap-2 text-xs">
                     <div>
-                      <div className="font-semibold text-brand-on-surface text-[11px]">💡 번호로 바로 고르는 대화형 빌드 메뉴:</div>
-                      <div className="text-brand-on-surface-variant text-[11px]">탐색기에서 <code>build.bat</code> 더블클릭 또는 아래 명령어 실행</div>
+                      <div className="font-semibold text-[var(--fg-primary)] type-caption">💡 번호로 바로 고르는 대화형 빌드 메뉴:</div>
+                      <div className="text-[var(--fg-secondary)] type-caption">탐색기에서 <code>build.bat</code> 더블클릭 또는 아래 명령어 실행</div>
                     </div>
-                    <div className="flex items-center gap-1 bg-black/40 px-2.5 py-1 rounded border border-brand-outline-variant font-mono text-[11px]">
+                    <div className="flex items-center gap-1 bg-[var(--surface-default)] px-2.5 py-1 rounded border border-[var(--border-default)] font-mono tabular-nums type-caption text-[var(--fg-primary)]">
                       <code>npm run build:menu</code>
                       <button
                         onClick={() => handleCopy("cmd_menu", "npm run build:menu")}
-                        className="p-1 rounded hover:bg-white/10 cursor-pointer"
+                        className="p-1 rounded hover:bg-[var(--surface-subtle)] text-[var(--fg-secondary)] cursor-pointer"
                         title="복사"
                       >
-                        {copiedKey === "cmd_menu" ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        {copiedKey === "cmd_menu" ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
                       </button>
                     </div>
                   </div>
                 </div>
 
                 {/* 5. 현장 팁 */}
-                <div className="bg-brand-surface-lowest border border-brand-outline-variant p-4 rounded-lg space-y-2">
-                  <h4 className="font-bold text-xs text-amber-400 flex items-center gap-1.5">
+                <div className="bg-[var(--surface-subtle)] border border-[var(--border-default)] p-4 rounded-lg space-y-2">
+                  <h4 className="font-bold text-xs text-warning flex items-center gap-1.5">
                     <Cpu className="w-4 h-4" />
                     현장 팁: 빌드도 새로 하지 않고 기존 PC에서 바로 실행하고 싶을 때
                   </h4>
-                  <p className="text-xs text-brand-on-surface-variant leading-relaxed">
+                  <p className="text-xs text-[var(--fg-secondary)] leading-relaxed">
                     배포된 실행 파일(`.exe`) 바로 옆에 보관 중인 <code>WebView2FixedRuntime</code> 폴더를 복사해 두고, 아래 내용으로 <code>run.bat</code>를 만들어 실행하면 즉시 실행됩니다:
                   </p>
-                  <div className="relative bg-black/40 p-2.5 rounded border border-brand-outline-variant font-mono text-xs text-amber-200">
+                  <div className="relative bg-[var(--surface-default)] p-2.5 rounded border border-[var(--border-default)] font-mono tabular-nums text-xs text-warning">
                     <pre className="whitespace-pre overflow-x-auto">{`@echo off
 set WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=%~dp0WebView2FixedRuntime
 start "" "%~dp0Business Requirements.exe"`}</pre>
                     <button
                       onClick={() => handleCopy("bat_snippet", `@echo off\nset WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=%~dp0WebView2FixedRuntime\nstart "" "%~dp0Business Requirements.exe"`)}
-                      className="absolute right-2 top-2 p-1.5 rounded bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
+                      className="absolute right-2 top-2 p-1.5 rounded bg-[var(--surface-subtle)] hover:bg-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors cursor-pointer"
                       title="복사"
                     >
-                      {copiedKey === "bat_snippet" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === "bat_snippet" ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
@@ -811,7 +817,7 @@ start "" "%~dp0Business Requirements.exe"`}</pre>
         
           {/* LLM Performance Logs */}
           <div className="bg-brand-surface border border-brand-outline-variant p-5 rounded-xl">
-            <h3 className="text-sm font-semibold flex items-center gap-2 mb-4 text-emerald-500">
+            <h3 className="text-sm font-semibold flex items-center gap-2 mb-4 text-success">
               <Activity className="w-4 h-4" />
               LLM 번역 성능 모니터링
             </h3>
@@ -845,10 +851,10 @@ start "" "%~dp0Business Requirements.exe"`}</pre>
                           <td className="px-3 py-2">{new Date(log.timestamp).toLocaleTimeString()}</td>
                           <td className="px-3 py-2">{log.backend}</td>
                           <td className="px-3 py-2 max-w-[120px] truncate" title={log.model}>{log.model}</td>
-                          <td className="px-3 py-2 font-mono text-emerald-500">{log.duration_ms}ms</td>
-                          <td className="px-3 py-2 font-mono text-brand-on-surface-variant">{log.prompt_tokens}</td>
-                          <td className="px-3 py-2 font-mono text-brand-primary">{log.completion_tokens}</td>
-                          <td className="px-3 py-2 font-mono font-bold">{log.total_tokens}</td>
+                          <td className="px-3 py-2 font-mono tabular-nums text-success">{log.duration_ms}ms</td>
+                          <td className="px-3 py-2 font-mono tabular-nums text-brand-on-surface-variant">{log.prompt_tokens}</td>
+                          <td className="px-3 py-2 font-mono tabular-nums text-brand-primary">{log.completion_tokens}</td>
+                          <td className="px-3 py-2 font-mono tabular-nums font-bold">{log.total_tokens}</td>
                         </tr>
                       ))
                     )}

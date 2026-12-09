@@ -357,36 +357,37 @@ export default function TimelineDashboard({
 
   return (
     <div
-      className="bg-brand-bg rounded-xl border border-white/5 shadow-lg flex flex-col resize-y overflow-hidden min-h-[150px]"
+      data-ui-v2="timeline-dashboard"
+      className="bg-[var(--surface-default)] rounded-xl border border-[var(--border-default)] shadow-sm flex flex-col resize-y overflow-hidden min-h-[150px]"
       style={{ height: 280 }} // Default initial height
       onContextMenu={(e) => {
         e.preventDefault();
         setShowConfigModal(true);
       }}
     >
-      <div className="flex items-center justify-between p-4 border-b border-white/5 shrink-0">
+      <div className="flex items-center justify-between p-4 border-b border-[var(--border-default)] shrink-0">
         <div className="flex items-center gap-2">
-          <Clock className="w-5 h-5 text-cyan-400" />
-          <h2 className="text-lg font-bold text-slate-100">
+          <Clock className="w-5 h-5 text-[var(--accent)]" />
+          <h2 className="type-section-title text-[var(--fg-primary)]">
             타임라인 대시보드
           </h2>
-          <span className="text-xs text-slate-500 ml-2">
+          <span className="type-caption text-[var(--fg-muted)] ml-2">
             (우클릭하여 설정 변경)
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={handleImportConfig} className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition-colors">
+          <button onClick={handleImportConfig} className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[var(--fg-muted)] hover:text-[var(--fg-primary)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-default)] border border-[var(--border-default)] rounded-md transition-colors">
             <Upload className="w-3.5 h-3.5" />
             불러오기
           </button>
           <input id="web-import-timeline" type="file" accept=".json" className="hidden" onChange={handleImportConfigWeb} />
-          <button onClick={handleExportConfig} className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md transition-colors">
+          <button onClick={handleExportConfig} className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[var(--fg-muted)] hover:text-[var(--fg-primary)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-default)] border border-[var(--border-default)] rounded-md transition-colors">
             <Download className="w-3.5 h-3.5" />
             저장
           </button>
           <button
           onClick={() => setShowConfigModal(true)}
-          className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-700 rounded transition-colors"
+          className="p-1.5 text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)] rounded transition-colors"
           title="타임라인 설정"
         >
           <Settings2 className="w-4 h-4" />
@@ -396,7 +397,7 @@ export default function TimelineDashboard({
 
       <div className="flex-1 py-6 px-8 relative w-full flex items-center justify-center min-h-[220px]">
         {timelineItems.length === 0 ? (
-          <div className="text-slate-500 text-sm italic">
+          <div className="text-[var(--fg-muted)] text-sm italic">
             선택된 데이터가 없습니다. 스프레드시트에서 체크박스를
             활성화해주세요.
           </div>
@@ -405,7 +406,7 @@ export default function TimelineDashboard({
             {/* The Base Bar */}
             <div className="absolute left-0 right-0 h-2 rounded-full overflow-hidden flex bg-brand-surface-highest border border-brand-outline-variant/30">
               <div
-                className="h-full bg-cyan-500/30"
+                className="h-full bg-accent/30"
                 style={{
                   width: `${Math.max(0, Math.min(100, getLeftPct(Date.now())))}%`,
                 }}
@@ -443,7 +444,7 @@ export default function TimelineDashboard({
                       pointerEvents: "none",
                     }}
                   >
-                    <div className="pl-2 text-[10px] text-slate-300 whitespace-nowrap font-bold drop-shadow-md">
+                    <div className="pl-2 type-caption text-[var(--fg-secondary)] whitespace-nowrap font-bold drop-shadow-md">
                       {evt.label}
                     </div>
                   </div>
@@ -470,13 +471,13 @@ export default function TimelineDashboard({
                     return (
                       <div
                         key={`diff-box-${time}-${dIdx}`}
-                        className="absolute h-8 bg-amber-500/10 border-y border-amber-500/20 flex items-center justify-center z-[5] overflow-hidden"
+                        className="absolute h-8 bg-warning/10 border-y border-warning/20 flex items-center justify-center z-[5] overflow-hidden"
                         style={{
                           left: `${renderLeft}%`,
                           width: `${renderWidth}%`,
                         }}
                       >
-                        <span className="text-[10px] text-amber-500/70 font-bold whitespace-nowrap px-2">
+                        <span className="type-caption text-warning/70 font-bold whitespace-nowrap px-2 tabular-nums">
                           {diffYears}년 경과
                         </span>
                       </div>
@@ -495,14 +496,14 @@ export default function TimelineDashboard({
                 return (
                   <div
                     key="today-marker"
-                    className="absolute w-px bg-emerald-500 z-[12]"
+                    className="absolute w-px bg-success z-[12]"
                     style={{
                       left: `${leftPct}%`,
                       top: "calc(50% - 15px)",
                       height: "30px",
                     }}
                   >
-                    <div className="absolute top-full mt-1 left-1/2 -translate-x-1/2 bg-brand-surface text-emerald-400 text-[10px] font-bold px-2 py-1 rounded border border-emerald-500/30 whitespace-nowrap text-center shadow-lg">
+                    <div className="absolute top-full mt-1 left-1/2 -translate-x-1/2 bg-brand-surface text-success type-caption font-bold px-2 py-1 rounded border border-success/30 whitespace-nowrap text-center shadow-lg tabular-nums">
                       오늘
                       <br />
                       {todayStr}
@@ -522,7 +523,7 @@ export default function TimelineDashboard({
                   className="absolute w-px bg-brand-outline-variant/50 z-[1]"
                   style={{ left: `${leftPct}%`, height: "20px" }}
                 >
-                  <div className="absolute top-[24px] left-1/2 -translate-x-1/2 text-[11px] font-medium text-brand-on-surface-variant">
+                  <div className="absolute top-[24px] left-1/2 -translate-x-1/2 type-caption font-medium text-brand-on-surface-variant tabular-nums">
                     {tick.year}
                   </div>
                 </div>
@@ -548,10 +549,10 @@ export default function TimelineDashboard({
                     className="absolute flex items-center justify-center group z-[15]"
                     style={{ left: `${leftPct}%` }}
                   >
-                    <div className="w-3 h-3 rounded-full bg-amber-500 ring-2 ring-brand-bg z-[5]" />
+                    <div className="w-3 h-3 rounded-full bg-warning ring-2 ring-brand-bg z-[5]" />
 
                     <div className="absolute flex flex-col items-center bottom-full mb-3 z-20">
-                      <div className="flex items-center justify-center bg-brand-surface/90 backdrop-blur-sm border border-amber-500/30 px-3 py-1.5 rounded-md shadow-lg group-hover:border-amber-500/60 transition-colors min-w-max">
+                      <div className="flex items-center justify-center bg-brand-surface/90 backdrop-blur-sm border border-warning/30 px-3 py-1.5 rounded-md shadow-lg group-hover:border-warning/60 transition-colors min-w-max">
                         {isEditing ? (
                           <textarea
                             autoFocus
@@ -572,7 +573,7 @@ export default function TimelineDashboard({
                                 setEditingBaseTime(null);
                               }
                             }}
-                            className="text-xs font-bold text-amber-300 bg-transparent border-none outline-none w-full text-center resize-none overflow-hidden"
+                            className="text-xs font-bold text-warning bg-transparent border-none outline-none w-full text-center resize-none overflow-hidden"
                             rows={2}
                             style={{
                               width: `${Math.max(120, editValue.length * 6)}px`,
@@ -580,7 +581,7 @@ export default function TimelineDashboard({
                           />
                         ) : (
                           <span
-                            className="text-xs font-bold text-amber-500 cursor-text hover:text-amber-400 text-center whitespace-pre leading-snug"
+                            className="text-xs font-bold text-warning cursor-text hover:text-warning text-center whitespace-pre leading-snug"
                             onClick={(e) => {
                               e.stopPropagation();
                               setEditValue(currentLabel);
@@ -592,7 +593,7 @@ export default function TimelineDashboard({
                           </span>
                         )}
                       </div>
-                      <div className="w-px h-2 bg-amber-500/50 absolute -bottom-2 left-1/2 -translate-x-1/2" />
+                      <div className="w-px h-2 bg-warning/50 absolute -bottom-2 left-1/2 -translate-x-1/2" />
                     </div>
                   </div>
                 );
@@ -637,10 +638,10 @@ export default function TimelineDashboard({
                     style={{ left: `${leftPct}%` }}
                     onClick={() => handleItemClick(item.id)}
                   >
-                    <div className="w-3 h-3 rounded-full bg-cyan-500 ring-2 ring-brand-bg transition-transform group-hover:scale-125 relative z-10 shadow-lg" />
+                    <div className="w-3 h-3 rounded-full bg-accent ring-2 ring-brand-bg transition-transform group-hover:scale-125 relative z-10 shadow-lg" />
 
                     <div
-                      className="absolute w-px bg-cyan-500/50"
+                      className="absolute w-px bg-accent/50"
                       style={{
                         height: yOffset,
                         [isTop ? "bottom" : "top"]: "6px",
@@ -654,12 +655,12 @@ export default function TimelineDashboard({
                       }}
                       title={tooltipText}
                     >
-                      <div className="flex flex-col items-center justify-center bg-brand-surface border border-cyan-500/30 px-2.5 py-1.5 rounded-lg shadow-lg group-hover:border-cyan-400 group-hover:shadow-cyan-500/20 transition-all">
-                        <span className="text-xs font-bold text-slate-100 whitespace-nowrap">
+                      <div className="flex flex-col items-center justify-center bg-brand-surface border border-accent/30 px-2.5 py-1.5 rounded-lg shadow-lg group-hover:border-accent group-hover:shadow-accent/20 transition-all">
+                        <span className="text-xs font-bold text-[var(--fg-primary)] whitespace-nowrap">
                           {displayTitle}
                         </span>
                         {item.diffMonths !== null && (
-                          <span className="text-[10px] font-bold text-amber-400 mt-0.5 whitespace-nowrap">
+                          <span className="type-caption font-bold text-warning mt-0.5 whitespace-nowrap tabular-nums">
                             {formatDiff(item.diffMonths)}
                           </span>
                         )}
@@ -674,16 +675,16 @@ export default function TimelineDashboard({
       </div>
 
       {/* Legend */}
-      <div className="px-4 pb-3 flex items-center gap-4 text-[10px] text-slate-500">
+      <div className="px-4 pb-3 flex items-center gap-4 type-caption text-[var(--fg-muted)]">
         <div className="flex items-center gap-1">
-          <div className="w-2 h-2 rounded-full bg-cyan-500" />
+          <div className="w-2 h-2 rounded-full bg-accent" />
           <span>
             {columns.find((c) => c.id === targetColId)?.label || "기준일"}
           </span>
         </div>
         {showBaseDate && (
           <div className="flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full bg-amber-500 opacity-70" />
+            <div className="w-2 h-2 rounded-full bg-warning opacity-70" />
             <span>
               {columns.find((c) => c.id === baseColId)?.label || "본함 견적일"}
             </span>
@@ -691,7 +692,7 @@ export default function TimelineDashboard({
         )}
         {showBackgroundEvents && (
           <div className="flex items-center gap-1">
-            <div className="w-3 h-2 rounded-sm bg-rose-500/10 border border-rose-500/20" />
+            <div className="w-3 h-2 rounded-sm bg-danger/10 border border-danger/20" />
             <span>주요 이벤트</span>
           </div>
         )}

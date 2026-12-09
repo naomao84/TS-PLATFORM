@@ -133,7 +133,10 @@ export default function BulkNotesSection({
   // If collapsed, render minimal compact bar
   if (isCollapsed) {
     return (
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-md px-4 py-2 flex items-center justify-between shrink-0 transition-all">
+      <div
+        data-ui-v2="bulk-notes-section"
+        className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl shadow-sm px-4 py-2 flex items-center justify-between shrink-0 transition-all"
+      >
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs font-bold text-brand-on-surface">
             <FileText className="w-4 h-4 text-brand-primary" />
@@ -169,7 +172,8 @@ export default function BulkNotesSection({
 
   return (
     <div
-      className={`bg-brand-surface border border-brand-outline-variant rounded-xl shadow-lg transition-all duration-300 flex flex-col shrink-0 ${
+      data-ui-v2="bulk-notes-section"
+      className={`bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl shadow-sm transition-all duration-300 flex flex-col shrink-0 ${
         isExpanded ? "h-[540px]" : "h-[280px]"
       }`}
     >
@@ -220,12 +224,12 @@ export default function BulkNotesSection({
             </button>
           </div>
 
-          <span className="text-[11px] text-brand-on-surface-variant/70 hidden md:inline">
+          <span className="type-caption text-brand-on-surface-variant/70 hidden md:inline">
             (노트 본문 우클릭 시 글자 서식 메뉴 표시)
           </span>
 
           {saveIndicator && (
-            <span className="text-xs text-emerald-400 font-medium flex items-center gap-1 animate-fade-slide-up">
+            <span className="text-xs text-success font-medium flex items-center gap-1 animate-fade-slide-up">
               <Check className="w-3.5 h-3.5" /> 자동저장됨
             </span>
           )}
@@ -235,7 +239,7 @@ export default function BulkNotesSection({
         <div className="flex items-center gap-2">
           {/* 폰트 크기 조절 컨트롤 */}
           <div className="flex items-center gap-1 bg-brand-surface-lowest px-2 py-0.5 rounded-lg border border-brand-outline/60 text-brand-on-surface-variant">
-            <span className="text-[11px] font-bold text-slate-400 mr-1">크기:</span>
+            <span className="type-caption font-bold text-[var(--fg-muted)] mr-1">크기:</span>
             <button
               type="button"
               onClick={() => setFontSize((prev) => Math.max(11, prev - 1))}
@@ -293,7 +297,7 @@ export default function BulkNotesSection({
                 <span className="w-2 h-2 rounded-full bg-brand-primary shrink-0" />
                 <span>[{currentSubTabName}] 분야 전용 특이사항</span>
               </div>
-              <span className="text-[11px] text-brand-on-surface-variant">우클릭: 서식 메뉴</span>
+              <span className="type-caption text-brand-on-surface-variant">우클릭: 서식 메뉴</span>
             </div>
 
             <textarea
@@ -316,11 +320,11 @@ export default function BulkNotesSection({
             }`}
           >
             <div className="px-3 py-1.5 bg-brand-surface-high border-b border-brand-outline-variant/60 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-violet-400">
-                <span className="w-2 h-2 rounded-full bg-violet-400 shrink-0" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-chart-6">
+                <span className="w-2 h-2 rounded-full bg-chart-6 shrink-0" />
                 <span>벌크재 전체 공통 프로젝트 특이사항 및 총평</span>
               </div>
-              <span className="text-[11px] text-brand-on-surface-variant">우클릭: 서식 메뉴</span>
+              <span className="type-caption text-brand-on-surface-variant">우클릭: 서식 메뉴</span>
             </div>
 
             <textarea
@@ -340,7 +344,8 @@ export default function BulkNotesSection({
       {contextMenu &&
         createPortal(
           <div
-            className="note-context-menu fixed z-[9999999] bg-brand-surface border border-brand-outline-variant shadow-2xl rounded-2xl p-2 flex flex-col text-xs text-brand-on-surface w-[260px] animate-in fade-in zoom-in duration-100"
+            data-ui-v2="bulk-notes-portal"
+            className="note-context-menu fixed z-[9999999] bg-[var(--surface-default)] border border-[var(--border-strong)] shadow-2xl rounded-xl p-2 flex flex-col text-xs text-[var(--fg-primary)] w-[260px] animate-in fade-in zoom-in duration-100"
             style={{
               top: Math.min(contextMenu.y, window.innerHeight - 340),
               left: Math.min(contextMenu.x, window.innerWidth - 280),
@@ -356,7 +361,7 @@ export default function BulkNotesSection({
               <button
                 type="button"
                 onClick={() => setContextMenu(null)}
-                className="p-0.5 text-brand-on-surface-variant hover:text-white rounded"
+                className="p-0.5 text-brand-on-surface-variant hover:text-[var(--fg-primary)] rounded"
               >
                 <X size={14} />
               </button>
@@ -371,7 +376,7 @@ export default function BulkNotesSection({
                 title="굵게 (Bold)"
               >
                 <Bold size={15} />
-                <span className="text-[10px] mt-0.5">굵게</span>
+                <span className="type-caption mt-0.5">굵게</span>
               </button>
               <button
                 type="button"
@@ -380,7 +385,7 @@ export default function BulkNotesSection({
                 title="기울임 (Italic)"
               >
                 <Italic size={15} />
-                <span className="text-[10px] mt-0.5">기울임</span>
+                <span className="type-caption mt-0.5">기울임</span>
               </button>
               <button
                 type="button"
@@ -389,16 +394,16 @@ export default function BulkNotesSection({
                 title="취소선"
               >
                 <Strikethrough size={15} />
-                <span className="text-[10px] mt-0.5">취소선</span>
+                <span className="type-caption mt-0.5">취소선</span>
               </button>
               <button
                 type="button"
                 onClick={() => applyFormat(contextMenu.target, "==", "==")}
-                className="flex flex-col items-center justify-center p-1.5 hover:bg-amber-500/20 hover:text-amber-400 text-amber-300 rounded cursor-pointer"
+                className="flex flex-col items-center justify-center p-1.5 hover:bg-warning/20 hover:text-warning rounded cursor-pointer"
                 title="형광펜 (하이라이트)"
               >
                 <Highlighter size={15} />
-                <span className="text-[10px] mt-0.5">형광펜</span>
+                <span className="type-caption mt-0.5">형광펜</span>
               </button>
             </div>
 
@@ -469,7 +474,7 @@ export default function BulkNotesSection({
                   }
                   setContextMenu(null);
                 }}
-                className="w-full text-left px-2.5 py-1 hover:bg-brand-surface-high rounded flex items-center gap-2 cursor-pointer text-slate-300"
+                className="w-full text-left px-2.5 py-1 hover:bg-brand-surface-high rounded flex items-center gap-2 cursor-pointer text-[var(--fg-secondary)]"
               >
                 <Layers size={14} />
                 <span>전체 선택 (Ctrl+A)</span>

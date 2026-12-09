@@ -13,6 +13,8 @@ export interface Assignee {
   role?: string;
 }
 
+export type SemanticHighlightTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+
 export interface TextRun {
   start?: number;
   end?: number;
@@ -21,7 +23,9 @@ export interface TextRun {
   underline?: boolean;
   strike?: boolean;
   color?: string;
+  bg?: string;
   size?: number;
+  highlight?: SemanticHighlightTone;
 }
 
 export interface TableRowMeta {

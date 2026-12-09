@@ -1,5 +1,7 @@
-import React from 'react';
-import { Clock, X } from 'lucide-react';
+import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
+import { Sparkles, X } from "lucide-react";
+import { Badge } from "../shared/ui";
 
 interface ComingSoonModalProps {
   isOpen: boolean;
@@ -7,46 +9,67 @@ interface ComingSoonModalProps {
   featureName?: string;
 }
 
-export default function ComingSoonModal({ isOpen, onClose, featureName }: ComingSoonModalProps) {
-  if (!isOpen) return null;
+/**
+ * Tier 1 Interaction Adapter:
+ * 기존 전체 화면 차단(Blocking Backdrop) 모달을 비차단형(Non-Blocking) 인라인 토스트 배너로 경량화
+ */
+export default function ComingSoonModal({
+  isOpen,
+  onClose,
+  featureName,
+}: ComingSoonModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const timer = window.setTimeout(() => {
+      onClose();
+    }, 3600);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, onClose]);
 
-  return (
-    <div className="fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl max-w-sm w-full p-6 animate-fade-slide-up flex flex-col relative">
-        <button 
-          onClick={onClose}
-          className="absolute top-4 right-4 text-brand-on-surface-variant hover:text-brand-on-surface transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
-        
-        <div className="flex flex-col items-center text-center mt-2">
-          <div className="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center mb-4">
-            <Clock className="w-6 h-6 text-brand-primary" />
-          </div>
-          
-          <h2 className="text-xl font-bold text-brand-on-surface mb-2">
-            준비 중인 기능입니다
-          </h2>
-          
-          <p className="text-sm text-brand-on-surface-variant mb-6">
-            {featureName ? (
-              <>
-                <span className="font-semibold text-brand-primary">{featureName}</span> 기능은 아직 개발 중입니다. 곧 만나보실 수 있습니다!
-              </>
-            ) : (
-              "선택하신 기능은 아직 개발 중입니다. 곧 만나보실 수 있습니다!"
-            )}
-          </p>
-          
-          <button 
-            onClick={onClose}
-            className="w-full py-2.5 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg font-semibold text-sm transition-colors"
-          >
-            확인
-          </button>
+  if (!isOpen || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      data-ui-v2="tier1-coming-soon-toast"
+      className="fixed bottom-4 right-4 z-[9998] pointer-events-none flex flex-col items-end"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        style={{ boxShadow: "var(--elevation-2)" }}
+        className="pointer-events-auto w-[360px] max-w-[calc(100vw-32px)] rounded-lg bg-[var(--sys-surface-default)] border border-[var(--sys-border-strong)] border-l-[3px] border-l-[var(--sys-accent)] p-3.5 text-[var(--sys-fg-primary)] flex items-start gap-3 animate-fade-slide-up"
+      >
+        <div className="w-7 h-7 rounded-md bg-[var(--sys-accent-soft)] text-[var(--sys-accent)] flex items-center justify-center shrink-0 mt-0.5">
+          <Sparkles className="w-4 h-4" />
         </div>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 mb-1">
+            <span className="type-label text-[var(--sys-fg-primary)]">
+              기능 준비 중 안내
+            </span>
+            <Badge tone="accent">Coming Soon</Badge>
+          </div>
+          {featureName && (
+            <p className="type-caption font-semibold text-[var(--sys-accent)] truncate mb-0.5">
+              [{featureName}]
+            </p>
+          )}
+          <p className="type-caption text-[var(--sys-fg-secondary)] leading-relaxed">
+            해당 기능은 차기 업데이트에서 제공될 예정입니다. 현재 작업은 중단 없이 계속 진행하실 수 있습니다.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="p-1 rounded-md text-[var(--sys-fg-muted)] hover:text-[var(--sys-fg-primary)] hover:bg-[var(--sys-surface-subtle)] transition-colors cursor-pointer shrink-0"
+          aria-label="알림 닫기"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -26,6 +26,7 @@ import {
   getBulkAnalysisColumnSums,
   getCEDashboardColumnSums,
 } from "./shipPriceData";
+import { FullWorkspaceOverlay, Button, Badge } from "../../shared/ui";
 
 interface ExternalLinkModalProps {
   isOpen: boolean;
@@ -285,39 +286,58 @@ export default function ExternalLinkModal({
     onClose();
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans">
-      <div className="bg-brand-surface border border-brand-outline rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden text-brand-on-surface flex flex-col max-h-[90vh]">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-brand-surface-low border-b border-brand-outline">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/35 flex items-center justify-center text-sky-300">
-              {isCETarget ? (
-                <PieChart className="w-5 h-5" />
-              ) : (
-                <Boxes className="w-5 h-5" />
-              )}
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-brand-on-surface tracking-tight">
-                [{activeProject.name}] {targetItem.label} ·{" "}
-                {isCETarget ? "CE 대시보드 연동" : "벌크재 분석 연동"}
-              </h2>
-              <p className="text-sm text-brand-on-surface-variant mt-0.5">
-                1번째 프로젝트뿐만 아니라 모든 비교 프로젝트에서 CE 대시보드 또는 벌크재 분석 열 데이터를 연동할 수 있습니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <div className="flex items-center gap-2.5 min-w-0">
+          {isCETarget ? (
+            <PieChart className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          ) : (
+            <Boxes className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          )}
+          <span className="truncate">
+            [{activeProject.name}] {targetItem.label} ·{" "}
+            {isCETarget ? "CE 대시보드 연동" : "벌크재 분석 연동"}
+          </span>
         </div>
-
-        {/* Body */}
-        <div className="p-6 overflow-y-auto space-y-4 text-sm">
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-4">
+          <div className="type-caption text-[var(--sys-fg-secondary)] truncate">
+            {enabled ? (
+              activeCol ? (
+                <span>
+                  대상: <strong className="text-[var(--sys-accent)]">[{activeProject.name}]</strong> · 열:{" "}
+                  <strong className="text-[var(--sys-fg-primary)]">[{activeCol.label}]</strong>
+                  {sourceCurrencyMode === "KRW_TO_USD"
+                    ? ` (환율 ₩${appliedFx.toLocaleString()}/$ 적용)`
+                    : " (USD 직접 연동)"}
+                </span>
+              ) : null
+            ) : (
+              <span>
+                대상: <strong className="text-[var(--status-warning-fg)]">[{activeProject.name}]</strong> ·{" "}
+                <strong className="text-[var(--sys-fg-primary)]">수기 입력 모드</strong> ($
+                {Math.round(computedManualUsd).toLocaleString()} USD)
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button variant="primary" size="sm" onClick={handleConfirm}>
+              {enabled
+                ? `[${activeProject.name}] 연동 저장`
+                : `[${activeProject.name}] 수기 입력 저장`}
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="p-6 max-w-4xl mx-auto space-y-4 text-sm text-[var(--sys-fg-primary)]">
           {/* 연동 대상 프로젝트 선택 (모든 프로젝트 지원) */}
           <div className="p-3.5 rounded-xl bg-brand-surface-low border border-brand-outline space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -325,7 +345,7 @@ export default function ExternalLinkModal({
                 1. 연동할 대상 프로젝트 선택 (모든 프로젝트 CE/벌크 연동 지원)
               </span>
               <span className="text-xs text-brand-on-surface-variant">
-                선택된 프로젝트: <strong className="text-sky-300">{activeProject.name}</strong> (적용환율 ₩{appliedFx.toLocaleString()}/$)
+                선택된 프로젝트: <strong className="text-accent">{activeProject.name}</strong> (적용환율 ₩{appliedFx.toLocaleString()}/$)
               </span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -342,7 +362,7 @@ export default function ExternalLinkModal({
                     onClick={() => setSelectedProjectId(proj.id)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isActiveProj
-                        ? "bg-sky-500/20 border-sky-400 text-sky-200 shadow-xs"
+                        ? "bg-accent-soft border-accent/35 text-accent shadow-xs"
                         : "bg-brand-surface hover:bg-brand-surface-high border-brand-outline text-brand-on-surface-variant hover:text-brand-on-surface"
                     }`}
                   >
@@ -350,7 +370,7 @@ export default function ExternalLinkModal({
                       {idx + 1}. {proj.name}
                     </span>
                     {isProjLinked && (
-                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px]">
+                      <span className="px-1.5 py-0.5 rounded bg-success-soft border border-success/40 text-success text-xs">
                         {projLink?.sourceColumnLabel || "연동중"}
                       </span>
                     )}
@@ -376,7 +396,7 @@ export default function ExternalLinkModal({
                   }}
                   className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     isCETarget
-                      ? "bg-sky-600 text-white shadow-xs"
+                      ? "bg-accent text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -392,7 +412,7 @@ export default function ExternalLinkModal({
                   }}
                   className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     !isCETarget
-                      ? "bg-indigo-600 text-white shadow-xs"
+                      ? "bg-accent text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -412,7 +432,7 @@ export default function ExternalLinkModal({
                   onClick={() => setEnabled(true)}
                   className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     enabled
-                      ? "bg-brand-primary text-white shadow-xs"
+                      ? "bg-brand-primary text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -424,7 +444,7 @@ export default function ExternalLinkModal({
                   onClick={() => setEnabled(false)}
                   className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     !enabled
-                      ? "bg-amber-600 text-white shadow-xs"
+                      ? "bg-warning text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -458,7 +478,7 @@ export default function ExternalLinkModal({
 
                 <div className={`p-3.5 rounded-xl bg-brand-surface-low border border-brand-outline flex flex-col justify-between gap-2 ${!isCETarget ? "sm:col-span-2" : ""}`}>
                   <span className="text-sm font-bold text-brand-on-surface flex items-center gap-1.5">
-                    <DollarSign className="w-4 h-4 text-sky-400" />
+                    <DollarSign className="w-4 h-4 text-accent" />
                     통화 및 환율 적용 ([{activeProject.name}] 적용환율: 1$ = ₩{appliedFx.toLocaleString()})
                   </span>
                   <select
@@ -509,7 +529,7 @@ export default function ExternalLinkModal({
                         }}
                         className={`flex items-center justify-between px-4 py-3 cursor-pointer transition-colors ${
                           isSelected
-                            ? "bg-sky-500/15 text-brand-on-surface"
+                            ? "bg-accent-soft text-brand-on-surface"
                             : "hover:bg-brand-surface-high/60 text-brand-on-surface-variant"
                         }`}
                       >
@@ -517,7 +537,7 @@ export default function ExternalLinkModal({
                           <div
                             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                               isSelected
-                                ? "border-sky-400 bg-sky-500 text-white"
+                                ? "border-accent/35 bg-accent text-accent-on"
                                 : "border-brand-outline"
                             }`}
                           >
@@ -529,7 +549,7 @@ export default function ExternalLinkModal({
                                 {col.label}
                               </span>
                               {isSavedCol && (
-                                <span className="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-semibold shrink-0">
+                                <span className="px-2 py-0.5 rounded-md bg-accent-soft text-accent border border-accent/40 text-xs font-semibold shrink-0">
                                   현재 연동됨
                                 </span>
                               )}
@@ -544,7 +564,7 @@ export default function ExternalLinkModal({
                         </div>
 
                         <div className="text-right tabular-nums shrink-0 ml-3">
-                          <div className="text-sm font-bold text-sky-300">
+                          <div className="text-sm font-bold text-accent">
                             {col.sum > 0
                               ? `$${Math.round(convertedUsd).toLocaleString()}`
                               : "데이터 0"}
@@ -563,10 +583,10 @@ export default function ExternalLinkModal({
             </>
           ) : (
             /* 수기 입력 선택 시: 4. 연동할 CE 대시보드 금액 열 선택 대신 수기 입력창 표시 */
-            <div className="p-4 rounded-xl bg-brand-surface-low border border-amber-500/40 space-y-3.5">
+            <div className="p-4 rounded-xl bg-brand-surface-low border border-warning/40 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-brand-on-surface flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs">
+                  <span className="px-2 py-0.5 rounded bg-warning-soft border border-warning/40 text-warning text-xs">
                     수기 모드
                   </span>
                   <span>
@@ -630,9 +650,9 @@ export default function ExternalLinkModal({
                         }
                       }}
                       placeholder="수기 금액을 입력하세요"
-                      className="w-full bg-brand-surface border-2 border-amber-500/60 focus:border-amber-400 rounded-lg px-3.5 py-2 text-base font-bold font-mono tabular-nums text-brand-on-surface outline-none text-right pr-20"
+                      className="w-full bg-brand-surface border-2 border-warning/60 focus:border-warning/35 rounded-lg px-3.5 py-2 text-base font-bold font-mono tabular-nums text-brand-on-surface outline-none text-right pr-20"
                     />
-                    <span className="absolute right-3 text-xs font-semibold text-amber-300 pointer-events-none">
+                    <span className="absolute right-3 text-xs font-semibold text-warning pointer-events-none">
                       {manualInputMode === "KRW"
                         ? "원 (KRW)"
                         : manualInputMode === "USD"
@@ -647,7 +667,7 @@ export default function ExternalLinkModal({
                 <span className="text-brand-on-surface-variant">
                   ※ 수기 입력 저장 시 CE 대시보드 열의 금액을 가져오지 않고 위 입력값이 그대로 반영됩니다.
                 </span>
-                <div className="font-mono tabular-nums font-bold text-amber-300">
+                <div className="font-mono tabular-nums font-bold text-warning">
                   반영 금액: ${Math.round(computedManualUsd).toLocaleString()} USD
                   {unitScaleDiv > 1 && (
                     <span className="text-brand-on-surface-variant font-normal ml-1.5">
@@ -658,55 +678,8 @@ export default function ExternalLinkModal({
               </div>
             </div>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="px-6 py-4 bg-brand-surface-low border-t border-brand-outline flex items-center justify-between gap-3">
-          <div className="text-xs text-brand-on-surface-variant truncate">
-            {enabled ? (
-              activeCol ? (
-                <span>
-                  대상: <strong className="text-sky-300">[{activeProject.name}]</strong> · 열:{" "}
-                  <strong className="text-brand-on-surface">[{activeCol.label}]</strong>
-                  {sourceCurrencyMode === "KRW_TO_USD"
-                    ? ` (환율 ₩${appliedFx.toLocaleString()}/$ 적용)`
-                    : " (USD 직접 연동)"}
-                </span>
-              ) : null
-            ) : (
-              <span>
-                대상: <strong className="text-amber-300">[{activeProject.name}]</strong> ·{" "}
-                <strong className="text-brand-on-surface">수기 입력 모드</strong> ($
-                {Math.round(computedManualUsd).toLocaleString()} USD)
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-brand-outline text-sm font-semibold text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className={`px-5 py-2 rounded-lg text-white text-sm font-semibold transition-colors cursor-pointer ${
-                enabled
-                  ? "bg-brand-primary hover:bg-brand-primary-container"
-                  : "bg-amber-600 hover:bg-amber-500"
-              }`}
-            >
-              {enabled
-                ? `[${activeProject.name}] 연동 저장`
-                : `[${activeProject.name}] 수기 입력 저장`}
-            </button>
-          </div>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }
 
@@ -842,42 +815,45 @@ export function CostFormulaEditorModal({
     onUpdateCostItems(filtered);
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 font-sans">
-      <div className="bg-brand-surface border border-brand-outline rounded-xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden text-brand-on-surface">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-brand-surface-low border-b border-brand-outline">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-brand-primary/15 border border-brand-primary/30 flex items-center justify-center text-brand-primary">
-              <Settings2 className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-brand-on-surface">
-                원가 비교 항목 및 그룹 합산 산출식 편집
-              </h2>
-              <p className="text-sm text-brand-on-surface-variant">
-                항목명, 그룹 자동 합산 규칙, 계약금액 대비 비율(중개수수료·보증수리비), 그리고 환율 시뮬레이션용 내자/외자 비율(합계 100%)을 설정합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Settings2 className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span className="truncate">
+            원가 비교 항목 및 그룹 합산 산출식 편집
+          </span>
         </div>
-
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-3">
+          <div className="type-caption text-[var(--sys-fg-secondary)] truncate">
+            각 금액 셀에서는 <code className="type-mono text-[var(--sys-accent)]">=1200+350</code>, <code className="type-mono text-[var(--sys-accent)]">=[계약금액]*2%</code> 같은 수식도 직접 입력할 수 있습니다.
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button variant="primary" size="sm" onClick={onClose}>
+              완료 및 닫기
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex flex-col text-[var(--sys-fg-primary)]">
         {/* Easy-to-Understand Explanation Banner for '내자/외자 비율(%)' */}
-        <div className="px-6 py-4 bg-sky-950/35 border-b border-sky-500/30 space-y-2.5">
+        <div className="px-6 py-4 bg-accent-soft border-b border-accent/30 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-sm font-bold text-sky-300 flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-xs">
+            <div className="text-sm font-bold text-accent flex items-center gap-2">
+              <span className="px-2 py-0.5 rounded bg-accent-soft border border-accent/40 text-xs">
                 핵심 안내
               </span>
               <span>'내자/외자 비율 (합계 100%)'과 환율 변동 연동 원리</span>
             </div>
-            <span className="text-xs text-sky-200/90 font-medium">
+            <span className="text-xs text-accent font-medium">
               ※ 환율 변동 시뮬레이션 실행 시, 설정된 [외자 비율(%)]만큼만 환율 변동 영향이 연동됩니다.
             </span>
           </div>
@@ -888,7 +864,7 @@ export function CostFormulaEditorModal({
                 1. 내자 vs 외자 구성 구조
               </div>
               <p className="text-brand-on-surface-variant">
-                장비·자재 비용은 국산 조달분인 <strong className="text-emerald-300">내자(%)</strong>와 해외 수입분인 <strong className="text-sky-300">외자(%)</strong>로 구성되며 두 비율의 합은 항상 <strong className="text-brand-on-surface">100%</strong>입니다.
+                장비·자재 비용은 국산 조달분인 <strong className="text-success">내자(%)</strong>와 해외 수입분인 <strong className="text-accent">외자(%)</strong>로 구성되며 두 비율의 합은 항상 <strong className="text-brand-on-surface">100%</strong>입니다.
               </p>
             </div>
             <div className="p-3 rounded-lg bg-brand-surface/80 border border-brand-outline">
@@ -896,7 +872,7 @@ export function CostFormulaEditorModal({
                 2. 외자 비율만큼만 환율 연동
               </div>
               <p className="text-brand-on-surface-variant">
-                환율이 변동될 때 내자 비중은 환율 영향을 받지 않고 고정되며, <strong className="text-sky-300">외자(외화) 비율(%)에 해당하는 금액만 환율 변동폭에 비례하여 연동</strong>됩니다.
+                환율이 변동될 때 내자 비중은 환율 영향을 받지 않고 고정되며, <strong className="text-accent">외자(외화) 비율(%)에 해당하는 금액만 환율 변동폭에 비례하여 연동</strong>됩니다.
               </p>
             </div>
             <div className="p-3 rounded-lg bg-brand-surface/80 border border-brand-outline">
@@ -904,9 +880,9 @@ export function CostFormulaEditorModal({
                 3. 실무 설정 예시
               </div>
               <ul className="text-brand-on-surface-variant space-y-0.5">
-                <li>• <strong className="text-sky-300">장비비 (예: 내자 25% / 외자 75%)</strong>: 외자 75% 물량만 환율 변동 영향 반영</li>
-                <li>• <strong className="text-amber-300">강재·벌크 (예: 내자 60~70% / 외자 30~40%)</strong>: 외자 30~40%만 환율 연동</li>
-                <li>• <strong className="text-emerald-300">내자 100% / 외자 0%</strong>: 순수 국내 조달 항목 (환율 변동 영향 없음)</li>
+                <li>• <strong className="text-accent">장비비 (예: 내자 25% / 외자 75%)</strong>: 외자 75% 물량만 환율 변동 영향 반영</li>
+                <li>• <strong className="text-warning">강재·벌크 (예: 내자 60~70% / 외자 30~40%)</strong>: 외자 30~40%만 환율 연동</li>
+                <li>• <strong className="text-success">내자 100% / 외자 0%</strong>: 순수 국내 조달 항목 (환율 변동 영향 없음)</li>
               </ul>
             </div>
           </div>
@@ -936,11 +912,11 @@ export function CostFormulaEditorModal({
               className="bg-brand-surface border border-brand-outline rounded-lg px-3 py-1.5 text-sm text-brand-on-surface outline-none w-56"
             />
             <div className="flex items-center gap-1.5 bg-brand-surface border border-brand-outline rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-emerald-300 font-medium">
+              <span className="text-xs text-success font-medium">
                 내자 {newItemKrwShare}%
               </span>
               <span className="text-xs text-brand-on-surface-variant">/</span>
-              <span className="text-xs text-sky-300 font-medium">
+              <span className="text-xs text-accent font-medium">
                 외자 {Math.max(0, 100 - newItemKrwShare)}%
               </span>
               <input
@@ -952,14 +928,14 @@ export function CostFormulaEditorModal({
                 onChange={(e) =>
                   setNewItemKrwShare(100 - (Number(e.target.value) || 0))
                 }
-                className="w-20 accent-sky-400 cursor-pointer"
+                className="w-20 accent-accent cursor-pointer"
                 title="외자 비율(%) 조절 슬라이더"
               />
             </div>
             <button
               type="button"
               onClick={handleAddCustomSubItem}
-              className="px-3.5 py-1.5 bg-brand-primary text-white rounded-lg text-sm font-semibold hover:bg-brand-primary-container transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 bg-brand-primary text-accent-on rounded-lg text-sm font-semibold hover:bg-brand-primary-container transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>항목 추가 (그룹 자동 합산)</span>
@@ -987,7 +963,7 @@ export function CostFormulaEditorModal({
                   <th className="py-2.5 px-3 font-semibold">산출 방식 / 그룹 합산 및 계약금액 비율 규칙</th>
                   <th className="py-2.5 px-3 font-semibold text-right w-64">
                     <div>내자 / 외자 비율 (합계 100%)</div>
-                    <div className="text-[11px] font-normal text-sky-300">외자 비율만큼 환율 변동 연동</div>
+                    <div className="text-xs font-normal text-accent">외자 비율만큼 환율 변동 연동</div>
                   </th>
                   <th className="py-2.5 px-3 font-semibold text-center w-16">관리</th>
                 </tr>
@@ -1030,7 +1006,7 @@ export function CostFormulaEditorModal({
                           />
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-xs text-brand-on-surface-variant">
+                      <td className="py-2.5 px-3 font-mono tabular-nums text-xs text-brand-on-surface-variant">
                         {item.unit === "USD"
                           ? "금액 (USD)"
                           : item.unit === "MH"
@@ -1041,7 +1017,7 @@ export function CostFormulaEditorModal({
                         <div className="flex flex-wrap items-center gap-2">
                           <span>{item.description}</span>
                           {hasContractRatio && (
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-200 text-xs">
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-warning-soft border border-warning/35 text-warning text-xs">
                               <span className="font-semibold">계약금액(추정) 대비 기본 비율:</span>
                               <input
                                 type="number"
@@ -1058,7 +1034,7 @@ export function CostFormulaEditorModal({
                                     parseFloat(e.target.value) || 0
                                   )
                                 }
-                                className="w-16 text-right font-mono tabular-nums font-bold bg-brand-surface border border-amber-400/50 rounded px-1.5 py-0.5 text-amber-100 outline-none"
+                                className="w-16 text-right font-mono tabular-nums font-bold bg-brand-surface border border-warning/50 rounded px-1.5 py-0.5 text-warning outline-none"
                               />
                               <span>%</span>
                             </div>
@@ -1069,10 +1045,10 @@ export function CostFormulaEditorModal({
                         {item.unit !== "MH" ? (
                           <div className="flex flex-col gap-1 items-end">
                             <div className="flex items-center justify-between w-full text-xs tabular-nums">
-                              <span className="text-emerald-300 font-semibold">
+                              <span className="text-success font-semibold">
                                 내자 {domesticPct}%
                               </span>
-                              <span className="text-sky-300 font-bold">
+                              <span className="text-accent font-bold">
                                 외자 {foreignPct}%
                               </span>
                             </div>
@@ -1089,7 +1065,7 @@ export function CostFormulaEditorModal({
                                 );
                                 handleKrwShareChange(item.id, 100 - nextForeign);
                               }}
-                              className="w-full accent-sky-400 cursor-pointer h-1.5"
+                              className="w-full accent-accent cursor-pointer h-1.5"
                               title={`내자 ${domesticPct}% / 외자 ${foreignPct}% (외자 ${foreignPct}%만큼 환율 변동 연동)`}
                             />
                           </div>
@@ -1116,22 +1092,7 @@ export function CostFormulaEditorModal({
             </table>
           </div>
         </div>
-
-        {/* Footer */}
-        <div className="px-6 py-4 bg-brand-surface-low border-t border-brand-outline flex items-center justify-between gap-3">
-          <div className="text-xs text-brand-on-surface-variant">
-            💡 각 금액 셀에서는 <code className="text-sky-300 font-mono">=1200+350</code>, <code className="text-sky-300 font-mono">=[계약금액]*2%</code>, <code className="text-sky-300 font-mono">=[재료비]*1.05</code> 같은 간단한 수식도 직접 입력할 수 있습니다.
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer"
-          >
-            완료 및 닫기
-          </button>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }

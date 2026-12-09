@@ -30,6 +30,7 @@ import {
   uploadGAImage,
 } from './gaStorage';
 import { getSafeImageDimensions } from './gaImageHelper';
+import { FullWorkspaceOverlay, Button, Badge } from '../../shared/ui';
 
 interface CalibrationModalProps {
   sheet: GASheet;
@@ -585,40 +586,50 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
     : '1.000';
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-xs select-none">
-      <div className="bg-brand-surface-high border border-brand-outline rounded-2xl w-full max-w-6xl h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-slide-up">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-brand-outline flex items-center justify-between bg-brand-surface shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-brand-primary/10 text-brand-primary">
-              <Compass className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-base text-brand-on-surface flex items-center gap-2">
-                <span>절대좌표 2-Point 정밀 캘리브레이션 (Alignment Wizard)</span>
-                <span className="text-xs px-2.5 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-bold">
-                  {step === 1 ? 'Step 1: 선미 A.P.(Fr.0) 지정' : 'Step 2: 선수 F.P.(Fr.120) 지정'}
-                </span>
-              </h3>
-              <p className="text-xs text-brand-on-surface-variant">
-                마우스 휠로 확대하고, 도면의 프레임 교차점을 클릭하여 선박 절대좌표계를 정밀 정렬합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-outline/20 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <FullWorkspaceOverlay
+      isOpen={true}
+      onClose={onClose}
+      noBodyScroll
+      title={
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Compass className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span className="truncate">
+            절대좌표 2-Point 정밀 캘리브레이션 (Alignment Wizard)
+          </span>
+          <Badge tone="accent">
+            {step === 1
+              ? 'Step 1: 선미 A.P.(Fr.0) 지정'
+              : 'Step 2: 선수 F.P.(Fr.120) 지정'}
+          </Badge>
         </div>
-
-        {/* Content Body: Split Layout (Viewer Stage + Configuration Panel) */}
-        <div className="flex-1 flex min-h-0 bg-brand-surface">
-          {/* Left: Interactive Calibration Stage */}
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-4">
+          <span className="type-caption text-[var(--sys-fg-secondary)] truncate">
+            마우스 휠로 확대하고 도면의 프레임 교차점을 클릭하여 선박 절대좌표계를 정밀 정렬합니다. (가로 배율: {mmPerPixelX} mm/px)
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={pt1.imgX === 0 || pt2.imgX === 0}
+              leftIcon={<Check className="w-3.5 h-3.5" />}
+              onClick={handleApply}
+            >
+              캘리브레이션 적용 및 저장
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="h-full flex min-h-0 bg-brand-surface select-none">
+        {/* Left: Interactive Calibration Stage */}
           <div
             ref={containerRef}
-            className="flex-1 relative bg-[#070b14] overflow-hidden flex items-center justify-center select-none"
+            className="flex-1 relative bg-[var(--surface-canvas)] overflow-hidden flex items-center justify-center select-none"
             onWheel={handleWheel}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
@@ -627,27 +638,27 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
           >
             {/* Loading Indicator (Non-blocking pill so image renders immediately) */}
             {isLoadingImage && (
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-slate-900/90 border border-brand-primary/50 text-white text-xs px-4 py-2 rounded-full shadow-2xl z-30 pointer-events-none backdrop-blur-md animate-fade-slide-up">
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-[var(--surface-canvas)] border border-brand-primary/50 text-[var(--fg-primary)] text-xs px-4 py-2 rounded-full shadow-2xl z-30 pointer-events-none backdrop-blur-md animate-fade-slide-up">
                 <RefreshCw className="w-4 h-4 text-brand-primary animate-spin" />
-                <span className="font-semibold text-white">도면 이미지 로딩 중... (고해상도 렌더링 준비)</span>
+                <span className="font-semibold text-[var(--fg-primary)]">도면 이미지 로딩 중... (고해상도 렌더링 준비)</span>
               </div>
             )}
 
             {/* Error Message */}
             {imageError && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#070b14]/90 z-30 p-6 text-center">
-                <AlertTriangle className="w-10 h-10 text-amber-500 mb-3" />
-                <h4 className="text-white font-bold text-sm mb-1">도면 이미지 표시 실패</h4>
-                <p className="text-slate-400 text-xs max-w-md mb-4">{imageError}</p>
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[rgba(15,23,42,0.90)] z-30 p-6 text-center">
+                <AlertTriangle className="w-10 h-10 text-warning mb-3" />
+                <h4 className="text-[var(--fg-primary)] font-bold text-sm mb-1">도면 이미지 표시 실패</h4>
+                <p className="text-[var(--fg-muted)] text-xs max-w-md mb-4">{imageError}</p>
                 <div className="flex items-center gap-2.5 flex-wrap justify-center">
                   <button
                     onClick={handleRetryImage}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-brand-primary text-white text-xs font-bold rounded-lg hover:brightness-110 shadow-sm cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-brand-primary text-accent-on text-xs font-bold rounded-lg hover:brightness-110 shadow-sm cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     다시 시도
                   </button>
-                  <label className="flex items-center gap-1.5 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold rounded-lg cursor-pointer shadow-sm transition-colors">
+                  <label className="flex items-center gap-1.5 px-4 py-2 bg-[var(--surface-subtle)] hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-xs font-bold rounded-lg cursor-pointer shadow-sm transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     <span>도면 파일 다시 선택</span>
                     <input
@@ -659,7 +670,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   </label>
                   <button
                     onClick={onClose}
-                    className="px-4 py-2 bg-slate-800 text-slate-300 hover:text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-[var(--surface-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] text-xs font-bold rounded-lg transition-colors cursor-pointer"
                   >
                     닫기
                   </button>
@@ -969,7 +980,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
               </button>
               <button
                 onClick={() => setScale(1.0)}
-                className="px-2 py-1 rounded hover:bg-brand-surface-high text-brand-on-surface font-mono font-semibold cursor-pointer"
+                className="px-2 py-1 rounded hover:bg-brand-surface-high text-brand-on-surface font-mono tabular-nums font-semibold cursor-pointer"
                 title="100% 원본 크기"
               >
                 1:1
@@ -982,36 +993,36 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                 <Maximize2 className="w-4 h-4" />
               </button>
               <div className="w-[1px] h-4 bg-brand-outline mx-1" />
-              <span className="text-[11px] font-mono text-brand-primary font-semibold">
+              <span className="text-xs font-mono tabular-nums text-brand-primary font-semibold">
                 {Math.round(scale * 100)}%
               </span>
               {previewImageUrl && (
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold border transition-colors ${
+                <span className={`px-2 py-0.5 rounded text-xs font-bold border transition-colors ${
                   scale >= 1.0 
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
-                    : 'bg-sky-500/20 text-sky-400 border-sky-500/40'
+                    ? 'bg-success-soft text-success border-success/40' 
+                    : 'bg-accent-soft text-accent border-accent/40'
                 }`}>
                   {scale >= 1.0 ? '★ 무손실 원본 렌더링 (100% 화질)' : '고속 뷰포트 레이어'}
                 </span>
               )}
               <div className="w-[1px] h-4 bg-brand-outline mx-1" />
-              <span className="text-[11px] text-brand-on-surface-variant flex items-center gap-1">
+              <span className="text-xs text-brand-on-surface-variant flex items-center gap-1">
                 <Move className="w-3 h-3" /> 우클릭 또는 휠 드래그로 화면 이동
               </span>
             </div>
 
             {/* Realtime Magnifier HUD (3.5x Zoom Loupe) */}
             {cursorPos && showMagnifier && (
-              <div className="absolute bottom-4 left-4 bg-slate-900/95 border-2 border-brand-primary p-2.5 rounded-2xl shadow-2xl flex flex-col gap-1.5 pointer-events-none z-20">
-                <div className="flex items-center justify-between text-[11px] text-brand-on-surface-variant">
+              <div className="absolute bottom-4 left-4 bg-[var(--surface-canvas)] border-2 border-brand-primary p-2.5 rounded-2xl shadow-2xl flex flex-col gap-1.5 pointer-events-none z-20">
+                <div className="flex items-center justify-between text-xs text-brand-on-surface-variant">
                   <span className="font-semibold text-brand-primary flex items-center gap-1">
                     <Search className="w-3 h-3" /> 정밀 타겟 돋보기 (3.5x)
                   </span>
-                  <span className="font-mono text-white text-[10px]">
+                  <span className="font-mono tabular-nums text-[var(--fg-primary)] text-xs">
                     X: {cursorPos.imgX}px | Y: {cursorPos.imgY}px
                   </span>
                 </div>
-                <div className="relative w-36 h-36 rounded-xl overflow-hidden border border-brand-outline/80 bg-black flex items-center justify-center">
+                <div className="relative w-36 h-36 rounded-xl overflow-hidden border border-brand-outline/80 bg-[rgba(15,23,42,0.65)] flex items-center justify-center">
                   <div
                     className="absolute w-full h-full"
                     style={{
@@ -1023,12 +1034,12 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   />
                   {/* 중앙 정밀 십자선 (Red Target) */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-full h-[1px] bg-red-500 shadow-xs" />
-                    <div className="h-full w-[1px] bg-red-500 shadow-xs absolute" />
-                    <div className="w-4 h-4 rounded-full border border-red-500/80 absolute" />
+                    <div className="w-full h-[1px] bg-danger shadow-xs" />
+                    <div className="h-full w-[1px] bg-danger shadow-xs absolute" />
+                    <div className="w-4 h-4 rounded-full border border-danger/80 absolute" />
                   </div>
                 </div>
-                <span className="text-[10px] text-center text-slate-400">
+                <span className="text-xs text-center text-[var(--fg-muted)]">
                   클릭 시 십자선 중심 픽셀이 기준점으로 지정됩니다
                 </span>
               </div>
@@ -1042,11 +1053,11 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
               <div className="flex flex-col gap-1.5 bg-brand-surface p-2.5 rounded-xl border border-brand-outline">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-brand-on-surface">캘리브레이션 방식</span>
-                  <span className="text-[10px] text-brand-primary font-semibold">
+                  <span className="text-xs text-brand-primary font-semibold">
                     {calibMode === '3-point' ? '가로+높이 직교 보정 (권장)' : calibMode === '2-point' ? '가로 기준 균일 배율' : '4점 바운딩 보정'}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-1 mt-1 text-[11px]">
+                <div className="grid grid-cols-3 gap-1 mt-1 text-xs">
                   <button
                     type="button"
                     onClick={() => {
@@ -1055,7 +1066,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     }}
                     className={`py-1.5 rounded-lg font-bold transition-all cursor-pointer text-center ${
                       calibMode === '2-point'
-                        ? 'bg-brand-primary text-white shadow-xs'
+                        ? 'bg-brand-primary text-accent-on shadow-xs'
                         : 'text-brand-on-surface-variant hover:text-brand-on-surface bg-brand-surface-high'
                     }`}
                   >
@@ -1066,7 +1077,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     onClick={() => setCalibMode('3-point')}
                     className={`py-1.5 rounded-lg font-bold transition-all cursor-pointer text-center ${
                       calibMode === '3-point'
-                        ? 'bg-brand-primary text-white shadow-xs'
+                        ? 'bg-brand-primary text-accent-on shadow-xs'
                         : 'text-brand-on-surface-variant hover:text-brand-on-surface bg-brand-surface-high'
                     }`}
                     title="너비와 높이를 독립적으로 보정 (비등방 왜곡 제거)"
@@ -1078,7 +1089,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     onClick={() => setCalibMode('4-point')}
                     className={`py-1.5 rounded-lg font-bold transition-all cursor-pointer text-center ${
                       calibMode === '4-point'
-                        ? 'bg-brand-primary text-white shadow-xs'
+                        ? 'bg-brand-primary text-accent-on shadow-xs'
                         : 'text-brand-on-surface-variant hover:text-brand-on-surface bg-brand-surface-high'
                     }`}
                   >
@@ -1089,19 +1100,19 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
 
               {/* 2-Point 라인 실측 치수 즉시 입력 가이드 & 버튼 */}
               {calibMode === '2-point' && (
-                <div className="bg-amber-500/10 border border-amber-500/40 p-3 rounded-xl flex flex-col gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                <div className="bg-warning-soft border border-warning/40 p-3 rounded-xl flex flex-col gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-warning">
                     <Ruler className="w-4 h-4" />
                     <span>라인 2점 클릭 캘리브레이션</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-tight">
+                  <p className="text-xs text-[var(--fg-secondary)] leading-tight">
                     도면에서 라인의 시작점(Pt 1)과 끝점(Pt 2)을 클릭하면 실제 치수(mm) 입력창이 자동으로 열립니다.
                   </p>
                   {pt1.imgX > 0 && pt2.imgX > 0 && (
                     <button
                       type="button"
                       onClick={() => setShowQuickInputDialog(true)}
-                      className="mt-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer shadow-sm transition-all"
+                      className="mt-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-warning hover:bg-warning text-[var(--fg-secondary)] font-bold text-xs cursor-pointer shadow-sm transition-all"
                     >
                       <Ruler className="w-3.5 h-3.5" />
                       <span>현재 라인 실측 치수(mm) 입력하기</span>
@@ -1116,7 +1127,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   onClick={() => setStep(1)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
                     step === 1
-                      ? 'bg-amber-500 text-slate-950 shadow-sm'
+                      ? 'bg-warning text-[var(--fg-secondary)] shadow-sm'
                       : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                   }`}
                 >
@@ -1127,7 +1138,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   onClick={() => setStep(2)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
                     step === 2
-                      ? 'bg-sky-500 text-slate-950 shadow-sm'
+                      ? 'bg-accent text-[var(--fg-secondary)] shadow-sm'
                       : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                   }`}
                 >
@@ -1139,7 +1150,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     onClick={() => setStep(3)}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
                       step === 3
-                        ? 'bg-purple-500 text-white shadow-sm'
+                        ? 'bg-chart-6 text-accent-on shadow-sm'
                         : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                     }`}
                   >
@@ -1152,7 +1163,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     onClick={() => setStep(4)}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
                       step === 4
-                        ? 'bg-rose-500 text-white shadow-sm'
+                        ? 'bg-danger text-accent-on shadow-sm'
                         : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                     }`}
                   >
@@ -1166,17 +1177,17 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
               <div
                 className={`p-3.5 rounded-xl border transition-all ${
                   step === 1
-                    ? 'border-amber-500/60 bg-amber-500/5 shadow-xs'
+                    ? 'border-warning/60 bg-warning-soft shadow-xs'
                     : 'border-brand-outline/60 bg-brand-surface opacity-80'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-warning" />
                     <h4 className="font-bold text-xs text-brand-on-surface">Pt 1: 원점 기준점 (A.P. & BL)</h4>
                   </div>
                   {pt1.imgX > 0 && (
-                    <span className="text-[10px] font-mono text-amber-400 font-semibold">
+                    <span className="text-xs font-mono tabular-nums text-warning font-semibold">
                       ({pt1.imgX}, {pt1.imgY}) px
                     </span>
                   )}
@@ -1184,7 +1195,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
 
                 <div className="flex flex-col gap-2 text-xs">
                   <div>
-                    <label className="text-[10px] text-brand-on-surface-variant font-medium">위치 레이블</label>
+                    <label className="text-xs text-brand-on-surface-variant font-medium">위치 레이블</label>
                     <input
                       type="text"
                       value={pt1.label}
@@ -1195,21 +1206,21 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
                       <input
                         type="number"
                         value={pt1.worldX}
                         onChange={(e) => setPt1({ ...pt1, worldX: Number(e.target.value) })}
-                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 Y (BL mm)</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 Y (BL mm)</label>
                       <input
                         type="number"
                         value={pt1.worldY}
                         onChange={(e) => setPt1({ ...pt1, worldY: Number(e.target.value) })}
-                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                       />
                     </div>
                   </div>
@@ -1220,17 +1231,17 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
               <div
                 className={`p-3.5 rounded-xl border transition-all ${
                   step === 2
-                    ? 'border-sky-500/60 bg-sky-500/5 shadow-xs'
+                    ? 'border-accent/60 bg-accent-soft shadow-xs'
                     : 'border-brand-outline/60 bg-brand-surface opacity-80'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-accent" />
                     <h4 className="font-bold text-xs text-brand-on-surface">Pt 2: 가로 길이 기준점 (F.P. & BL)</h4>
                   </div>
                   {pt2.imgX > 0 && (
-                    <span className="text-[10px] font-mono text-sky-400 font-semibold">
+                    <span className="text-xs font-mono tabular-nums text-accent font-semibold">
                       ({pt2.imgX}, {pt2.imgY}) px
                     </span>
                   )}
@@ -1238,7 +1249,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
 
                 <div className="flex flex-col gap-2 text-xs">
                   <div>
-                    <label className="text-[10px] text-brand-on-surface-variant font-medium">위치 레이블</label>
+                    <label className="text-xs text-brand-on-surface-variant font-medium">위치 레이블</label>
                     <input
                       type="text"
                       value={pt2.label}
@@ -1249,21 +1260,21 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 X (L_bp mm)</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 X (L_bp mm)</label>
                       <input
                         type="number"
                         value={pt2.worldX}
                         onChange={(e) => setPt2({ ...pt2, worldX: Number(e.target.value) })}
-                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 Y (BL mm)</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 Y (BL mm)</label>
                       <input
                         type="number"
                         value={pt2.worldY}
                         onChange={(e) => setPt2({ ...pt2, worldY: Number(e.target.value) })}
-                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                        className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                       />
                     </div>
                   </div>
@@ -1275,17 +1286,17 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                 <div
                   className={`p-3.5 rounded-xl border transition-all ${
                     step === 3
-                      ? 'border-purple-500/60 bg-purple-500/5 shadow-xs'
+                      ? 'border-chart-6/60 bg-chart-6/5 shadow-xs'
                       : 'border-brand-outline/60 bg-brand-surface opacity-80'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-chart-6" />
                       <h4 className="font-bold text-xs text-brand-on-surface">Pt 3: 높이 기준점 (Upper Deck)</h4>
                     </div>
                     {pt3.imgX > 0 && (
-                      <span className="text-[10px] font-mono text-purple-400 font-semibold">
+                      <span className="text-xs font-mono tabular-nums text-chart-6 font-semibold">
                         ({pt3.imgX}, {pt3.imgY}) px
                       </span>
                     )}
@@ -1293,7 +1304,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
 
                   <div className="flex flex-col gap-2 text-xs">
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">위치 레이블</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">위치 레이블</label>
                       <input
                         type="text"
                         value={pt3.label}
@@ -1304,21 +1315,21 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
+                        <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
                         <input
                           type="number"
                           value={pt3.worldX}
                           onChange={(e) => setPt3({ ...pt3, worldX: Number(e.target.value) })}
-                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 Y (높이 mm)</label>
+                        <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 Y (높이 mm)</label>
                         <input
                           type="number"
                           value={pt3.worldY}
                           onChange={(e) => setPt3({ ...pt3, worldY: Number(e.target.value) })}
-                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                         />
                       </div>
                     </div>
@@ -1331,17 +1342,17 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                 <div
                   className={`p-3.5 rounded-xl border transition-all ${
                     step === 4
-                      ? 'border-rose-500/60 bg-rose-500/5 shadow-xs'
+                      ? 'border-danger/60 bg-danger-soft shadow-xs'
                       : 'border-brand-outline/60 bg-brand-surface opacity-80'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-danger" />
                       <h4 className="font-bold text-xs text-brand-on-surface">Pt 4: 우상단 보조점 (F.P. & Deck)</h4>
                     </div>
                     {pt4.imgX > 0 && (
-                      <span className="text-[10px] font-mono text-rose-400 font-semibold">
+                      <span className="text-xs font-mono tabular-nums text-danger font-semibold">
                         ({pt4.imgX}, {pt4.imgY}) px
                       </span>
                     )}
@@ -1349,7 +1360,7 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
 
                   <div className="flex flex-col gap-2 text-xs">
                     <div>
-                      <label className="text-[10px] text-brand-on-surface-variant font-medium">위치 레이블</label>
+                      <label className="text-xs text-brand-on-surface-variant font-medium">위치 레이블</label>
                       <input
                         type="text"
                         value={pt4.label}
@@ -1360,21 +1371,21 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
+                        <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 X (mm)</label>
                         <input
                           type="number"
                           value={pt4.worldX}
                           onChange={(e) => setPt4({ ...pt4, worldX: Number(e.target.value) })}
-                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] text-brand-on-surface-variant font-medium">선박 월드 Y (mm)</label>
+                        <label className="text-xs text-brand-on-surface-variant font-medium">선박 월드 Y (mm)</label>
                         <input
                           type="number"
                           value={pt4.worldY}
                           onChange={(e) => setPt4({ ...pt4, worldY: Number(e.target.value) })}
-                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono"
+                          className="mt-0.5 w-full bg-brand-surface-high border border-brand-outline rounded-lg px-2.5 py-1 text-xs text-brand-on-surface font-mono tabular-nums"
                         />
                       </div>
                     </div>
@@ -1394,12 +1405,12 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                       : '2점 기본 캘리브레이션'}
                   </span>
                 </div>
-                <p className="leading-relaxed text-[11px]">
+                <p className="leading-relaxed text-xs">
                   {calibMode === '3-point' || calibMode === '4-point'
                     ? '가로(길이)와 세로(높이) 방향의 스케일을 각각 독립 산출하여 종횡비 스캔 왜곡을 완벽 보정합니다.'
                     : '가로 기준점 2개를 통해 도면 전체를 균일 비율로 캘리브레이션합니다.'}
                 </p>
-                <div className="mt-1 pt-1.5 border-t border-brand-outline text-[11px] flex flex-col gap-1 font-mono">
+                <div className="mt-1 pt-1.5 border-t border-brand-outline text-xs flex flex-col gap-1 font-mono tabular-nums">
                   <div className="flex justify-between">
                     <span className="text-brand-on-surface-variant">가로 배율 (Length):</span>
                     <span className="text-brand-primary font-bold">{mmPerPixelX} mm/px</span>
@@ -1408,11 +1419,11 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                     <>
                       <div className="flex justify-between">
                         <span className="text-brand-on-surface-variant">세로 배율 (Height):</span>
-                        <span className="text-purple-400 font-bold">{mmPerPixelY} mm/px</span>
+                        <span className="text-chart-6 font-bold">{mmPerPixelY} mm/px</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-brand-on-surface-variant">종횡비 왜곡율:</span>
-                        <span className={`font-bold ${aspectRatio === '1.000' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                        <span className={`font-bold ${aspectRatio === '1.000' ? 'text-success' : 'text-warning'}`}>
                           {aspectRatio} {aspectRatio === '1.000' ? '(정방형)' : '(비등방 보정됨)'}
                         </span>
                       </div>
@@ -1421,63 +1432,40 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                 </div>
               </div>
             </div>
-
-            {/* Bottom Buttons */}
-            <div className="pt-4 border-t border-brand-outline flex items-center justify-end gap-2.5">
-              <button
-                onClick={onClose}
-                className="px-4 py-2 rounded-xl border border-brand-outline text-brand-on-surface text-xs font-semibold hover:bg-brand-surface transition-colors cursor-pointer"
-              >
-                취소
-              </button>
-              <button
-                onClick={handleApply}
-                disabled={pt1.imgX === 0 || pt2.imgX === 0}
-                className={`flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer ${
-                  pt1.imgX > 0 && pt2.imgX > 0
-                    ? 'bg-brand-primary text-white hover:brightness-110'
-                    : 'bg-brand-outline text-brand-on-surface-variant opacity-50 cursor-not-allowed'
-                }`}
-              >
-                <Check className="w-4 h-4" />
-                <span>캘리브레이션 적용 및 저장</span>
-              </button>
-            </div>
           </div>
         </div>
-      </div>
 
       {/* 2-Point 빠른 치수 입력 모달 팝업 다이얼로그 */}
       {showQuickInputDialog && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 animate-fade-in select-auto">
-          <div className="bg-slate-900 border-2 border-brand-primary rounded-2xl shadow-2xl p-6 w-full max-w-md flex flex-col gap-4">
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-[rgba(15,23,42,0.70)] backdrop-blur-xs p-4 animate-fade-in select-auto">
+          <div className="bg-[var(--surface-canvas)] border-2 border-brand-primary rounded-2xl shadow-2xl p-6 w-full max-w-md flex flex-col gap-4">
             <div className="flex items-center justify-between pb-2 border-b border-brand-outline">
               <div className="flex items-center gap-2">
                 <Ruler className="w-5 h-5 text-brand-primary" />
-                <h3 className="font-bold text-base text-white">기준선(라인) 실제 치수 입력</h3>
+                <h3 className="font-bold text-base text-[var(--fg-primary)]">기준선(라인) 실제 치수 입력</h3>
               </div>
               <button
                 onClick={() => setShowQuickInputDialog(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+                className="text-[var(--fg-muted)] hover:text-[var(--fg-primary)] p-1 rounded-lg hover:bg-[var(--surface-default)] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="text-xs text-slate-300 leading-relaxed flex flex-col gap-1.5">
+            <div className="text-xs text-[var(--fg-secondary)] leading-relaxed flex flex-col gap-1.5">
               <p>
                 도면에서 지정한 기준선(두 점)의 픽셀 거리는{' '}
-                <strong className="text-amber-400 font-mono text-sm">
+                <strong className="text-warning font-mono tabular-nums text-sm">
                   {Math.round(Math.hypot(pt2.imgX - pt1.imgX, pt2.imgY - pt1.imgY))} px
                 </strong>
                 입니다.
               </p>
-              <p className="text-slate-400">
+              <p className="text-[var(--fg-muted)]">
                 이 구간의 실제 선박 치수(L_bp, 프레임 길이 등)를 밀리미터(mm) 단위로 입력하세요:
               </p>
             </div>
 
-            <div className="flex items-center gap-2 bg-slate-950 p-2 rounded-xl border border-brand-primary/50 focus-within:border-brand-primary">
+            <div className="flex items-center gap-2 bg-[var(--surface-canvas)] p-2 rounded-xl border border-brand-primary/50 focus-within:border-brand-primary">
               <input
                 type="number"
                 value={quickRealMmInput}
@@ -1485,16 +1473,16 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleQuickApply();
                 }}
-                className="flex-1 bg-transparent px-2 py-1 text-white font-mono text-base font-bold outline-hidden"
+                className="flex-1 bg-transparent px-2 py-1 text-[var(--fg-primary)] font-mono tabular-nums text-base font-bold outline-hidden"
                 placeholder="예: 285000"
                 autoFocus
               />
-              <span className="text-xs font-bold text-amber-300 px-2 py-1 bg-amber-500/10 rounded-lg">mm</span>
+              <span className="text-xs font-bold text-warning px-2 py-1 bg-warning-soft rounded-lg">mm</span>
             </div>
 
-            <div className="text-[11px] text-slate-400 flex items-center justify-between font-mono bg-slate-950/60 p-2.5 rounded-lg">
+            <div className="text-xs text-[var(--fg-muted)] flex items-center justify-between font-mono tabular-nums bg-[var(--surface-canvas)] p-2.5 rounded-lg">
               <span>예상 도면 축척(Scale):</span>
-              <span className="text-emerald-400 font-bold">
+              <span className="text-success font-bold">
                 {parseFloat(quickRealMmInput) > 0
                   ? `${(Math.hypot(pt2.imgX - pt1.imgX, pt2.imgY - pt1.imgY) / parseFloat(quickRealMmInput)).toFixed(6)} px/mm`
                   : '-'}
@@ -1508,14 +1496,14 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
                   setShowQuickInputDialog(false);
                   setStep(1);
                 }}
-                className="px-3.5 py-2 rounded-xl border border-brand-outline text-slate-300 text-xs hover:bg-slate-800 transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-brand-outline text-[var(--fg-secondary)] text-xs hover:bg-[var(--surface-default)] transition-colors cursor-pointer"
               >
                 기준점 다시 찍기
               </button>
               <button
                 type="button"
                 onClick={handleQuickApply}
-                className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/90 text-white font-bold text-xs shadow-lg transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/90 text-accent-on font-bold text-xs shadow-lg transition-all cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>배율 적용 및 완료</span>
@@ -1524,6 +1512,6 @@ export default function CalibrationModal({ sheet, dbPath, onSave, onUpdateSheet,
           </div>
         </div>
       )}
-    </div>
+    </FullWorkspaceOverlay>
   );
 }

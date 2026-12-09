@@ -1,290 +1,352 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { X, Sparkles } from 'lucide-react';
-import { createPortal } from 'react-dom';
-import { applyQuickFormat } from '../lib/richText';
+import React, { useEffect } from "react";
+import {
+  X,
+  Bold,
+  Link2,
+  RotateCcw,
+  Check,
+  Sparkles,
+  Highlighter,
+} from "lucide-react";
+import {
+  applyQuickFormat,
+  SEMANTIC_HIGHLIGHT_WHITELIST,
+  toggleMark,
+  setFormatValue,
+} from "../lib/richText";
+import { SemanticHighlightTone } from "../types";
+import { Button } from "../shared/ui";
+
+const TONE_ORDER: SemanticHighlightTone[] = [
+  "danger",
+  "info",
+  "success",
+  "warning",
+  "neutral",
+];
 
 export default function DraggableFormatPopup({
   formatTarget,
   setFormatTarget,
+  formatPopupPos,
+  setFormatPopupPos,
   formatSelection,
   setFormatSelection,
   formatRuns,
   setFormatRuns,
+  handleFormatMouseDown,
+  applyFormatMark,
+  saveFormatRuns,
   renderRich,
-  toggleMark,
-  setFormatValue,
-  originalSetRequirements
 }: any) {
-  const popupWidth = Math.min(900, typeof window !== "undefined" ? window.innerWidth - 40 : 900);
-  const popupHeight = Math.min(500, typeof window !== "undefined" ? window.innerHeight - 40 : 500);
-
-  const [pos, setPos] = useState(() => {
-    const maxX = typeof window !== "undefined" ? Math.max(20, window.innerWidth - popupWidth - 20) : 100;
-    const maxY = typeof window !== "undefined" ? Math.max(20, window.innerHeight - popupHeight - 20) : 100;
-    return {
-      x: Math.max(20, Math.min(formatTarget?.x || 100, maxX)),
-      y: Math.max(20, Math.min(formatTarget?.y || 100, maxY)),
-    };
-  });
-  const [isDragging, setIsDragging] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0 });
-  const posStart = useRef({ x: 0, y: 0 });
-  const lastKeyRef = useRef<{ key: string; time: number } | null>(null);
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0) return;
-    setIsDragging(true);
-    dragStart.current = { x: e.clientX, y: e.clientY };
-    posStart.current = { x: pos.x, y: pos.y };
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging) return;
-    setPos({
-      x: posStart.current.x + (e.clientX - dragStart.current.x),
-      y: posStart.current.y + (e.clientY - dragStart.current.y),
-    });
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    setIsDragging(false);
-    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-  };
-
-  const handlePresetApply = (color: string, key: string) => {
-    const now = Date.now();
-    const isDouble = lastKeyRef.current && lastKeyRef.current.key === key && (now - lastKeyRef.current.time < 400);
-    if (isDouble) {
-      lastKeyRef.current = null;
-      setFormatRuns((prev: any) => applyQuickFormat(prev, formatTarget.text, formatSelection?.start, formatSelection?.end, { color, bold: true, underline: true }));
-    } else {
-      lastKeyRef.current = { key, time: now };
-      setFormatRuns((prev: any) => applyQuickFormat(prev, formatTarget.text, formatSelection?.start, formatSelection?.end, { color, bold: true, underline: false }));
-    }
-  };
-
-  // Keyboard shortcut inside popup: Alt+1, Alt+2, Alt+3 (double tap for underline)
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!e.altKey || e.repeat) return;
-      let color = '';
-      let key = '';
-      if (e.key === '1' || e.code === 'Digit1') { color = '#f43f5e'; key = '1'; }
-      else if (e.key === '2' || e.code === 'Digit2') { color = '#3b82f6'; key = '2'; }
-      else if (e.key === '3' || e.code === 'Digit3') { color = '#10b981'; key = '3'; }
+    if (!formatTarget) return;
 
-      if (color) {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.altKey &&
+        (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "0")
+      ) {
         e.preventDefault();
         e.stopPropagation();
-        handlePresetApply(color, key);
+
+        if (e.key === "0") {
+          if (
+            formatSelection &&
+            formatSelection.start < formatSelection.end
+          ) {
+            setFormatRuns((prev: any) =>
+              setFormatValue(
+                prev,
+                formatTarget.text,
+                formatSelection.start,
+                formatSelection.end,
+                "highlight",
+                undefined
+              )
+            );
+          } else {
+            setFormatRuns([]);
+          }
+          return;
+        }
+
+        const tone: SemanticHighlightTone =
+          e.key === "1" ? "danger" : e.key === "2" ? "info" : "success";
+
+        setFormatRuns((prev: any) =>
+          applyQuickFormat(
+            prev,
+            formatTarget.text,
+            formatSelection?.start,
+            formatSelection?.end,
+            { highlight: tone, bold: true }
+          )
+        );
       }
     };
-    window.addEventListener('keydown', handleKeyDown, true);
-    return () => window.removeEventListener('keydown', handleKeyDown, true);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [formatTarget, formatSelection, setFormatRuns]);
 
   if (!formatTarget) return null;
 
-  return createPortal(
+  const hasValidSelection =
+    formatSelection && formatSelection.start < formatSelection.end;
+
+  const handleApplyTone = (tone: SemanticHighlightTone) => {
+    setFormatRuns((prev: any) =>
+      applyQuickFormat(
+        prev,
+        formatTarget.text,
+        formatSelection?.start,
+        formatSelection?.end,
+        { highlight: tone, bold: true }
+      )
+    );
+  };
+
+  const handleToggleBold = () => {
+    if (hasValidSelection) {
+      applyFormatMark("bold");
+    } else if (formatTarget.text) {
+      setFormatRuns((prev: any) =>
+        toggleMark(prev, formatTarget.text, 0, formatTarget.text.length, "bold")
+      );
+    }
+  };
+
+  const handleToggleLinkUnderline = () => {
+    if (hasValidSelection) {
+      applyFormatMark("underline");
+    } else if (formatTarget.text) {
+      setFormatRuns((prev: any) =>
+        toggleMark(
+          prev,
+          formatTarget.text,
+          0,
+          formatTarget.text.length,
+          "underline"
+        )
+      );
+    }
+  };
+
+  const handleClearHighlight = () => {
+    if (hasValidSelection) {
+      setFormatRuns((prev: any) =>
+        setFormatValue(
+          prev,
+          formatTarget.text,
+          formatSelection.start,
+          formatSelection.end,
+          "highlight",
+          undefined
+        )
+      );
+    } else {
+      setFormatRuns([]);
+    }
+  };
+
+  return (
     <div
+      data-ui-v2="draggable-format-popup"
+      className="fixed z-50 bg-[var(--sys-surface-default)] border border-[var(--sys-border-strong)] rounded-lg w-[440px] overflow-hidden animate-fade-in text-[var(--sys-fg-primary)]"
       style={{
-        top: Math.max(10, Math.min(pos.y, typeof window !== "undefined" ? window.innerHeight - 80 : pos.y)),
-        left: Math.max(10, Math.min(pos.x, typeof window !== "undefined" ? window.innerWidth - 100 : pos.x)),
-        position: "fixed",
-        resize: "both",
-        overflow: "hidden",
-        width: `${popupWidth}px`,
-        height: `${popupHeight}px`,
-        maxWidth: "calc(100vw - 20px)",
-        maxHeight: "calc(100vh - 20px)",
-        minWidth: "480px",
-        minHeight: "320px",
+        left: formatPopupPos.x,
+        top: formatPopupPos.y,
+        boxShadow: "var(--elevation-2)",
       }}
-      className="bg-brand-surface-high border-2 border-brand-outline rounded-xl shadow-2xl z-[99999] animate-fade-slide-up flex flex-col text-xs font-semibold text-brand-on-surface"
-      onMouseDown={(e) => e.stopPropagation()}
     >
-      <div 
-        className="flex items-center justify-between p-2 border-b border-brand-outline-variant cursor-move select-none"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+      {/* Header (44px standard) */}
+      <div
+        className="h-[44px] px-4 bg-[var(--sys-surface-subtle)] border-b border-[var(--sys-border-default)] flex items-center justify-between cursor-move select-none"
+        onMouseDown={handleFormatMouseDown}
       >
-        <span className="text-brand-on-surface font-semibold text-[11px] pointer-events-none">텍스트 서식</span>
-        <button onPointerDown={e => e.stopPropagation()} onClick={() => setFormatTarget(null)} className="p-1 hover:bg-brand-surface rounded text-brand-on-surface-variant cursor-pointer"><X className="w-3.5 h-3.5" /></button>
-      </div>
-      <div className="p-2 flex gap-1.5 border-b border-brand-outline-variant items-center flex-shrink-0 flex-wrap">
-        {/* Quick Format Presets */}
-        <div className="flex items-center gap-1 bg-brand-surface-lowest px-1.5 py-1 rounded border border-brand-outline">
-          <span className="text-[10px] text-brand-on-surface-variant font-normal mr-0.5">빠른 서식:</span>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            className="px-2 py-0.5 rounded bg-brand-error/15 hover:bg-brand-error/25 text-brand-error border border-brand-error/30 text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 active:scale-95"
-            title="Red + Bold (Alt+1 / 연속2회: 밑줄)"
-            onClick={() => handlePresetApply('#f43f5e', '1')}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#f43f5e]"></span>
-            빨강 <span className="text-[9px] opacity-70 font-normal">Alt+1</span>
-          </button>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            className="px-2 py-0.5 rounded bg-blue-500/15 hover:bg-blue-500/25 text-blue-400 border border-blue-500/30 text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 active:scale-95"
-            title="Blue + Bold (Alt+2 / 연속2회: 밑줄)"
-            onClick={() => handlePresetApply('#3b82f6', '2')}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
-            파랑 <span className="text-[9px] opacity-70 font-normal">Alt+2</span>
-          </button>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            className="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold cursor-pointer transition-all flex items-center gap-1 active:scale-95"
-            title="Green + Bold (Alt+3 / 연속2회: 밑줄)"
-            onClick={() => handlePresetApply('#10b981', '3')}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#10b981]"></span>
-            초록 <span className="text-[9px] opacity-70 font-normal">Alt+3</span>
-          </button>
+        <div className="flex items-center gap-2">
+          <Highlighter className="w-4 h-4 text-[var(--sys-accent)]" />
+          <h4 className="type-section-title">표준 텍스트 서식 (Whitelist)</h4>
         </div>
+        <button
+          type="button"
+          onClick={() => setFormatTarget(null)}
+          className="p-1 rounded-md text-[var(--sys-fg-muted)] hover:text-[var(--sys-fg-primary)] hover:bg-[var(--sys-surface-default)] transition-colors cursor-pointer"
+          aria-label="닫기"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
 
-        <div className="w-[1px] h-4 bg-brand-outline-variant mx-0.5 self-center" />
+      <div className="p-4 flex flex-col gap-3">
+        {/* 1. 5 Predefined Semantic Soft Highlights */}
+        <div className="p-3 bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-md flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <span className="type-label text-[var(--sys-fg-secondary)] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--sys-accent)]" />
+              시맨틱 소프트 하이라이트 (5종)
+            </span>
+            <span className="type-caption text-[var(--sys-fg-muted)]">
+              {hasValidSelection ? "선택 구간 적용" : "셀 전체 적용"}
+            </span>
+          </div>
 
-        <button
-          onMouseDown={(e) => e.preventDefault()}
-          className="w-6 h-6 flex items-center justify-center hover:bg-brand-surface rounded border border-transparent font-bold cursor-pointer"
-          title="굵게"
-          onClick={() => {
-            if (formatSelection && formatSelection.start < formatSelection.end) {
-              setFormatRuns(toggleMark(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "bold"));
-            }
-          }}
-        >B</button>
-        <button
-          onMouseDown={(e) => e.preventDefault()}
-          className="w-6 h-6 flex items-center justify-center hover:bg-brand-surface rounded border border-transparent underline font-medium cursor-pointer"
-          title="밑줄"
-          onClick={() => {
-            if (formatSelection && formatSelection.start < formatSelection.end) {
-              setFormatRuns(toggleMark(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "underline"));
-            }
-          }}
-        >U</button>
-        <button
-          onMouseDown={(e) => e.preventDefault()}
-          className="w-6 h-6 flex items-center justify-center hover:bg-brand-surface rounded border border-transparent line-through font-medium cursor-pointer"
-          title="취소선"
-          onClick={() => {
-            if (formatSelection && formatSelection.start < formatSelection.end) {
-              setFormatRuns(toggleMark(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "strike"));
-            }
-          }}
-        >S</button>
-        <div className="w-[1px] h-4 bg-brand-outline-variant mx-1 self-center" />
-        
-        <div className="flex items-center gap-1 bg-brand-surface-lowest px-1.5 py-1 rounded border border-brand-outline">
-          {['#f43f5e', '#f97316', '#eab308', '#10b981', '#3b82f6', '#8b5cf6'].map(presetColor => (
+          <div className="grid grid-cols-2 gap-1.5">
+            {TONE_ORDER.map((tone) => {
+              const spec = SEMANTIC_HIGHLIGHT_WHITELIST[tone];
+              return (
+                <button
+                  key={tone}
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    handleApplyTone(tone);
+                  }}
+                  style={{
+                    backgroundColor: spec.bgVar,
+                    color: spec.fgVar,
+                    borderColor: spec.borderVar,
+                  }}
+                  className="px-2.5 py-1.5 rounded border text-xs font-semibold flex items-center justify-between gap-1.5 hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  <span className="truncate">{spec.label}</span>
+                  {spec.shortcut && (
+                    <kbd className="px-1 py-0.5 text-xs font-mono rounded bg-[rgba(15,23,42,0.10)] shrink-0">
+                      {spec.shortcut}
+                    </kbd>
+                  )}
+                </button>
+              );
+            })}
+
             <button
-              key={presetColor}
-              onMouseDown={(e) => e.preventDefault()}
-              className="w-4 h-4 rounded-full border border-brand-outline shadow-sm cursor-pointer hover:scale-110 transition-transform"
-              style={{ backgroundColor: presetColor }}
-              title={presetColor}
-              onClick={() => {
-                if (formatSelection && formatSelection.start < formatSelection.end) {
-                  setFormatRuns(setFormatValue(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "color", presetColor));
-                }
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleClearHighlight();
               }}
-            />
-          ))}
-          <div className="w-[1px] h-3 bg-brand-outline-variant mx-0.5 self-center" />
-          <input
-            type="color"
-            onMouseDown={(e) => e.preventDefault()}
-            className="w-5 h-5 cursor-pointer rounded p-0 border-0"
-            title="글자 색상"
-            onChange={(e) => {
-              if (formatSelection && formatSelection.start < formatSelection.end) {
-                setFormatRuns(setFormatValue(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "color", e.target.value));
-              }
-            }}
-          />
-        </div>
-        <div className="w-[1px] h-4 bg-brand-outline-variant mx-1 self-center" />
-        
-        <input
-          type="number"
-          placeholder="크기"
-          onMouseDown={(e) => e.preventDefault()}
-          className="w-14 h-6 text-[11px] px-1 bg-brand-surface-lowest border border-brand-outline rounded"
-          onChange={(e) => {
-            if (formatSelection && formatSelection.start < formatSelection.end) {
-              const size = e.target.value ? parseInt(e.target.value) : undefined;
-              setFormatRuns(setFormatValue(formatRuns, formatTarget.text, formatSelection.start, formatSelection.end, "size", size));
-            }
-          }}
-        />
-      </div>
-      
-      <div className="p-2 flex gap-4 flex-1 min-h-0">
-        <div className="flex-1 flex flex-col min-h-0">
-          <div className="text-[10px] text-brand-on-surface-variant mb-1 flex-shrink-0">드래그하여 구간 선택:</div>
-          <textarea
-            value={formatTarget.text}
-            readOnly
-            className="w-full flex-1 p-2 bg-brand-surface-lowest border border-brand-outline-variant rounded font-medium text-[13px] resize-none focus:outline-none selection:bg-brand-primary selection:text-white"
-            onSelect={(e) => {
-              const target = e.target as HTMLTextAreaElement;
-              setFormatSelection({ start: target.selectionStart, end: target.selectionEnd });
-            }}
-            onMouseUp={(e) => {
-              const target = e.target as HTMLTextAreaElement;
-              setFormatSelection({ start: target.selectionStart, end: target.selectionEnd });
-            }}
-          />
-        </div>
-        <div className="flex-1 flex flex-col min-h-0">
-          <div className="text-[10px] text-brand-on-surface-variant mb-1 flex-shrink-0">미리보기:</div>
-          <div className="w-full flex-1 p-2 bg-brand-surface-lowest border border-brand-outline-variant rounded text-[13px] whitespace-pre-wrap break-words overflow-y-auto">
-            {renderRich(formatTarget.text, formatRuns) || <span className="opacity-0">-</span>}
+              className="px-2.5 py-1.5 rounded border border-[var(--sys-border-default)] bg-[var(--sys-surface-default)] text-[var(--sys-fg-secondary)] hover:text-[var(--sys-fg-primary)] text-xs font-medium flex items-center justify-between gap-1.5 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-1">
+                <RotateCcw className="w-3 h-3" />
+                하이라이트 해제
+              </span>
+              <kbd className="px-1 py-0.5 text-xs font-mono rounded bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-muted)]">
+                Alt+0
+              </kbd>
+            </button>
           </div>
         </div>
+
+        {/* 2. Allowed Typography Marks: Bold (700) & Link-Only Underline */}
+        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-md">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleToggleBold();
+              }}
+              className="h-[28px] px-2.5 rounded border border-[var(--sys-border-default)] bg-[var(--sys-surface-default)] hover:bg-[var(--sys-surface-raised)] text-[var(--sys-fg-primary)] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="굵게 (Font Weight 700)"
+            >
+              <Bold className="w-3.5 h-3.5" />
+              <span>굵게 (700)</span>
+            </button>
+
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleToggleLinkUnderline();
+              }}
+              className="h-[28px] px-2.5 rounded border border-[var(--sys-border-default)] bg-[var(--sys-surface-default)] hover:bg-[var(--sys-surface-raised)] text-[var(--sys-accent)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="링크 전용 밑줄 (URL/참조 링크 표시)"
+            >
+              <Link2 className="w-3.5 h-3.5" />
+              <span className="underline underline-offset-2">링크 밑줄</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              setFormatRuns([]);
+            }}
+            className="h-[28px] px-2.5 rounded border border-[var(--sys-border-default)] bg-[var(--sys-surface-default)] hover:text-[var(--status-danger-fg)] text-[var(--sys-fg-secondary)] text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+            title="모든 서식 초기화"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>전체 초기화</span>
+          </button>
+        </div>
+
+        {/* 3. Text Selection Area */}
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between">
+            <label className="type-caption text-[var(--sys-fg-secondary)]">
+              구간 드래그 선택 (미선택 시 셀 전체에 적용)
+            </label>
+            {hasValidSelection ? (
+              <span className="type-caption font-semibold text-[var(--sys-accent)]">
+                선택됨: &ldquo;
+                {formatTarget.text.slice(
+                  formatSelection.start,
+                  formatSelection.end
+                )}
+                &rdquo;
+              </span>
+            ) : (
+              <span className="type-caption text-[var(--sys-fg-muted)]">
+                전체 텍스트 대상
+              </span>
+            )}
+          </div>
+          <textarea
+            readOnly
+            value={formatTarget.text}
+            className="w-full h-20 p-2.5 bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-md type-body text-[var(--sys-fg-primary)] focus:outline-none focus:border-[var(--sys-accent)] resize-none selection:bg-[var(--sys-accent-soft)] selection:text-[var(--sys-accent)] cursor-text"
+            onSelect={(e) => {
+              const target = e.target as HTMLTextAreaElement;
+              setFormatSelection({
+                start: target.selectionStart,
+                end: target.selectionEnd,
+              });
+            }}
+          />
+        </div>
+
+        {/* 4. Live Preview */}
+        <div className="flex flex-col gap-1">
+          <label className="type-caption text-[var(--sys-fg-secondary)]">
+            서식 적용 미리보기
+          </label>
+          <div className="w-full min-h-[48px] max-h-24 overflow-y-auto p-2.5 bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] rounded-md type-body leading-relaxed whitespace-pre-wrap break-words">
+            {renderRich(formatTarget.text, formatRuns)}
+          </div>
+        </div>
+
+        {/* 5. Footer Buttons: [취소(secondary)] [적용(primary)] */}
+        <div className="flex justify-end gap-2 pt-2 border-t border-[var(--sys-border-default)]">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setFormatTarget(null)}
+          >
+            취소
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            leftIcon={<Check className="w-3.5 h-3.5" />}
+            onClick={saveFormatRuns}
+          >
+            서식 적용
+          </Button>
+        </div>
       </div>
-      <div className="p-2 border-t border-brand-outline-variant flex justify-end gap-2 bg-brand-surface-high rounded-b-lg flex-shrink-0">
-        <button
-          className="px-4 py-1.5 bg-brand-surface border border-brand-outline-variant hover:bg-brand-error/10 text-brand-error rounded transition-colors cursor-pointer mr-auto"
-          onClick={() => {
-            setFormatRuns([]);
-            setFormatSelection(null);
-          }}
-        >
-          서식 초기화
-        </button>
-        <button
-          className="px-4 py-1.5 bg-brand-surface border border-brand-outline-variant hover:bg-brand-surface-high rounded text-brand-on-surface transition-colors cursor-pointer"
-          onClick={() => setFormatTarget(null)}
-        >
-          취소
-        </button>
-        <button
-          className="px-4 py-1.5 bg-brand-primary hover:bg-brand-primary/90 text-white rounded transition-colors cursor-pointer"
-          onClick={() => {
-            originalSetRequirements((prev: any) => prev.map((r: any) => r.id === formatTarget.rowId ? {
-              ...r,
-              richText: {
-                ...(r.richText || {}),
-                [formatTarget.colId]: formatRuns
-              }
-            } : r));
-            setFormatTarget(null);
-          }}
-        >
-          적용
-        </button>
-      </div>
-    </div>,
-    document.body
+    </div>
   );
 }

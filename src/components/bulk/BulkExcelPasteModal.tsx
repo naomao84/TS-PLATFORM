@@ -4,8 +4,8 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { X, FileSpreadsheet, ArrowRight, Check, AlertCircle, Clipboard, RefreshCw } from "lucide-react";
+import { ConfirmDialog } from "../../shared/ui";
 import { Column, Requirement } from "../../types";
 
 interface BulkExcelPasteModalProps {
@@ -198,34 +198,24 @@ export default function BulkExcelPasteModal({
 
   if (!isOpen) return null;
 
-  const modalMarkup = (
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-slide-up">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-brand-outline-variant flex items-center justify-between bg-brand-surface-low">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400">
-              <FileSpreadsheet className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brand-on-surface font-sans">
-                엑셀 데이터 붙여넣기 (제목열 포함)
-              </h2>
-              <p className="text-xs text-brand-on-surface-variant font-sans mt-0.5">
-                대상 시트: <span className="text-brand-primary font-semibold">[{targetSubTabName}]</span> | 복사한 엑셀 첫 행의 제목열을 기준으로 시트 컬럼과 데이터를 전면 재구성합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-all duration-200 active:scale-95 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Body */}
-        <div className="p-6 overflow-y-auto space-y-5 text-sm font-sans">
+  return (
+    <ConfirmDialog
+      isOpen={isOpen}
+      title="엑셀 데이터 붙여넣기 (제목열 포함)"
+      description={`대상 시트: [${targetSubTabName}] | 복사한 엑셀 첫 행의 제목열을 기준으로 시트 컬럼과 데이터를 전면 재구성합니다.`}
+      size="lg"
+      confirmLabel="시트 제목열 및 데이터 재구성 적용"
+      cancelLabel="취소"
+      confirmDisabled={detectedHeaders.length === 0}
+      footerLeft={
+        <span className="text-xs text-[var(--fg-muted)]">
+          * 적용 시 기존 컬럼이 엑셀 제목열로 대체되고 행 데이터가 채워집니다.
+        </span>
+      }
+      onConfirm={handleApply}
+      onCancel={onClose}
+    >
+      <div className="space-y-5 text-sm">
           {/* Paste Input Area */}
           <div>
             <div className="flex items-center justify-between mb-2">
@@ -255,12 +245,12 @@ export default function BulkExcelPasteModal({
               onChange={handleTextChange}
               placeholder="엑셀에서 제목열(헤더)을 포함하여 셀 영역을 복사(Ctrl+C)한 후 이곳에 붙여넣으세요..."
               rows={5}
-              className="w-full bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant text-brand-on-surface font-mono text-xs focus:border-brand-primary outline-none resize-y transition-colors"
+              className="w-full bg-brand-surface-lowest p-3 rounded-lg border border-brand-outline-variant text-brand-on-surface font-mono tabular-nums text-xs focus:border-brand-primary outline-none resize-y transition-colors"
             />
           </div>
 
           {parseError && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-400 text-xs flex items-center gap-2">
+            <div className="p-3 bg-danger-soft border border-danger/30 rounded-lg text-danger text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{parseError}</span>
             </div>
@@ -274,7 +264,7 @@ export default function BulkExcelPasteModal({
                   감지된 제목열 ({detectedHeaders.length}개 컬럼)
                 </h4>
                 <span className="text-xs text-brand-on-surface-variant font-sans">
-                  데이터 행: <span className="font-semibold font-mono text-brand-on-surface">{parsedRows.length}개</span>
+                  데이터 행: <span className="font-semibold font-mono tabular-nums text-brand-on-surface">{parsedRows.length}개</span>
                 </span>
               </div>
 
@@ -285,7 +275,7 @@ export default function BulkExcelPasteModal({
                     key={idx}
                     className="px-2.5 py-1 rounded-md bg-brand-surface-high border border-brand-outline-variant text-xs text-brand-on-surface font-medium font-sans"
                   >
-                    <span className="text-brand-primary font-mono text-xs mr-1 font-bold">
+                    <span className="text-brand-primary font-mono tabular-nums text-xs mr-1 font-bold">
                       #{idx + 1}
                     </span>
                     {header}
@@ -327,35 +317,7 @@ export default function BulkExcelPasteModal({
               )}
             </div>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="px-6 py-4 border-t border-brand-outline-variant bg-brand-surface-low flex items-center justify-between font-sans">
-          <span className="text-xs text-brand-on-surface-variant">
-            * 적용 시 기존 컬럼이 엑셀 제목열로 대체되고 행 데이터가 채워집니다.
-          </span>
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-brand-surface-high border border-brand-outline-variant text-xs font-medium text-brand-on-surface hover:bg-brand-surface-highest transition-all duration-200 active:scale-95 cursor-pointer font-sans"
-            >
-              취소
-            </button>
-            <button
-              onClick={handleApply}
-              disabled={detectedHeaders.length === 0}
-              className="px-5 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-semibold text-brand-on-primary flex items-center gap-1.5 transition-all duration-200 active:scale-95 shadow-xs cursor-pointer font-sans"
-            >
-              <Check className="w-4 h-4" />
-              시트 제목열 및 데이터 재구성 적용
-            </button>
-          </div>
-        </div>
       </div>
-    </div>
+    </ConfirmDialog>
   );
-
-  return typeof document !== "undefined"
-    ? createPortal(modalMarkup, document.body)
-    : modalMarkup;
 }

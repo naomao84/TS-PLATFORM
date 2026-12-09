@@ -104,26 +104,26 @@ export interface ThreeWayDiffEntry {
 }
 
 const INITIAL_VIRTUAL_USERS: VirtualUser[] = [
-  { id: "v_user_alpha", name: "김철수 (Alpha)", avatarColor: "bg-blue-500", role: "선체 설계 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_beta", name: "이영희 (Beta)", avatarColor: "bg-emerald-500", role: "의장 견적 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_gamma", name: "박민수 (Gamma)", avatarColor: "bg-amber-500", role: "배관 분석 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_delta", name: "정수진 (Delta)", avatarColor: "bg-purple-500", role: "전장 검토 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_epsilon", name: "최동현 (Epsilon)", avatarColor: "bg-rose-500", role: "기장 검증 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_zeta", name: "강현우 (Zeta)", avatarColor: "bg-cyan-500", role: "품질 보증 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_eta", name: "윤서연 (Eta)", avatarColor: "bg-indigo-500", role: "구조 계산 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_theta", name: "임재범 (Theta)", avatarColor: "bg-teal-500", role: "안전 사양 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_iota", name: "한지민 (Iota)", avatarColor: "bg-orange-500", role: "구매 원가 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_kappa", name: "송지훈 (Kappa)", avatarColor: "bg-pink-500", role: "공정 관리 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_lambda", name: "오세훈 (Lambda)", avatarColor: "bg-sky-500", role: "선체 계산 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_mu", name: "조유리 (Mu)", avatarColor: "bg-violet-500", role: "전기 계통 검토", status: "idle", opsCount: 0 },
-  { id: "v_user_nu", name: "배정남 (Nu)", avatarColor: "bg-lime-500", role: "보기 사양 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_xi", name: "서현진 (Xi)", avatarColor: "bg-fuchsia-500", role: "도장 및 방청", status: "idle", opsCount: 0 },
-  { id: "v_user_omicron", name: "남궁민 (Omicron)", avatarColor: "bg-red-500", role: "선급 규정 검토", status: "idle", opsCount: 0 },
-  { id: "v_user_pi", name: "권유리 (Pi)", avatarColor: "bg-yellow-500", role: "선주 요구조건 분석", status: "idle", opsCount: 0 },
-  { id: "v_user_rho", name: "문채원 (Rho)", avatarColor: "bg-emerald-600", role: "중량 추정 담당", status: "idle", opsCount: 0 },
-  { id: "v_user_sigma", name: "장기용 (Sigma)", avatarColor: "bg-blue-600", role: "진동 소음 분석", status: "idle", opsCount: 0 },
-  { id: "v_user_tau", name: "신세경 (Tau)", avatarColor: "bg-purple-600", role: "원가 비교 분석", status: "idle", opsCount: 0 },
-  { id: "v_user_upsilon", name: "하석진 (Upsilon)", avatarColor: "bg-stone-500", role: "총괄 기술영업 리드", status: "idle", opsCount: 0 },
+  { id: "v_user_alpha", name: "김철수 (Alpha)", avatarColor: "bg-chart-1", role: "선체 설계 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_beta", name: "이영희 (Beta)", avatarColor: "bg-chart-2", role: "의장 견적 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_gamma", name: "박민수 (Gamma)", avatarColor: "bg-chart-3", role: "배관 분석 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_delta", name: "정수진 (Delta)", avatarColor: "bg-chart-6", role: "전장 검토 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_epsilon", name: "최동현 (Epsilon)", avatarColor: "bg-chart-5", role: "기장 검증 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_zeta", name: "강현우 (Zeta)", avatarColor: "bg-chart-4", role: "품질 보증 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_eta", name: "윤서연 (Eta)", avatarColor: "bg-accent", role: "구조 계산 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_theta", name: "임재범 (Theta)", avatarColor: "bg-success", role: "안전 사양 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_iota", name: "한지민 (Iota)", avatarColor: "bg-warning", role: "구매 원가 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_kappa", name: "송지훈 (Kappa)", avatarColor: "bg-danger", role: "공정 관리 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_lambda", name: "오세훈 (Lambda)", avatarColor: "bg-chart-4", role: "선체 계산 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_mu", name: "조유리 (Mu)", avatarColor: "bg-chart-6", role: "전기 계통 검토", status: "idle", opsCount: 0 },
+  { id: "v_user_nu", name: "배정남 (Nu)", avatarColor: "bg-chart-2", role: "보기 사양 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_xi", name: "서현진 (Xi)", avatarColor: "bg-chart-5", role: "도장 및 방청", status: "idle", opsCount: 0 },
+  { id: "v_user_omicron", name: "남궁민 (Omicron)", avatarColor: "bg-danger", role: "선급 규정 검토", status: "idle", opsCount: 0 },
+  { id: "v_user_pi", name: "권유리 (Pi)", avatarColor: "bg-chart-3", role: "선주 요구조건 분석", status: "idle", opsCount: 0 },
+  { id: "v_user_rho", name: "문채원 (Rho)", avatarColor: "bg-success", role: "중량 추정 담당", status: "idle", opsCount: 0 },
+  { id: "v_user_sigma", name: "장기용 (Sigma)", avatarColor: "bg-chart-1", role: "진동 소음 분석", status: "idle", opsCount: 0 },
+  { id: "v_user_tau", name: "신세경 (Tau)", avatarColor: "bg-chart-6", role: "원가 비교 분석", status: "idle", opsCount: 0 },
+  { id: "v_user_upsilon", name: "하석진 (Upsilon)", avatarColor: "bg-accent", role: "총괄 기술영업 리드", status: "idle", opsCount: 0 },
 ];
 
 export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
@@ -690,7 +690,10 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
   );
 
   return (
-    <div className="bg-brand-surface border border-brand-outline-variant/60 rounded-2xl p-5 shadow-2xl space-y-6 text-brand-on-surface animate-in fade-in duration-200">
+    <div
+      data-ui-v2="agent-audit-simulator"
+      className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-5 shadow-lg space-y-6 text-[var(--fg-primary)] animate-in fade-in duration-200"
+    >
       {/* Header Bar */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-brand-outline-variant/40 pb-4">
         <div className="flex items-center gap-3">
@@ -702,7 +705,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
               <h3 className="text-lg font-bold tracking-tight text-brand-on-surface">
                 Agent 기반 다중 사용자 자체 검수 및 스트레스 시뮬레이터
               </h3>
-              <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold rounded-full border border-emerald-500/20 font-mono">
+              <span className="px-2.5 py-0.5 bg-success/10 text-success text-xs font-semibold rounded-full border border-success/20 font-mono tabular-nums">
                 Real NAS & Watcher Persistence Engine Active
               </span>
             </div>
@@ -727,7 +730,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                 `[서버_고도화_개발계획.md 대조] 7대 근본 버그(BUG-01~07) + A1/C1 인과 병합 증명 + 30대 극한 시나리오(SIM-01~30) 전수 실증: ${freshReport.allPassed ? "100% PASS" : "FAIL 감지"}`
               );
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-success hover:bg-success/90 text-accent-on shadow-md transition-all cursor-pointer"
             title="기획 전문가 Agent의 서버_고도화_개발계획.md 기준 37대 항목(CHK-01~CHK-37) 전수 자동 검수 실행"
           >
             <FileCheck className="w-4 h-4" />
@@ -738,12 +741,12 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
             onClick={handleStartStressTest}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer ${
               isStressTesting
-                ? "bg-rose-600 text-white animate-pulse hover:bg-rose-700"
-                : "bg-gradient-to-r from-amber-500 to-rose-500 text-white hover:opacity-95"
+                ? "bg-danger text-accent-on animate-pulse hover:bg-danger/90"
+                : "bg-gradient-to-r from-warning to-danger text-accent-on hover:opacity-95"
             }`}
             title="10초 주기 5회 반복 (총 50초) 자동 동시성 스트레스 시나리오 실행"
           >
-            <Flame className="w-4 h-4 fill-current text-yellow-200" />
+            <Flame className="w-4 h-4 fill-current text-warning" />
             {isStressTesting ? (
               <span>스트레스 테스트 중지 ({stressSecondsRemaining}초)</span>
             ) : (
@@ -758,7 +761,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
             }}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border cursor-pointer ${
               isRunning
-                ? "bg-amber-500 text-white border-amber-600 hover:bg-amber-600"
+                ? "bg-warning text-accent-on border-warning hover:bg-warning/90"
                 : "bg-brand-surface-high text-brand-on-surface border-brand-outline-variant hover:bg-brand-surface-highest"
             }`}
           >
@@ -793,24 +796,24 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
       </div>
 
       {/* 5 EXPERT AGENTS AUDIT FEEDBACK & RELIABILITY SCORE BOARD */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-4 text-slate-100 space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+      <div className="bg-gradient-to-r from-[var(--surface-subtle)] via-[var(--surface-canvas)] to-[var(--surface-subtle)] border border-[var(--border-default)] rounded-2xl p-4 text-[var(--fg-primary)] space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[var(--border-default)] pb-3">
           <div className="flex items-center gap-3">
             <div className={`p-3 rounded-2xl border ${
-              reliabilityScore >= 90 ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-400" : "bg-amber-500/20 border-amber-500/40 text-amber-400"
+              reliabilityScore >= 90 ? "bg-success/20 border-success/40 text-success" : "bg-warning/20 border-warning/40 text-warning"
             }`}>
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-slate-100">5인 가상 AGENT 검수 신뢰도 평가</h4>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                  reliabilityScore >= 90 ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                <h4 className="text-sm font-bold text-[var(--fg-primary)]">5인 가상 AGENT 검수 신뢰도 평가</h4>
+                <span className={`px-2 py-0.5 rounded type-caption font-mono tabular-nums font-bold ${
+                  reliabilityScore >= 90 ? "bg-success/20 text-success border border-success/30" : "bg-warning/20 text-warning border border-warning/30"
                 }`}>
                   {reliabilityScore >= 90 ? "PRODUCTION READY (신뢰도 높음)" : "ATTENTION REQUIRED (설정 점검 필요)"}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--fg-muted)]">
                 실제 오프라인 NAS 공유폴더 환경에서의 데이터 유실 위험도 종합 평가
               </p>
             </div>
@@ -818,9 +821,9 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
           <div className="flex items-center gap-3 self-end sm:self-center">
             <div className="text-right">
-              <span className="text-[10px] text-slate-400 block font-mono">종합 안전 신뢰성 점수</span>
-              <span className={`text-2xl font-black font-mono tracking-tight ${
-                reliabilityScore >= 90 ? "text-emerald-400" : "text-amber-400"
+              <span className="type-caption text-[var(--fg-muted)] block font-mono tabular-nums">종합 안전 신뢰성 점수</span>
+              <span className={`text-2xl font-bold tabular-nums font-mono tracking-tight ${
+                reliabilityScore >= 90 ? "text-success" : "text-warning"
               }`}>
                 {reliabilityScore}%
               </span>
@@ -829,7 +832,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
         </div>
 
         {/* Expert Persona Diagnostic Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-800 text-xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[var(--border-default)] text-xs">
           {[
             { id: "qa_master_37", label: `✅ 검수 전문가 Agent (${qaMasterReport.passedChecks}/${qaMasterReport.totalChecks} PASS)`, icon: FileCheck },
             { id: "overview", label: "📊 종합 진단 요약", icon: Activity },
@@ -846,8 +849,8 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                 onClick={() => setActiveExpertTab(tab.id as any)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeExpertTab === tab.id
-                    ? "bg-brand-primary text-white shadow-md"
-                    : "bg-slate-900 text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                    ? "bg-brand-primary text-accent-on shadow-md"
+                    : "bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-subtle)]"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -858,24 +861,24 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
         </div>
 
         {/* Tab Content Display */}
-        <div className="text-xs text-slate-300 leading-relaxed min-h-[100px]">
+        <div className="text-xs text-[var(--fg-secondary)] leading-relaxed min-h-[100px]">
           {activeExpertTab === "qa_master_37" && (
             <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-xl border border-emerald-500/30">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[var(--surface-subtle)] p-3 rounded-xl border border-success/30">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-emerald-400 text-sm">
+                    <span className="font-bold text-success text-sm">
                       🔍 [검수 전문가 Agent] 서버_고도화_개발계획.md (v3.1) 37대 항목 전수 검수 리포트
                     </span>
-                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded text-[10px] font-mono font-bold">
+                    <span className="px-2 py-0.5 bg-success/20 text-success border border-success/40 rounded type-caption font-mono tabular-nums font-bold">
                       {qaMasterReport.passedChecks} / {qaMasterReport.totalChecks} PASS ({qaMasterReport.allPassed ? "100% ALL PASS" : "FAIL DETECTED"})
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="type-caption text-[var(--fg-muted)] mt-0.5">
                     기획 전문가 Agent가 수립한 7대 근본 데이터 유실 버그(BUG-01~07), A1/C1 무충돌 델타 조립 증명, 30대 극한 시나리오(SIM-01~30)에 대한 알고리즘 실증 결과입니다.
                   </p>
                 </div>
-                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 shrink-0">
+                <div className="flex items-center gap-1 bg-[var(--surface-subtle)] p-1 rounded-lg border border-[var(--border-default)] shrink-0">
                   {(
                     [
                       { id: "ALL", label: `전체 (${qaMasterReport.totalChecks})` },
@@ -887,10 +890,10 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                     <button
                       key={cat.id}
                       onClick={() => setQaCategoryFilter(cat.id)}
-                      className={`px-2 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+                      className={`px-2 py-1 rounded type-caption font-bold transition-colors cursor-pointer ${
                         qaCategoryFilter === cat.id
-                          ? "bg-emerald-600 text-white"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-success text-accent-on"
+                          : "text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
                       }`}
                     >
                       {cat.label}
@@ -899,7 +902,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                 </div>
               </div>
 
-              <div className="max-h-64 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/90 divide-y divide-slate-800/80">
+              <div className="max-h-64 overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--surface-subtle)] divide-y divide-[var(--border-default)]">
                 {qaMasterReport.results
                   .filter((item) => {
                     if (qaCategoryFilter === "ALL") return true;
@@ -908,28 +911,28 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                     return item.code.startsWith("SIM-");
                   })
                   .map((item) => (
-                    <div key={item.checkId} className="p-2.5 hover:bg-slate-900/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div key={item.checkId} className="p-2.5 hover:bg-[var(--surface-subtle)] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-1.5 py-0.5 bg-slate-800 text-emerald-300 font-mono text-[10px] font-bold rounded">
+                          <span className="px-1.5 py-0.5 bg-[var(--surface-subtle)] text-success font-mono tabular-nums type-caption font-bold rounded">
                             {item.checkId}
                           </span>
-                          <span className="px-1.5 py-0.5 bg-blue-500/10 text-blue-300 border border-blue-500/20 font-mono text-[10px] rounded">
+                          <span className="px-1.5 py-0.5 bg-accent/10 text-accent border border-accent/20 font-mono tabular-nums type-caption rounded">
                             {item.code}
                           </span>
-                          <span className="font-bold text-slate-100 text-xs">{item.title}</span>
+                          <span className="font-bold text-[var(--fg-primary)] text-xs">{item.title}</span>
                         </div>
-                        <p className="text-[11px] text-slate-400 pl-1">{item.actualSummary}</p>
+                        <p className="type-caption text-[var(--fg-muted)] pl-1">{item.actualSummary}</p>
                       </div>
                       <div className="shrink-0 self-end sm:self-center">
                         {item.passed ? (
-                          <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-lg text-[10px] font-mono font-bold inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                          <span className="px-2.5 py-1 bg-success/20 text-success border border-success/30 rounded-lg type-caption font-mono tabular-nums font-bold inline-flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                             PASS
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-lg text-[10px] font-mono font-bold inline-flex items-center gap-1">
-                            <XCircle className="w-3.5 h-3.5 text-rose-400" />
+                          <span className="px-2.5 py-1 bg-danger/20 text-danger border border-danger/30 rounded-lg type-caption font-mono tabular-nums font-bold inline-flex items-center gap-1">
+                            <XCircle className="w-3.5 h-3.5 text-danger" />
                             FAIL
                           </span>
                         )}
@@ -942,21 +945,21 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
           {activeExpertTab === "overview" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1.5">
-                <span className="font-bold text-amber-300 block flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-1.5">
+                <span className="font-bold text-warning block flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4 text-warning" />
                   실제 NAS 작업환경과 자체 검수 시뮬레이터 차이점 분석
                 </span>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-[var(--fg-muted)] type-caption">
                   실제 환경에서는 SMB 공유폴더의 Directory Watcher 알림 지연(50ms~1500ms), 클라이언트 PC 간 시계 오차(±500ms), 강제 종료 시 남겨진 Stale Lock이 데이터 유실의 주원인입니다. 현 시뮬레이터는 이 모든 변수를 모사하도록 고도화되었습니다.
                 </p>
               </div>
-              <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1.5">
-                <span className="font-bold text-emerald-300 block flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-1.5">
+                <span className="font-bold text-success block flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-success" />
                   동시성 방어 메커니즘 검증 상태
                 </span>
-                <p className="text-slate-400 text-[11px]">
+                <p className="text-[var(--fg-muted)] type-caption">
                   포커스 셀 방어 가드(Focus Cell Guard)가 활성화되어 있으면, 입력 중인 셀에 파일 워처 수신 이벤트가 들어와도 로컬 입력값을 덮어쓰지 않고 3-Way 필드 스마트 병합을 수행하여 데이터 유실 0건을 보장합니다.
                 </p>
               </div>
@@ -964,45 +967,45 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
           )}
 
           {activeExpertTab === "simulation" && (
-            <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-blue-400 block text-sm">🤖 [시뮬레이션 전문가] - 멀티스레드 I/O & 비동기 패킷 지연 평가</span>
-              <p className="text-slate-300">
+            <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-2">
+              <span className="font-bold text-accent block text-sm">🤖 [시뮬레이션 전문가] - 멀티스레드 I/O & 비동기 패킷 지연 평가</span>
+              <p className="text-[var(--fg-secondary)]">
                 "현재 시뮬레이터는 단순 메모리 변수 조작을 넘어 <strong>SMB 패킷 Jitter (0~300ms)</strong> 및 <strong>비동기 파일 Persistence 버퍼</strong>를 정상 반영하고 있습니다. 비동기 Task Stream으로 가상 클라이언트 행동을 분리하여 실제 브라우저-OS간 비동기 레이스 코틀린/Rust 스레딩을 충실히 모사합니다."
               </p>
             </div>
           )}
 
           {activeExpertTab === "nas" && (
-            <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-emerald-400 block text-sm">🗄️ [NAS 서버 데이터 관리 전문가] - SMB 디렉터리 워처 & 캐시 불일치 진단</span>
-              <p className="text-slate-300">
+            <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-2">
+              <span className="font-bold text-success block text-sm">🗄️ [NAS 서버 데이터 관리 전문가] - SMB 디렉터리 워처 & 캐시 불일치 진단</span>
+              <p className="text-[var(--fg-secondary)]">
                 "NAS 공유 폴더는 OS 파일 캐싱과 SMB Protocol Watcher 알림 지연으로 인해 <strong>300ms~1500ms 동안 파일 변경을 감지하지 못하는 오프라인 윈도우</strong>가 발생합니다. 시뮬레이터에 적용된 NAS Watcher Lag 모듈을 통해 지연 수신 시에도 Focus Guard가 로컬 버퍼를 안전하게 지켜냄을 확인했습니다."
               </p>
             </div>
           )}
 
           {activeExpertTab === "sync" && (
-            <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-purple-400 block text-sm">⚡ [실시간 동기화 전문가] - Vector Clock & Out-of-Order 이벤트 검증</span>
-              <p className="text-slate-300">
+            <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-2">
+              <span className="font-bold text-chart-6 block text-sm">⚡ [실시간 동기화 전문가] - Vector Clock & Out-of-Order 이벤트 검증</span>
+              <p className="text-[var(--fg-secondary)]">
                 "클라이언트간 NTP 타임스탬프 오차(±500ms Clock Drift) 상황에서 물리 시간 기준 병합은 데이터 덮어쓰기 위험이 큽니다. 논리 시계(Vector Clock) 및 제목열 순서 보존(3-Way Column Reorder) 알고리즘을 통해 수신 순서가 역전되어도 최종 정합성이 유지됨을 검증했습니다."
               </p>
             </div>
           )}
 
           {activeExpertTab === "stress" && (
-            <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-amber-400 block text-sm">🔥 [스트레스 시뮬레이션 전문가] - 고부하 동시 타격 & 스케일링 진단</span>
-              <p className="text-slate-300">
+            <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-2">
+              <span className="font-bold text-warning block text-sm">🔥 [스트레스 시뮬레이션 전문가] - 고부하 동시 타격 & 스케일링 진단</span>
+              <p className="text-[var(--fg-secondary)]">
                 "최대 10명의 가상 유저 접속 및 10초 주기 5회 반복 (50초) 연속 자동 스트레스 테스트가 안정적으로 구동됩니다. 초당 100회 이상의 쓰기 폭탄(Burst Attack) 상황에서도 Tauri backend 원자적 파일 쓰기(temp file rename)와 3-Way 병합이 정상 차단율 100%를 보여줍니다."
               </p>
             </div>
           )}
 
           {activeExpertTab === "extreme" && (
-            <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-2">
-              <span className="font-bold text-rose-400 block text-sm">💣 [극한테스트 전문가] - Chaos Engineering & 자가 치유(Self-Healing) 평가</span>
-              <p className="text-slate-300">
+            <div className="p-3 bg-[var(--surface-subtle)] rounded-xl border border-[var(--border-default)] space-y-2">
+              <span className="font-bold text-danger block text-sm">💣 [극한테스트 전문가] - Chaos Engineering & 자가 치유(Self-Healing) 평가</span>
+              <p className="text-[var(--fg-secondary)]">
                 "클라이언트 강제 종료로 인한 Stale Lock 남김, 파일 Truncation(불완전 읽기) 및 네트워크 단선 시나리오를 하단 Chaos Test 버튼으로 검증 가능합니다. 백엔드의 10초 타임아웃 Lock 회수 엔진과 JSON 백업 복구 로직이 완벽히 작동하고 있습니다."
               </p>
             </div>
@@ -1012,37 +1015,37 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
       {/* Stress Test Countdown & Progress Banner */}
       {isStressTesting && (
-        <div className="bg-gradient-to-r from-amber-950/40 via-rose-950/40 to-purple-950/40 border border-amber-500/40 rounded-xl p-3.5 space-y-2 animate-in fade-in duration-300">
+        <div className="bg-gradient-to-r from-warning/40 via-danger/40 to-chart-6/40 border border-warning/40 rounded-xl p-3.5 space-y-2 animate-in fade-in duration-300">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <Flame className="w-4 h-4 text-amber-400 animate-bounce" />
-              <span className="font-bold text-amber-200">
+              <Flame className="w-4 h-4 text-warning animate-bounce" />
+              <span className="font-bold text-warning">
                 자동 스트레스 테스트 시나리오 가동 중 (Round {stressRound} / 5)
               </span>
-              <span className="px-2 py-0.5 bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-mono rounded-full font-bold">
+              <span className="px-2 py-0.5 bg-danger/20 text-danger border border-danger/30 type-caption font-mono tabular-nums rounded-full font-bold">
                 10초 주기 x 5회 반복
               </span>
             </div>
-            <div className="font-mono text-amber-300 font-bold flex items-center gap-1.5">
+            <div className="font-mono tabular-nums text-warning font-bold flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
               <span>라운드 전환까지: {String(stressSecondsRemaining).padStart(2, "0")}초</span>
             </div>
           </div>
 
-          <div className="w-full bg-slate-900/80 rounded-full h-2.5 overflow-hidden p-0.5 border border-amber-500/30">
+          <div className="w-full bg-[var(--surface-subtle)] rounded-full h-2.5 overflow-hidden p-0.5 border border-warning/30">
             <div
-              className="bg-gradient-to-r from-amber-400 via-rose-500 to-emerald-400 h-full rounded-full transition-all duration-300 ease-out"
+              className="bg-gradient-to-r from-warning via-danger to-success h-full rounded-full transition-all duration-300 ease-out"
               style={{ width: `${currentProgressPercent}%` }}
             />
           </div>
 
-          <div className="flex justify-between items-center text-[10px] text-slate-400 font-mono">
+          <div className="flex justify-between items-center type-caption text-[var(--fg-muted)] font-mono tabular-nums">
             <span>R1 (0s)</span>
             <span>R2 (10s)</span>
             <span>R3 (20s)</span>
             <span>R4 (30s)</span>
             <span>R5 (40s)</span>
-            <span className="text-emerald-400 font-bold">완료 (50s)</span>
+            <span className="text-success font-bold">완료 (50s)</span>
           </div>
         </div>
       )}
@@ -1055,7 +1058,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
               <Users className="w-3.5 h-3.5 text-brand-primary" />
               가상 클라이언트 스케일 (2~10명)
             </span>
-            <span className="font-mono text-brand-primary font-bold">{userCount} 명</span>
+            <span className="font-mono tabular-nums text-brand-primary font-bold">{userCount} 명</span>
           </label>
           <input
             type="range"
@@ -1070,10 +1073,10 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
         <div>
           <label className="block text-xs font-semibold text-brand-on-surface mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Server className="w-3.5 h-3.5 text-emerald-500" />
+              <Server className="w-3.5 h-3.5 text-success" />
               NAS Directory Watcher 지연 (ms)
             </span>
-            <span className="font-mono text-emerald-500 font-bold">{nasWatcherLagMs} ms</span>
+            <span className="font-mono tabular-nums text-success font-bold">{nasWatcherLagMs} ms</span>
           </label>
           <input
             type="range"
@@ -1082,17 +1085,17 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
             step="50"
             value={nasWatcherLagMs}
             onChange={(e) => setNasWatcherLagMs(Number(e.target.value))}
-            className="w-full accent-emerald-500 cursor-pointer"
+            className="w-full accent-success cursor-pointer"
           />
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-brand-on-surface mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Wifi className="w-3.5 h-3.5 text-purple-500" />
+              <Wifi className="w-3.5 h-3.5 text-chart-6" />
               네트워크 Jitter & Clock Drift
             </span>
-            <span className="font-mono text-purple-500 font-bold">±{clockDriftMs} ms</span>
+            <span className="font-mono tabular-nums text-chart-6 font-bold">±{clockDriftMs} ms</span>
           </label>
           <input
             type="range"
@@ -1101,30 +1104,30 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
             step="25"
             value={clockDriftMs}
             onChange={(e) => setClockDriftMs(Number(e.target.value))}
-            className="w-full accent-purple-500 cursor-pointer"
+            className="w-full accent-chart-6 cursor-pointer"
           />
         </div>
 
         {/* CRITICAL SAFETY TOGGLE: Active Focus Cell Protection Guard */}
         <div className={`p-2.5 rounded-xl border transition-all ${
-          focusGuardEnabled ? "bg-emerald-500/10 border-emerald-500/30" : "bg-rose-500/10 border-rose-500/30"
+          focusGuardEnabled ? "bg-success/10 border-success/30" : "bg-danger/10 border-danger/30"
         }`}>
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1">
-                <ShieldCheck className={`w-3.5 h-3.5 ${focusGuardEnabled ? "text-emerald-500" : "text-rose-500"}`} />
+                <ShieldCheck className={`w-3.5 h-3.5 ${focusGuardEnabled ? "text-success" : "text-danger"}`} />
                 포커스 셀 방어 가드
               </span>
-              <span className="text-[10px] text-brand-on-surface-variant block mt-0.5">
+              <span className="type-caption text-brand-on-surface-variant block mt-0.5">
                 {focusGuardEnabled ? "편집 중인 셀 오버라이드 차단 (0 Loss)" : "경고: Watcher 수신 시 입력값 덮어씀"}
               </span>
             </div>
             <button
               onClick={() => setFocusGuardEnabled(!focusGuardEnabled)}
-              className={`px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-all cursor-pointer ${
+              className={`px-2.5 py-1 type-caption font-bold rounded-lg border transition-all cursor-pointer ${
                 focusGuardEnabled
-                  ? "bg-emerald-600 text-white border-emerald-700 shadow-xs"
-                  : "bg-rose-600 text-white border-rose-700 shadow-xs animate-pulse"
+                  ? "bg-success text-accent-on border-success shadow-xs"
+                  : "bg-danger text-accent-on border-danger shadow-xs animate-pulse"
               }`}
             >
               {focusGuardEnabled ? "ON (보호)" : "OFF (위험)"}
@@ -1137,10 +1140,10 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
       <div className="bg-brand-surface-high/30 border border-brand-outline-variant/40 rounded-xl p-3.5 space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-            <Bomb className="w-4 h-4 text-rose-500" />
+            <Bomb className="w-4 h-4 text-danger" />
             Chaos Engineering & Extreme Scenario Generators (극한테스트 주입)
           </span>
-          <span className="text-[10px] font-mono text-brand-on-surface-variant">
+          <span className="type-caption font-mono tabular-nums text-brand-on-surface-variant">
             클라이언트 크래시, Lock 방치, 이벤트 순서 역전, 파일 오염 복구 시뮬레이션
           </span>
         </div>
@@ -1149,7 +1152,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
           <button
             onClick={() => handleRunChaosTest("stale_lock")}
             disabled={activeChaosTest !== null}
-            className="px-2.5 py-2 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+            className="px-2.5 py-2 bg-warning/10 border border-warning/30 hover:bg-warning/20 text-warning rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
           >
             <Lock className="w-3.5 h-3.5" />
             Stale Lock 방치 & 회수
@@ -1158,7 +1161,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
           <button
             onClick={() => handleRunChaosTest("out_of_order")}
             disabled={activeChaosTest !== null}
-            className="px-2.5 py-2 bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 text-purple-600 dark:text-purple-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+            className="px-2.5 py-2 bg-chart-6/10 border border-chart-6/30 hover:bg-chart-6/20 text-chart-6 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
           >
             <Radio className="w-3.5 h-3.5" />
             Out-of-Order 이벤트 Replay
@@ -1167,7 +1170,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
           <button
             onClick={() => handleRunChaosTest("file_corruption")}
             disabled={activeChaosTest !== null}
-            className="px-2.5 py-2 bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+            className="px-2.5 py-2 bg-danger/10 border border-danger/30 hover:bg-danger/20 text-danger rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             파일 Truncation 복구
@@ -1176,7 +1179,7 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
           <button
             onClick={() => handleRunChaosTest("burst_hammer")}
             disabled={activeChaosTest !== null}
-            className="px-2.5 py-2 bg-rose-600 text-white hover:bg-rose-700 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+            className="px-2.5 py-2 bg-danger text-accent-on hover:bg-danger/90 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
           >
             <Zap className="w-3.5 h-3.5" />
             Burst Hammer Attack (100 ops/s)
@@ -1187,56 +1190,56 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
       {/* Audit Metrics Dashboard Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="p-3 bg-brand-surface-high border border-brand-outline-variant/40 rounded-xl space-y-1">
-          <span className="text-[11px] font-semibold text-brand-on-surface-variant block">총 동시성 Ops</span>
+          <span className="type-caption font-semibold text-brand-on-surface-variant block">총 동시성 Ops</span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black font-mono tracking-tight text-brand-on-surface">{totalOps}</span>
-            <span className="text-[10px] text-brand-primary font-mono font-medium">Recorded</span>
+            <span className="text-2xl font-bold tabular-nums font-mono tracking-tight text-brand-on-surface">{totalOps}</span>
+            <span className="type-caption text-brand-primary font-mono tabular-nums font-medium">Recorded</span>
           </div>
         </div>
 
-        <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl space-y-1">
-          <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 block">3-Way 병합 성공</span>
+        <div className="p-3 bg-success/5 border border-success/20 rounded-xl space-y-1">
+          <span className="type-caption font-semibold text-success block">3-Way 병합 성공</span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">
+            <span className="text-2xl font-bold tabular-nums font-mono tracking-tight text-success">
               {successfulMerges}
             </span>
-            <span className="text-[10px] text-emerald-600 font-mono">
+            <span className="type-caption text-success font-mono tabular-nums">
               ({totalOps > 0 ? Math.round((successfulMerges / totalOps) * 100) : 100}%)
             </span>
           </div>
         </div>
 
-        <div className="p-3 bg-amber-500/5 border border-amber-500/20 rounded-xl space-y-1">
-          <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 block">동시 편집 충돌 감지</span>
+        <div className="p-3 bg-warning/5 border border-warning/20 rounded-xl space-y-1">
+          <span className="type-caption font-semibold text-warning block">동시 편집 충돌 감지</span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black font-mono tracking-tight text-amber-600 dark:text-amber-400">
+            <span className="text-2xl font-bold tabular-nums font-mono tracking-tight text-warning">
               {conflictsCaught}
             </span>
-            <span className="text-[10px] text-amber-600 font-mono">3-Way Handled</span>
+            <span className="type-caption text-warning font-mono tabular-nums">3-Way Handled</span>
           </div>
         </div>
 
-        <div className="p-3 bg-purple-500/5 border border-purple-500/20 rounded-xl space-y-1">
-          <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-400 block">Stale Lock 자동회수</span>
+        <div className="p-3 bg-chart-6/5 border border-chart-6/20 rounded-xl space-y-1">
+          <span className="type-caption font-semibold text-chart-6 block">Stale Lock 자동회수</span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-black font-mono tracking-tight text-purple-600 dark:text-purple-400">
+            <span className="text-2xl font-bold tabular-nums font-mono tracking-tight text-chart-6">
               {staleLocksReclaimed} 건
             </span>
-            <span className="text-[10px] text-purple-600 font-mono">Auto Reclaimed</span>
+            <span className="type-caption text-chart-6 font-mono tabular-nums">Auto Reclaimed</span>
           </div>
         </div>
 
         <div className={`p-3 rounded-xl border space-y-1 transition-all ${
-          dataLossCount > 0 ? "bg-rose-500/10 border-rose-500/40" : "bg-emerald-500/10 border-emerald-500/30"
+          dataLossCount > 0 ? "bg-danger/10 border-danger/40" : "bg-success/10 border-success/30"
         }`}>
-          <span className={`text-[11px] font-semibold block ${dataLossCount > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-300"}`}>
+          <span className={`type-caption font-semibold block ${dataLossCount > 0 ? "text-danger" : "text-success"}`}>
             데이터 유실 (롤백)
           </span>
           <div className="flex items-baseline justify-between">
-            <span className={`text-2xl font-black font-mono tracking-tight ${dataLossCount > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-300"}`}>
+            <span className={`text-2xl font-bold tabular-nums font-mono tracking-tight ${dataLossCount > 0 ? "text-danger" : "text-success"}`}>
               {dataLossCount} 건
             </span>
-            <span className={`text-[10px] font-bold ${dataLossCount > 0 ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400"}`}>
+            <span className={`type-caption font-bold ${dataLossCount > 0 ? "text-danger" : "text-success"}`}>
               {dataLossCount > 0 ? "⚠️ 유실 감지!" : "✓ 0건 보장"}
             </span>
           </div>
@@ -1251,19 +1254,19 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
               <FileCheck className="w-4 h-4 text-brand-primary" />
               <h4 className="text-sm font-bold text-brand-on-surface flex items-center gap-2">
                 셀 단위 3-Way Diff 데이터 유실 정밀 검수 매트릭스
-                <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary text-[10px] font-mono rounded-md border border-brand-primary/20">
+                <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary type-caption font-mono tabular-nums rounded-md border border-brand-primary/20">
                   Base vs Client Draft vs Disk
                 </span>
               </h4>
             </div>
-            <span className="text-[11px] font-mono text-brand-on-surface-variant">
+            <span className="type-caption font-mono tabular-nums text-brand-on-surface-variant">
               최근 {diffEntries.length}개 3-Way 검수 기록
             </span>
           </div>
 
           <div className="overflow-x-auto max-h-56 overflow-y-auto rounded-xl border border-brand-outline-variant/40 bg-brand-surface">
-            <table className="w-full text-left text-xs font-mono border-collapse">
-              <thead className="bg-brand-surface-high sticky top-0 border-b border-brand-outline-variant/40 text-[11px] text-brand-on-surface-variant">
+            <table className="w-full text-left text-xs font-mono tabular-nums border-collapse">
+              <thead className="bg-brand-surface-high sticky top-0 border-b border-brand-outline-variant/40 type-caption text-brand-on-surface-variant">
                 <tr>
                   <th className="p-2 font-bold">대상 항목</th>
                   <th className="p-2 font-bold">수정 필드</th>
@@ -1276,22 +1279,22 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
               </thead>
               <tbody className="divide-y divide-brand-outline-variant/30">
                 {diffEntries.map((diff) => (
-                  <tr key={diff.id} className={diff.status === "loss" ? "bg-rose-500/10 text-rose-200" : "hover:bg-brand-surface-high/40 text-brand-on-surface"}>
+                  <tr key={diff.id} className={diff.status === "loss" ? "bg-danger/10 text-danger" : "hover:bg-brand-surface-high/40 text-brand-on-surface"}>
                     <td className="p-2 font-bold text-brand-primary">{diff.reqId}</td>
                     <td className="p-2">{diff.fieldLabel}</td>
                     <td className="p-2 font-sans text-brand-on-surface-variant">{diff.userName}</td>
                     <td className="p-2 text-brand-on-surface-variant truncate max-w-[120px]">{diff.baseVal}</td>
-                    <td className="p-2 text-amber-500 font-bold truncate max-w-[140px]">{diff.requestedVal}</td>
-                    <td className={`p-2 font-bold truncate max-w-[140px] ${diff.status === "loss" ? "text-rose-400" : "text-emerald-500"}`}>
+                    <td className="p-2 text-warning font-bold truncate max-w-[140px]">{diff.requestedVal}</td>
+                    <td className={`p-2 font-bold truncate max-w-[140px] ${diff.status === "loss" ? "text-danger" : "text-success"}`}>
                       {diff.finalDiskVal}
                     </td>
                     <td className="p-2 text-center">
                       {diff.status === "loss" ? (
-                        <span className="px-2 py-0.5 bg-rose-600 text-white font-bold text-[10px] rounded-md inline-flex items-center gap-1">
+                        <span className="px-2 py-0.5 bg-danger text-accent-on font-bold type-caption rounded-md inline-flex items-center gap-1">
                           <XCircle className="w-3 h-3" /> 유실됨 (롤백)
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] rounded-md inline-flex items-center gap-1">
+                        <span className="px-2 py-0.5 bg-success/20 text-success font-bold type-caption rounded-md inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> 보존 및 병합
                         </span>
                       )}
@@ -1308,17 +1311,17 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
       <div className="space-y-3 bg-brand-surface-high/30 border border-brand-outline-variant/50 rounded-2xl p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-brand-outline-variant/30 pb-3">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 bg-amber-500/10 text-amber-500 rounded-lg">
+            <div className="p-1.5 bg-warning/10 text-warning rounded-lg">
               <GitMerge className="w-4 h-4" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-brand-on-surface flex items-center gap-2">
                 스트레스 테스트 타임라인 시각화 위젯
-                <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary text-[10px] font-mono rounded-md border border-brand-primary/20">
+                <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary type-caption font-mono tabular-nums rounded-md border border-brand-primary/20">
                   Realtime Conflict & Merge Stream
                 </span>
               </h4>
-              <p className="text-[11px] text-brand-on-surface-variant">
+              <p className="type-caption text-brand-on-surface-variant">
                 클라이언트 간 무작위 동시 수정 충돌 지점과 3-Way 필드 스마트 병합 결과를 타임라인상에 시각화합니다.
               </p>
             </div>
@@ -1326,12 +1329,12 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
           <div className="flex items-center gap-2 self-start sm:self-center flex-wrap">
             <div className="flex items-center gap-1 bg-brand-surface p-1 rounded-lg border border-brand-outline-variant/40">
-              <span className="text-[10px] font-bold text-brand-on-surface-variant px-1.5">라운드:</span>
+              <span className="type-caption font-bold text-brand-on-surface-variant px-1.5">라운드:</span>
               {(["all", 1, 2, 3, 4, 5] as const).map((r) => (
                 <button
                   key={String(r)}
                   onClick={() => setTimelineFilterRound(r)}
-                  className={`px-2 py-0.5 text-[10px] font-mono font-bold rounded-md transition-colors cursor-pointer ${
+                  className={`px-2 py-0.5 type-caption font-mono tabular-nums font-bold rounded-md transition-colors cursor-pointer ${
                     timelineFilterRound === r
                       ? "bg-brand-primary text-brand-on-primary shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -1347,9 +1350,9 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                 <button
                   key={t}
                   onClick={() => setTimelineFilterType(t)}
-                  className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${
+                  className={`px-2 py-0.5 type-caption font-bold rounded-md transition-colors cursor-pointer ${
                     timelineFilterType === t
-                      ? t === "loss" ? "bg-rose-600 text-white shadow-xs" : "bg-amber-500 text-white shadow-xs"
+                      ? t === "loss" ? "bg-danger text-accent-on shadow-xs" : "bg-warning text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -1364,12 +1367,12 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
         {filteredTimeline.length === 0 ? (
           <div className="py-8 text-center text-xs text-brand-on-surface-variant border border-dashed border-brand-outline-variant/40 rounded-xl space-y-2">
             <BarChart2 className="w-8 h-8 text-brand-on-surface-variant/40 mx-auto" />
-            <p>상단의 <strong className="text-amber-500">Stress Test (10s x 5회)</strong> 버튼을 누르면 동시성 충돌 및 병합 타임라인이 생성됩니다.</p>
+            <p>상단의 <strong className="text-warning">Stress Test (10s x 5회)</strong> 버튼을 누르면 동시성 충돌 및 병합 타임라인이 생성됩니다.</p>
           </div>
         ) : (
           <div className="space-y-3">
             <div className="relative pl-6 space-y-3 max-h-80 overflow-y-auto pr-2">
-              <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-amber-500 via-rose-500 to-emerald-500 opacity-40" />
+              <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-warning via-danger to-success opacity-40" />
 
               {filteredTimeline.map((ev) => (
                 <div
@@ -1377,52 +1380,52 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                   onClick={() => setSelectedTimelineEvent(ev)}
                   className={`relative p-3 rounded-xl border transition-all cursor-pointer ${
                     ev.isDataLoss
-                      ? "bg-rose-500/10 border-rose-500/40 hover:border-rose-500"
+                      ? "bg-danger/10 border-danger/40 hover:border-danger"
                       : ev.isConflict
-                      ? "bg-amber-500/5 border-amber-500/30 hover:border-amber-500 hover:bg-amber-500/10"
+                      ? "bg-warning/5 border-warning/30 hover:border-warning hover:bg-warning/10"
                       : "bg-brand-surface border-brand-outline-variant/40 hover:border-brand-primary/50"
                   } ${selectedTimelineEvent?.id === ev.id ? "ring-2 ring-brand-primary shadow-lg" : ""}`}
                 >
                   <div
                     className={`absolute -left-[19px] top-3.5 w-3.5 h-3.5 rounded-full border-2 border-brand-surface flex items-center justify-center ${
                       ev.isDataLoss
-                        ? "bg-rose-600 animate-pulse"
+                        ? "bg-danger animate-pulse"
                         : ev.isConflict
-                        ? "bg-amber-500 animate-pulse"
-                        : "bg-emerald-500"
+                        ? "bg-warning animate-pulse"
+                        : "bg-success"
                     }`}
                   />
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 bg-slate-900 text-amber-300 font-mono text-[10px] font-bold rounded-md">
+                      <span className="px-2 py-0.5 bg-[var(--surface-subtle)] text-warning font-mono tabular-nums type-caption font-bold rounded-md">
                         R{ev.round} ({ev.timestamp})
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <div className={`w-4 h-4 rounded-full ${ev.userAvatarColor} text-white text-[9px] font-bold flex items-center justify-center`}>
+                        <div className={`w-4 h-4 rounded-full ${ev.userAvatarColor} text-accent-on type-caption font-bold flex items-center justify-center`}>
                           {ev.userName[0]}
                         </div>
                         <span className="text-xs font-bold text-brand-on-surface">{ev.userName}</span>
-                        <span className="text-[10px] text-brand-on-surface-variant">({ev.userRole})</span>
+                        <span className="type-caption text-brand-on-surface-variant">({ev.userRole})</span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1.5 self-start sm:self-center">
-                      <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded">
+                      <span className="type-caption font-mono tabular-nums text-[var(--fg-muted)] bg-[var(--surface-subtle)] px-1.5 py-0.5 rounded">
                         Watcher Lag: {ev.watcherLatencyMs ?? nasWatcherLagMs}ms
                       </span>
                       {ev.isDataLoss ? (
-                        <span className="px-2 py-0.5 bg-rose-600 text-white border border-rose-700 text-[10px] font-bold rounded-md flex items-center gap-1">
+                        <span className="px-2 py-0.5 bg-danger text-accent-on border border-danger type-caption font-bold rounded-md flex items-center gap-1">
                           <XCircle className="w-3 h-3" />
                           ⚠️ 데이터 유실 발생 (롤백)
                         </span>
                       ) : ev.isConflict ? (
-                        <span className="px-2 py-0.5 bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold rounded-md flex items-center gap-1">
-                          <Flame className="w-3 h-3 text-amber-500" />
+                        <span className="px-2 py-0.5 bg-warning/20 text-warning border border-warning/30 type-caption font-bold rounded-md flex items-center gap-1">
+                          <Flame className="w-3 h-3 text-warning" />
                           ⚡ 동시 편집 충돌 발생
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-bold rounded-md flex items-center gap-1">
+                        <span className="px-2 py-0.5 bg-success/10 text-success border border-success/20 type-caption font-bold rounded-md flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           원자적 저장 성공
                         </span>
@@ -1430,18 +1433,18 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-brand-surface-high/60 p-2 rounded-lg text-xs font-mono">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-brand-surface-high/60 p-2 rounded-lg text-xs font-mono tabular-nums">
                     <div>
-                      <span className="text-[10px] text-brand-on-surface-variant block font-sans">대상 항목</span>
+                      <span className="type-caption text-brand-on-surface-variant block font-sans">대상 항목</span>
                       <span className="font-bold text-brand-primary truncate block">{ev.targetReqId}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-brand-on-surface-variant block font-sans">수정 필드</span>
+                      <span className="type-caption text-brand-on-surface-variant block font-sans">수정 필드</span>
                       <span className="font-bold text-brand-on-surface truncate block">{ev.fieldLabel}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-brand-on-surface-variant block font-sans">3-Way 스마트 병합 결과</span>
-                      <span className={`font-bold truncate block ${ev.isDataLoss ? "text-rose-400" : "text-emerald-600 dark:text-emerald-400"}`}>
+                      <span className="type-caption text-brand-on-surface-variant block font-sans">3-Way 스마트 병합 결과</span>
+                      <span className={`font-bold truncate block ${ev.isDataLoss ? "text-danger" : "text-success"}`}>
                         {ev.mergedValue}
                       </span>
                     </div>
@@ -1454,45 +1457,45 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
         {/* Selected Timeline Node Inspection Card */}
         {selectedTimelineEvent && (
-          <div className="bg-slate-900 border border-slate-700 text-slate-100 p-4 rounded-xl space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div className="bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--fg-primary)] p-4 rounded-xl space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span className="font-bold text-xs text-amber-300">
+                <Sparkles className="w-4 h-4 text-warning" />
+                <span className="font-bold text-xs text-warning">
                   타임라인 이벤트 상세 검수 디버거 [Round {selectedTimelineEvent.round}]
                 </span>
               </div>
               <button
                 onClick={() => setSelectedTimelineEvent(null)}
-                className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                className="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
               >
                 ✕ 닫기
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-              <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800">
-                <span className="text-[10px] text-slate-400 block font-sans">기존 Base 데이터</span>
-                <span className="text-slate-300 mt-1 block break-all">{selectedTimelineEvent.baseValue}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono tabular-nums">
+              <div className="p-2.5 bg-[var(--surface-subtle)] rounded-lg border border-[var(--border-default)]">
+                <span className="type-caption text-[var(--fg-muted)] block font-sans">기존 Base 데이터</span>
+                <span className="text-[var(--fg-secondary)] mt-1 block break-all">{selectedTimelineEvent.baseValue}</span>
               </div>
-              <div className="p-2.5 bg-slate-950 rounded-lg border border-amber-900/50">
-                <span className="text-[10px] text-amber-400 block font-sans">클라이언트({selectedTimelineEvent.userName}) 수정 요청</span>
-                <span className="text-amber-200 mt-1 block break-all">{selectedTimelineEvent.newValue}</span>
+              <div className="p-2.5 bg-[var(--surface-subtle)] rounded-lg border border-warning/50">
+                <span className="type-caption text-warning block font-sans">클라이언트({selectedTimelineEvent.userName}) 수정 요청</span>
+                <span className="text-warning mt-1 block break-all">{selectedTimelineEvent.newValue}</span>
               </div>
-              <div className={`p-2.5 bg-slate-950 rounded-lg border ${selectedTimelineEvent.isDataLoss ? "border-rose-800" : "border-emerald-800"}`}>
-                <span className={`text-[10px] block font-sans ${selectedTimelineEvent.isDataLoss ? "text-rose-400" : "text-emerald-400"}`}>
+              <div className={`p-2.5 bg-[var(--surface-subtle)] rounded-lg border ${selectedTimelineEvent.isDataLoss ? "border-danger" : "border-success"}`}>
+                <span className={`type-caption block font-sans ${selectedTimelineEvent.isDataLoss ? "text-danger" : "text-success"}`}>
                   최종 디스크 저장 결과
                 </span>
-                <span className={`mt-1 block font-bold break-all ${selectedTimelineEvent.isDataLoss ? "text-rose-300" : "text-emerald-300"}`}>
+                <span className={`mt-1 block font-bold break-all ${selectedTimelineEvent.isDataLoss ? "text-danger" : "text-success"}`}>
                   {selectedTimelineEvent.finalDiskValue}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 font-mono">
+            <div className="flex items-center justify-between type-caption text-[var(--fg-muted)] pt-1 font-mono tabular-nums">
               <span>
                 검수 상태:{" "}
-                <strong className={selectedTimelineEvent.isDataLoss ? "text-rose-400" : "text-emerald-400"}>
+                <strong className={selectedTimelineEvent.isDataLoss ? "text-danger" : "text-success"}>
                   {selectedTimelineEvent.isDataLoss ? "⚠️ DATA_LOSS_DETECTED (Watcher Overwrite)" : "✓ 0 Data Loss Verified (Focus Guard Activated)"}
                 </strong>
               </span>
@@ -1504,9 +1507,9 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
 
       {/* Active Virtual Clients Cards */}
       <div className="space-y-2">
-        <h4 className="text-xs font-bold text-brand-on-surface uppercase tracking-wider font-mono flex items-center justify-between">
+        <h4 className="text-xs font-bold text-brand-on-surface uppercase tracking-wider font-mono tabular-nums flex items-center justify-between">
           <span>활성 가상 클라이언트 모니터 ({userCount} Users Active)</span>
-          <span className="text-[11px] font-normal text-brand-on-surface-variant lowercase">
+          <span className="type-caption font-normal text-brand-on-surface-variant lowercase">
             cell lock & atomic optimistic save simulation
           </span>
         </h4>
@@ -1517,28 +1520,28 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
               key={client.id}
               className={`p-2.5 bg-brand-surface-high border rounded-xl transition-all ${
                 client.status === "editing"
-                  ? "border-amber-500 ring-1 ring-amber-500/30"
+                  ? "border-warning ring-1 ring-warning/30"
                   : client.status === "data_loss"
-                  ? "border-rose-500 ring-1 ring-rose-500/30 bg-rose-500/5"
+                  ? "border-danger ring-1 ring-danger/30 bg-danger/5"
                   : client.status === "conflict_resolved"
-                  ? "border-emerald-500 ring-1 ring-emerald-500/30"
+                  ? "border-success ring-1 ring-success/30"
                   : "border-brand-outline-variant/40"
               }`}
             >
               <div className="flex items-center gap-2 mb-1.5">
-                <div className={`w-6 h-6 rounded-full ${client.avatarColor} text-white text-[10px] font-bold flex items-center justify-center shrink-0`}>
+                <div className={`w-6 h-6 rounded-full ${client.avatarColor} text-accent-on type-caption font-bold flex items-center justify-center shrink-0`}>
                   {client.name[0]}
                 </div>
                 <div className="flex-1 min-w-0">
                   <span className="block text-xs font-bold text-brand-on-surface truncate">{client.name}</span>
-                  <span className="block text-[10px] text-brand-on-surface-variant truncate">{client.role}</span>
+                  <span className="block type-caption text-brand-on-surface-variant truncate">{client.role}</span>
                 </div>
-                <span className="text-[10px] font-mono font-bold text-brand-primary px-1.5 py-0.5 bg-brand-surface rounded">
+                <span className="type-caption font-mono tabular-nums font-bold text-brand-primary px-1.5 py-0.5 bg-brand-surface rounded">
                   {client.opsCount}회
                 </span>
               </div>
 
-              <div className="text-[11px] font-mono text-brand-on-surface-variant truncate bg-brand-surface px-2 py-1 rounded">
+              <div className="type-caption font-mono tabular-nums text-brand-on-surface-variant truncate bg-brand-surface px-2 py-1 rounded">
                 {client.currentAction || "대기 중 (Idle)"}
               </div>
             </div>
@@ -1549,41 +1552,41 @@ export const AgentAuditSimulator: React.FC<AgentAuditSimulatorProps> = ({
       {/* Terminal Audit Log Output */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-bold text-brand-on-surface uppercase tracking-wider font-mono flex items-center gap-2">
+          <h4 className="text-xs font-bold text-brand-on-surface uppercase tracking-wider font-mono tabular-nums flex items-center gap-2">
             <Terminal className="w-4 h-4 text-brand-primary" />
             실시간 자체 검수 로그 스트림 (Audit Log Stream)
           </h4>
-          <span className="text-[11px] text-brand-on-surface-variant font-mono">
+          <span className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
             {logs.length}개 로그 기록됨
           </span>
         </div>
 
-        <div className="bg-slate-950 text-slate-200 font-mono text-[11px] rounded-xl p-3 h-48 overflow-y-auto space-y-1.5 border border-slate-800 shadow-inner">
+        <div className="bg-[var(--surface-subtle)] text-[var(--fg-primary)] font-mono tabular-nums type-caption rounded-xl p-3 h-48 overflow-y-auto space-y-1.5 border border-[var(--border-default)] shadow-inner">
           {logs.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-slate-500 text-xs">
+            <div className="h-full flex items-center justify-center text-[var(--fg-muted)] text-xs">
               시뮬레이션을 시작하거나 Stress Test를 실행하면 실시간 검수 로그가 스트리밍됩니다.
             </div>
           ) : (
             logs.map((log) => (
               <div key={log.id} className="flex items-start gap-2 leading-relaxed">
-                <span className="text-slate-500 shrink-0">[{log.timestamp}]</span>
-                <span className="text-blue-400 shrink-0 font-bold">[{log.userName}]</span>
+                <span className="text-[var(--fg-muted)] shrink-0">[{log.timestamp}]</span>
+                <span className="text-accent shrink-0 font-bold">[{log.userName}]</span>
                 <span
-                  className={`shrink-0 font-semibold px-1 rounded text-[10px] ${
+                  className={`shrink-0 font-semibold px-1 rounded type-caption ${
                     log.type === "success"
-                      ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
+                      ? "bg-success text-success border border-success"
                       : log.type === "conflict"
-                      ? "bg-amber-950 text-amber-300 border border-amber-800"
+                      ? "bg-warning text-warning border border-warning"
                       : log.type === "error"
-                      ? "bg-rose-950 text-rose-300 border border-rose-800 animate-pulse"
+                      ? "bg-danger text-danger border border-danger animate-pulse"
                       : log.type === "warning"
-                      ? "bg-amber-950 text-amber-300 border border-amber-800"
-                      : "bg-slate-800 text-slate-300"
+                      ? "bg-warning text-warning border border-warning"
+                      : "bg-[var(--surface-subtle)] text-[var(--fg-secondary)]"
                   }`}
                 >
                   {log.action}
                 </span>
-                <span className="text-slate-300 break-all">{log.details}</span>
+                <span className="text-[var(--fg-secondary)] break-all">{log.details}</span>
               </div>
             ))
           )}

@@ -1,190 +1,312 @@
-import React, { useState } from 'react';
-import { X, Save } from 'lucide-react';
-import { TimelineConfig, Column } from '../types';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-interface TimelineConfigModalProps {
-  currentConfig: TimelineConfig | undefined;
-  columns: Column[];
-  onSave: (config: TimelineConfig) => void;
+import React, { useState, useEffect } from "react";
+import { Calendar, Check } from "lucide-react";
+import { Column, TimelineConfig } from "../types";
+import { SideDrawer, Button, Select, Input } from "../shared/ui";
+
+export interface TimelineConfigModalProps {
+  isOpen?: boolean;
   onClose: () => void;
+  currentConfig?: TimelineConfig;
+  config?: TimelineConfig;
+  setConfig?: React.Dispatch<React.SetStateAction<TimelineConfig>>;
+  onSave?: (cfg: TimelineConfig) => void;
+  columns: Column[];
 }
 
-export default function TimelineConfigModal({ currentConfig, columns, onSave, onClose }: TimelineConfigModalProps) {
-  const dateColumns = columns.filter(c => c.type === 'date');
-  const textColumns = columns.filter(c => c.type === 'text' || c.id === 'title');
-  const checkboxColumns = columns.filter(c => c.type === 'checkbox');
-  const allLabelColumns = columns.filter(c => c.type === 'text' || c.id === 'title');
+/**
+ * Tier 3 (SideDrawer 전환, Non-Modal 옵션 지원):
+ * 배경 타임라인/스프레드시트를 보며 즉시 날짜열·기준일 옵션을 조정할 수 있도록
+ * modal={false} 우측 슬라이드 드로어로 전환합니다.
+ */
+export default function TimelineConfigModal({
+  isOpen = true,
+  onClose,
+  currentConfig,
+  config: propConfig,
+  setConfig: propSetConfig,
+  onSave,
+  columns,
+}: TimelineConfigModalProps) {
+  const initialCfg: TimelineConfig = currentConfig ||
+    propConfig || {
+      targetColId: "",
+      baseColId: "",
+      titleColId: "title",
+      checkboxColId: "",
+      manualStartDate: null,
+      manualEndDate: null,
+      showBaseDate: true,
+      showBackgroundEvents: false,
+      diffUnit: "month",
+      extraLabelColId: null,
+    };
 
-  const [config, setConfig] = useState<TimelineConfig>(currentConfig || {
-    targetColId: dateColumns.find(c => c.id === 'kl_date')?.id || dateColumns[0]?.id || '',
-    baseColId: dateColumns.find(c => c.id === 'quote_date')?.id || dateColumns[0]?.id || '',
-    titleColId: textColumns.find(c => c.id === 'title')?.id || textColumns[0]?.id || '',
-    checkboxColId: checkboxColumns.find(c => c.id === 'show_in_timeline')?.id || checkboxColumns[0]?.id || '',
-    manualStartDate: null,
-    manualEndDate: null,
-    showBaseDate: true,
-    showBackgroundEvents: false,
-    diffUnit: 'month',
-    extraLabelColId: null
-  });
+  const [localConfig, setLocalConfig] = useState<TimelineConfig>(initialCfg);
 
-  const [manualStart, setManualStart] = useState<boolean>(!!config.manualStartDate);
-  const [manualEnd, setManualEnd] = useState<boolean>(!!config.manualEndDate);
+  useEffect(() => {
+    if (currentConfig) setLocalConfig(currentConfig);
+    else if (propConfig) setLocalConfig(propConfig);
+  }, [currentConfig, propConfig]);
 
-  const handleSave = () => {
-    onSave({
-      ...config,
-      manualStartDate: manualStart ? config.manualStartDate : null,
-      manualEndDate: manualEnd ? config.manualEndDate : null
-    });
+  if (!isOpen) return null;
+
+  const activeCfg = propConfig || localConfig;
+
+  const updateConfig = (next: TimelineConfig) => {
+    setLocalConfig(next);
+    if (propSetConfig) {
+      propSetConfig(next);
+    }
   };
 
+  const handleConfirm = () => {
+    if (onSave) {
+      onSave(activeCfg);
+    } else {
+      onClose();
+    }
+  };
+
+  const dateColumns = columns.filter(
+    (c) => c.type === "date" || c.id === "dueDate"
+  );
+  const textColumns = columns.filter(
+    (c) => c.type === "text" || c.id === "title" || c.id === "id"
+  );
+  const checkboxColumns = columns.filter((c) => c.type === "checkbox");
+
   return (
-    <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-md border border-slate-700 flex flex-col max-h-[90vh]">
-        <div className="flex items-center justify-between p-4 border-b border-slate-700/50">
-          <h2 className="text-lg font-semibold text-slate-100">타임라인 설정</h2>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-300 hover:bg-white/5 rounded-lg transition-colors">
-            <X className="w-5 h-5" />
-          </button>
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      modal={false}
+      width={440}
+      title={
+        <div className="flex items-center gap-2">
+          <Calendar className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span>타임라인 보기 설정</span>
         </div>
-        
-        <div className="p-4 space-y-4 overflow-y-auto">
-          {/* === 데이터 매핑 === */}
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">데이터 매핑</div>
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">표시 기준 열 (예: K/L)</label>
-            <select
-              value={config.targetColId}
-              onChange={e => setConfig(prev => ({ ...prev, targetColId: e.target.value }))}
-              className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
+      }
+      footer={
+        <>
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            취소
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            leftIcon={<Check className="w-3.5 h-3.5" />}
+            onClick={handleConfirm}
+          >
+            적용 및 닫기
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              표시할 항목 제목 (텍스트 열)
+            </label>
+            <Select
+              value={activeCfg.titleColId}
+              onChange={(e) =>
+                updateConfig({ ...activeCfg, titleColId: e.target.value })
+              }
             >
-              {dateColumns.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">베이스 기준 열 (예: 견적일)</label>
-            <select
-              value={config.baseColId}
-              onChange={e => setConfig(prev => ({ ...prev, baseColId: e.target.value }))}
-              className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
-            >
-              {dateColumns.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">호선(라벨) 열</label>
-            <select
-              value={config.titleColId}
-              onChange={e => setConfig(prev => ({ ...prev, titleColId: e.target.value }))}
-              className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
-            >
-              {textColumns.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">추가 표시 열 (호선 옆에 병기)</label>
-            <select
-              value={config.extraLabelColId || ''}
-              onChange={e => setConfig(prev => ({ ...prev, extraLabelColId: e.target.value || null }))}
-              className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
-            >
-              <option value="">(없음)</option>
-              {allLabelColumns.filter(c => c.id !== config.titleColId).map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">표시 필터 열 (체크박스)</label>
-            <select
-              value={config.checkboxColId}
-              onChange={e => setConfig(prev => ({ ...prev, checkboxColId: e.target.value }))}
-              className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
-            >
-              <option value="">(사용 안함 - 전체 표시)</option>
-              {checkboxColumns.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
+              {textColumns.map((col) => (
+                <option key={col.id} value={col.id}>
+                  {col.label}
+                </option>
+              ))}
+            </Select>
           </div>
 
-          <hr className="border-slate-700/50" />
-          
-          {/* === 표시 옵션 === */}
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">표시 옵션</div>
-          
-          <label className="flex items-center gap-2 text-sm font-medium text-slate-300 cursor-pointer">
-            <input 
-              type="checkbox" 
-              checked={config.showBaseDate} 
-              onChange={e => setConfig(prev => ({ ...prev, showBaseDate: e.target.checked }))} 
-              className="rounded border-slate-600 text-cyan-500 focus:ring-cyan-500/20" 
-            />
-            본함 견적일 마커 표시
-          </label>
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              이벤트 날짜 (날짜 열)
+            </label>
+            <Select
+              value={activeCfg.targetColId}
+              onChange={(e) =>
+                updateConfig({ ...activeCfg, targetColId: e.target.value })
+              }
+            >
+              {dateColumns.map((col) => (
+                <option key={col.id} value={col.id}>
+                  {col.label}
+                </option>
+              ))}
+            </Select>
+          </div>
 
-          <label className="flex items-center gap-2 text-sm font-medium text-slate-300 cursor-pointer">
-            <input 
-              type="checkbox" 
-              checked={config.showBackgroundEvents} 
-              onChange={e => setConfig(prev => ({ ...prev, showBackgroundEvents: e.target.checked }))} 
-              className="rounded border-slate-600 text-cyan-500 focus:ring-cyan-500/20" 
-            />
-            배경 이벤트 표시 (코로나19, 우크라이나 전쟁 등)
-          </label>
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              기준일 (차이 계산용 날짜 열)
+            </label>
+            <Select
+              value={activeCfg.baseColId}
+              onChange={(e) =>
+                updateConfig({ ...activeCfg, baseColId: e.target.value })
+              }
+            >
+              <option value="">선택 안함 (차이 계산 끔)</option>
+              {dateColumns.map((col) => (
+                <option key={col.id} value={col.id}>
+                  {col.label}
+                </option>
+              ))}
+            </Select>
+          </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">개월수 차이 표시 단위</label>
-            <div className="flex gap-3">
-              <label className="flex items-center gap-1.5 text-sm text-slate-300 cursor-pointer">
-                <input type="radio" name="diffUnit" value="month" checked={config.diffUnit === 'month'} onChange={() => setConfig(prev => ({ ...prev, diffUnit: 'month' }))} className="text-cyan-500 focus:ring-cyan-500/20" />
-                월 (Month)
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              추가 표시 정보 (선택사항)
+            </label>
+            <Select
+              value={activeCfg.extraLabelColId || ""}
+              onChange={(e) =>
+                updateConfig({
+                  ...activeCfg,
+                  extraLabelColId: e.target.value || null,
+                })
+              }
+            >
+              <option value="">선택 안함</option>
+              {columns.map((col) => (
+                <option key={col.id} value={col.id}>
+                  {col.label}
+                </option>
+              ))}
+            </Select>
+          </div>
+
+          {checkboxColumns.length > 0 && (
+            <div className="space-y-1.5">
+              <label className="type-label text-[var(--sys-fg-secondary)] block">
+                표시 필터 (체크박스 열)
               </label>
-              <label className="flex items-center gap-1.5 text-sm text-slate-300 cursor-pointer">
-                <input type="radio" name="diffUnit" value="year" checked={config.diffUnit === 'year'} onChange={() => setConfig(prev => ({ ...prev, diffUnit: 'year' }))} className="text-cyan-500 focus:ring-cyan-500/20" />
-                연 (Year)
+              <Select
+                value={activeCfg.checkboxColId}
+                onChange={(e) =>
+                  updateConfig({ ...activeCfg, checkboxColId: e.target.value })
+                }
+              >
+                <option value="">모든 항목 표시</option>
+                {checkboxColumns.map((col) => (
+                  <option key={col.id} value={col.id}>
+                    {col.label} (체크된 항목만)
+                  </option>
+                ))}
+              </Select>
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-[var(--sys-border-default)] pt-4 space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <label className="type-label text-[var(--sys-fg-secondary)] block">
+                시작일 수동 지정
+              </label>
+              <Input
+                type="date"
+                value={activeCfg.manualStartDate || ""}
+                onChange={(e) =>
+                  updateConfig({
+                    ...activeCfg,
+                    manualStartDate: e.target.value || null,
+                  })
+                }
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="type-label text-[var(--sys-fg-secondary)] block">
+                종료일 수동 지정
+              </label>
+              <Input
+                type="date"
+                value={activeCfg.manualEndDate || ""}
+                onChange={(e) =>
+                  updateConfig({
+                    ...activeCfg,
+                    manualEndDate: e.target.value || null,
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              기간 차이 표시 단위
+            </label>
+            <div className="flex gap-4 pt-1">
+              <label className="flex items-center gap-2 cursor-pointer type-body text-[var(--sys-fg-primary)]">
+                <input
+                  type="radio"
+                  name="diffUnit"
+                  checked={activeCfg.diffUnit === "month"}
+                  onChange={() =>
+                    updateConfig({ ...activeCfg, diffUnit: "month" })
+                  }
+                  className="accent-[var(--sys-accent)]"
+                />
+                <span>개월 (Months)</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer type-body text-[var(--sys-fg-primary)]">
+                <input
+                  type="radio"
+                  name="diffUnit"
+                  checked={activeCfg.diffUnit === "year"}
+                  onChange={() =>
+                    updateConfig({ ...activeCfg, diffUnit: "year" })
+                  }
+                  className="accent-[var(--sys-accent)]"
+                />
+                <span>년 (Years)</span>
               </label>
             </div>
           </div>
 
-          <hr className="border-slate-700/50" />
-          
-          {/* === 범위 설정 === */}
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">범위 설정</div>
-          <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-2">
-              <input type="checkbox" checked={manualStart} onChange={e => setManualStart(e.target.checked)} className="rounded border-slate-600 text-cyan-500 focus:ring-cyan-500/20" />
-              시작 시점 수동 설정
-            </label>
-            {manualStart && (
+          <div className="space-y-2 pt-2">
+            <label className="flex items-center gap-2 cursor-pointer type-body text-[var(--sys-fg-primary)]">
               <input
-                type="date"
-                value={config.manualStartDate || ''}
-                onChange={e => setConfig(prev => ({ ...prev, manualStartDate: e.target.value }))}
-                className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
+                type="checkbox"
+                checked={activeCfg.showBaseDate}
+                onChange={(e) =>
+                  updateConfig({ ...activeCfg, showBaseDate: e.target.checked })
+                }
+                className="rounded accent-[var(--sys-accent)] w-4 h-4"
               />
+              <span>기준일 타임라인에 수직선으로 표시</span>
+            </label>
+
+            {activeCfg.checkboxColId && (
+              <label className="flex items-center gap-2 cursor-pointer type-body text-[var(--sys-fg-primary)]">
+                <input
+                  type="checkbox"
+                  checked={activeCfg.showBackgroundEvents}
+                  onChange={(e) =>
+                    updateConfig({
+                      ...activeCfg,
+                      showBackgroundEvents: e.target.checked,
+                    })
+                  }
+                  className="rounded accent-[var(--sys-accent)] w-4 h-4"
+                />
+                <span>체크 해제된 항목을 배경에 흐리게 표시</span>
+              </label>
             )}
           </div>
-          <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-2">
-              <input type="checkbox" checked={manualEnd} onChange={e => setManualEnd(e.target.checked)} className="rounded border-slate-600 text-cyan-500 focus:ring-cyan-500/20" />
-              종료 시점 수동 설정
-            </label>
-            {manualEnd && (
-              <input
-                type="date"
-                value={config.manualEndDate || ''}
-                onChange={e => setConfig(prev => ({ ...prev, manualEndDate: e.target.value }))}
-                className="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-cyan-500/50"
-              />
-            )}
-          </div>
-        </div>
-        
-        <div className="p-4 border-t border-slate-700/50 flex justify-end gap-2">
-          <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">취소</button>
-          <button onClick={handleSave} className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-lg transition-colors">
-            <Save className="w-4 h-4" /> 저장
-          </button>
         </div>
       </div>
-    </div>
+    </SideDrawer>
   );
 }

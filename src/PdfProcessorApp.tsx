@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
 import PdfProcessor from "./components/pdfsplit/PdfProcessor";
+import { syncDocumentTheme } from "./utils/themeColorAdapter";
+import { syncDocumentDensity, useDocumentDensity } from "./shared/ui";
 
 export default function PdfProcessorApp() {
+  useDocumentDensity();
+
   const [dbPath, setDbPath] = useState<string>(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -22,13 +26,9 @@ export default function PdfProcessorApp() {
     }
   });
 
-  // Apply theme to html root
+  // Apply theme to html root (Dual-Sync: data-theme + .light-theme)
   useEffect(() => {
-    if (theme === "light") {
-      document.documentElement.classList.add("light-theme");
-    } else {
-      document.documentElement.classList.remove("light-theme");
-    }
+    syncDocumentTheme(theme === "light" ? "light" : "dark");
   }, [theme]);
 
   // Listen for parent messages when embedded in an iframe
@@ -39,12 +39,32 @@ export default function PdfProcessorApp() {
 
       switch (data.type) {
         case "INIT_PDF_STATE":
-          if (data.theme) setTheme(data.theme);
+          if (data.theme) {
+            const nextTheme = data.theme === "light" ? "light" : "dark";
+            syncDocumentTheme(nextTheme);
+            setTheme(nextTheme);
+          }
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
           if (data.dbPath !== undefined) setDbPath(data.dbPath);
           break;
 
         case "THEME_CHANGE":
-          if (data.theme) setTheme(data.theme);
+          if (data.theme) {
+            const nextTheme = data.theme === "light" ? "light" : "dark";
+            syncDocumentTheme(nextTheme);
+            setTheme(nextTheme);
+          }
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
+          break;
+
+        case "DENSITY_CHANGE":
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
           break;
 
         case "DB_PATH_CHANGE":
@@ -88,7 +108,7 @@ export default function PdfProcessorApp() {
   };
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-brand-surface text-brand-on-surface flex flex-col">
+    <div className="w-screen h-screen overflow-hidden bg-[var(--sys-surface-canvas)] text-[var(--sys-fg-primary)] flex flex-col font-sans">
       <div className="flex-1 overflow-auto">
         <PdfProcessor
           dbPath={dbPath}

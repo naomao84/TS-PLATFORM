@@ -32,7 +32,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { useIsLightMode } from '../../utils/themeColorAdapter';
+import { useIsLightMode, getContrastFgForBg } from '../../utils/themeColorAdapter';
 import {
   PocketPlanStore,
   PocketPlanSheet,
@@ -812,9 +812,8 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
   if (!store || !activeSheet) {
     return (
       <div
-        className={`flex-1 flex items-center justify-center text-sm font-semibold ${
-          isLightTheme ? 'bg-[#eef2f6] text-[#475569]' : 'bg-[#060a12] text-[#94a3b8]'
-        }`}
+        data-ui-v2="pocket-plan-dashboard"
+        className="flex-1 flex items-center justify-center type-body font-semibold bg-[var(--surface-canvas)] text-[var(--fg-secondary)]"
       >
         POCKET PLAN 데이터를 불러오는 중입니다...
       </div>
@@ -827,28 +826,17 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
   return (
     <div
+      data-ui-v2="pocket-plan-dashboard"
       className={`flex-1 flex flex-col h-full overflow-hidden select-none ${
         isBriefingMode ? 'fixed inset-0 z-50' : ''
-      } ${isLightTheme ? 'bg-[#eef2f6] text-[#0f172a]' : 'bg-[#050912] text-[#f1f5f9]'}`}
+      } bg-[var(--surface-canvas)] text-[var(--fg-primary)]`}
     >
       {/* 1. Top Executive Command & Action Bar */}
-      <div
-        className={`h-13 px-4 border-b flex items-center justify-between shrink-0 transition-colors ${
-          isLightTheme
-            ? 'bg-[#ffffff] border-[#cbd5e1] shadow-[0_1px_3px_rgba(15,23,42,0.06)]'
-            : 'bg-[#0a101f]/95 border-[#1e293b]/90 backdrop-blur-md'
-        }`}
-      >
+      <div className="h-13 px-4 border-b border-[var(--border-default)] bg-[var(--surface-default)] flex items-center justify-between shrink-0 transition-colors">
         {/* Left: Vessel Selector & Active Sheet Title */}
         <div className="flex items-center gap-3">
-          <div
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-sm font-extrabold tracking-wide shadow-2xs ${
-              isLightTheme
-                ? 'bg-[#e0f2fe] border-[#7dd3fc] text-[#0369a1]'
-                : 'bg-[#0ea5e9]/15 border-[#38bdf8]/40 text-[#7dd3fc]'
-            }`}
-          >
-            <Ship className={`w-4 h-4 ${isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'}`} />
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-accent/40 bg-[var(--accent-soft)] text-[var(--accent)] type-body font-bold tracking-wide shadow-2xs">
+            <Ship className="w-4 h-4 text-[var(--accent)]" />
             <span>POCKET PLAN</span>
           </div>
 
@@ -860,17 +848,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               const nextSheet = store.sheets.find((s) => s.id === nextId);
               if (nextSheet?.boxes[0]) setSelectedBoxId(nextSheet.boxes[0].id);
             }}
-            className={`text-sm font-bold px-3 py-1.5 rounded-md border outline-none transition-colors cursor-pointer ${
-              isLightTheme
-                ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#0f172a] hover:border-[#0284c7]'
-                : 'bg-[#0f172a]/95 border-[#334155] text-[#f1f5f9] hover:border-[#38bdf8]/50'
-            }`}
+            className="type-body font-bold px-3 py-1.5 rounded-md border border-[var(--border-default)] bg-[var(--surface-subtle)] text-[var(--fg-primary)] hover:border-[var(--accent)] outline-none transition-colors cursor-pointer"
           >
             {store.sheets.map((s) => (
               <option
                 key={s.id}
                 value={s.id}
-                className={isLightTheme ? 'bg-[#ffffff] text-[#0f172a]' : 'bg-[#0f172a] text-[#f1f5f9]'}
+                className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
               >
                 {s.title}
               </option>
@@ -878,21 +862,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
           </select>
 
           {/* Category Filter Tabs */}
-          <div
-            className={`hidden xl:flex items-center gap-1.5 ml-1 pl-3 border-l ${
-              isLightTheme ? 'border-[#cbd5e1]' : 'border-[#1e293b]'
-            }`}
-          >
+          <div className="hidden xl:flex items-center gap-1.5 ml-1 pl-3 border-l border-[var(--border-default)]">
             <button
               onClick={() => setActiveCategoryFilter('ALL')}
-              className={`px-3 py-1.5 text-sm font-bold rounded-md transition-colors ${
+              className={`px-3 py-1.5 type-body font-bold rounded-md transition-colors tabular-nums ${
                 activeCategoryFilter === 'ALL'
-                  ? isLightTheme
-                    ? 'bg-[#0284c7] text-[#ffffff] shadow-2xs'
-                    : 'bg-[#0284c7] text-[#ffffff] shadow-2xs'
-                  : isLightTheme
-                  ? 'text-[#334155] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
-                  : 'text-[#cbd5e1] hover:text-[#ffffff] hover:bg-[#1e293b]/60'
+                  ? 'bg-[var(--accent)] text-[var(--accent-on)] shadow-2xs'
+                  : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-subtle)]'
               }`}
             >
               전체 ({activeSheet.boxes.length})
@@ -915,14 +891,12 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         }
                       : undefined
                   }
-                  className={`px-2.5 py-1.5 text-sm font-bold rounded-md flex items-center gap-1.5 border transition-colors ${
+                  className={`px-2.5 py-1.5 type-body font-bold rounded-md flex items-center gap-1.5 border transition-colors ${
                     isCatActive
                       ? isLightTheme
                         ? 'shadow-2xs'
-                        : 'bg-[#1e293b] text-[#ffffff] border-[#475569]'
-                      : isLightTheme
-                      ? 'border-transparent text-[#334155] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
-                      : 'border-transparent text-[#cbd5e1] hover:text-[#ffffff] hover:bg-[#1e293b]/40'
+                        : 'bg-[var(--surface-subtle)] text-[var(--fg-primary)] border-[var(--border-strong)]'
+                      : 'border-transparent text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-subtle)]'
                   }`}
                 >
                   <span
@@ -930,7 +904,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     style={{ backgroundColor: dotColor }}
                   />
                   <span>{meta.shortLabel}</span>
-                  <span className="text-xs opacity-80 font-mono">{count}</span>
+                  <span className="type-caption opacity-80 font-mono tabular-nums">{count}</span>
                 </button>
               );
             })}
@@ -948,27 +922,19 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
           />
           <button
             onClick={() => fileInputRef.current?.click()}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold border flex items-center gap-1.5 transition-colors ${
-              isLightTheme
-                ? 'border-[#cbd5e1] bg-[#f8fafc] text-[#1e293b] hover:bg-[#f1f5f9] hover:border-[#94a3b8]'
-                : 'border-[#334155] bg-[#0f172a]/80 text-[#e2e8f0] hover:bg-[#1e293b] hover:border-[#475569]'
-            }`}
+            className="px-3 py-1.5 rounded-md type-body font-bold border border-[var(--border-default)] bg-[var(--surface-subtle)] text-[var(--fg-primary)] hover:bg-[var(--surface-default)] hover:border-[var(--border-strong)] flex items-center gap-1.5 transition-colors"
             title="사용자 정의 ISO VIEW 렌더링 이미지 업로드"
           >
-            <Upload className={`w-4 h-4 ${isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'}`} />
+            <Upload className="w-4 h-4 text-[var(--accent)]" />
             <span className="hidden md:inline">ISO 이미지 교체</span>
           </button>
 
           <button
             onClick={() => setShowParticularsTable((prev) => !prev)}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold border flex items-center gap-1.5 transition-colors ${
+            className={`px-3 py-1.5 rounded-md type-body font-bold border flex items-center gap-1.5 transition-colors ${
               showParticularsTable
-                ? isLightTheme
-                  ? 'border-[#38bdf8] bg-[#e0f2fe] text-[#0369a1]'
-                  : 'border-[#0ea5e9]/50 bg-[#0ea5e9]/15 text-[#7dd3fc]'
-                : isLightTheme
-                ? 'border-[#cbd5e1] bg-[#f8fafc] text-[#64748b] hover:text-[#1e293b]'
-                : 'border-[#334155] bg-[#0f172a]/60 text-[#94a3b8]'
+                ? 'border-accent/50 bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'border-[var(--border-default)] bg-[var(--surface-subtle)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
             }`}
             title="좌측 상단 독립 제원 표 표시/숨김"
           >
@@ -978,27 +944,19 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           <button
             onClick={() => setShowTwentyAuditModal(true)}
-            className={`px-3 py-1.5 rounded-md text-sm font-extrabold border flex items-center gap-1.5 transition-all shadow-2xs ${
-              isLightTheme
-                ? 'border-[#d946ef]/50 bg-gradient-to-r from-[#fae8ff] to-[#eef2ff] text-[#86198f] hover:from-[#f5d0fe] hover:to-[#e0e7ff]'
-                : 'border-[#d946ef]/60 bg-gradient-to-r from-[#d946ef]/20 to-[#6366f1]/20 text-[#f5d0fe] hover:from-[#d946ef]/30 hover:to-[#6366f1]/30'
-            }`}
+            className="px-3 py-1.5 rounded-md type-body font-bold border border-accent/50 bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-accent/20 flex items-center gap-1.5 transition-all shadow-2xs"
             title="전문 디자인 AGENT 20대 문제점 진단 및 해결 내역 보기"
           >
-            <ShieldCheck className={`w-4 h-4 ${isLightTheme ? 'text-[#a21caf]' : 'text-[#e879f9]'}`} />
+            <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
             <span>디자인 AGENT 20대 개선안</span>
           </button>
 
           <button
             onClick={handleAutoSnapLayout}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold border flex items-center gap-1.5 transition-colors ${
-              isLightTheme
-                ? 'border-[#34d399] bg-[#ecfdf5] text-[#047857] hover:bg-[#d1fae5]'
-                : 'border-[#10b981]/40 bg-[#10b981]/10 text-[#6ee7b7] hover:bg-[#10b981]/20'
-            }`}
+            className="px-3 py-1.5 rounded-md type-body font-bold border border-[var(--status-success-border)] bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] hover:opacity-90 flex items-center gap-1.5 transition-colors"
             title="지시선 교차 방지 및 상하좌우 외곽 자동 정렬 (좌상단 제원표 보호)"
           >
-            <Compass className={`w-4 h-4 ${isLightTheme ? 'text-[#059669]' : 'text-[#34d399]'}`} />
+            <Compass className="w-4 h-4 text-[var(--status-success-fg)]" />
             <span className="hidden lg:inline">외곽 자동정렬</span>
           </button>
 
@@ -1006,14 +964,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             onClick={() =>
               updateActiveSheet((s) => ({ ...s, showGrid: !s.showGrid }))
             }
-            className={`p-1.5 rounded-md border text-sm transition-colors ${
+            className={`p-1.5 rounded-md border type-body transition-colors ${
               activeSheet.showGrid
-                ? isLightTheme
-                  ? 'border-[#38bdf8] bg-[#e0f2fe] text-[#0369a1]'
-                  : 'border-[#0ea5e9]/50 bg-[#0ea5e9]/15 text-[#7dd3fc]'
-                : isLightTheme
-                ? 'border-[#cbd5e1] bg-[#f8fafc] text-[#64748b] hover:text-[#0f172a]'
-                : 'border-[#334155] bg-[#0f172a]/60 text-[#94a3b8]'
+                ? 'border-accent/50 bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'border-[var(--border-default)] bg-[var(--surface-subtle)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
             }`}
             title="배경 그리드 표시/숨김"
           >
@@ -1031,11 +985,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                 setIsExportingPng(false);
               }
             }}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold border flex items-center gap-1.5 transition-colors ${
-              isLightTheme
-                ? 'border-[#818cf8] bg-[#eef2ff] text-[#3730a3] hover:bg-[#e0e7ff]'
-                : 'border-[#6366f1]/40 bg-[#6366f1]/15 text-[#a5b4fc] hover:bg-[#6366f1]/25'
-            }`}
+            className="px-3 py-1.5 rounded-md type-body font-bold border border-accent/40 bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-accent/20 flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-4 h-4" />
             <span className="hidden sm:inline">PNG 출력</span>
@@ -1046,12 +996,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               setIsBriefingMode((prev) => !prev);
               setBriefingStepIdx(0);
             }}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold border flex items-center gap-1.5 transition-colors ${
+            className={`px-3 py-1.5 rounded-md type-body font-bold border flex items-center gap-1.5 transition-colors ${
               isBriefingMode
-                ? 'border-[#f59e0b] bg-[#f59e0b] text-[#020617]'
-                : isLightTheme
-                ? 'border-[#fbbf24] bg-[#fffbeb] text-[#b45309] hover:bg-[#fef3c7]'
-                : 'border-[#f59e0b]/40 bg-[#f59e0b]/15 text-[#fcd34d] hover:bg-[#f59e0b]/25'
+                ? 'border-[var(--status-warning-fg)] bg-[var(--status-warning-fg)] text-[var(--surface-canvas)]'
+                : 'border-[var(--status-warning-border)] bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] hover:opacity-90'
             }`}
           >
             {isBriefingMode ? (
@@ -1069,11 +1017,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           <button
             onClick={() => setShowRightPanel((prev) => !prev)}
-            className={`p-1.5 rounded-md border transition-colors ${
-              isLightTheme
-                ? 'border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                : 'border-[#334155] bg-[#0f172a]/80 text-[#cbd5e1] hover:text-[#ffffff]'
-            }`}
+            className="p-1.5 rounded-md border border-[var(--border-default)] bg-[var(--surface-subtle)] text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)] transition-colors"
             title="우측 편집/AGENT 패널 토글"
           >
             {showRightPanel ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -1088,9 +1032,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
           ref={canvasRef}
           onContextMenu={handleCanvasContextMenu}
           onClick={handleCanvasClick}
-          className={`flex-1 relative overflow-hidden cursor-crosshair select-none ${
-            isLightTheme ? 'bg-[#eef2f6]' : 'bg-[#050912]'
-          }`}
+          className="flex-1 relative overflow-hidden cursor-crosshair select-none bg-[var(--surface-canvas)]"
           style={{
             backgroundImage: activeSheet.showGrid
               ? isLightTheme
@@ -1112,7 +1054,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           {/* Target Placement Active Banner */}
           {placingTargetForBoxId && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-lg bg-[#f59e0b] text-[#020617] font-extrabold text-xs shadow-xl flex items-center gap-2 animate-pulse">
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-lg bg-[var(--status-warning-fg)] text-[var(--surface-canvas)] font-bold type-grid-cell shadow-xl flex items-center gap-2 animate-pulse">
               <Crosshair className="w-4 h-4" />
               <span>선박 위에서 새 지시선을 연결할 목표 지점을 클릭하세요</span>
               <button
@@ -1120,7 +1062,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   e.stopPropagation();
                   setPlacingTargetForBoxId(null);
                 }}
-                className="ml-2 px-2 py-0.5 rounded bg-[#0f172a] text-[#fcd34d] text-[11px]"
+                className="ml-2 px-2 py-0.5 rounded bg-[var(--surface-default)] text-[var(--status-warning-fg)] type-caption"
               >
                 취소
               </button>
@@ -1134,53 +1076,27 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             <div
               onClick={(e) => e.stopPropagation()}
               onContextMenu={(e) => e.stopPropagation()}
-              className={`absolute left-3.5 top-3.5 z-30 w-[315px] rounded-xl overflow-hidden transition-all ${
-                isLightTheme
-                  ? 'bg-[#ffffff]/96 border-[1.8px] border-[#0284c7] text-[#0f172a]'
-                  : 'bg-gradient-to-b from-[#0e192d]/95 via-[#091224]/95 to-[#060c18]/98 border-[1.5px] border-[#38bdf8]/75 text-[#f1f5f9]'
-              }`}
+              className="absolute left-3.5 top-3.5 z-30 w-[315px] rounded-xl overflow-hidden transition-all bg-surface/95 border-[1.8px] border-[var(--accent)] text-[var(--fg-primary)]"
               style={{
                 boxShadow: isLightTheme
-                  ? '0 16px 36px -8px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(2, 132, 199, 0.10), inset 0 1px 0 0 #ffffff'
-                  : '0 20px 44px -8px rgba(0, 0, 0, 0.88), 0 0 24px -4px rgba(56, 189, 248, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.24)',
+                  ? '0 16px 36px -8px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(2, 132, 199, 0.10)'
+                  : '0 20px 44px -8px rgba(0, 0, 0, 0.88), 0 0 24px -4px rgba(56, 189, 248, 0.28)',
                 backdropFilter: 'blur(16px)',
               }}
             >
               {/* Top 3D Metallic Bevel Highlight */}
-              <div
-                className={`h-[3.5px] w-full ${
-                  isLightTheme
-                    ? 'bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#2563eb]'
-                    : 'bg-gradient-to-r from-[#38bdf8] via-[#a5f3fc] to-[#3b82f6]'
-                }`}
-              />
+              <div className="h-[3.5px] w-full bg-[var(--accent)]" />
 
               {/* Table Header */}
-              <div
-                className={`px-3.5 py-2.5 border-b flex items-center justify-between ${
-                  isLightTheme
-                    ? 'bg-gradient-to-r from-[#e0f2fe] via-[#f0f9ff] to-[#ffffff] border-[#bae6fd]'
-                    : 'bg-gradient-to-r from-[#0ea5e9]/20 via-[#0ea5e9]/10 to-transparent border-[#0ea5e9]/30'
-                }`}
-              >
+              <div className="px-3.5 py-2.5 border-b border-[var(--border-default)] bg-[var(--accent-soft)] flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <Table2
-                      className={`w-4 h-4 ${isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'}`}
-                    />
-                    <span
-                      className={`text-xs font-extrabold tracking-wider uppercase ${
-                        isLightTheme ? 'text-[#0369a1]' : 'text-[#38bdf8]'
-                      }`}
-                    >
+                    <Table2 className="w-4 h-4 text-[var(--accent)]" />
+                    <span className="type-caption font-bold tracking-wider uppercase text-[var(--accent)]">
                       PRINCIPAL PARTICULARS
                     </span>
                   </div>
-                  <h3
-                    className={`text-base font-black tracking-tight mt-0.5 leading-tight ${
-                      isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                    }`}
-                  >
+                  <h3 className="type-section-title font-bold tracking-tight mt-0.5 leading-tight text-[var(--fg-primary)]">
                     본함 주요 제원 요약표
                   </h3>
                 </div>
@@ -1191,11 +1107,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         setShowRightPanel(true);
                         setRightPanelMode('particulars');
                       }}
-                      className={`px-2.5 py-1 rounded border text-xs font-extrabold flex items-center gap-1 transition-colors ${
-                        isLightTheme
-                          ? 'bg-[#ffffff] hover:bg-[#e0f2fe] border-[#38bdf8] text-[#0369a1] shadow-2xs'
-                          : 'bg-[#0ea5e9]/20 hover:bg-[#0ea5e9]/35 border-[#38bdf8]/40 text-[#bae6fd]'
-                      }`}
+                      className="px-2.5 py-1 rounded border border-accent/40 bg-[var(--surface-default)] hover:bg-[var(--accent-soft)] text-[var(--accent)] type-caption font-bold flex items-center gap-1 transition-colors shadow-2xs"
                       title="제원 행 추가 및 호선기본정보 연동 설정"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -1206,38 +1118,22 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               </div>
 
               {/* Linked Hull Info Sub-bar */}
-              <div
-                className={`px-3.5 py-1.5 border-b flex items-center justify-between text-xs ${
-                  isLightTheme
-                    ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                    : 'bg-[#020617]/70 border-[#1e293b]/80'
-                }`}
-              >
-                <span
-                  className={`font-bold flex items-center gap-1 ${
-                    isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                  }`}
-                >
-                  <Link2
-                    className={`w-3.5 h-3.5 ${isLightTheme ? 'text-[#059669]' : 'text-[#34d399]'}`}
-                  />
+              <div className="px-3.5 py-1.5 border-b border-[var(--border-default)] bg-[var(--surface-subtle)] flex items-center justify-between type-caption">
+                <span className="font-bold flex items-center gap-1 text-[var(--fg-secondary)]">
+                  <Link2 className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
                   호선연동:
                 </span>
                 <select
                   value={activeSheet.linkedShipInfoProjectId || 'PROJ-002'}
                   onChange={(e) => handleSyncWithShipInfoProject(e.target.value)}
-                  className={`bg-transparent font-extrabold outline-none cursor-pointer text-right max-w-[190px] truncate ${
-                    isLightTheme ? 'text-[#047857]' : 'text-[#6ee7b7]'
-                  }`}
+                  className="bg-transparent font-bold outline-none cursor-pointer text-right max-w-[190px] truncate text-[var(--status-success-fg)]"
                   title="호선기본정보 탭의 프로젝트 선택 시 제원 자동 동기화"
                 >
                   {shipProjects.map((proj) => (
                     <option
                       key={proj.id}
                       value={proj.id}
-                      className={
-                        isLightTheme ? 'bg-[#ffffff] text-[#0f172a]' : 'bg-[#0f172a] text-[#f1f5f9]'
-                      }
+                      className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
                     >
                       {proj.title}
                     </option>
@@ -1246,37 +1142,19 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               </div>
 
               {/* Row-by-Row Particulars Table Body */}
-              <div
-                className={`divide-y max-h-[370px] overflow-y-auto ${
-                  isLightTheme ? 'divide-[#e2e8f0]' : 'divide-[#1e293b]/75'
-                }`}
-              >
+              <div className="divide-y divide-[var(--border-default)] max-h-[370px] overflow-y-auto">
                 {particularRows.map((row) => (
                   <div
                     key={row.id}
-                    className={`px-3.5 py-2 flex items-center justify-between gap-2 transition-colors ${
-                      isLightTheme ? 'hover:bg-[#f0f9ff]' : 'hover:bg-[#0ea5e9]/10'
-                    }`}
+                    className="px-3.5 py-2 flex items-center justify-between gap-2 transition-colors hover:bg-[var(--surface-subtle)]"
                   >
-                    <span
-                      className={`text-[14px] font-bold truncate ${
-                        isLightTheme ? 'text-[#334155]' : 'text-[#e2e8f0]'
-                      }`}
-                    >
+                    <span className="type-body font-bold truncate text-[var(--fg-secondary)]">
                       {row.label}
                     </span>
-                    <span
-                      className={`text-[15px] font-black font-mono tabular-nums tracking-tight shrink-0 ${
-                        isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                      }`}
-                    >
+                    <span className="type-body font-bold font-mono num-cell tracking-tight shrink-0 text-[var(--fg-primary)]">
                       {row.value}
                       {row.unit ? (
-                        <span
-                          className={`text-xs font-extrabold ml-1 ${
-                            isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'
-                          }`}
-                        >
+                        <span className="type-caption font-bold ml-1 text-[var(--accent)]">
                           {row.unit}
                         </span>
                       ) : null}
@@ -1287,20 +1165,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
               {/* Quick Row Add Footer */}
               {!isBriefingMode && (
-                <div
-                  className={`px-3.5 py-2 border-t flex items-center justify-between ${
-                    isLightTheme
-                      ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                      : 'bg-[#020617]/85 border-[#1e293b]/90'
-                  }`}
-                >
+                <div className="px-3.5 py-2 border-t border-[var(--border-default)] bg-[var(--surface-subtle)] flex items-center justify-between">
                   <button
                     onClick={() => handleAddParticularRow('spec_7')}
-                    className={`text-xs font-extrabold flex items-center gap-1 transition-colors ${
-                      isLightTheme
-                        ? 'text-[#0369a1] hover:text-[#0284c7]'
-                        : 'text-[#38bdf8] hover:text-[#7dd3fc]'
-                    }`}
+                    className="type-caption font-bold flex items-center gap-1 transition-colors text-[var(--accent)] hover:opacity-85"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>제원 행 추가</span>
@@ -1309,11 +1177,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     onClick={() =>
                       handleSyncWithShipInfoProject(activeSheet.linkedShipInfoProjectId || 'PROJ-002')
                     }
-                    className={`text-xs font-extrabold flex items-center gap-1 transition-colors ${
-                      isLightTheme
-                        ? 'text-[#047857] hover:text-[#059669]'
-                        : 'text-[#34d399] hover:text-[#6ee7b7]'
-                    }`}
+                    className="type-caption font-bold flex items-center gap-1 transition-colors text-[var(--status-success-fg)] hover:opacity-85"
                     title="호선기본정보 본함 값으로 즉시 재동기화"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -1362,11 +1226,6 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           {/* =====================================================================
               1:1 PIXEL-ACCURATE SVG LEADER LINE LAYER
-              Fixes:
-              - Disconnected box-to-line gap (now 0.0px flush via measured DOM box dimensions)
-              - Oval/stretched joint distortion (removed preserveAspectRatio="none")
-              - 4-Way Smart Port Selection (Top, Bottom, Left, Right) + Adaptive CAD Shoulder
-              - 3D Metallic Connector Socket Flange on the Box Border
              ===================================================================== */}
           <svg
             viewBox={`0 0 ${canvasSize.width} ${canvasSize.height}`}
@@ -1473,7 +1332,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         <polyline
                           points={pointsAttr}
                           fill="none"
-                          stroke={isLightTheme ? 'rgba(255, 255, 255, 0.94)' : 'rgba(2, 6, 23, 0.9)'}
+                          stroke="var(--surface-default)"
                           strokeWidth={isActive ? 5.8 : 4.5}
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -1495,7 +1354,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           <polyline
                             points={pointsAttr}
                             fill="none"
-                            stroke="#ffffff"
+                            stroke="var(--fg-primary)"
                             strokeWidth={1.1}
                             strokeDasharray="6 6"
                             strokeLinecap="round"
@@ -1509,7 +1368,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           cx={portX}
                           cy={portY}
                           r={isActive ? 5.6 : 4.6}
-                          fill={isLightTheme ? '#ffffff' : '#091224'}
+                          fill="var(--surface-default)"
                           stroke={catColor}
                           strokeWidth={2.3}
                         />
@@ -1517,7 +1376,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           cx={portX}
                           cy={portY}
                           r={1.9}
-                          fill={isLightTheme ? catColor : '#ffffff'}
+                          fill={isLightTheme ? catColor : 'var(--fg-primary)'}
                         />
 
                         {/* 5) Precision CAD Knee Joint Ring */}
@@ -1526,7 +1385,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                             cx={jointX}
                             cy={jointY}
                             r={isActive ? 3.6 : 2.8}
-                            fill={isLightTheme ? '#ffffff' : '#091224'}
+                            fill="var(--surface-default)"
                             stroke={catColor}
                             strokeWidth={1.9}
                           />
@@ -1541,9 +1400,6 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           {/* =====================================================================
               MINIMALIST NUMBERLESS SHIP CONNECTION POINTS (선박 타겟 포인트)
-              - Zero numbers
-              - Sleek micro-ring + glowing pinpoint dot
-              - Synchronized with vessel imageScale & zero-lag dragging
              ===================================================================== */}
           {visibleBoxes.map((box) => {
             const catPalette = resolvePocketCategoryPalette(box.category, isLightTheme);
@@ -1601,15 +1457,8 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   )}
                   {/* Minimalist Precision Outer Micro-Ring + Inner Pinpoint Core (NO Numbers) */}
                   <div
-                    className="w-4 h-4 rounded-full flex items-center justify-center backdrop-blur-xs"
+                    className="w-4 h-4 rounded-full flex items-center justify-center backdrop-blur-xs bg-surface/90"
                     style={{
-                      backgroundColor: isLightTheme
-                        ? isActive
-                          ? 'rgba(255, 255, 255, 0.96)'
-                          : 'rgba(255, 255, 255, 0.88)'
-                        : isActive
-                        ? 'rgba(9, 18, 36, 0.78)'
-                        : 'rgba(9, 18, 36, 0.55)',
                       border: `2px solid ${catColor}`,
                       boxShadow: isActive
                         ? `0 0 14px ${catColor}, 0 2px 6px rgba(15,23,42,0.45)`
@@ -1619,7 +1468,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     <div
                       className="w-1.5 h-1.5 rounded-full"
                       style={{
-                        backgroundColor: isLightTheme ? catColor : '#ffffff',
+                        backgroundColor: catColor,
                         boxShadow: `0 0 6px ${catColor}`,
                       }}
                     />
@@ -1631,11 +1480,6 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
           {/* =====================================================================
               3D VOLUMETRIC CALLOUT BOXES (입체감/볼륨감 UI 컴포넌트 & KEY 정보 전용)
-              Fixes:
-              - Real DOM ref measurement (boxRefs) so SVG line docks 0.0px flush
-              - Zero-lag dragging (transition-none when dragState is active)
-              - 3D Recessed Spec Slots (inset shadow capsules) & specular top bezel
-              - Purpose-built Light Mode porcelain card with high-contrast category ink
              ===================================================================== */}
           {visibleBoxes.map((box) => {
             const catMeta = POCKET_CATEGORY_META[box.category] || POCKET_CATEGORY_META.hull;
@@ -1687,22 +1531,18 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   borderColor: isSelected ? accent : catPalette.borderIdle,
                   boxShadow: isLightTheme
                     ? isSelected
-                      ? `0 20px 38px -8px rgba(15, 23, 42, 0.20), 0 0 0 3px ${accent}26, inset 0 1px 0 0 #ffffff`
+                      ? `0 20px 38px -8px rgba(15, 23, 42, 0.20), 0 0 0 3px ${accent}26`
                       : isHovered
-                      ? `0 16px 32px -6px rgba(15, 23, 42, 0.16), 0 0 0 2px ${accent}1c, inset 0 1px 0 0 #ffffff`
-                      : '0 12px 28px -6px rgba(15, 23, 42, 0.13), 0 3px 8px -2px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 #ffffff'
+                      ? `0 16px 32px -6px rgba(15, 23, 42, 0.16), 0 0 0 2px ${accent}1c`
+                      : '0 12px 28px -6px rgba(15, 23, 42, 0.13), 0 3px 8px -2px rgba(15, 23, 42, 0.07)'
                     : isSelected
                     ? `0 24px 48px -10px rgba(0, 0, 0, 0.92), 0 0 28px -2px ${accent}55, inset 0 1px 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.65)`
                     : isHovered
                     ? `0 20px 38px -10px rgba(0, 0, 0, 0.88), 0 0 18px -4px ${accent}40, inset 0 1px 1px 0 rgba(255, 255, 255, 0.25)`
                     : '0 18px 36px -8px rgba(0, 0, 0, 0.86), 0 4px 12px rgba(0, 0, 0, 0.65), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 5px rgba(0, 0, 0, 0.55)',
                 }}
-                className={`absolute z-20 rounded-xl border-[1.8px] overflow-hidden cursor-grab active:cursor-grabbing ${
+                className={`absolute z-20 rounded-xl border-[1.8px] overflow-hidden cursor-grab active:cursor-grabbing bg-[var(--surface-default)] text-[var(--fg-primary)] ${
                   isDraggingThisBox ? 'transition-none z-30' : 'transition-shadow duration-150'
-                } ${
-                  isLightTheme
-                    ? 'bg-gradient-to-b from-[#ffffff] via-[#ffffff] to-[#f8fafc] text-[#0f172a]'
-                    : 'bg-gradient-to-b from-[#15233d]/96 via-[#0c1528]/97 to-[#070d19]/98 text-[#f1f5f9]'
                 } ${isSelected ? 'z-30' : 'hover:z-30'}`}
               >
                 {/* Top 3D Specular Metallic Reflection Bar */}
@@ -1715,10 +1555,9 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
                 {/* 3D Header Plate with Category & Title */}
                 <div
-                  className="px-3.5 pt-2.5 pb-2 border-b relative"
+                  className="px-3.5 pt-2.5 pb-2 border-b border-[var(--border-default)] relative"
                   style={{
                     background: catPalette.headerGradient,
-                    borderColor: isLightTheme ? '#e2e8f0' : 'rgba(51, 65, 85, 0.65)',
                   }}
                 >
                   <div className="flex items-center justify-between gap-1.5 mb-1">
@@ -1731,7 +1570,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         }}
                       />
                       <span
-                        className="text-xs font-extrabold uppercase tracking-wider truncate"
+                        className="type-caption font-bold uppercase tracking-wider truncate"
                         style={{ color: textInk }}
                       >
                         {catMeta.shortLabel}
@@ -1741,7 +1580,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     <div className="flex items-center gap-1 shrink-0">
                       {badgeMeta && (
                         <span
-                          className="px-1.5 py-0.5 rounded text-[11px] font-black tracking-wide border shadow-2xs"
+                          className="px-1.5 py-0.5 rounded type-caption font-bold tracking-wide border shadow-2xs"
                           style={{
                             color: isLightTheme ? badgeMeta.lightTextColor : badgeMeta.color,
                             backgroundColor: isLightTheme
@@ -1756,13 +1595,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         </span>
                       )}
                       {isLockedByOther && (
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[11px] font-bold flex items-center gap-0.5 ${
-                            isLightTheme
-                              ? 'bg-[#ffe4e6] text-[#be123c] border border-[#fda4af]'
-                              : 'bg-[#f43f5e]/20 text-[#fda4af]'
-                          }`}
-                        >
+                        <span className="px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-0.5 bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] border border-[var(--status-danger-border)]">
                           <Lock className="w-3 h-3" />
                           {lockInfo.userName}
                         </span>
@@ -1773,11 +1606,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                             e.stopPropagation();
                             setPlacingTargetForBoxId(box.id);
                           }}
-                          className={`p-0.5 rounded transition-colors ${
-                            isLightTheme
-                              ? 'hover:bg-[#e2e8f0] text-[#64748b] hover:text-[#0284c7]'
-                              : 'hover:bg-[#334155]/60 text-[#94a3b8] hover:text-[#7dd3fc]'
-                          }`}
+                          className="p-0.5 rounded transition-colors hover:bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--accent)]"
                           title="선박에 연결 포인트 추가 (1:N 다중 연결)"
                         >
                           <Crosshair className="w-3.5 h-3.5" />
@@ -1787,13 +1616,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   </div>
 
                   {/* Equipment Title - Large, High-Contrast Typography */}
-                  <div
-                    className={`text-[17px] font-black leading-snug tracking-tight truncate ${
-                      isLightTheme
-                        ? 'text-[#0f172a]'
-                        : 'text-[#ffffff] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                    }`}
-                  >
+                  <div className="type-section-title font-bold leading-snug tracking-tight truncate text-[var(--fg-primary)]">
                     {box.title}
                   </div>
                 </div>
@@ -1803,28 +1626,16 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   {box.specs.map((sp) => (
                     <div
                       key={sp.id}
-                      className={`px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 border ${
-                        isLightTheme
-                          ? 'bg-[#f1f5f9] border-[#cbd5e1] shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)]'
-                          : 'bg-[#040811]/75 border-[#1e293b]/90 shadow-[inset_0_2px_4px_rgba(0,0,0,0.65)]'
-                      }`}
+                      className="px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 border border-[var(--border-default)] bg-[var(--surface-subtle)]"
                     >
-                      <span
-                        className={`text-[14px] font-bold truncate ${
-                          isLightTheme ? 'text-[#334155]' : 'text-[#e2e8f0]'
-                        }`}
-                      >
+                      <span className="type-body font-bold truncate text-[var(--fg-secondary)]">
                         {sp.label}
                       </span>
-                      <span
-                        className={`text-[15.5px] font-black font-mono tabular-nums tracking-tight shrink-0 ${
-                          isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                        }`}
-                      >
+                      <span className="type-body font-bold font-mono num-cell tracking-tight shrink-0 text-[var(--fg-primary)]">
                         {sp.value}
                         {sp.unit ? (
                           <span
-                            className="text-xs font-extrabold ml-1"
+                            className="type-caption font-bold ml-1"
                             style={{ color: textInk }}
                           >
                             {sp.unit}
@@ -1846,21 +1657,11 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                 left: Math.min(contextMenu.clientX, window.innerWidth - 260),
                 top: Math.min(contextMenu.clientY, window.innerHeight - 310),
               }}
-              className={`fixed z-50 w-60 rounded-xl border shadow-2xl p-1.5 text-xs backdrop-blur-md ${
-                isLightTheme
-                  ? 'bg-[#ffffff]/98 border-[#cbd5e1] text-[#0f172a]'
-                  : 'bg-[#0f172a]/98 border-[#334155] text-[#e2e8f0]'
-              }`}
+              className="fixed z-50 w-60 rounded-xl border border-[var(--border-default)] bg-[var(--surface-default)] text-[var(--fg-primary)] shadow-2xl p-1.5 type-grid-cell backdrop-blur-md"
             >
-              <div
-                className={`px-2.5 py-1.5 text-[10px] font-extrabold border-b flex items-center justify-between ${
-                  isLightTheme
-                    ? 'text-[#0369a1] border-[#e2e8f0]'
-                    : 'text-[#38bdf8] border-[#1e293b]'
-                }`}
-              >
+              <div className="px-2.5 py-1.5 type-caption font-bold border-b border-[var(--border-default)] text-[var(--accent)] flex items-center justify-between">
                 <span>우클릭 입체 장비 박스 추가</span>
-                <span className={`font-mono ${isLightTheme ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}>
+                <span className="font-mono tabular-nums text-[var(--fg-muted)]">
                   ({contextMenu.canvasXPercent}%, {contextMenu.canvasYPercent}%)
                 </span>
               </div>
@@ -1871,9 +1672,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     <button
                       key={cat}
                       onClick={() => handleCreateBoxAtContext(cat)}
-                      className={`w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-left transition-colors ${
-                        isLightTheme ? 'hover:bg-[#f1f5f9]' : 'hover:bg-[#1e293b]'
-                      }`}
+                      className="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-left transition-colors hover:bg-[var(--surface-subtle)]"
                     >
                       <div className="flex items-center gap-2">
                         <span
@@ -1882,26 +1681,18 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         />
                         <span className="font-bold">{meta.label}</span>
                       </div>
-                      <Plus
-                        className={`w-3.5 h-3.5 ${isLightTheme ? 'text-[#64748b]' : 'text-[#94a3b8]'}`}
-                      />
+                      <Plus className="w-3.5 h-3.5 text-[var(--fg-muted)]" />
                     </button>
                   );
                 })}
               </div>
-              <div
-                className={`pt-1 border-t ${isLightTheme ? 'border-[#e2e8f0]' : 'border-[#1e293b]'}`}
-              >
+              <div className="pt-1 border-t border-[var(--border-default)]">
                 <button
                   onClick={() => {
                     handleAutoSnapLayout();
                     setContextMenu(null);
                   }}
-                  className={`w-full px-2.5 py-1.5 rounded-lg flex items-center gap-2 font-bold transition-colors ${
-                    isLightTheme
-                      ? 'hover:bg-[#ecfdf5] text-[#047857]'
-                      : 'hover:bg-[#10b981]/15 text-[#6ee7b7]'
-                  }`}
+                  className="w-full px-2.5 py-1.5 rounded-lg flex items-center gap-2 font-bold transition-colors hover:bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)]"
                 >
                   <Compass className="w-3.5 h-3.5" />
                   <span>전체 박스 외곽 자동 정렬</span>
@@ -1911,20 +1702,14 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
           )}
 
           {/* Bottom Floating Status & Zoom Control Pill */}
-          <div
-            className={`absolute bottom-3 right-3 z-20 flex items-center gap-3 px-3 py-1.5 rounded-lg border text-[11px] backdrop-blur-md shadow-lg ${
-              isLightTheme
-                ? 'bg-[#ffffff]/95 border-[#cbd5e1] text-[#334155]'
-                : 'bg-[#0f172a]/90 border-[#1e293b] text-[#cbd5e1]'
-            }`}
-          >
+          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-3 px-3 py-1.5 rounded-lg border border-[var(--border-default)] bg-surface/95 text-[var(--fg-secondary)] type-caption backdrop-blur-md shadow-lg">
             <span className="flex items-center gap-1.5 font-semibold">
-              <Move className={`w-3.5 h-3.5 ${isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'}`} />
+              <Move className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>우클릭: 입체 박스 생성 · 드래그: 박스/연결점 실시간 동기화 이동</span>
             </span>
-            <div className={`h-3 w-[1px] ${isLightTheme ? 'bg-[#cbd5e1]' : 'bg-[#334155]'}`} />
+            <div className="h-3 w-[1px] bg-[var(--border-default)]" />
             <div className="flex items-center gap-1.5">
-              <span className={`font-semibold ${isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>
+              <span className="font-semibold text-[var(--fg-muted)]">
                 선박 크기:
               </span>
               <input
@@ -1938,15 +1723,9 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     imageScale: Number(e.target.value),
                   }))
                 }
-                className={`w-20 cursor-pointer ${
-                  isLightTheme ? 'accent-[#0284c7]' : 'accent-[#38bdf8]'
-                }`}
+                className="w-20 cursor-pointer accent-[var(--accent)]"
               />
-              <span
-                className={`font-mono font-extrabold w-9 ${
-                  isLightTheme ? 'text-[#0369a1]' : 'text-[#7dd3fc]'
-                }`}
-              >
+              <span className="font-mono font-bold tabular-nums w-9 text-[var(--accent)]">
                 {activeSheet.imageScale || 92}%
               </span>
             </div>
@@ -1956,22 +1735,14 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
           {isBriefingMode && storyboardSteps.length > 0 && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className={`absolute bottom-5 left-1/2 -translate-x-1/2 z-40 w-[680px] max-w-[92vw] rounded-xl border shadow-2xl p-4 backdrop-blur-md ${
-                isLightTheme
-                  ? 'bg-[#ffffff]/96 border-[#f59e0b] text-[#0f172a]'
-                  : 'bg-[#020617]/95 border-[#fbbf24]/50 text-[#f1f5f9]'
-              }`}
+              className="absolute bottom-5 left-1/2 -translate-x-1/2 z-40 w-[680px] max-w-[92vw] rounded-xl border border-[var(--status-warning-border)] bg-surface/95 text-[var(--fg-primary)] shadow-2xl p-4 backdrop-blur-md"
             >
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#f59e0b] text-[#020617] font-extrabold text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-[var(--status-warning-fg)] text-[var(--surface-canvas)] font-bold type-caption tabular-nums">
                     EXECUTIVE BRIEFING #{briefingStepIdx + 1} / {storyboardSteps.length}
                   </span>
-                  <span
-                    className={`text-sm font-black ${
-                      isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                    }`}
-                  >
+                  <span className="type-body font-bold text-[var(--fg-primary)]">
                     {storyboardSteps[briefingStepIdx]?.title}
                   </span>
                 </div>
@@ -1984,11 +1755,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                       setBriefingStepIdx(prev);
                       setSelectedBoxId(storyboardSteps[prev].boxId);
                     }}
-                    className={`px-2.5 py-1 rounded text-xs font-bold transition-colors ${
-                      isLightTheme
-                        ? 'bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155]'
-                        : 'bg-[#1e293b] hover:bg-[#334155] text-[#e2e8f0]'
-                    }`}
+                    className="px-2.5 py-1 rounded type-grid-cell font-bold transition-colors bg-[var(--surface-subtle)] hover:bg-[var(--border-default)] text-[var(--fg-primary)]"
                   >
                     이전
                   </button>
@@ -1998,17 +1765,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                       setBriefingStepIdx(next);
                       setSelectedBoxId(storyboardSteps[next].boxId);
                     }}
-                    className="px-2.5 py-1 rounded bg-[#f59e0b] hover:bg-[#fbbf24] text-xs font-extrabold text-[#020617]"
+                    className="px-2.5 py-1 rounded bg-[var(--status-warning-fg)] hover:opacity-90 type-grid-cell font-bold text-[var(--surface-canvas)]"
                   >
                     다음 포인트
                   </button>
                 </div>
               </div>
-              <p
-                className={`text-xs leading-relaxed ${
-                  isLightTheme ? 'text-[#334155]' : 'text-[#e2e8f0]'
-                }`}
-              >
+              <p className="type-grid-cell leading-relaxed text-[var(--fg-secondary)]">
                 {storyboardSteps[briefingStepIdx]?.narrationScript}
               </p>
             </div>
@@ -2017,29 +1780,15 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
         {/* 3. Right Inspector / Particulars Table Editor / Design Agent Panel */}
         {showRightPanel && !isBriefingMode && (
-          <div
-            className={`w-[405px] border-l flex flex-col shrink-0 select-text transition-colors ${
-              isLightTheme
-                ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a]'
-                : 'bg-[#0b1222] border-[#1e293b]/90 text-[#f1f5f9]'
-            }`}
-          >
+          <div className="w-[405px] border-l border-[var(--border-default)] bg-[var(--surface-default)] text-[var(--fg-primary)] flex flex-col shrink-0 select-text transition-colors">
             {/* Panel Mode Switcher */}
-            <div
-              className={`grid grid-cols-3 border-b shrink-0 ${
-                isLightTheme ? 'border-[#cbd5e1] bg-[#f8fafc]' : 'border-[#1e293b] bg-[#070d19]'
-              }`}
-            >
+            <div className="grid grid-cols-3 border-b border-[var(--border-default)] bg-[var(--surface-subtle)] shrink-0">
               <button
                 onClick={() => setRightPanelMode('inspector')}
-                className={`py-3 text-sm font-extrabold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
+                className={`py-3 type-control font-bold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                   rightPanelMode === 'inspector'
-                    ? isLightTheme
-                      ? 'border-[#0284c7] text-[#0369a1] bg-[#e0f2fe]/60'
-                      : 'border-[#38bdf8] text-[#7dd3fc] bg-[#0ea5e9]/10'
-                    : isLightTheme
-                    ? 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
-                    : 'border-transparent text-[#94a3b8] hover:text-[#e2e8f0]'
+                    ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-transparent text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
                 }`}
               >
                 <Sliders className="w-4 h-4" />
@@ -2047,14 +1796,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               </button>
               <button
                 onClick={() => setRightPanelMode('particulars')}
-                className={`py-3 text-sm font-extrabold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
+                className={`py-3 type-control font-bold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                   rightPanelMode === 'particulars'
-                    ? isLightTheme
-                      ? 'border-[#059669] text-[#047857] bg-[#d1fae5]/60'
-                      : 'border-[#34d399] text-[#6ee7b7] bg-[#10b981]/10'
-                    : isLightTheme
-                    ? 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
-                    : 'border-transparent text-[#94a3b8] hover:text-[#e2e8f0]'
+                    ? 'border-[var(--status-success-fg)] text-[var(--status-success-fg)] bg-[var(--status-success-soft-bg)]'
+                    : 'border-transparent text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
                 }`}
               >
                 <Table2 className="w-4 h-4" />
@@ -2062,14 +1807,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
               </button>
               <button
                 onClick={() => setRightPanelMode('agent')}
-                className={`py-3 text-sm font-extrabold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
+                className={`py-3 type-control font-bold flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                   rightPanelMode === 'agent'
-                    ? isLightTheme
-                      ? 'border-[#c026d3] text-[#86198f] bg-[#fae8ff]/60'
-                      : 'border-[#e879f9] text-[#f0abfc] bg-[#d946ef]/10'
-                    : isLightTheme
-                    ? 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]'
-                    : 'border-transparent text-[#94a3b8] hover:text-[#e2e8f0]'
+                    ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-transparent text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -2084,33 +1825,30 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   <>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span
-                          className="px-2.5 py-0.5 rounded text-sm font-extrabold text-[#ffffff] shadow-2xs"
-                          style={{
-                            backgroundColor: isLightTheme
-                              ? (POCKET_CATEGORY_META[selectedBox.category] || POCKET_CATEGORY_META.hull).lightColor
-                              : selectedBox.style?.accentColor ||
-                                (POCKET_CATEGORY_META[selectedBox.category] || POCKET_CATEGORY_META.hull).color,
-                            color: isLightTheme ? '#ffffff' : '#020617',
-                          }}
-                        >
-                          BOX #{selectedBox.indexNumber}
-                        </span>
-                        <span
-                          className={`text-sm font-bold ${
-                            isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                          }`}
-                        >
+                        {(() => {
+                          const catMeta = POCKET_CATEGORY_META[selectedBox.category] || POCKET_CATEGORY_META.hull;
+                          const badgeBg = isLightTheme
+                            ? catMeta.lightColor
+                            : selectedBox.style?.accentColor || catMeta.color;
+                          return (
+                            <span
+                              className="px-2.5 py-0.5 rounded type-control font-bold tabular-nums shadow-2xs"
+                              style={{
+                                backgroundColor: badgeBg,
+                                color: getContrastFgForBg(badgeBg),
+                              }}
+                            >
+                              BOX #{selectedBox.indexNumber}
+                            </span>
+                          );
+                        })()}
+                        <span className="type-control font-bold text-[var(--fg-secondary)]">
                           핵심 사양 및 지시선 설정
                         </span>
                       </div>
                       <button
                         onClick={() => handleDeleteBox(selectedBox.id)}
-                        className={`px-2.5 py-1.5 rounded text-xs flex items-center gap-1 font-bold border transition-colors ${
-                          isLightTheme
-                            ? 'bg-[#fff1f2] hover:bg-[#ffe4e6] border-[#fda4af] text-[#be123c]'
-                            : 'bg-[#f43f5e]/15 hover:bg-[#f43f5e]/30 border-transparent text-[#fda4af]'
-                        }`}
+                        className="px-2.5 py-1.5 rounded type-caption flex items-center gap-1 font-bold border transition-colors bg-[var(--status-danger-soft-bg)] hover:bg-danger/25 border-[var(--status-danger-border)] text-[var(--status-danger-fg)]"
                       >
                         <Trash2 className="w-4 h-4" />
                         <span>삭제</span>
@@ -2118,19 +1856,9 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     </div>
 
                     {/* Title & Category */}
-                    <div
-                      className={`space-y-3 p-3.5 rounded-lg border ${
-                        isLightTheme
-                          ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                          : 'bg-[#0f172a]/60 border-[#1e293b]'
-                      }`}
-                    >
+                    <div className="space-y-3 p-3.5 rounded-lg border bg-[var(--surface-subtle)] border-[var(--border-default)]">
                       <div>
-                        <label
-                          className={`block text-xs font-bold mb-1 ${
-                            isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                          }`}
-                        >
+                        <label className="block type-caption font-bold mb-1 text-[var(--fg-secondary)]">
                           장비/기능명
                         </label>
                         <input
@@ -2145,21 +1873,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                               ),
                             }));
                           }}
-                          className={`w-full px-3 py-2 rounded border text-sm font-bold outline-none transition-colors ${
-                            isLightTheme
-                              ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a] focus:border-[#0284c7]'
-                              : 'bg-[#020617] border-[#334155] text-[#ffffff] focus:border-[#38bdf8]'
-                          }`}
+                          className="w-full px-3 py-2 rounded border type-control font-bold outline-none transition-colors bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)] focus:border-[var(--accent)]"
                         />
                       </div>
 
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
-                          <label
-                            className={`block text-xs font-bold mb-1 ${
-                              isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                            }`}
-                          >
+                          <label className="block type-caption font-bold mb-1 text-[var(--fg-secondary)]">
                             시스템 분류
                           </label>
                           <select
@@ -2182,22 +1902,14 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                 ),
                               }));
                             }}
-                            className={`w-full px-2.5 py-2 rounded border text-sm font-bold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a]'
-                                : 'bg-[#020617] border-[#334155] text-[#e2e8f0]'
-                            }`}
+                            className="w-full px-2.5 py-2 rounded border type-control font-bold outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)]"
                           >
                             {(Object.keys(POCKET_CATEGORY_META) as PocketPlanCategory[]).map(
                               (cat) => (
                                 <option
                                   key={cat}
                                   value={cat}
-                                  className={
-                                    isLightTheme
-                                      ? 'bg-[#ffffff] text-[#0f172a]'
-                                      : 'bg-[#0f172a] text-[#f1f5f9]'
-                                  }
+                                  className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
                                 >
                                   {POCKET_CATEGORY_META[cat].label}
                                 </option>
@@ -2207,11 +1919,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         </div>
 
                         <div>
-                          <label
-                            className={`block text-xs font-bold mb-1 ${
-                              isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                            }`}
-                          >
+                          <label className="block type-caption font-bold mb-1 text-[var(--fg-secondary)]">
                             강조 배지
                           </label>
                           <select
@@ -2225,21 +1933,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                 ),
                               }));
                             }}
-                            className={`w-full px-2.5 py-2 rounded border text-sm font-bold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a]'
-                                : 'bg-[#020617] border-[#334155] text-[#e2e8f0]'
-                            }`}
+                            className="w-full px-2.5 py-2 rounded border type-control font-bold outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)]"
                           >
                             {Object.entries(HIGHLIGHT_BADGE_META).map(([k, v]) => (
                               <option
                                 key={k}
                                 value={k}
-                                className={
-                                  isLightTheme
-                                    ? 'bg-[#ffffff] text-[#0f172a]'
-                                    : 'bg-[#0f172a] text-[#f1f5f9]'
-                                }
+                                className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
                               >
                                 {v.label}
                               </option>
@@ -2250,17 +1950,9 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
 
                       {/* Box Width Slider */}
                       <div>
-                        <div
-                          className={`flex justify-between text-xs font-bold mb-1 ${
-                            isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                          }`}
-                        >
+                        <div className="flex justify-between type-caption font-bold mb-1 text-[var(--fg-secondary)]">
                           <span>박스 가로폭 (Width)</span>
-                          <span
-                            className={`font-mono font-extrabold ${
-                              isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'
-                            }`}
-                          >
+                          <span className="font-mono font-bold tabular-nums text-[var(--accent)]">
                             {selectedBox.position.width || 275} px
                           </span>
                         </div>
@@ -2280,28 +1972,16 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                               ),
                             }));
                           }}
-                          className={`w-full cursor-pointer ${
-                            isLightTheme ? 'accent-[#0284c7]' : 'accent-[#38bdf8]'
-                          }`}
+                          className="w-full cursor-pointer accent-[var(--accent)]"
                         />
                       </div>
                     </div>
 
                     {/* Key Specs Table Editor */}
-                    <div
-                      className={`p-3.5 rounded-lg border space-y-2.5 ${
-                        isLightTheme
-                          ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                          : 'bg-[#0f172a]/60 border-[#1e293b]'
-                      }`}
-                    >
+                    <div className="p-3.5 rounded-lg border space-y-2.5 bg-[var(--surface-subtle)] border-[var(--border-default)]">
                       <div className="flex items-center justify-between">
                         <div>
-                          <span
-                            className={`text-sm font-extrabold ${
-                              isLightTheme ? 'text-[#0f172a]' : 'text-[#e2e8f0]'
-                            }`}
-                          >
+                          <span className="type-control font-bold tabular-nums text-[var(--fg-primary)]">
                             핵심 제원 슬롯 ({selectedBox.specs.length}개)
                           </span>
                         </div>
@@ -2322,11 +2002,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                               ),
                             }));
                           }}
-                          className={`px-2.5 py-1 rounded border text-xs font-extrabold flex items-center gap-1 shrink-0 transition-colors ${
-                            isLightTheme
-                              ? 'bg-[#e0f2fe] hover:bg-[#bae6fd] border-[#7dd3fc] text-[#0369a1]'
-                              : 'bg-[#0ea5e9]/20 hover:bg-[#0ea5e9]/30 border-transparent text-[#7dd3fc]'
-                          }`}
+                          className="px-2.5 py-1 rounded border type-caption font-bold flex items-center gap-1 shrink-0 transition-colors bg-[var(--accent-soft)] hover:bg-accent/25 border-accent/40 text-[var(--accent)]"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>행 추가</span>
@@ -2356,11 +2032,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                   ),
                                 }));
                               }}
-                              className={`w-28 px-2.5 py-1.5 rounded border text-sm font-bold outline-none ${
-                                isLightTheme
-                                  ? 'bg-[#ffffff] border-[#cbd5e1] text-[#334155] focus:border-[#0284c7]'
-                                  : 'bg-[#020617] border-[#334155] text-[#e2e8f0]'
-                              }`}
+                              className="w-28 px-2.5 py-1.5 rounded border type-grid-cell font-bold outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-secondary)] focus:border-[var(--accent)]"
                             />
                             <input
                               type="text"
@@ -2382,11 +2054,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                   ),
                                 }));
                               }}
-                              className={`flex-1 px-2.5 py-1.5 rounded border text-sm font-mono font-bold outline-none ${
-                                isLightTheme
-                                  ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a] focus:border-[#0284c7]'
-                                  : 'bg-[#020617] border-[#334155] text-[#ffffff]'
-                              }`}
+                              className="flex-1 px-2.5 py-1.5 rounded border type-grid-cell font-mono font-bold tabular-nums outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)] focus:border-[var(--accent)]"
                             />
                             <input
                               type="text"
@@ -2408,11 +2076,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                   ),
                                 }));
                               }}
-                              className={`w-16 px-2 py-1.5 rounded border text-sm font-mono font-bold outline-none ${
-                                isLightTheme
-                                  ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0369a1] focus:border-[#0284c7]'
-                                  : 'bg-[#020617] border-[#334155] text-[#7dd3fc]'
-                              }`}
+                              className="w-16 px-2 py-1.5 rounded border type-grid-cell font-mono font-bold outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--accent)] focus:border-[var(--accent)]"
                             />
                             <button
                               onClick={() => {
@@ -2428,11 +2092,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                   ),
                                 }));
                               }}
-                              className={`p-1.5 transition-colors ${
-                                isLightTheme
-                                  ? 'text-[#64748b] hover:text-[#be123c]'
-                                  : 'text-[#94a3b8] hover:text-[#fb7185]'
-                              }`}
+                              className="p-1.5 transition-colors text-[var(--fg-muted)] hover:text-[var(--status-danger-fg)]"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -2442,30 +2102,16 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     </div>
 
                     {/* Multi-Target Leader Line Anchors */}
-                    <div
-                      className={`p-3.5 rounded-lg border space-y-2.5 ${
-                        isLightTheme
-                          ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                          : 'bg-[#0f172a]/60 border-[#1e293b]'
-                      }`}
-                    >
+                    <div className="p-3.5 rounded-lg border space-y-2.5 bg-[var(--surface-subtle)] border-[var(--border-default)]">
                       <div className="flex items-center justify-between">
                         <div>
-                          <span
-                            className={`text-sm font-extrabold ${
-                              isLightTheme ? 'text-[#0f172a]' : 'text-[#e2e8f0]'
-                            }`}
-                          >
+                          <span className="type-control font-bold tabular-nums text-[var(--fg-primary)]">
                             선박 연결 지시선 ({selectedBox.targets.length}개)
                           </span>
                         </div>
                         <button
                           onClick={() => setPlacingTargetForBoxId(selectedBox.id)}
-                          className={`px-2.5 py-1 rounded border text-xs font-extrabold flex items-center gap-1 transition-colors ${
-                            isLightTheme
-                              ? 'bg-[#fffbeb] hover:bg-[#fef3c7] border-[#fcd34d] text-[#b45309]'
-                              : 'bg-[#f59e0b]/20 hover:bg-[#f59e0b]/30 border-transparent text-[#fcd34d]'
-                          }`}
+                          className="px-2.5 py-1 rounded border type-caption font-bold flex items-center gap-1 transition-colors bg-[var(--status-warning-soft-bg)] hover:bg-warning/25 border-[var(--status-warning-border)] text-[var(--status-warning-fg)]"
                         >
                           <Crosshair className="w-3.5 h-3.5" />
                           <span>위치 클릭 추가</span>
@@ -2476,11 +2122,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         {selectedBox.targets.map((t) => (
                           <div
                             key={t.id}
-                            className={`p-2.5 rounded border flex items-center justify-between gap-2 text-sm ${
-                              isLightTheme
-                                ? 'bg-[#ffffff] border-[#cbd5e1]'
-                                : 'bg-[#020617] border-[#1e293b]'
-                            }`}
+                            className="p-2.5 rounded border flex items-center justify-between gap-2 type-grid-cell bg-[var(--surface-default)] border-[var(--border-default)]"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span
@@ -2511,17 +2153,9 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                     ),
                                   }));
                                 }}
-                                className={`w-28 bg-transparent border-b text-sm font-bold outline-none ${
-                                  isLightTheme
-                                    ? 'border-[#cbd5e1] text-[#0f172a] focus:border-[#0284c7]'
-                                    : 'border-[#334155] text-[#e2e8f0]'
-                                }`}
+                                className="w-28 bg-transparent border-b type-grid-cell font-bold outline-none border-[var(--border-default)] text-[var(--fg-primary)] focus:border-[var(--accent)]"
                               />
-                              <span
-                                className={`font-mono text-xs ${
-                                  isLightTheme ? 'text-[#64748b]' : 'text-[#94a3b8]'
-                                }`}
-                              >
+                              <span className="font-mono type-caption tabular-nums text-[var(--fg-muted)]">
                                 ({t.x}%, {t.y}%)
                               </span>
                             </div>
@@ -2545,11 +2179,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                     ),
                                   }));
                                 }}
-                                className={`px-2 py-1 rounded border text-xs font-bold outline-none ${
-                                  isLightTheme
-                                    ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#0f172a]'
-                                    : 'bg-[#0f172a] border-[#334155] text-[#e2e8f0]'
-                                }`}
+                                className="px-2 py-1 rounded border type-caption font-bold outline-none bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-primary)]"
                               >
                                 <option value="cad">CAD 꺾임선</option>
                                 <option value="elbow">직각 꺾임</option>
@@ -2570,11 +2200,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                       ),
                                     }));
                                   }}
-                                  className={`p-1 transition-colors ${
-                                    isLightTheme
-                                      ? 'text-[#64748b] hover:text-[#be123c]'
-                                      : 'text-[#64748b] hover:text-[#fb7185]'
-                                  }`}
+                                  className="p-1 transition-colors text-[var(--fg-muted)] hover:text-[var(--status-danger-fg)]"
                                   title="연결선 삭제"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -2587,11 +2213,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     </div>
                   </>
                 ) : (
-                  <div
-                    className={`py-12 text-center text-xs font-medium ${
-                      isLightTheme ? 'text-[#64748b]' : 'text-[#64748b]'
-                    }`}
-                  >
+                  <div className="py-12 text-center type-caption font-medium text-[var(--fg-muted)]">
                     캔버스에서 편집할 장비 박스를 클릭하거나 우클릭으로 새 박스를 추가하세요.
                   </div>
                 )}
@@ -2601,23 +2223,11 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             {/* MODE B: Top-Left Independent Principal Particulars Table Editor */}
             {rightPanelMode === 'particulars' && (
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                <div
-                  className={`p-3 rounded-xl border space-y-2 ${
-                    isLightTheme
-                      ? 'bg-[#ecfdf5] border-[#6ee7b7]'
-                      : 'bg-[#022c22]/40 border-[#10b981]/40'
-                  }`}
-                >
+                <div className="p-3 rounded-xl border space-y-2 bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)]">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <Table2
-                        className={`w-4 h-4 ${isLightTheme ? 'text-[#059669]' : 'text-[#34d399]'}`}
-                      />
-                      <span
-                        className={`text-xs font-extrabold ${
-                          isLightTheme ? 'text-[#065f46]' : 'text-[#a7f3d0]'
-                        }`}
-                      >
+                      <Table2 className="w-4 h-4 text-[var(--status-success-fg)]" />
+                      <span className="type-caption font-bold text-[var(--status-success-fg)]">
                         좌측 상단 본함 주요 제원 표 관리
                       </span>
                     </div>
@@ -2627,47 +2237,29 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           activeSheet.linkedShipInfoProjectId || 'PROJ-002'
                         )
                       }
-                      className={`px-2 py-1 rounded font-extrabold text-[11px] flex items-center gap-1 transition-colors ${
-                        isLightTheme
-                          ? 'bg-[#059669] hover:bg-[#047857] text-[#ffffff]'
-                          : 'bg-[#10b981] hover:bg-[#34d399] text-[#020617]'
-                      }`}
+                      className="px-2 py-1 rounded font-bold type-caption flex items-center gap-1 transition-colors bg-[var(--status-success-fg)] hover:opacity-90 text-[var(--fg-primary)]"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>본함 데이터 동기화</span>
                     </button>
                   </div>
-                  <p
-                    className={`text-[11px] leading-relaxed ${
-                      isLightTheme ? 'text-[#065f46]' : 'text-[#cbd5e1]'
-                    }`}
-                  >
+                  <p className="type-caption leading-relaxed text-[var(--fg-secondary)]">
                     호선기본정보 탭의 프로젝트(본함) 데이터를 선택하면 아래 행방향 제원 항목들이 자동으로 연동됩니다.
                   </p>
                   <div>
-                    <label
-                      className={`block text-[10px] font-bold mb-1 ${
-                        isLightTheme ? 'text-[#047857]' : 'text-[#6ee7b7]'
-                      }`}
-                    >
+                    <label className="block type-caption font-bold mb-1 text-[var(--status-success-fg)]">
                       연동할 호선기본정보 프로젝트 선택
                     </label>
                     <select
                       value={activeSheet.linkedShipInfoProjectId || 'PROJ-002'}
                       onChange={(e) => handleSyncWithShipInfoProject(e.target.value)}
-                      className={`w-full px-2.5 py-1.5 rounded border text-xs font-bold outline-none ${
-                        isLightTheme
-                          ? 'bg-[#ffffff] border-[#34d399] text-[#0f172a]'
-                          : 'bg-[#020617] border-[#10b981]/50 text-[#ffffff]'
-                      }`}
+                      className="w-full px-2.5 py-1.5 rounded border type-caption font-bold outline-none bg-[var(--surface-default)] border-[var(--status-success-border)] text-[var(--fg-primary)]"
                     >
                       {shipProjects.map((proj) => (
                         <option
                           key={proj.id}
                           value={proj.id}
-                          className={
-                            isLightTheme ? 'bg-[#ffffff] text-[#0f172a]' : 'bg-[#0f172a] text-[#f1f5f9]'
-                          }
+                          className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
                         >
                           {proj.title}
                         </option>
@@ -2677,28 +2269,14 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                 </div>
 
                 {/* Add Row From ShipInfo Linkable Preset or Custom */}
-                <div
-                  className={`p-3 rounded-lg border space-y-2 ${
-                    isLightTheme
-                      ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                      : 'bg-[#0f172a]/60 border-[#1e293b]'
-                  }`}
-                >
+                <div className="p-3 rounded-lg border space-y-2 bg-[var(--surface-subtle)] border-[var(--border-default)]">
                   <div className="flex items-center justify-between">
-                    <span
-                      className={`text-xs font-extrabold ${
-                        isLightTheme ? 'text-[#0f172a]' : 'text-[#e2e8f0]'
-                      }`}
-                    >
+                    <span className="type-caption font-bold tabular-nums text-[var(--fg-primary)]">
                       행방향 제원 항목 ({particularRows.length}행)
                     </span>
                     <button
                       onClick={() => handleAddParticularRow()}
-                      className={`px-2.5 py-1 rounded border text-[11px] font-extrabold flex items-center gap-1 transition-colors ${
-                        isLightTheme
-                          ? 'bg-[#e0f2fe] hover:bg-[#bae6fd] border-[#7dd3fc] text-[#0369a1]'
-                          : 'bg-[#0ea5e9]/20 hover:bg-[#0ea5e9]/30 border-[#38bdf8]/40 text-[#7dd3fc]'
-                      }`}
+                      className="px-2.5 py-1 rounded border type-caption font-bold flex items-center gap-1 transition-colors bg-[var(--accent-soft)] hover:bg-accent/25 border-accent/40 text-[var(--accent)]"
                     >
                       <Plus className="w-3 h-3" />
                       <span>새 제원 행 추가</span>
@@ -2710,19 +2288,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     <select
                       id="quickAddShipInfoCol"
                       defaultValue="spec_7"
-                      className={`flex-1 px-2 py-1 rounded border text-[11px] font-bold outline-none ${
-                        isLightTheme
-                          ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a]'
-                          : 'bg-[#020617] border-[#334155] text-[#e2e8f0]'
-                      }`}
+                      className="flex-1 px-2 py-1 rounded border type-caption font-bold outline-none bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)]"
                     >
                       {SHIP_INFO_LINKABLE_FIELDS.map((f) => (
                         <option
                           key={f.colId}
                           value={f.colId}
-                          className={
-                            isLightTheme ? 'bg-[#ffffff] text-[#0f172a]' : 'bg-[#0f172a] text-[#f1f5f9]'
-                          }
+                          className="bg-[var(--surface-default)] text-[var(--fg-primary)]"
                         >
                           [본함 연동] {f.label} ({f.unit || '텍스트'})
                         </option>
@@ -2735,11 +2307,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         ) as HTMLSelectElement | null;
                         handleAddParticularRow(sel?.value || 'spec_7');
                       }}
-                      className={`px-2.5 py-1 rounded border text-[11px] font-bold shrink-0 transition-colors ${
-                        isLightTheme
-                          ? 'bg-[#d1fae5] hover:bg-[#a7f3d0] border-[#6ee7b7] text-[#047857]'
-                          : 'bg-[#10b981]/20 hover:bg-[#10b981]/30 border-[#10b981]/40 text-[#6ee7b7]'
-                      }`}
+                      className="px-2.5 py-1 rounded border type-caption font-bold shrink-0 transition-colors bg-[var(--status-success-soft-bg)] hover:bg-success/25 border-[var(--status-success-border)] text-[var(--status-success-fg)]"
                     >
                       연동 행 추가
                     </button>
@@ -2750,18 +2318,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     {particularRows.map((row, idx) => (
                       <div
                         key={row.id}
-                        className={`p-2.5 rounded-lg border space-y-1.5 ${
-                          isLightTheme
-                            ? 'bg-[#ffffff] border-[#cbd5e1]'
-                            : 'bg-[#020617] border-[#1e293b]'
-                        }`}
+                        className="p-2.5 rounded-lg border space-y-1.5 bg-[var(--surface-default)] border-[var(--border-default)]"
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span
-                            className={`text-[10px] font-mono font-bold ${
-                              isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'
-                            }`}
-                          >
+                          <span className="type-caption font-mono font-bold tabular-nums text-[var(--accent)]">
                             ROW #{idx + 1}
                           </span>
                           <select
@@ -2771,11 +2331,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                                 shipInfoColId: e.target.value || undefined,
                               })
                             }
-                            className={`px-1.5 py-0.5 rounded border text-[10px] font-bold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#f0fdf4] border-[#86efac] text-[#047857]'
-                                : 'bg-[#0f172a] border-[#334155] text-[#6ee7b7]'
-                            }`}
+                            className="px-1.5 py-0.5 rounded border type-caption font-bold outline-none bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)]"
                           >
                             <option value="">직접 입력 (연동 없음)</option>
                             {SHIP_INFO_LINKABLE_FIELDS.map((f) => (
@@ -2787,33 +2343,21 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           <div className="flex items-center gap-0.5">
                             <button
                               onClick={() => handleMoveParticularRow(idx, 'up')}
-                              className={`p-0.5 transition-colors ${
-                                isLightTheme
-                                  ? 'text-[#64748b] hover:text-[#0f172a]'
-                                  : 'text-[#94a3b8] hover:text-[#ffffff]'
-                              }`}
+                              className="p-0.5 transition-colors text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
                               title="위로 이동"
                             >
                               <ArrowUp className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => handleMoveParticularRow(idx, 'down')}
-                              className={`p-0.5 transition-colors ${
-                                isLightTheme
-                                  ? 'text-[#64748b] hover:text-[#0f172a]'
-                                  : 'text-[#94a3b8] hover:text-[#ffffff]'
-                              }`}
+                              className="p-0.5 transition-colors text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
                               title="아래로 이동"
                             >
                               <ArrowDown className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => handleDeleteParticularRow(row.id)}
-                              className={`p-0.5 transition-colors ${
-                                isLightTheme
-                                  ? 'text-[#64748b] hover:text-[#be123c]'
-                                  : 'text-[#64748b] hover:text-[#fb7185]'
-                              }`}
+                              className="p-0.5 transition-colors text-[var(--fg-muted)] hover:text-[var(--status-danger-fg)]"
                               title="행 삭제"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -2829,11 +2373,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                             onChange={(e) =>
                               handleUpdateParticularRow(row.id, { label: e.target.value })
                             }
-                            className={`w-32 px-2 py-1 rounded border text-xs font-bold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#334155] focus:border-[#0284c7]'
-                                : 'bg-[#0f172a] border-[#334155] text-[#e2e8f0]'
-                            }`}
+                            className="w-32 px-2 py-1 rounded border type-caption font-bold outline-none bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-secondary)] focus:border-[var(--accent)]"
                           />
                           <input
                             type="text"
@@ -2842,11 +2382,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                             onChange={(e) =>
                               handleUpdateParticularRow(row.id, { value: e.target.value })
                             }
-                            className={`flex-1 px-2 py-1 rounded border text-xs font-mono font-extrabold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#0f172a] focus:border-[#0284c7]'
-                                : 'bg-[#0f172a] border-[#334155] text-[#ffffff]'
-                            }`}
+                            className="flex-1 px-2 py-1 rounded border type-caption font-mono font-bold tabular-nums outline-none bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-primary)] focus:border-[var(--accent)]"
                           />
                           <input
                             type="text"
@@ -2855,11 +2391,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                             onChange={(e) =>
                               handleUpdateParticularRow(row.id, { unit: e.target.value })
                             }
-                            className={`w-14 px-2 py-1 rounded border text-xs font-mono font-bold outline-none ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#0369a1] focus:border-[#0284c7]'
-                                : 'bg-[#0f172a] border-[#334155] text-[#7dd3fc]'
-                            }`}
+                            className="w-14 px-2 py-1 rounded border type-caption font-mono font-bold outline-none bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--accent)] focus:border-[var(--accent)]"
                           />
                         </div>
                       </div>
@@ -2873,21 +2405,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             {rightPanelMode === 'agent' && (
               <div className="flex-1 flex flex-col min-h-0">
                 {/* 5 Sub-Agents Selector */}
-                <div
-                  className={`grid grid-cols-5 gap-1 p-2 border-b text-[11px] font-bold shrink-0 ${
-                    isLightTheme
-                      ? 'bg-[#f1f5f9] border-[#cbd5e1]'
-                      : 'bg-[#020617] border-[#1e293b]'
-                  }`}
-                >
+                <div className="grid grid-cols-5 gap-1 p-2 border-b type-caption font-bold shrink-0 bg-[var(--surface-subtle)] border-[var(--border-default)]">
                   <button
                     onClick={() => setActiveAgentTab('design')}
                     className={`py-1.5 rounded text-center transition-colors ${
                       activeAgentTab === 'design'
-                        ? 'bg-[#c026d3] text-[#ffffff]'
-                        : isLightTheme
-                        ? 'text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                        : 'text-[#94a3b8] hover:bg-[#0f172a]'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     20대검수
@@ -2896,10 +2420,8 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     onClick={() => setActiveAgentTab('layout')}
                     className={`py-1.5 rounded text-center transition-colors ${
                       activeAgentTab === 'layout'
-                        ? 'bg-[#0284c7] text-[#ffffff]'
-                        : isLightTheme
-                        ? 'text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                        : 'text-[#94a3b8] hover:bg-[#0f172a]'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     배치정렬
@@ -2908,10 +2430,8 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     onClick={() => setActiveAgentTab('completeness')}
                     className={`py-1.5 rounded text-center transition-colors ${
                       activeAgentTab === 'completeness'
-                        ? 'bg-[#059669] text-[#ffffff]'
-                        : isLightTheme
-                        ? 'text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                        : 'text-[#94a3b8] hover:bg-[#0f172a]'
+                        ? 'bg-[var(--status-success-fg)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     누락검증
@@ -2920,10 +2440,8 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     onClick={() => setActiveAgentTab('matching')}
                     className={`py-1.5 rounded text-center transition-colors ${
                       activeAgentTab === 'matching'
-                        ? 'bg-[#4f46e5] text-[#ffffff]'
-                        : isLightTheme
-                        ? 'text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                        : 'text-[#94a3b8] hover:bg-[#0f172a]'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     탭매칭
@@ -2932,84 +2450,48 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     onClick={() => setActiveAgentTab('storyboard')}
                     className={`py-1.5 rounded text-center transition-colors ${
                       activeAgentTab === 'storyboard'
-                        ? 'bg-[#f59e0b] text-[#020617]'
-                        : isLightTheme
-                        ? 'text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                        : 'text-[#94a3b8] hover:bg-[#0f172a]'
+                        ? 'bg-[var(--status-warning-fg)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     브리핑
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs">
+                <div className="flex-1 overflow-y-auto p-3.5 space-y-3 type-caption">
                   {/* AGENT 0: 20-POINT DESIGN & GEOMETRY AUDIT AGENT */}
                   {activeAgentTab === 'design' && designAuditResult && (
                     <div className="space-y-3">
-                      <div
-                        className={`p-3.5 rounded-xl border space-y-2.5 ${
-                          isLightTheme
-                            ? 'bg-gradient-to-br from-[#fdf4ff] to-[#f8fafc] border-[#e879f9]'
-                            : 'bg-gradient-to-br from-[#4a044e]/50 to-[#0f172a] border-[#d946ef]/40'
-                        }`}
-                      >
+                      <div className="p-3.5 rounded-xl border space-y-2.5 bg-[var(--accent-soft)] border-accent/40">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <Eye
-                              className={`w-4 h-4 ${
-                                isLightTheme ? 'text-[#a21caf]' : 'text-[#e879f9]'
-                              }`}
-                            />
-                            <span
-                              className={`font-extrabold ${
-                                isLightTheme ? 'text-[#701a75]' : 'text-[#f5d0fe]'
-                              }`}
-                            >
+                            <Eye className="w-4 h-4 text-[var(--accent)]" />
+                            <span className="font-bold text-[var(--fg-primary)]">
                               전문 디자인·기하학 20대 검수 AGENT
                             </span>
                           </div>
-                          <span
-                            className={`text-lg font-black font-mono ${
-                              isLightTheme ? 'text-[#a21caf]' : 'text-[#f0abfc]'
-                            }`}
-                          >
+                          <span className="type-page-title font-bold font-mono tabular-nums text-[var(--accent)]">
                             {designAuditResult.overallDesignScore}점
                           </span>
                         </div>
 
-                        <p
-                          className={`text-[11px] leading-relaxed ${
-                            isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                          }`}
-                        >
+                        <p className="type-caption leading-relaxed text-[var(--fg-secondary)]">
                           박스와 지시선 분리 현상, 드래그 지연, 3D 입체 볼륨감, 무번호 미니멀 타겟 등 20대 핵심 문제점을 진단하고 해결했습니다.
                         </p>
 
                         <div className="grid grid-cols-2 gap-1.5">
                           <button
                             onClick={handleApplyDesignOptimization}
-                            className={`py-2 rounded-lg font-extrabold text-[11px] flex items-center justify-center gap-1 transition-colors shadow-sm ${
-                              isLightTheme
-                                ? 'bg-[#a21caf] hover:bg-[#86198f] text-[#ffffff]'
-                                : 'bg-[#d946ef] hover:bg-[#e879f9] text-[#020617]'
-                            }`}
+                            className="py-2 rounded-lg font-bold type-caption flex items-center justify-center gap-1 transition-colors shadow-sm bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)]"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>일괄 최적화 적용</span>
                           </button>
                           <button
                             onClick={() => setShowTwentyAuditModal(true)}
-                            className={`py-2 rounded-lg border font-extrabold text-[11px] flex items-center justify-center gap-1 transition-colors ${
-                              isLightTheme
-                                ? 'bg-[#ffffff] hover:bg-[#fae8ff] border-[#e879f9] text-[#86198f]'
-                                : 'bg-[#1e293b] hover:bg-[#334155] border-[#d946ef]/40 text-[#f5d0fe]'
-                            }`}
+                            className="py-2 rounded-lg border font-bold type-caption flex items-center justify-center gap-1 transition-colors bg-[var(--surface-default)] hover:bg-[var(--surface-subtle)] border-accent/40 text-[var(--fg-primary)]"
                           >
-                            <ShieldCheck
-                              className={`w-3.5 h-3.5 ${
-                                isLightTheme ? 'text-[#a21caf]' : 'text-[#e879f9]'
-                              }`}
-                            />
+                            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" />
                             <span>20대 리포트 전체보기</span>
                           </button>
                         </div>
@@ -3018,63 +2500,31 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                       {/* 20-Point Audit List in Drawer */}
                       <div className="space-y-2">
                         <div className="flex items-center justify-between px-1">
-                          <span
-                            className={`text-[11px] font-extrabold ${
-                              isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                            }`}
-                          >
+                          <span className="type-caption font-bold text-[var(--fg-secondary)]">
                             20대 문제점 분석 및 개선 완료 항목
                           </span>
-                          <span
-                            className={`text-[10px] font-mono font-bold ${
-                              isLightTheme ? 'text-[#047857]' : 'text-[#34d399]'
-                            }`}
-                          >
+                          <span className="type-caption font-mono font-bold tabular-nums text-[var(--status-success-fg)]">
                             20 / 20 RESOLVED
                           </span>
                         </div>
                         {TWENTY_POINT_DESIGN_AUDIT_ITEMS.map((item) => (
                           <div
                             key={item.index}
-                            className={`p-2.5 rounded-lg border space-y-1 ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                                : 'bg-[#0f172a]/90 border-[#1e293b]'
-                            }`}
+                            className="p-2.5 rounded-lg border space-y-1 bg-[var(--surface-subtle)] border-[var(--border-default)]"
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span
-                                className={`px-1.5 py-0.5 rounded font-mono font-extrabold text-[10px] ${
-                                  isLightTheme
-                                    ? 'bg-[#fae8ff] text-[#86198f] border border-[#f0abfc]'
-                                    : 'bg-[#d946ef]/20 text-[#f0abfc]'
-                                }`}
-                              >
+                              <span className="px-1.5 py-0.5 rounded font-mono font-bold type-caption tabular-nums bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/30">
                                 #{item.index} · {item.category}
                               </span>
-                              <span
-                                className={`text-[10px] font-bold flex items-center gap-0.5 ${
-                                  isLightTheme ? 'text-[#047857]' : 'text-[#34d399]'
-                                }`}
-                              >
+                              <span className="type-caption font-bold flex items-center gap-0.5 text-[var(--status-success-fg)]">
                                 <CheckCircle2 className="w-3 h-3" /> 해결완료
                               </span>
                             </div>
-                            <div
-                              className={`font-extrabold text-[12px] ${
-                                isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                              }`}
-                            >
+                            <div className="font-bold type-control text-[var(--fg-primary)]">
                               {item.title}
                             </div>
-                            <p
-                              className={`text-[11px] leading-snug ${
-                                isLightTheme ? 'text-[#065f46]' : 'text-[#6ee7b7]'
-                              }`}
-                            >
-                              <strong
-                                className={isLightTheme ? 'text-[#0369a1]' : 'text-[#7dd3fc]'}
-                              >
+                            <p className="type-caption leading-snug text-[var(--fg-secondary)]">
+                              <strong className="text-[var(--accent)]">
                                 개선 내역:
                               </strong>{' '}
                               {item.problemSolved}
@@ -3088,36 +2538,18 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   {/* AGENT 1: Layout & Leader Line Optimizer */}
                   {activeAgentTab === 'layout' && layoutAuditResult && (
                     <div className="space-y-3">
-                      <div
-                        className={`p-3 rounded-xl border flex items-center justify-between ${
-                          isLightTheme
-                            ? 'bg-[#f8fafc] border-[#cbd5e1]'
-                            : 'bg-[#0f172a] border-[#1e293b]'
-                        }`}
-                      >
+                      <div className="p-3 rounded-xl border flex items-center justify-between bg-[var(--surface-subtle)] border-[var(--border-default)]">
                         <div>
-                          <div
-                            className={`text-[11px] font-bold ${
-                              isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                          <div className="type-caption font-bold text-[var(--fg-secondary)]">
                             레이아웃 정렬 점수
                           </div>
-                          <div
-                            className={`text-2xl font-black font-mono ${
-                              isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'
-                            }`}
-                          >
+                          <div className="type-page-title font-bold font-mono tabular-nums text-[var(--accent)]">
                             {layoutAuditResult.score} / 100
                           </div>
                         </div>
                         <button
                           onClick={handleAutoSnapLayout}
-                          className={`px-3 py-2 rounded-lg font-extrabold text-xs flex items-center gap-1.5 transition-colors ${
-                            isLightTheme
-                              ? 'bg-[#0284c7] hover:bg-[#0369a1] text-[#ffffff]'
-                              : 'bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#020617]'
-                          }`}
+                          className="px-3 py-2 rounded-lg font-bold type-caption flex items-center gap-1.5 transition-colors bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)]"
                         >
                           <Compass className="w-4 h-4" />
                           <span>자동 스냅 실행</span>
@@ -3125,47 +2557,19 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <div
-                          className={`p-2.5 rounded-lg border ${
-                            isLightTheme
-                              ? 'bg-[#fffbeb] border-[#fde68a]'
-                              : 'bg-[#0f172a]/70 border-[#1e293b]'
-                          }`}
-                        >
-                          <div
-                            className={`text-[10px] font-bold ${
-                              isLightTheme ? 'text-[#92400e]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                        <div className="p-2.5 rounded-lg border bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)]">
+                          <div className="type-caption font-bold text-[var(--status-warning-fg)]">
                             지시선 교차 건수
                           </div>
-                          <div
-                            className={`text-base font-black font-mono ${
-                              isLightTheme ? 'text-[#b45309]' : 'text-[#fbbf24]'
-                            }`}
-                          >
+                          <div className="type-section-title font-bold font-mono tabular-nums text-[var(--status-warning-fg)]">
                             {layoutAuditResult.crossingCount}건
                           </div>
                         </div>
-                        <div
-                          className={`p-2.5 rounded-lg border ${
-                            isLightTheme
-                              ? 'bg-[#ecfdf5] border-[#a7f3d0]'
-                              : 'bg-[#0f172a]/70 border-[#1e293b]'
-                          }`}
-                        >
-                          <div
-                            className={`text-[10px] font-bold ${
-                              isLightTheme ? 'text-[#065f46]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                        <div className="p-2.5 rounded-lg border bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)]">
+                          <div className="type-caption font-bold text-[var(--status-success-fg)]">
                             박스 중첩 건수
                           </div>
-                          <div
-                            className={`text-base font-black font-mono ${
-                              isLightTheme ? 'text-[#047857]' : 'text-[#34d399]'
-                            }`}
-                          >
+                          <div className="type-section-title font-bold font-mono tabular-nums text-[var(--status-success-fg)]">
                             {layoutAuditResult.overlapCount}건
                           </div>
                         </div>
@@ -3175,29 +2579,13 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         {layoutAuditResult.findings.map((f) => (
                           <div
                             key={f.id}
-                            className={`p-2.5 rounded-lg border space-y-1 ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#e2e8f0] text-[#334155]'
-                                : 'bg-[#0f172a]/80 border-[#1e293b] text-[#cbd5e1]'
-                            }`}
+                            className="p-2.5 rounded-lg border space-y-1 bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-secondary)]"
                           >
-                            <div
-                              className={`font-bold flex items-center gap-1.5 ${
-                                isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                              }`}
-                            >
-                              <CheckCircle2
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  isLightTheme ? 'text-[#0284c7]' : 'text-[#38bdf8]'
-                                }`}
-                              />
+                            <div className="font-bold flex items-center gap-1.5 text-[var(--fg-primary)]">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
                               <span>{f.title}</span>
                             </div>
-                            <p
-                              className={`text-[11px] ${
-                                isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                              }`}
-                            >
+                            <p className="type-caption text-[var(--fg-secondary)]">
                               {f.detail}
                             </p>
                           </div>
@@ -3209,97 +2597,53 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   {/* AGENT 2: Spec Completeness Verifier */}
                   {activeAgentTab === 'completeness' && completenessResult && (
                     <div className="space-y-3">
-                      <div
-                        className={`p-3 rounded-xl border flex items-center justify-between ${
-                          isLightTheme
-                            ? 'bg-[#f8fafc] border-[#cbd5e1]'
-                            : 'bg-[#0f172a] border-[#1e293b]'
-                        }`}
-                      >
+                      <div className="p-3 rounded-xl border flex items-center justify-between bg-[var(--surface-subtle)] border-[var(--border-default)]">
                         <div>
-                          <div
-                            className={`text-[11px] font-bold ${
-                              isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                          <div className="type-caption font-bold text-[var(--fg-secondary)]">
                             선종 필수 장비 포함 현황
                           </div>
-                          <div
-                            className={`text-2xl font-black font-mono ${
-                              isLightTheme ? 'text-[#047857]' : 'text-[#34d399]'
-                            }`}
-                          >
+                          <div className="type-page-title font-bold font-mono tabular-nums text-[var(--status-success-fg)]">
                             {completenessResult.matchedStandardCount} / {completenessResult.totalStandardCount}
                           </div>
                         </div>
-                        <div
-                          className={`text-right text-[11px] ${
-                            isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                          }`}
-                        >
+                        <div className="text-right type-caption text-[var(--fg-secondary)]">
                           등록 장비:{' '}
-                          <strong className={isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'}>
+                          <strong className="tabular-nums text-[var(--fg-primary)]">
                             {activeSheet.boxes.length}개
                           </strong>
                         </div>
                       </div>
 
                       {completenessResult.missingTemplates.length === 0 ? (
-                        <div
-                          className={`p-3 rounded-lg border flex items-center gap-2 font-bold ${
-                            isLightTheme
-                              ? 'bg-[#ecfdf5] border-[#6ee7b7] text-[#047857]'
-                              : 'bg-[#022c22]/30 border-[#10b981]/30 text-[#6ee7b7]'
-                          }`}
-                        >
+                        <div className="p-3 rounded-lg border flex items-center gap-2 font-bold bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)]">
                           <CheckCircle2 className="w-4 h-4 shrink-0" />
                           <span>해당 선종의 핵심 브리핑 장비가 모두 포함되어 있습니다.</span>
                         </div>
                       ) : (
                         <div className="space-y-2">
-                          <div
-                            className={`text-[11px] font-bold flex items-center gap-1 ${
-                              isLightTheme ? 'text-[#b45309]' : 'text-[#fcd34d]'
-                            }`}
-                          >
+                          <div className="type-caption font-bold flex items-center gap-1 tabular-nums text-[var(--status-warning-fg)]">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>누락 의심 권장 장비 ({completenessResult.missingTemplates.length}건)</span>
                           </div>
                           {completenessResult.missingTemplates.map((m) => (
                             <div
                               key={m.key}
-                              className={`p-2.5 rounded-lg border space-y-1.5 ${
-                                isLightTheme
-                                  ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                                  : 'bg-[#0f172a] border-[#1e293b]'
-                              }`}
+                              className="p-2.5 rounded-lg border space-y-1.5 bg-[var(--surface-subtle)] border-[var(--border-default)]"
                             >
                               <div className="flex items-center justify-between">
-                                <span
-                                  className={`font-extrabold ${
-                                    isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                                  }`}
-                                >
+                                <span className="font-bold text-[var(--fg-primary)]">
                                   {m.title}
                                 </span>
                                 <button
                                   onClick={() =>
                                     handleAddRecommendedBox(m.title, m.category, m.defaultSpecs)
                                   }
-                                  className={`px-2 py-0.5 rounded border text-[10px] font-bold transition-colors ${
-                                    isLightTheme
-                                      ? 'bg-[#d1fae5] hover:bg-[#a7f3d0] border-[#6ee7b7] text-[#047857]'
-                                      : 'bg-[#10b981]/20 hover:bg-[#10b981]/30 border-transparent text-[#6ee7b7]'
-                                  }`}
+                                  className="px-2 py-0.5 rounded border type-caption font-bold transition-colors bg-[var(--status-success-soft-bg)] hover:bg-success/25 border-[var(--status-success-border)] text-[var(--status-success-fg)]"
                                 >
                                   + 즉시 추가
                                 </button>
                               </div>
-                              <p
-                                className={`text-[11px] ${
-                                  isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                                }`}
-                              >
+                              <p className="type-caption text-[var(--fg-secondary)]">
                                 {m.defaultSummary}
                               </p>
                             </div>
@@ -3312,32 +2656,18 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   {/* AGENT 3: Cross-Tab Data Matcher */}
                   {activeAgentTab === 'matching' && matchingResult && (
                     <div className="space-y-3">
-                      <div
-                        className={`p-3 rounded-xl border flex items-center justify-between ${
-                          isLightTheme
-                            ? 'bg-[#f8fafc] border-[#cbd5e1]'
-                            : 'bg-[#0f172a] border-[#1e293b]'
-                        }`}
-                      >
+                      <div className="p-3 rounded-xl border flex items-center justify-between bg-[var(--surface-subtle)] border-[var(--border-default)]">
                         <div>
-                          <div
-                            className={`text-[11px] font-bold ${
-                              isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                          <div className="type-caption font-bold text-[var(--fg-secondary)]">
                             본함 제원 연동 현황 ({matchingResult.linkedProjectName})
                           </div>
-                          <div
-                            className={`text-xl font-black font-mono ${
-                              isLightTheme ? 'text-[#4338ca]' : 'text-[#818cf8]'
-                            }`}
-                          >
+                          <div className="type-section-title font-bold font-mono tabular-nums text-[var(--accent)]">
                             {matchingResult.matchedParticularsCount}개 제원 행 연동됨
                           </div>
                         </div>
                         <button
                           onClick={handleApplyCrossTabMatches}
-                          className="px-3 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-[#4338ca] text-[#ffffff] font-extrabold text-xs flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] font-bold type-caption flex items-center gap-1"
                         >
                           <Link2 className="w-3.5 h-3.5" />
                           <span>자동 연동 적용</span>
@@ -3348,24 +2678,12 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                         {matchingResult.findings.map((f) => (
                           <div
                             key={f.id}
-                            className={`p-2.5 rounded-lg border space-y-1 ${
-                              isLightTheme
-                                ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                                : 'bg-[#0f172a]/80 border-[#1e293b]'
-                            }`}
+                            className="p-2.5 rounded-lg border space-y-1 bg-[var(--surface-subtle)] border-[var(--border-default)]"
                           >
-                            <div
-                              className={`font-bold ${
-                                isLightTheme ? 'text-[#0f172a]' : 'text-[#e2e8f0]'
-                              }`}
-                            >
+                            <div className="font-bold text-[var(--fg-primary)]">
                               {f.title}
                             </div>
-                            <p
-                              className={`text-[11px] ${
-                                isLightTheme ? 'text-[#475569]' : 'text-[#94a3b8]'
-                              }`}
-                            >
+                            <p className="type-caption text-[var(--fg-secondary)]">
                               {f.detail}
                             </p>
                           </div>
@@ -3377,26 +2695,12 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   {/* AGENT 4: Executive Briefing Storyboard */}
                   {activeAgentTab === 'storyboard' && (
                     <div className="space-y-2.5">
-                      <div
-                        className={`p-3 rounded-xl border flex items-center justify-between ${
-                          isLightTheme
-                            ? 'bg-[#fffbeb] border-[#fcd34d]'
-                            : 'bg-[#f59e0b]/10 border-[#f59e0b]/30'
-                        }`}
-                      >
+                      <div className="p-3 rounded-xl border flex items-center justify-between bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)]">
                         <div>
-                          <div
-                            className={`text-xs font-extrabold ${
-                              isLightTheme ? 'text-[#92400e]' : 'text-[#fcd34d]'
-                            }`}
-                          >
+                          <div className="type-caption font-bold text-[var(--status-warning-fg)]">
                             경영진/선주 브리핑 스토리보드
                           </div>
-                          <div
-                            className={`text-[11px] ${
-                              isLightTheme ? 'text-[#b45309]' : 'text-[#94a3b8]'
-                            }`}
-                          >
+                          <div className="type-caption text-[var(--fg-secondary)]">
                             주요 장비 순차 하이라이트 브리핑 시나리오
                           </div>
                         </div>
@@ -3408,7 +2712,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                               setSelectedBoxId(storyboardSteps[0].boxId);
                             }
                           }}
-                          className="px-2.5 py-1.5 rounded bg-[#f59e0b] hover:bg-[#d97706] text-[#020617] font-extrabold text-xs"
+                          className="px-2.5 py-1.5 rounded bg-[var(--status-warning-fg)] hover:opacity-90 text-[var(--fg-primary)] font-bold type-caption"
                         >
                           브리핑 시작
                         </button>
@@ -3420,35 +2724,19 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                           onClick={() => setSelectedBoxId(step.boxId)}
                           className={`p-2.5 rounded-lg border cursor-pointer transition-colors ${
                             selectedBoxId === step.boxId
-                              ? isLightTheme
-                                ? 'bg-[#fffbeb] border-[#f59e0b]'
-                                : 'bg-[#1e293b]/90 border-[#fbbf24]/60'
-                              : isLightTheme
-                              ? 'bg-[#f8fafc] border-[#e2e8f0] hover:border-[#cbd5e1]'
-                              : 'bg-[#0f172a]/70 border-[#1e293b] hover:border-[#334155]'
+                              ? 'bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-fg)]'
+                              : 'bg-[var(--surface-subtle)] border-[var(--border-default)] hover:border-accent/40'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span
-                              className={`text-[10px] font-extrabold ${
-                                isLightTheme ? 'text-[#b45309]' : 'text-[#fbbf24]'
-                              }`}
-                            >
+                            <span className="type-caption font-bold tabular-nums text-[var(--status-warning-fg)]">
                               STEP {step.stepNumber} · {POCKET_CATEGORY_META[step.category]?.shortLabel}
                             </span>
                           </div>
-                          <div
-                            className={`font-bold mb-1 ${
-                              isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                            }`}
-                          >
+                          <div className="font-bold mb-1 text-[var(--fg-primary)]">
                             {step.title}
                           </div>
-                          <p
-                            className={`text-[11px] leading-relaxed ${
-                              isLightTheme ? 'text-[#334155]' : 'text-[#cbd5e1]'
-                            }`}
-                          >
+                          <p className="type-caption leading-relaxed text-[var(--fg-secondary)]">
                             {step.narrationScript}
                           </p>
                         </div>
@@ -3468,60 +2756,28 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
       {showTwentyAuditModal && (
         <div
           onClick={() => setShowTwentyAuditModal(false)}
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[rgba(15,23,42,0.65)] backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-5xl max-h-[88vh] rounded-2xl border shadow-2xl flex flex-col overflow-hidden ${
-              isLightTheme
-                ? 'bg-[#ffffff] border-[#cbd5e1] text-[#0f172a]'
-                : 'bg-[#080f1e] border-[#d946ef]/50 text-[#f1f5f9]'
-            }`}
+            className="w-full max-w-5xl max-h-[88vh] rounded-2xl border shadow-2xl flex flex-col overflow-hidden bg-[var(--surface-default)] border-[var(--border-default)] text-[var(--fg-primary)]"
           >
             {/* Modal Header */}
-            <div
-              className={`px-6 py-4 border-b flex items-center justify-between ${
-                isLightTheme
-                  ? 'bg-gradient-to-r from-[#fdf4ff] via-[#eef2ff] to-[#ffffff] border-[#e2e8f0]'
-                  : 'bg-gradient-to-r from-[#4a044e]/70 via-[#1e1b4b]/50 to-[#0f172a] border-[#1e293b]'
-              }`}
-            >
+            <div className="px-6 py-4 border-b flex items-center justify-between bg-[var(--surface-subtle)] border-[var(--border-default)]">
               <div className="flex items-center gap-3">
-                <div
-                  className={`w-9 h-9 rounded-xl border flex items-center justify-center ${
-                    isLightTheme
-                      ? 'bg-[#fae8ff] border-[#e879f9]'
-                      : 'bg-[#d946ef]/20 border-[#e879f9]/50'
-                  }`}
-                >
-                  <ShieldCheck
-                    className={`w-5 h-5 ${isLightTheme ? 'text-[#a21caf]' : 'text-[#f0abfc]'}`}
-                  />
+                <div className="w-9 h-9 rounded-xl border flex items-center justify-center bg-[var(--accent-soft)] border-accent/40">
+                  <ShieldCheck className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span
-                      className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                        isLightTheme ? 'text-[#a21caf]' : 'text-[#e879f9]'
-                      }`}
-                    >
+                    <span className="type-caption font-bold uppercase tracking-wider text-[var(--accent)]">
                       POCKET PLAN SPECIALIZED DESIGN AGENT
                     </span>
-                    <span
-                      className={`px-2 py-0.5 rounded border text-[10px] font-black ${
-                        isLightTheme
-                          ? 'bg-[#d1fae5] border-[#6ee7b7] text-[#047857]'
-                          : 'bg-[#10b981]/20 border-[#34d399]/40 text-[#6ee7b7]'
-                      }`}
-                    >
+                    <span className="px-2 py-0.5 rounded border type-caption font-bold tabular-nums bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)]">
                       20 / 20 전 항목 개선 적용 완료
                     </span>
                   </div>
-                  <h2
-                    className={`text-lg font-black ${
-                      isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                    }`}
-                  >
+                  <h2 className="type-page-title font-bold text-[var(--fg-primary)]">
                     POCKET PLAN 20대 문제점 정밀 진단 및 아키텍처 개선 리포트
                   </h2>
                 </div>
@@ -3533,22 +2789,14 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                     handleApplyDesignOptimization();
                     setShowTwentyAuditModal(false);
                   }}
-                  className={`px-3.5 py-2 rounded-lg font-extrabold text-xs flex items-center gap-1.5 shadow-md transition-colors ${
-                    isLightTheme
-                      ? 'bg-[#a21caf] hover:bg-[#86198f] text-[#ffffff]'
-                      : 'bg-[#d946ef] hover:bg-[#e879f9] text-[#020617]'
-                  }`}
+                  className="px-3.5 py-2 rounded-lg font-bold type-caption flex items-center gap-1.5 shadow-md transition-colors bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)]"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>현재 시트에 최적화 재적용</span>
                 </button>
                 <button
                   onClick={() => setShowTwentyAuditModal(false)}
-                  className={`p-2 rounded-lg transition-colors ${
-                    isLightTheme
-                      ? 'bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155]'
-                      : 'bg-[#1e293b] hover:bg-[#334155] text-[#cbd5e1]'
-                  }`}
+                  className="p-2 rounded-lg transition-colors bg-[var(--surface-default)] hover:bg-[var(--surface-canvas)] text-[var(--fg-secondary)] border border-[var(--border-default)]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -3556,11 +2804,7 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             </div>
 
             {/* Category Filter Bar */}
-            <div
-              className={`px-6 py-2.5 border-b flex items-center justify-between gap-2 flex-wrap ${
-                isLightTheme ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#020617] border-[#1e293b]'
-              }`}
-            >
+            <div className="px-6 py-2.5 border-b flex items-center justify-between gap-2 flex-wrap bg-[var(--surface-subtle)] border-[var(--border-default)]">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {[
                   { id: 'ALL', label: '전체 20대 항목 (20)' },
@@ -3572,12 +2816,10 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
                   <button
                     key={tab.id}
                     onClick={() => setAuditCategoryFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg type-caption font-bold transition-colors ${
                       auditCategoryFilter === tab.id
-                        ? 'bg-[#c026d3] text-[#ffffff]'
-                        : isLightTheme
-                        ? 'bg-[#ffffff] border border-[#cbd5e1] text-[#475569] hover:text-[#0f172a]'
-                        : 'bg-[#0f172a] text-[#94a3b8] hover:text-[#e2e8f0]'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)]'
+                        : 'bg-[var(--surface-default)] border border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     {tab.label}
@@ -3587,62 +2829,30 @@ export const PocketPlanDashboard: React.FC<PocketPlanDashboardProps> = ({
             </div>
 
             {/* 20 Items Grid */}
-            <div
-              className={`flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 ${
-                isLightTheme ? 'bg-[#f1f5f9]' : ''
-              }`}
-            >
+            <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 bg-[var(--surface-canvas)]">
               {filteredTwentyAuditItems.map((item) => (
                 <div
                   key={item.index}
-                  className={`p-4 rounded-xl border transition-colors space-y-2 ${
-                    isLightTheme
-                      ? 'bg-[#ffffff] border-[#cbd5e1] hover:border-[#c026d3]/60 shadow-2xs'
-                      : 'bg-[#0f172a]/90 border-[#1e293b] hover:border-[#d946ef]/40'
-                  }`}
+                  className="p-4 rounded-xl border transition-colors space-y-2 bg-[var(--surface-default)] border-[var(--border-default)] hover:border-accent/50 shadow-2xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span
-                      className={`px-2 py-0.5 rounded border font-mono font-black text-xs ${
-                        isLightTheme
-                          ? 'bg-[#fae8ff] border-[#f0abfc] text-[#86198f]'
-                          : 'bg-[#d946ef]/20 border-[#d946ef]/40 text-[#f0abfc]'
-                      }`}
-                    >
+                    <span className="px-2 py-0.5 rounded border font-mono font-bold type-caption tabular-nums bg-[var(--accent-soft)] border-accent/30 text-[var(--accent)]">
                       문제점 #{item.index} · {item.category}
                     </span>
-                    <span
-                      className={`text-xs font-extrabold flex items-center gap-1 ${
-                        isLightTheme ? 'text-[#047857]' : 'text-[#34d399]'
-                      }`}
-                    >
+                    <span className="type-caption font-bold flex items-center gap-1 text-[var(--status-success-fg)]">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       코드 반영 완료
                     </span>
                   </div>
-                  <h3
-                    className={`text-sm font-black ${
-                      isLightTheme ? 'text-[#0f172a]' : 'text-[#ffffff]'
-                    }`}
-                  >
+                  <h3 className="type-control font-bold text-[var(--fg-primary)]">
                     {item.title}
                   </h3>
-                  <div
-                    className={`text-xs space-y-1 p-2.5 rounded-lg border ${
-                      isLightTheme
-                        ? 'bg-[#f8fafc] border-[#e2e8f0] text-[#334155]'
-                        : 'bg-[#020617]/80 border-[#1e293b]/80 text-[#cbd5e1]'
-                    }`}
-                  >
+                  <div className="type-caption space-y-1 p-2.5 rounded-lg border bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-secondary)]">
                     <div>
-                      <span
-                        className={`font-extrabold ${
-                          isLightTheme ? 'text-[#0369a1]' : 'text-[#38bdf8]'
-                        }`}
-                      >
+                      <span className="font-bold text-[var(--accent)]">
                         해결 및 적용 내역:{' '}
                       </span>
-                      <span className={isLightTheme ? 'text-[#065f46] font-semibold' : 'text-[#a7f3d0]'}>
+                      <span className="text-[var(--fg-primary)] font-medium">
                         {item.problemSolved}
                       </span>
                     </div>
@@ -3680,19 +2890,22 @@ class PocketPlanErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex flex-col items-center justify-center bg-[#060c18] text-[#f1f5f9] p-8 gap-4">
-          <div className="p-6 rounded-xl bg-[#0f172a] border border-[#334155] max-w-md text-center space-y-3 shadow-2xl">
-            <AlertTriangle className="w-10 h-10 text-[#fbbf24] mx-auto" />
-            <h3 className="text-base font-bold text-[#ffffff]">
+        <div
+          data-ui-v2="pocket-plan-error"
+          className="h-full w-full flex flex-col items-center justify-center bg-[var(--surface-canvas)] text-[var(--fg-primary)] p-8 gap-4"
+        >
+          <div className="p-6 rounded-xl bg-[var(--surface-default)] border border-[var(--border-default)] max-w-md text-center space-y-3 shadow-2xl">
+            <AlertTriangle className="w-10 h-10 text-[var(--status-warning-fg)] mx-auto" />
+            <h3 className="type-section-title font-bold text-[var(--fg-primary)]">
               POCKET PLAN 화면 자동 복구 보호 가드
             </h3>
-            <p className="text-xs text-[#cbd5e1] leading-relaxed">
+            <p className="type-caption text-[var(--fg-secondary)] leading-relaxed">
               장시간 작업 중 일시적인 렌더링 예외가 감지되어 작업 데이터 손실을 방지하고 화면을 보호했습니다. 아래 버튼을 누르면 최신 저장 상태로 즉시 복구됩니다.
             </p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, errorMessage: '' })}
-              className="px-4 py-2 rounded-lg bg-[#0ea5e9] hover:bg-[#38bdf8] text-[#020617] font-extrabold text-xs cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] font-bold type-caption cursor-pointer"
             >
               화면 즉시 복구하기
             </button>

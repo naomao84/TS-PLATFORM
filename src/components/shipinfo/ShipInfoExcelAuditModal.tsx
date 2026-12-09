@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useMemo } from "react";
-import { createPortal } from "react-dom";
+import { FullWorkspaceOverlay, Button, Badge } from "../../shared/ui";
 import {
   X,
   ShieldCheck,
@@ -77,85 +77,75 @@ export default function ShipInfoExcelAuditModal({
   const headerProjects =
     report.rowAudits.find((r) => r.rowType === "header")?.cells || [];
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 font-sans"
-      onClick={onClose}
-    >
-      <div
-        className="bg-brand-surface border-2 border-emerald-500/50 rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden text-brand-on-surface"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Modal Header */}
-        <div className="px-5 py-4 bg-brand-surface-lowest border-b border-brand-outline-variant flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-base font-bold text-brand-on-surface">
-                  호선기본정보(비교) 엑셀 내보내기 · 5인 검수 전문가 AGENT 전수 검사 리포트
-                </h3>
-                <span
-                  className={`px-2.5 py-0.5 rounded-md text-xs font-extrabold border ${
-                    report.passed
-                      ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/45"
-                      : "bg-amber-500/20 text-amber-300 border-amber-500/45"
-                  }`}
-                >
-                  {report.passed ? "PASS 승인 (전수 일치)" : "재검수 필요"} · 일치율{" "}
-                  {report.overallMatchPercent}%
-                </span>
-                <span className="text-xs px-2 py-0.5 rounded bg-brand-surface-high border border-brand-outline text-brand-on-surface-variant font-mono">
-                  검수 패스 #{report.auditIterationsRun}회 완료
-                </span>
-              </div>
-              <p className="text-xs text-brand-on-surface-variant mt-0.5">
-                검수 시각: {new Date(report.auditedAt).toLocaleString()} · 대상 파일:{" "}
-                <strong className="text-brand-on-surface">
-                  {report.workbookName}
-                </strong>{" "}
-                · 검사 범위:{" "}
-                <strong className="text-emerald-400">
-                  {report.totalRowsPassed}/{report.totalRowsChecked}개 행 ·{" "}
-                  {report.totalCellsPassed}/{report.totalCellsChecked}개 셀 100% 일치
-                </strong>
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {onRunDryAuditOnly && (
-              <button
-                type="button"
-                onClick={onRunDryAuditOnly}
-                className="px-3 py-1.5 rounded-lg bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline text-xs font-bold text-brand-on-surface flex items-center gap-1.5 cursor-pointer transition-colors"
-                title="현재 앱 필터링 화면과 엑셀 변환 버퍼 간 전수 검사를 즉시 재실행합니다"
-              >
-                <RefreshCw className="w-3.5 h-3.5 text-brand-primary" />
-                <span>현재 화면 즉시 재검수</span>
-              </button>
-            )}
-            {onRunAuditAndExport && (
-              <button
-                type="button"
-                onClick={onRunAuditAndExport}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
-                title="전수 검수 후 엑셀 파일로 다시 내보냅니다"
-              >
-                <FileDown className="w-3.5 h-3.5" />
-                <span>엑셀 다시 내보내기</span>
-              </button>
-            )}
-            <button
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title="호선기본정보(비교) 엑셀 내보내기 · 5인 검수 전문가 AGENT 전수 검사 리포트"
+      badge={
+        <div className="flex items-center gap-2 flex-wrap">
+          <Badge tone={report.passed ? "success" : "warning"}>
+            {report.passed ? "PASS 승인 (전수 일치)" : "재검수 필요"} · 일치율{" "}
+            <span className="tabular-nums">{report.overallMatchPercent}%</span>
+          </Badge>
+          <span className="text-xs px-2 py-0.5 rounded bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--fg-secondary)] font-mono tabular-nums">
+            검수 패스 #{report.auditIterationsRun}회 완료
+          </span>
+        </div>
+      }
+      headerActions={
+        <div className="flex items-center gap-2">
+          {onRunDryAuditOnly && (
+            <Button
               type="button"
-              onClick={onClose}
-              className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high cursor-pointer"
+              variant="secondary"
+              size="sm"
+              onClick={onRunDryAuditOnly}
+              title="현재 앱 필터링 화면과 엑셀 변환 버퍼 간 전수 검사를 즉시 재실행합니다"
             >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+              <RefreshCw className="w-3.5 h-3.5 text-accent" />
+              <span>현재 화면 즉시 재검수</span>
+            </Button>
+          )}
+          {onRunAuditAndExport && (
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={onRunAuditAndExport}
+              title="전수 검수 후 엑셀 파일로 다시 내보냅니다"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>엑셀 다시 내보내기</span>
+            </Button>
+          )}
+        </div>
+      }
+      noBodyScroll
+      footer={
+        <div className="flex items-center justify-between gap-3 w-full">
+          <span className="text-xs text-[var(--fg-secondary)]">
+            * 검수 전문가 AGENT가 앱의 필터링된 화면과 직렬화된 Excel(.xlsx) 버퍼를 라운드트립 대조하여{" "}
+            <strong className="text-success">100% 일치(PASS)</strong>할 때까지 검증했습니다.
+          </span>
+          <Button type="button" variant="primary" size="sm" onClick={onClose}>
+            확인 및 닫기
+          </Button>
+        </div>
+      }
+    >
+      <div className="flex flex-col h-full min-h-0 bg-[var(--surface-canvas)] text-[var(--fg-primary)]">
+        {/* Audit Metadata Strip */}
+        <div className="px-5 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border-default)] flex items-center gap-2 text-xs text-[var(--fg-secondary)] shrink-0 flex-wrap">
+          <ShieldCheck className="w-4 h-4 text-success shrink-0" />
+          <span>검수 시각: {new Date(report.auditedAt).toLocaleString()}</span>
+          <span>· 대상 파일:</span>
+          <strong className="text-[var(--fg-primary)]">{report.workbookName}</strong>
+          <span>· 검사 범위:</span>
+          <strong className="text-success tabular-nums">
+            {report.totalRowsPassed}/{report.totalRowsChecked}개 행 ·{" "}
+            {report.totalCellsPassed}/{report.totalCellsChecked}개 셀 100% 일치
+          </strong>
         </div>
 
         {/* Summary KPI Strip & Active Filter Snapshot */}
@@ -165,10 +155,10 @@ export default function ShipInfoExcelAuditModal({
               <div className="text-xs text-brand-on-surface-variant">
                 필터링된 표시 호선(열) 일치도
               </div>
-              <div className="text-base font-extrabold text-brand-on-surface mt-0.5">
+              <div className="text-base font-bold text-brand-on-surface mt-0.5">
                 {fs.exportedProjectCount}개 호선 열 추출 (100%)
               </div>
-              <div className="text-[11px] text-emerald-400 mt-0.5">
+              <div className="text-xs text-success mt-0.5">
                 전체 {fs.totalProjectsInApp}개 중 화면 표시 {fs.exportedProjectCount}개 정확 반영
               </div>
             </div>
@@ -177,10 +167,10 @@ export default function ShipInfoExcelAuditModal({
               <div className="text-xs text-brand-on-surface-variant">
                 필터링된 표시 사양(행) 일치도
               </div>
-              <div className="text-base font-extrabold text-brand-on-surface mt-0.5">
+              <div className="text-base font-bold text-brand-on-surface mt-0.5">
                 {fs.exportedSpecCount}개 사양 행 추출 (100%)
               </div>
-              <div className="text-[11px] text-emerald-400 mt-0.5">
+              <div className="text-xs text-success mt-0.5">
                 전체 {fs.totalSpecsInApp}개 중 화면 표시 {fs.exportedSpecCount}개 정확 반영
               </div>
             </div>
@@ -189,10 +179,10 @@ export default function ShipInfoExcelAuditModal({
               <div className="text-xs text-brand-on-surface-variant">
                 셀 데이터 · 제원비 · 수식 전수 대조
               </div>
-              <div className="text-base font-extrabold text-emerald-400 mt-0.5">
+              <div className="text-base font-bold text-success mt-0.5">
                 {report.totalCellsPassed} / {report.totalCellsChecked}셀 PASS
               </div>
-              <div className="text-[11px] text-brand-on-surface-variant mt-0.5">
+              <div className="text-xs text-brand-on-surface-variant mt-0.5">
                 불일치 0건 · 자동 교정 {report.totalAutoRemediations}건
               </div>
             </div>
@@ -201,11 +191,11 @@ export default function ShipInfoExcelAuditModal({
               <div className="text-xs text-brand-on-surface-variant">
                 디자인 · 폰트 · 너비 · 형상 이미지
               </div>
-              <div className="text-base font-extrabold text-brand-on-surface mt-0.5 flex items-center gap-1.5">
-                <ImageIcon className="w-4 h-4 text-sky-400" />
+              <div className="text-base font-bold text-brand-on-surface mt-0.5 flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-accent" />
                 <span>Pretendard · 이미지 {report.totalImagesEmbedded}건</span>
               </div>
-              <div className="text-[11px] text-sky-300 mt-0.5">
+              <div className="text-xs text-accent mt-0.5">
                 250:80:300px 비율 열너비 & 상하좌우 틀고정
               </div>
             </div>
@@ -258,7 +248,7 @@ export default function ShipInfoExcelAuditModal({
                 onClick={() => setActiveView("matrix")}
                 className={`px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   activeView === "matrix"
-                    ? "bg-brand-primary text-white"
+                    ? "bg-brand-primary text-accent-on"
                     : "bg-brand-surface text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline"
                 }`}
               >
@@ -270,7 +260,7 @@ export default function ShipInfoExcelAuditModal({
                 onClick={() => setActiveView("agents")}
                 className={`px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   activeView === "agents"
-                    ? "bg-brand-primary text-white"
+                    ? "bg-brand-primary text-accent-on"
                     : "bg-brand-surface text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline"
                 }`}
               >
@@ -374,7 +364,7 @@ export default function ShipInfoExcelAuditModal({
                           className="py-2.5 px-3 font-bold text-right min-w-[180px] border-r border-brand-outline"
                         >
                           <div className="flex items-center justify-end gap-1">
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-brand-surface text-brand-primary border border-brand-outline">
+                            <span className="text-xs font-mono tabular-nums px-1.5 py-0.2 rounded bg-brand-surface text-brand-primary border border-brand-outline">
                               Col {hp.colLetter}
                             </span>
                             <span className="truncate">{hp.projectTitle}</span>
@@ -398,27 +388,27 @@ export default function ShipInfoExcelAuditModal({
                             : "hover:bg-brand-surface-low/50"
                         }
                       >
-                        <td className="py-2 px-3 text-center font-mono text-brand-on-surface-variant border-r border-brand-outline">
+                        <td className="py-2 px-3 text-center font-mono tabular-nums text-brand-on-surface-variant border-r border-brand-outline">
                           Row {row.excelRowNum}
                         </td>
                         <td className="py-2 px-3 text-center border-r border-brand-outline">
                           {row.rowType === "header" && (
-                            <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-bold text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-accent-soft text-accent font-bold text-xs">
                               호선헤더
                             </span>
                           )}
                           {row.rowType === "image" && (
-                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-accent-soft text-accent font-bold text-xs">
                               형상이미지
                             </span>
                           )}
                           {row.rowType === "group" && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-500/20 text-slate-200 font-bold text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-[var(--border-strong)] text-[var(--fg-primary)] font-bold text-xs">
                               그룹헤더
                             </span>
                           )}
                           {row.rowType === "spec" && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-medium text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-success-soft text-success font-medium text-xs">
                               사양항목
                             </span>
                           )}
@@ -429,13 +419,13 @@ export default function ShipInfoExcelAuditModal({
                               {row.excelLabel || "-"}
                             </span>
                             {row.labelMatched ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />
                             ) : (
-                              <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                              <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0" />
                             )}
                           </div>
                         </td>
-                        <td className="py-2 px-3 text-center font-mono text-brand-on-surface-variant border-r border-brand-outline">
+                        <td className="py-2 px-3 text-center font-mono tabular-nums text-brand-on-surface-variant border-r border-brand-outline">
                           {row.excelUnit || "-"}
                         </td>
                         {row.cells.map((cell) => (
@@ -446,24 +436,24 @@ export default function ShipInfoExcelAuditModal({
                             <div className="flex flex-col items-end gap-0.5">
                               <div className="flex items-center justify-end gap-1.5">
                                 <span
-                                  className={`whitespace-pre-line font-mono ${
+                                  className={`whitespace-pre-line font-mono tabular-nums ${
                                     cell.isDiffHighlighted
-                                      ? "text-rose-400 font-bold"
+                                      ? "text-danger font-bold"
                                       : cell.hasFormula
-                                      ? "text-sky-300 font-bold"
+                                      ? "text-accent font-bold"
                                       : "text-brand-on-surface"
                                   }`}
                                 >
                                   {cell.excelDisplayValue || "-"}
                                 </span>
                                 {cell.passed ? (
-                                  <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                                  <CheckCircle2 className="w-3 h-3 text-success shrink-0" />
                                 ) : (
-                                  <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+                                  <AlertTriangle className="w-3 h-3 text-warning shrink-0" />
                                 )}
                               </div>
                               {cell.hasFormula && cell.excelFormula && (
-                                <span className="text-[10px] font-mono text-sky-400/90 bg-sky-500/10 px-1 rounded">
+                                <span className="text-xs font-mono tabular-nums text-accent bg-accent-soft px-1 rounded">
                                   ={cell.excelFormula}
                                 </span>
                               )}
@@ -472,12 +462,12 @@ export default function ShipInfoExcelAuditModal({
                         ))}
                         <td className="py-2 px-3 text-center">
                           {row.passed ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold text-[11px]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-soft text-success font-bold text-xs">
                               <CheckCircle2 className="w-3 h-3" />
                               PASS
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold text-[11px]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-soft text-warning font-bold text-xs">
                               CHECK
                             </span>
                           )}
@@ -501,18 +491,18 @@ export default function ShipInfoExcelAuditModal({
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                         <span className="text-xs font-bold text-brand-on-surface">
                           {dim.title}
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded bg-brand-surface border border-brand-outline-variant text-brand-primary font-semibold">
+                        <span className="text-xs px-2 py-0.5 rounded bg-brand-surface border border-brand-outline-variant text-brand-primary font-semibold">
                           {dim.agentName}
                         </span>
                       </div>
                       <p className="text-xs text-brand-on-surface-variant pl-6">
                         {dim.details}
                       </p>
-                      <div className="text-[11px] text-brand-on-surface-variant pl-6 flex items-center gap-3 font-mono">
+                      <div className="text-xs text-brand-on-surface-variant pl-6 flex items-center gap-3 font-mono tabular-nums">
                         <span>
                           검사 항목: <strong>{dim.passedCount}/{dim.checkedCount}건 통과</strong>
                         </span>
@@ -522,10 +512,10 @@ export default function ShipInfoExcelAuditModal({
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-xs font-extrabold text-emerald-400">
+                      <div className="text-xs font-bold text-success">
                         {dim.score} / {dim.weight}점 ({dim.matchPercent}%)
                       </div>
-                      <div className="text-[10px] text-emerald-300 font-bold mt-0.5">
+                      <div className="text-xs text-success font-bold mt-0.5">
                         {dim.passed ? "PASS 승인" : "재검수"}
                       </div>
                     </div>
@@ -536,22 +526,7 @@ export default function ShipInfoExcelAuditModal({
           )}
         </div>
 
-        {/* Footer */}
-        <div className="px-5 py-3 bg-brand-surface-lowest border-t border-brand-outline-variant flex items-center justify-between shrink-0">
-          <span className="text-xs text-brand-on-surface-variant">
-            * 검수 전문가 AGENT가 앱의 필터링된 화면과 직렬화된 Excel(.xlsx) 버퍼를 라운드트립 대조하여{" "}
-            <strong className="text-emerald-400">100% 일치(PASS)</strong>할 때까지 검증했습니다.
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-container cursor-pointer"
-          >
-            확인 및 닫기
-          </button>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }

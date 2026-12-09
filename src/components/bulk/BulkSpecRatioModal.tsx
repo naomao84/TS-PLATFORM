@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useMemo } from "react";
+import { SideDrawer, Button } from "../../shared/ui";
 import {
   X,
   Percent,
@@ -214,41 +215,44 @@ export default function BulkSpecRatioModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-fade-in">
-      <div
-        className="bg-brand-surface border border-brand-outline-variant rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col max-h-[92vh] overflow-hidden animate-scale-up"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-brand-outline-variant/60 bg-brand-surface-high/50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
-              <Percent className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-brand-on-surface">적용 제원비 설정</h3>
-                {isBatchMode && (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    {effectiveRowIds.length}개 행 일괄 적용
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-brand-on-surface-variant truncate max-w-lg">
-                {isBatchMode
-                  ? `선택된 ${effectiveRowIds.length}개 행의 제원비(구분)와 제원비율을 일괄 설정합니다.`
-                  : `대상 행: [${primaryRow?.id || ""}] ${primaryRow?.title || primaryRow?.customColumns?.quantity_sub_type || "선택 항목"}`}
-              </p>
-            </div>
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      title={isBatchMode ? `적용 제원비 설정 (${effectiveRowIds.length}개 행 일괄)` : "적용 제원비 설정"}
+      subtitle={
+        isBatchMode
+          ? `선택된 ${effectiveRowIds.length}개 행의 제원비(구분)와 제원비율을 일괄 설정합니다.`
+          : `대상 행: [${primaryRow?.id || ""}] ${primaryRow?.title || primaryRow?.customColumns?.quantity_sub_type || "선택 항목"}`
+      }
+      width="620px"
+      footer={
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
+            {isBatchMode && (
+              <label className="flex items-center gap-2 text-xs font-bold text-accent cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={applyToAllSelected}
+                  onChange={(e) => setApplyToAllSelected(e.target.checked)}
+                  className="rounded border-[var(--border-default)] text-accent"
+                />
+                선택된 <span className="tabular-nums">{effectiveRowIds.length}</span>개 행에 일괄 적용
+              </label>
+            )}
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button type="button" variant="primary" size="sm" onClick={handleApply}>
+              <Check className="w-4 h-4" />
+              적용하기
+            </Button>
+          </div>
         </div>
+      }
+    >
+      <div className="flex flex-col h-full">
 
         {/* Tab Selection */}
         <div className="flex border-b border-brand-outline-variant px-6 pt-3 gap-4 bg-brand-surface-low/40 shrink-0">
@@ -256,7 +260,7 @@ export default function BulkSpecRatioModal({
             onClick={() => setActiveMode("ship_info")}
             className={`pb-2.5 text-xs font-bold transition-all relative flex items-center gap-1.5 cursor-pointer ${
               activeMode === "ship_info"
-                ? "text-indigo-400 border-b-2 border-indigo-500 font-extrabold"
+                ? "text-accent border-b-2 border-accent/35 font-bold"
                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
             }`}
           >
@@ -267,7 +271,7 @@ export default function BulkSpecRatioModal({
             onClick={() => setActiveMode("custom")}
             className={`pb-2.5 text-xs font-bold transition-all relative flex items-center gap-1.5 cursor-pointer ${
               activeMode === "custom"
-                ? "text-indigo-400 border-b-2 border-indigo-500 font-extrabold"
+                ? "text-accent border-b-2 border-accent/35 font-bold"
                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
             }`}
           >
@@ -294,15 +298,15 @@ export default function BulkSpecRatioModal({
                   <div className="space-y-2">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                       <label className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                        <span className="w-4 h-4 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] flex items-center justify-center font-bold">1</span>
+                        <span className="w-4 h-4 rounded-full bg-accent-soft text-accent text-xs flex items-center justify-center font-bold">1</span>
                         호선기본정보 대상 프로젝트 선택:
                       </label>
-                      <div className="flex items-center gap-1.5 text-[11px] text-brand-on-surface-variant">
+                      <div className="flex items-center gap-1.5 text-xs text-brand-on-surface-variant">
                         <span>비교 기준 호선:</span>
                         <select
                           value={customBaseProjId}
                           onChange={(e) => setCustomBaseProjId(e.target.value)}
-                          className="px-2 py-0.5 text-[11px] bg-brand-surface-high border border-brand-outline-variant rounded-md text-brand-on-surface focus:outline-none focus:border-indigo-500"
+                          className="px-2 py-0.5 text-xs bg-brand-surface-high border border-brand-outline-variant rounded-md text-brand-on-surface focus:outline-none focus:border-accent/35"
                         >
                           {shipProjects.map((p) => (
                             <option key={p.id} value={p.id}>
@@ -323,18 +327,18 @@ export default function BulkSpecRatioModal({
                             onClick={() => setSelectedProjId(p.id)}
                             className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                               isSelected
-                                ? "bg-indigo-600/20 border-indigo-500 text-brand-on-surface shadow-xs ring-1 ring-indigo-500/50"
+                                ? "bg-accent-soft border-accent/35 text-brand-on-surface shadow-xs ring-1 ring-accent/50"
                                 : "bg-brand-surface-high/40 hover:bg-brand-surface-high border-brand-outline-variant text-brand-on-surface"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-1">
                               <span className="font-bold text-xs truncate">{p.title}</span>
-                              {isSelected && <Check className="w-3.5 h-3.5 text-indigo-400 shrink-0" />}
+                              {isSelected && <Check className="w-3.5 h-3.5 text-accent shrink-0" />}
                             </div>
-                            <div className="flex items-center justify-between mt-1 text-[10px] text-brand-on-surface-variant">
+                            <div className="flex items-center justify-between mt-1 text-xs text-brand-on-surface-variant">
                               <span>ID: {p.id}</span>
                               {isBase && (
-                                <span className="px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-300 font-semibold border border-indigo-500/20">
+                                <span className="px-1.5 py-0.2 rounded bg-accent-soft text-accent font-semibold border border-accent/20">
                                   기준호선
                                 </span>
                               )}
@@ -350,16 +354,16 @@ export default function BulkSpecRatioModal({
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <label className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                          <span className="w-4 h-4 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] flex items-center justify-center font-bold">2</span>
+                          <span className="w-4 h-4 rounded-full bg-accent-soft text-accent text-xs flex items-center justify-center font-bold">2</span>
                           적용할 제원 항목(Spec) 선택:
                         </label>
                         <div className="flex items-center gap-1 bg-brand-surface-high p-0.5 rounded-lg border border-brand-outline-variant">
                           <button
                             type="button"
                             onClick={() => setSpecFilterMode("all")}
-                            className={`px-2 py-0.5 text-[11px] rounded-md transition-colors ${
+                            className={`px-2 py-0.5 text-xs rounded-md transition-colors ${
                               specFilterMode === "all"
-                                ? "bg-indigo-600 text-white font-bold"
+                                ? "bg-accent text-accent-on font-bold"
                                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
                             }`}
                           >
@@ -368,13 +372,13 @@ export default function BulkSpecRatioModal({
                           <button
                             type="button"
                             onClick={() => setSpecFilterMode("ratio_only")}
-                            className={`px-2 py-0.5 text-[11px] rounded-md transition-colors flex items-center gap-1 ${
+                            className={`px-2 py-0.5 text-xs rounded-md transition-colors flex items-center gap-1 ${
                               specFilterMode === "ratio_only"
-                                ? "bg-indigo-600 text-white font-bold"
+                                ? "bg-accent text-accent-on font-bold"
                                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
                             }`}
                           >
-                            <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                            <Star className="w-3 h-3 text-warning fill-warning" />
                             제원비 구현 항목
                           </button>
                         </div>
@@ -387,7 +391,7 @@ export default function BulkSpecRatioModal({
                           value={specSearchTerm}
                           onChange={(e) => setSpecSearchTerm(e.target.value)}
                           placeholder="제원 항목 검색..."
-                          className="w-full pl-8 pr-2.5 py-1 text-xs bg-brand-surface-high border border-brand-outline-variant rounded-lg text-brand-on-surface focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-8 pr-2.5 py-1 text-xs bg-brand-surface-high border border-brand-outline-variant rounded-lg text-brand-on-surface focus:outline-none focus:border-accent/35"
                         />
                       </div>
                     </div>
@@ -408,7 +412,7 @@ export default function BulkSpecRatioModal({
                               onClick={() => setSelectedSpecId(spec.id)}
                               className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                                 isSelected
-                                  ? "bg-indigo-600/20 border-indigo-500 text-brand-on-surface shadow-xs ring-1 ring-indigo-500/50"
+                                  ? "bg-accent-soft border-accent/35 text-brand-on-surface shadow-xs ring-1 ring-accent/50"
                                   : "bg-brand-surface-high/30 hover:bg-brand-surface-high/60 border-brand-outline-variant/70 text-brand-on-surface"
                               }`}
                             >
@@ -416,18 +420,18 @@ export default function BulkSpecRatioModal({
                                 <div className="flex items-center gap-1.5">
                                   <span className="font-bold text-xs truncate">{spec.label}</span>
                                   {isRatioConfigured && (
-                                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-0.5 shrink-0" title="호선기본정보 제원비 분석 활성 항목">
-                                      <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                                    <span className="text-xs px-1.5 py-0.2 rounded bg-warning-soft text-warning border border-warning/30 flex items-center gap-0.5 shrink-0" title="호선기본정보 제원비 분석 활성 항목">
+                                      <Star className="w-2.5 h-2.5 fill-warning text-warning" />
                                       제원비
                                     </span>
                                   )}
                                   {spec.description && (
-                                    <span className="text-[10px] text-brand-on-surface-variant truncate">
+                                    <span className="text-xs text-brand-on-surface-variant truncate">
                                       ({spec.description})
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[10px] text-brand-on-surface-variant mt-0.5 flex items-center gap-1 truncate">
+                                <div className="text-xs text-brand-on-surface-variant mt-0.5 flex items-center gap-1 truncate">
                                   <span>{currVal !== 0 && !isNaN(currVal) ? currVal : "-"}</span>
                                   <span className="opacity-50">/</span>
                                   <span className="opacity-80" title={`기준(${baseProjTitle}): ${baseVal}`}>
@@ -439,10 +443,10 @@ export default function BulkSpecRatioModal({
                                 <span
                                   className={`text-xs font-bold px-2 py-0.5 rounded-md border ${
                                     isHigher
-                                      ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                                      ? "bg-success-soft text-success border-success/30"
                                       : isLower
-                                      ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
-                                      : "bg-indigo-500/15 text-indigo-300 border-indigo-500/30"
+                                      ? "bg-danger-soft text-danger border-danger/30"
+                                      : "bg-accent-soft text-accent border-accent/30"
                                   }`}
                                 >
                                   ×{ratioStr}
@@ -473,13 +477,13 @@ export default function BulkSpecRatioModal({
                       value={customRatioInput}
                       onChange={(e) => setCustomRatioInput(e.target.value)}
                       placeholder="예: 1.125"
-                      className="w-full px-3 py-2 text-sm bg-brand-surface border border-brand-outline-variant rounded-lg text-brand-on-surface font-bold focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-sm bg-brand-surface border border-brand-outline-variant rounded-lg text-brand-on-surface font-bold focus:outline-none focus:border-accent/35"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-on-surface-variant">
                       배 (×)
                     </span>
                   </div>
-                  <p className="text-[11px] text-brand-on-surface-variant mt-1">
+                  <p className="text-xs text-brand-on-surface-variant mt-1">
                     * 기준금액이나 물량에 곱해질 실수 배수를 입력합니다. (예: 1.15 = 15% 증가, 0.9 = 10% 감소)
                   </p>
                 </div>
@@ -493,7 +497,7 @@ export default function BulkSpecRatioModal({
                     value={customLabelInput}
                     onChange={(e) => setCustomLabelInput(e.target.value)}
                     placeholder="예: 특수 구조 제원비 (수동)"
-                    className="w-full px-3 py-2 text-sm bg-brand-surface border border-brand-outline-variant rounded-lg text-brand-on-surface focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 text-sm bg-brand-surface border border-brand-outline-variant rounded-lg text-brand-on-surface focus:outline-none focus:border-accent/35"
                   />
                 </div>
               </div>
@@ -516,42 +520,7 @@ export default function BulkSpecRatioModal({
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 border-t border-brand-outline-variant/60 bg-brand-surface-high/50 flex flex-col sm:flex-row items-center justify-between gap-3">
-          {/* Target Summary & Batch Toggle */}
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            {isBatchMode && (
-              <label className="flex items-center gap-2 text-xs font-bold text-indigo-300 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={applyToAllSelected}
-                  onChange={(e) => setApplyToAllSelected(e.target.checked)}
-                  className="rounded border-brand-outline text-indigo-600 focus:ring-indigo-500"
-                />
-                선택된 {effectiveRowIds.length}개 행에 일괄 적용
-              </label>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={handleApply}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
-            >
-              <Check className="w-4 h-4" />
-              적용하기
-            </button>
-          </div>
-        </div>
       </div>
-    </div>
+    </SideDrawer>
   );
 }

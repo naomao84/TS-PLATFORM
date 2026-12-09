@@ -172,18 +172,18 @@ export default function TableFlattenModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[rgba(15,23,42,0.60)] backdrop-blur-xs p-4">
       <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl flex flex-col max-w-4xl w-full max-h-[92vh] overflow-hidden animate-fade-slide-up">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-brand-outline-variant/40 bg-brand-surface-high/30 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <div className="p-2 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/20">
               <Layers className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-bold text-base text-brand-on-surface flex items-center gap-2">
                 표 단문화 마법사 (Table Flattening)
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/25">
                   인라인 미니 그리드 생성
                 </span>
               </h3>
@@ -205,7 +205,7 @@ export default function TableFlattenModal({
           {/* Controls Bar */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-3 bg-brand-surface-low rounded-lg border border-brand-outline-variant/40">
             <div>
-              <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+              <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1">
                 마스터 표 Serial No.
               </label>
               <input
@@ -217,7 +217,7 @@ export default function TableFlattenModal({
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+              <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1">
                 마스터 표 제목 (요약문)
               </label>
               <input
@@ -229,7 +229,7 @@ export default function TableFlattenModal({
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+              <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1">
                 단문화 대상 언어
               </label>
               <div className="flex items-center gap-2 mt-1">
@@ -238,7 +238,7 @@ export default function TableFlattenModal({
                   onClick={() => setUseTranslation(false)}
                   className={`flex-1 py-1 px-2 rounded border text-xs font-medium cursor-pointer transition-colors ${
                     !useTranslation
-                      ? 'bg-brand-primary text-white border-brand-primary'
+                      ? 'bg-brand-primary text-accent-on border-brand-primary'
                       : 'bg-brand-surface text-brand-on-surface-variant border-brand-outline hover:bg-brand-surface-high'
                   }`}
                 >
@@ -250,7 +250,7 @@ export default function TableFlattenModal({
                   onClick={() => setUseTranslation(true)}
                   className={`flex-1 py-1 px-2 rounded border text-xs font-medium cursor-pointer transition-colors ${
                     useTranslation
-                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      ? 'bg-[var(--accent)] text-[var(--accent-on)] border-[var(--accent)]'
                       : 'bg-brand-surface text-brand-on-surface-variant border-brand-outline hover:bg-brand-surface-high disabled:opacity-40 disabled:cursor-not-allowed'
                   }`}
                   title={!translatedTable ? '먼저 [표 번역]을 수행하세요' : ''}
@@ -265,7 +265,7 @@ export default function TableFlattenModal({
           <div className="p-3 bg-brand-surface-low rounded-lg border border-brand-outline-variant/40 flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-indigo-400" />
+                <Sliders className="w-4 h-4 text-[var(--accent)]" />
                 <span className="font-semibold text-xs text-brand-on-surface">
                   열 너비 비율(%) 설정 ({colRatios.length}열)
                 </span>
@@ -274,14 +274,14 @@ export default function TableFlattenModal({
                 <button
                   type="button"
                   onClick={handleAutoFit}
-                  className="px-2 py-1 bg-brand-surface hover:bg-brand-surface-high rounded border border-brand-outline text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
+                  className="px-2 py-1 bg-brand-surface hover:bg-brand-surface-high rounded border border-brand-outline type-caption text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
                 >
                   텍스트량 자동 계산
                 </button>
                 <button
                   type="button"
                   onClick={handleEqualize}
-                  className="px-2 py-1 bg-brand-surface hover:bg-brand-surface-high rounded border border-brand-outline text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
+                  className="px-2 py-1 bg-brand-surface hover:bg-brand-surface-high rounded border border-brand-outline type-caption text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
                 >
                   균등 분할
                 </button>
@@ -294,11 +294,11 @@ export default function TableFlattenModal({
                   key={cIdx}
                   className="flex flex-col gap-1 p-2 rounded bg-brand-surface border border-brand-outline/60"
                 >
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between type-caption">
                     <span className="font-semibold text-brand-on-surface truncate" title={header}>
                       {header}
                     </span>
-                    <span className="font-mono text-indigo-400 font-bold">
+                    <span className="font-mono text-[var(--accent)] font-bold tabular-nums">
                       {colRatios[cIdx] || 0}%
                     </span>
                   </div>
@@ -308,7 +308,7 @@ export default function TableFlattenModal({
                     max={80}
                     value={colRatios[cIdx] || 20}
                     onChange={e => handleRatioChange(cIdx, parseInt(e.target.value, 10))}
-                    className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-brand-surface-highest rounded-lg"
+                    className="w-full accent-[var(--accent)] cursor-pointer h-1.5 bg-brand-surface-highest rounded-lg"
                   />
                 </div>
               ))}
@@ -318,32 +318,32 @@ export default function TableFlattenModal({
           {/* Live Preview */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-brand-on-surface-variant">
-              <Eye className="w-4 h-4 text-emerald-400" />
+              <Eye className="w-4 h-4 text-[var(--status-success-fg)]" />
               <span>스프레드시트 렌더링 미리보기 (방안 1: 인라인 미니 그리드)</span>
             </div>
 
             <div className="border border-brand-outline-variant/60 rounded-lg overflow-hidden bg-brand-surface-lowest p-3 flex flex-col gap-2.5">
               {/* Mock Master Row (Lv.1) */}
               <div className="flex items-center gap-2 p-2 bg-brand-surface rounded border border-brand-outline/40">
-                <span className="font-mono font-bold text-indigo-400 text-xs shrink-0">
+                <span className="font-mono font-bold text-[var(--accent)] text-xs tabular-nums shrink-0">
                   {masterSn}
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold text-[10px] shrink-0">
+                <span className="px-1.5 py-0.5 rounded bg-[var(--accent)] text-[var(--accent-on)] font-bold type-caption shrink-0">
                   [표]
                 </span>
                 <span className="font-bold text-brand-on-surface text-xs flex-1 truncate">
                   {masterTitle}
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-brand-primary/10 text-brand-primary text-[10px] border border-brand-primary/20 shrink-0">
+                <span className="px-1.5 py-0.5 rounded bg-brand-primary/10 text-brand-primary type-caption border border-brand-primary/20 shrink-0">
                   표 보기
                 </span>
               </div>
 
               {/* Mock Child Rows with Subheader */}
-              <div className="pl-4 flex flex-col gap-1 border-l-2 border-indigo-500/30">
+              <div className="pl-4 flex flex-col gap-1 border-l-2 border-accent/30">
                 {/* 1. Subheader Bar */}
                 <div
-                  className="grid gap-2 px-2.5 py-1.5 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded text-[11px] border border-brand-outline/60 shadow-xs"
+                  className="grid gap-2 px-2.5 py-1.5 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded type-caption border border-brand-outline/60 shadow-xs"
                   style={{
                     gridTemplateColumns: colRatios.map(r => `${r}fr`).join(' '),
                   }}
@@ -358,10 +358,10 @@ export default function TableFlattenModal({
                 {/* 2. Child Rows List */}
                 {dataRows.slice(0, 4).map((row, rIdx) => (
                   <div key={rIdx} className="flex items-start gap-2 group">
-                    <span className="font-mono text-zinc-400 text-[10px] shrink-0 pt-1">
+                    <span className="font-mono text-[var(--fg-muted)] type-caption tabular-nums shrink-0 pt-1">
                       {masterSn}.{rIdx + 1}
                     </span>
-                    <span className="px-1 py-0.2 rounded bg-sky-600 text-white text-[9px] font-bold shrink-0 mt-1">
+                    <span className="px-1 py-0.2 rounded bg-[var(--accent)] text-[var(--accent-on)] type-caption tabular-nums font-bold shrink-0 mt-1">
                       [표-{rIdx + 1}]
                     </span>
                     <div
@@ -373,7 +373,7 @@ export default function TableFlattenModal({
                       {row.map((cellText, cIdx) => (
                         <div
                           key={cIdx}
-                          className="break-words leading-relaxed text-brand-on-surface text-[11px]"
+                          className="break-words leading-relaxed text-brand-on-surface type-caption"
                         >
                           {String(cellText ?? '-') || '-'}
                         </div>
@@ -383,7 +383,7 @@ export default function TableFlattenModal({
                 ))}
 
                 {dataRows.length > 4 && (
-                  <div className="text-center text-[11px] text-brand-on-surface-variant/70 py-1">
+                  <div className="text-center type-caption text-brand-on-surface-variant/70 py-1">
                     ... 외 {dataRows.length - 4}개 자식 행 생성 예정 ...
                   </div>
                 )}
@@ -394,7 +394,7 @@ export default function TableFlattenModal({
 
         {/* Footer */}
         <div className="flex items-center justify-between px-6 py-4 border-t border-brand-outline-variant/40 bg-brand-surface-high/30 shrink-0">
-          <div className="text-xs text-brand-on-surface-variant">
+          <div className="text-xs text-brand-on-surface-variant tabular-nums">
             마스터 1개 행 + 자식 행 <span className="font-bold text-brand-primary">{dataRows.length}개</span>가 생성됩니다.
           </div>
           <div className="flex items-center gap-2">
@@ -408,7 +408,7 @@ export default function TableFlattenModal({
             <button
               type="button"
               onClick={handleExecute}
-              className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-on)] rounded-lg text-xs font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <Check className="w-4 h-4" />
               단문화 실행 (인라인 미니 그리드 분해)

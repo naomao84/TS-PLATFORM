@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useMemo, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { SideDrawer, Button } from "../../shared/ui";
 import {
   X,
   Plus,
@@ -268,33 +268,41 @@ export default function AddProjectModal({
     onClose();
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="bg-brand-surface border border-brand-outline rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden text-brand-on-surface flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-brand-surface-low border-b border-brand-outline">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-brand-primary/15 border border-brand-primary/30 flex items-center justify-center text-brand-primary">
-              <Ship className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brand-on-surface">
-                비교 프로젝트 열 추가 ({currentSheetName || "현재 시트"})
-              </h2>
-              <p className="text-xs text-brand-on-surface-variant">
-                기존 시트의 프로젝트를 그대로 연동하여 가져오거나(실시간 데이터 연동), 신규 비교 프로젝트를 생성합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+  return (
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`비교 프로젝트 열 추가 (${currentSheetName || "현재 시트"})`}
+      subtitle="기존 시트의 프로젝트를 그대로 연동하여 가져오거나(실시간 데이터 연동), 신규 비교 프로젝트를 생성합니다."
+      width="640px"
+      footer={
+        <div className="flex items-center justify-end gap-2 w-full">
+          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+            취소
+          </Button>
+          {addTabMode === "link_existing" ? (
+            linkableExistingProjects.length > 0 && (
+              <Button
+                type="submit"
+                form="add-project-modal-form"
+                variant="primary"
+                size="sm"
+                disabled={!selectedExistingProjId}
+              >
+                <Link2 className="w-4 h-4" />
+                <span>선택한 프로젝트 연동 가져오기</span>
+              </Button>
+            )
+          ) : (
+            <Button type="submit" form="add-project-modal-form" variant="primary" size="sm">
+              <Plus className="w-4 h-4" />
+              <span>신규 비교 프로젝트 열 생성</span>
+            </Button>
+          )}
         </div>
-
+      }
+    >
+      <div className="flex flex-col">
         {/* Mode Switcher Tabs */}
         <div className="px-6 pt-4 bg-brand-surface-low/50 border-b border-brand-outline flex items-center gap-2">
           <button
@@ -323,15 +331,15 @@ export default function AddProjectModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto max-h-[80vh]">
+        <form id="add-project-modal-form" onSubmit={handleSubmit} className="p-6 space-y-5">
           {addTabMode === "link_existing" ? (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-xs text-sky-200 space-y-1">
-                <div className="font-bold flex items-center gap-1.5 text-sky-300">
+              <div className="p-3.5 rounded-lg bg-accent-soft border border-accent/30 text-xs text-accent space-y-1">
+                <div className="font-bold flex items-center gap-1.5 text-accent">
                   <Link2 className="w-4 h-4" />
                   <span>시트 간 프로젝트 데이터 실시간 연동 안내</span>
                 </div>
-                <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+                <p className="text-xs text-brand-on-surface-variant leading-relaxed">
                   다른 시트(예: A-B 시트)에 등록된 프로젝트를 현재 시트({currentSheetName || "현재 시트"})로 가져오면, 두 시트의 해당 프로젝트 데이터가 <strong>100% 실시간 연동</strong>됩니다. 어느 시트에서 수정하든 동일하게 반영됩니다.
                 </p>
               </div>
@@ -348,7 +356,7 @@ export default function AddProjectModal({
                   <button
                     type="button"
                     onClick={() => setAddTabMode("create_new")}
-                    className="px-4 py-2 rounded-lg bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-brand-primary text-accent-on text-xs font-semibold hover:bg-brand-primary-container transition-colors cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Plus className="w-4 h-4" />
                     <span>신규 비교 프로젝트 생성으로 전환</span>
@@ -383,7 +391,7 @@ export default function AddProjectModal({
                             <div
                               className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? "bg-brand-primary border-brand-primary text-white"
+                                  ? "bg-brand-primary border-brand-primary text-accent-on"
                                   : "border-brand-outline"
                               }`}
                             >
@@ -395,12 +403,12 @@ export default function AddProjectModal({
                                   {proj.name}
                                 </span>
                                 {proj.isBaseProject && (
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-primary text-white">
+                                  <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-brand-primary text-accent-on">
                                     본함
                                   </span>
                                 )}
                                 {usedInSheets.length > 0 && (
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-surface border border-brand-outline text-brand-on-surface-variant">
+                                  <span className="px-2 py-0.5 rounded text-xs font-semibold bg-brand-surface border border-brand-outline text-brand-on-surface-variant">
                                     사용 시트: {usedInSheets.join(", ")}
                                   </span>
                                 )}
@@ -413,15 +421,15 @@ export default function AddProjectModal({
                             </div>
                           </div>
 
-                          <div className="text-right shrink-0 font-mono text-xs">
-                            <div className="text-brand-on-surface-variant text-[10px]">
+                          <div className="text-right shrink-0 font-mono tabular-nums text-xs">
+                            <div className="text-brand-on-surface-variant text-xs">
                               총원가 / 계약금액
                             </div>
                             <div className="font-bold text-brand-on-surface">
                               {formatShipPriceValue(totalCostUsd, "USD", "USD")}
                             </div>
                             {contractUsd > 0 && (
-                              <div className="text-[11px] text-sky-400">
+                              <div className="text-xs text-accent">
                                 계약: {formatShipPriceValue(contractUsd, "USD", "USD")}
                               </div>
                             )}
@@ -433,25 +441,6 @@ export default function AddProjectModal({
                 </div>
               )}
 
-              <div className="pt-3 border-t border-brand-outline flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 rounded-lg border border-brand-outline text-xs font-semibold text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
-                >
-                  취소
-                </button>
-                {linkableExistingProjects.length > 0 && (
-                  <button
-                    type="submit"
-                    disabled={!selectedExistingProjId}
-                    className="px-4 py-2 rounded-lg bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-container transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
-                  >
-                    <Link2 className="w-4 h-4" />
-                    <span>선택한 프로젝트 연동 가져오기</span>
-                  </button>
-                )}
-              </div>
             </div>
           ) : (
             <>
@@ -463,7 +452,7 @@ export default function AddProjectModal({
                       <Sparkles className="w-3.5 h-3.5 text-brand-primary" />
                       호선기본정보 탭 프로젝트에서 제원(L×B×D) 자동 불러오기 (선택)
                     </span>
-                    <span className="text-[11px] text-brand-on-surface-variant">
+                    <span className="text-xs text-brand-on-surface-variant">
                       선택 시 프로젝트명과 L×B×D가 자동 입력됩니다
                     </span>
                   </div>
@@ -536,7 +525,7 @@ export default function AddProjectModal({
                   <select
                     value={targetYear}
                     onChange={(e) => setTargetYear(Number(e.target.value))}
-                    className="w-full bg-brand-surface-low border border-brand-outline rounded-lg px-3 py-2 text-xs font-mono font-bold text-brand-on-surface outline-none focus:border-brand-primary"
+                    className="w-full bg-brand-surface-low border border-brand-outline rounded-lg px-3 py-2 text-xs font-mono tabular-nums font-bold text-brand-on-surface outline-none focus:border-brand-primary"
                   >
                     {chargeRateTable.map((r) => (
                       <option key={r.year} value={r.year}>
@@ -556,7 +545,7 @@ export default function AddProjectModal({
                       value={dimL}
                       onChange={(e) => setDimL(e.target.value)}
                       placeholder="L"
-                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono text-xs text-brand-on-surface outline-none focus:border-brand-primary"
+                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono tabular-nums text-xs text-brand-on-surface outline-none focus:border-brand-primary"
                       title="전장 L (m)"
                     />
                     <input
@@ -564,7 +553,7 @@ export default function AddProjectModal({
                       value={dimB}
                       onChange={(e) => setDimB(e.target.value)}
                       placeholder="B"
-                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono text-xs text-brand-on-surface outline-none focus:border-brand-primary"
+                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono tabular-nums text-xs text-brand-on-surface outline-none focus:border-brand-primary"
                       title="선폭 B (m)"
                     />
                     <input
@@ -572,7 +561,7 @@ export default function AddProjectModal({
                       value={dimD}
                       onChange={(e) => setDimD(e.target.value)}
                       placeholder="D"
-                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono text-xs text-brand-on-surface outline-none focus:border-brand-primary"
+                      className="bg-brand-surface-low border border-brand-outline rounded px-2 py-1.5 text-center font-mono tabular-nums text-xs text-brand-on-surface outline-none focus:border-brand-primary"
                       title="형심 D (m)"
                     />
                   </div>
@@ -619,7 +608,7 @@ export default function AddProjectModal({
                       <div
                         className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                           initMode === mode.id
-                            ? "bg-brand-primary border-brand-primary text-white"
+                            ? "bg-brand-primary border-brand-primary text-accent-on"
                             : "border-brand-outline"
                         }`}
                       >
@@ -629,7 +618,7 @@ export default function AddProjectModal({
                         <div className="text-xs font-bold text-brand-on-surface">
                           {mode.title}
                         </div>
-                        <div className="text-[11px] text-brand-on-surface-variant mt-0.5">
+                        <div className="text-xs text-brand-on-surface-variant mt-0.5">
                           {mode.desc}
                         </div>
                       </div>
@@ -657,27 +646,10 @@ export default function AddProjectModal({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-brand-outline flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 rounded-lg border border-brand-outline text-xs font-semibold text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
-                >
-                  취소
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-lg bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-container transition-colors flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>신규 비교 프로젝트 열 생성</span>
-                </button>
-              </div>
             </>
           )}
         </form>
       </div>
-    </div>,
-    document.body
+    </SideDrawer>
   );
 }

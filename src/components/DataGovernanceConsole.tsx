@@ -608,35 +608,35 @@ export default function DataGovernanceConsole({
     switch (item.driftStatus) {
       case "IN_SYNC":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-success/15 text-success border border-success/30 whitespace-nowrap">
             <CheckCircle2 className="w-3.5 h-3.5" />
             서버·내 PC 일치
           </span>
         );
       case "LOCAL_SHADOW_DRIFT":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-danger/15 text-danger border border-danger/30 whitespace-nowrap">
             <ShieldAlert className="w-3.5 h-3.5" />
             값 불일치 (동기화 권장)
           </span>
         );
       case "SERVER_MISSING":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-warning/15 text-warning border border-warning/30 whitespace-nowrap">
             <AlertTriangle className="w-3.5 h-3.5" />
             내 PC에만 있음 (서버 미반영)
           </span>
         );
       case "HYBRID_CUSTOMIZED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-accent/15 text-accent border border-accent/30 whitespace-nowrap">
             <Sliders className="w-3.5 h-3.5" />
             서버 기본 + 내 PC 맞춤
           </span>
         );
       case "LOCAL_ONLY_ISOLATED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-slate-500/15 text-slate-300 border border-slate-500/30 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border border-[var(--border-default)] whitespace-nowrap">
             <HardDrive className="w-3.5 h-3.5" />
             내 PC 전용
           </span>
@@ -647,27 +647,27 @@ export default function DataGovernanceConsole({
   const renderCategoryTypeBadge = (item: AuditedGovernanceItem) => {
     if (item.categoryType === "CORE_BUSINESS_DATA") {
       return (
-        <span className="px-2 py-0.5 rounded text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+        <span className="px-2 py-0.5 rounded text-xs font-bold bg-accent/15 text-accent border border-accent/30">
           필수 업무 데이터
         </span>
       );
     }
     if (item.categoryType === "SHARED_VIEW_LAYOUT") {
       return (
-        <span className="px-2 py-0.5 rounded text-xs font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30">
+        <span className="px-2 py-0.5 rounded text-xs font-bold bg-success/15 text-success border border-success/30">
           화면·레이아웃
         </span>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-500/15 text-slate-300 border border-slate-500/30">
+      <span className="px-2 py-0.5 rounded text-xs font-bold bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border border-[var(--border-default)]">
         개인 편의 설정
       </span>
     );
   };
 
   return (
-    <div className="space-y-6">
+    <div data-ui-v2="data-governance-console" className="space-y-6">
       {/* Top Developer Governance Header Banner */}
       <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -676,11 +676,11 @@ export default function DataGovernanceConsole({
               <span className="px-2.5 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-brand-primary/20 text-brand-primary border border-brand-primary/40">
                 데이터 동기화 관리
               </span>
-              <span className="text-sm text-brand-on-surface-variant font-mono">
+              <span className="text-sm text-brand-on-surface-variant font-mono tabular-nums">
                 공용 파일: {dbPath || "data/workspace_active.json"}
               </span>
             </div>
-            <h3 className="text-xl font-bold text-brand-on-surface flex items-center gap-2.5">
+            <h3 className="text-xl font-bold tabular-nums text-brand-on-surface flex items-center gap-2.5">
               <Database className="w-6 h-6 text-brand-primary" />
               데이터 저장 방식 및 다중 사용자 동기화 관리
             </h3>
@@ -701,7 +701,7 @@ export default function DataGovernanceConsole({
 
             <button
               onClick={() => setShowSimReport((prev) => !prev)}
-              className="px-4 py-2.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 bg-success/15 hover:bg-success/25 text-success border border-success/30 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Users className="w-4 h-4" />
               타 PC 화면 비교 ({simulation?.overallScore ?? 100}% 일치)
@@ -721,10 +721,10 @@ export default function DataGovernanceConsole({
           <div
             className={`mt-4 px-4 py-3 rounded-lg border text-sm font-semibold flex items-center justify-between gap-2 ${
               actionBanner.type === "success"
-                ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
+                ? "bg-success/15 border-success/30 text-success"
                 : actionBanner.type === "warning"
-                ? "bg-amber-500/15 border-amber-500/30 text-amber-300"
-                : "bg-sky-500/15 border-sky-500/30 text-sky-300"
+                ? "bg-warning/15 border-warning/30 text-warning"
+                : "bg-accent/15 border-accent/30 text-accent"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -747,34 +747,34 @@ export default function DataGovernanceConsole({
         <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-sm text-brand-on-surface-variant mb-2.5">
-              <span className="font-bold flex items-center gap-1.5 text-sky-400">
+              <span className="font-bold flex items-center gap-1.5 text-accent">
                 <Layers className="w-4 h-4" />
                 1. 저장 방식 현황
               </span>
-              <span className="font-mono text-xs font-semibold">총 {auditedItems.length}개 항목</span>
+              <span className="font-mono tabular-nums text-xs font-semibold">총 {auditedItems.length}개 항목</span>
             </div>
             <div className="grid grid-cols-3 gap-2 my-2.5 text-center">
               <div className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-2">
                 <div className="text-xs text-brand-on-surface-variant font-medium">서버 공유</div>
-                <div className="text-base font-extrabold text-emerald-400 font-mono mt-0.5">
+                <div className="text-base font-bold text-success font-mono tabular-nums mt-0.5">
                   {topology?.sharedCount ?? 0}
                 </div>
               </div>
               <div className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-2">
                 <div className="text-xs text-brand-on-surface-variant font-medium">서버+내PC</div>
-                <div className="text-base font-extrabold text-sky-400 font-mono mt-0.5">
+                <div className="text-base font-bold text-accent font-mono tabular-nums mt-0.5">
                   {topology?.hybridCount ?? 0}
                 </div>
               </div>
               <div className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-2">
                 <div className="text-xs text-brand-on-surface-variant font-medium">내 PC 전용</div>
-                <div className="text-base font-extrabold text-slate-300 font-mono mt-0.5">
+                <div className="text-base font-bold text-[var(--fg-secondary)] font-mono tabular-nums mt-0.5">
                   {topology?.localOnlyCount ?? 0}
                 </div>
               </div>
             </div>
           </div>
-          <div className="text-xs text-brand-on-surface-variant font-mono flex items-center justify-between pt-2.5 border-t border-brand-outline-variant/60">
+          <div className="text-xs text-brand-on-surface-variant font-mono tabular-nums flex items-center justify-between pt-2.5 border-t border-brand-outline-variant/60">
             <span>서버 파일: {formatBytes(topology?.mainJsonBytes || 0)}</span>
             <span>내 PC: {formatBytes(topology?.localStorageTotalBytes || 0)}</span>
           </div>
@@ -784,15 +784,15 @@ export default function DataGovernanceConsole({
         <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-sm text-brand-on-surface-variant mb-2">
-              <span className="font-bold flex items-center gap-1.5 text-amber-400">
+              <span className="font-bold flex items-center gap-1.5 text-warning">
                 <ShieldAlert className="w-4 h-4" />
                 2. 내 PC ↔ 서버 차이점
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${
+                className={`px-2 py-0.5 rounded text-xs font-bold font-mono tabular-nums ${
                   (topology?.driftCount || 0) > 0
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "bg-emerald-500/20 text-emerald-300"
+                    ? "bg-warning/20 text-warning"
+                    : "bg-success/20 text-success"
                 }`}
               >
                 {(topology?.driftCount || 0) > 0
@@ -811,7 +811,7 @@ export default function DataGovernanceConsole({
               onClick={() => setShowDriftOnly((prev) => !prev)}
               className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                 showDriftOnly
-                  ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                  ? "bg-warning/20 text-warning border-warning/40"
                   : "bg-brand-surface-lowest text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
               }`}
             >
@@ -824,22 +824,22 @@ export default function DataGovernanceConsole({
         <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-sm text-brand-on-surface-variant mb-2">
-              <span className="font-bold flex items-center gap-1.5 text-purple-400">
+              <span className="font-bold flex items-center gap-1.5 text-chart-6">
                 <Server className="w-4 h-4" />
                 3. 도면 · 포켓플랜 파일
               </span>
-              <span className="font-mono text-xs font-bold text-emerald-400">정상 연동</span>
+              <span className="font-mono tabular-nums text-xs font-bold text-success">정상 연동</span>
             </div>
             <div className="space-y-1.5 my-2 text-sm">
               <div className="flex items-center justify-between text-brand-on-surface">
                 <span className="text-brand-on-surface-variant">일반배치 (G/A):</span>
-                <span className="font-mono font-bold">
+                <span className="font-mono tabular-nums font-bold">
                   {formatBytes(topology?.gaSidecarBytes || 0)}
                 </span>
               </div>
               <div className="flex items-center justify-between text-brand-on-surface">
                 <span className="text-brand-on-surface-variant">포켓플랜:</span>
-                <span className="font-mono font-bold">
+                <span className="font-mono tabular-nums font-bold">
                   {formatBytes(topology?.pocketPlanSidecarBytes || 0)}
                 </span>
               </div>
@@ -858,7 +858,7 @@ export default function DataGovernanceConsole({
                   "success"
                 );
               }}
-              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 transition-colors cursor-pointer w-full text-center"
+              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-chart-6/15 hover:bg-chart-6/25 text-chart-6 border border-chart-6/30 transition-colors cursor-pointer w-full text-center"
             >
               도면·포켓플랜 서버 즉시 동기화
             </button>
@@ -869,11 +869,11 @@ export default function DataGovernanceConsole({
         <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-sm text-brand-on-surface-variant mb-2">
-              <span className="font-bold flex items-center gap-1.5 text-emerald-400">
+              <span className="font-bold flex items-center gap-1.5 text-success">
                 <Users className="w-4 h-4" />
                 4. 타 PC 접속 화면 검증
               </span>
-              <span className="font-mono font-bold text-sm text-emerald-400">
+              <span className="font-mono tabular-nums font-bold text-sm text-success">
                 {simulation?.overallScore ?? 100}% 일치
               </span>
             </div>
@@ -884,12 +884,12 @@ export default function DataGovernanceConsole({
           <div className="pt-2.5 border-t border-brand-outline-variant/60 flex items-center justify-between">
             <button
               onClick={() => setShowSimReport((prev) => !prev)}
-              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-colors cursor-pointer flex items-center gap-1.5"
+              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-success/15 hover:bg-success/25 text-success border border-success/30 transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Play className="w-3.5 h-3.5" />
               {showSimReport ? "비교 결과 접기" : "탭별 비교 결과 보기"}
             </button>
-            <span className="text-xs font-mono font-semibold text-brand-on-surface-variant">
+            <span className="text-xs font-mono tabular-nums font-semibold text-brand-on-surface-variant">
               차이 {simulation?.mismatchCount ?? 0}건
             </span>
           </div>
@@ -898,11 +898,11 @@ export default function DataGovernanceConsole({
 
       {/* Collapsible Multi-User Simulation Detailed Report */}
       {showSimReport && simulation && (
-        <div className="bg-brand-surface border border-emerald-500/40 rounded-xl p-5 animate-fade-in">
+        <div className="bg-brand-surface border border-success/40 rounded-xl p-5 animate-fade-in">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-brand-outline-variant">
             <div>
               <h4 className="text-base font-bold text-brand-on-surface flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-success" />
                 내 PC ↔ 다른 사용자 PC 화면 일치 여부
               </h4>
               <p className="text-sm text-brand-on-surface-variant mt-0.5">
@@ -913,7 +913,7 @@ export default function DataGovernanceConsole({
               {simulation.mismatchCount > 0 && (
                 <button
                   onClick={handleBatchPushAllToServer}
-                  className="px-3.5 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm cursor-pointer hover:opacity-90 flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-lg bg-success text-[var(--accent-on)] font-bold text-sm cursor-pointer hover:opacity-90 flex items-center gap-1.5"
                 >
                   <UploadCloud className="w-4 h-4" />
                   차이점 서버로 일괄 동기화 ({simulation.mismatchCount}건)
@@ -940,12 +940,12 @@ export default function DataGovernanceConsole({
                       {tr.tabLabel}
                     </span>
                     <span
-                      className={`px-2.5 py-0.5 rounded text-xs font-bold font-mono ${
+                      className={`px-2.5 py-0.5 rounded text-xs font-bold font-mono tabular-nums ${
                         tr.status === "PASS"
-                          ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                          ? "bg-success/15 text-success border border-success/30"
                           : tr.status === "WARN"
-                          ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                          : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                          ? "bg-warning/15 text-warning border border-warning/30"
+                          : "bg-danger/15 text-danger border border-danger/30"
                       }`}
                     >
                       {tr.status === "PASS"
@@ -953,14 +953,14 @@ export default function DataGovernanceConsole({
                         : `차이 ${tr.discrepancies.length}건`}
                     </span>
                   </div>
-                  <div className="text-xs space-y-1.5 font-mono bg-brand-surface p-2.5 rounded border border-brand-outline-variant/60 mb-2.5">
+                  <div className="text-xs space-y-1.5 font-mono tabular-nums bg-brand-surface p-2.5 rounded border border-brand-outline-variant/60 mb-2.5">
                     <div className="flex justify-between gap-2">
                       <span className="text-brand-on-surface-variant">내 PC:</span>
                       <span className="text-brand-on-surface font-semibold truncate">{tr.userAViewSummary}</span>
                     </div>
                     <div className="flex justify-between gap-2">
                       <span className="text-brand-on-surface-variant">타 PC:</span>
-                      <span className="text-emerald-400 font-semibold truncate">{tr.userBViewSummary}</span>
+                      <span className="text-success font-semibold truncate">{tr.userBViewSummary}</span>
                     </div>
                   </div>
                   {tr.discrepancies.length > 0 ? (
@@ -968,9 +968,9 @@ export default function DataGovernanceConsole({
                       {tr.discrepancies.map((d) => (
                         <li
                           key={d.itemId}
-                          className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded p-2.5"
+                          className="text-xs text-warning/90 bg-warning/10 border border-warning/20 rounded p-2.5"
                         >
-                          <div className="font-bold text-amber-300 mb-0.5">
+                          <div className="font-bold text-warning mb-0.5">
                             • {d.featureName}
                           </div>
                           <div className="text-xs text-brand-on-surface-variant leading-snug">
@@ -1098,7 +1098,7 @@ export default function DataGovernanceConsole({
                             {item.description}
                           </p>
                           {item.driftExplanation && (
-                            <div className="mt-2 text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg leading-snug">
+                            <div className="mt-2 text-xs font-semibold text-warning bg-warning/10 border border-warning/20 px-3 py-1.5 rounded-lg leading-snug">
                               💡 {item.driftExplanation}
                             </div>
                           )}
@@ -1108,7 +1108,7 @@ export default function DataGovernanceConsole({
                         <td className="py-4 px-3 text-center whitespace-nowrap">
                           {item.lockedPolicy ? (
                             <span
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border border-[var(--border-default)]"
                               title="사용자 프로필은 다중 사용자 충돌 방지를 위해 내 PC 전용으로 고정됩니다."
                             >
                               <Lock className="w-3.5 h-3.5" />
@@ -1125,18 +1125,24 @@ export default function DataGovernanceConsole({
                                   : "LOCAL_ONLY";
                                 handlePolicyChange(item, nextPol, nextSync);
                               }}
-                              className={`relative inline-flex h-7 w-14 items-center rounded-full transition-colors cursor-pointer ${
-                                item.syncEnabled ? "bg-emerald-500" : "bg-slate-600"
+                              className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-colors cursor-pointer ${
+                                item.syncEnabled
+                                  ? "bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)]"
+                                  : "bg-[var(--border-strong)] border-[var(--border-strong)]"
                               }`}
                             >
                               <span
-                                className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
-                                  item.syncEnabled ? "translate-x-8" : "translate-x-1"
+                                className={`inline-block h-5 w-5 transform rounded-full shadow-xs transition-transform ${
+                                  item.syncEnabled
+                                    ? "translate-x-8 bg-[var(--status-success-fg)]"
+                                    : "translate-x-1 bg-[var(--surface-default)]"
                                 }`}
                               />
                               <span
-                                className={`absolute text-[11px] font-extrabold text-white ${
-                                  item.syncEnabled ? "left-2" : "right-2"
+                                className={`absolute type-caption font-bold ${
+                                  item.syncEnabled
+                                    ? "left-2 text-[var(--status-success-fg)]"
+                                    : "right-2 text-[var(--fg-primary)]"
                                 }`}
                               >
                                 {item.syncEnabled ? "ON" : "OFF"}
@@ -1153,7 +1159,7 @@ export default function DataGovernanceConsole({
                               onClick={() => handlePolicyChange(item, "LOCAL_ONLY", false)}
                               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
                                 item.currentPolicy === "LOCAL_ONLY"
-                                  ? "bg-slate-600 text-white shadow"
+                                  ? "bg-[var(--fg-secondary)] text-accent-on shadow"
                                   : "text-brand-on-surface-variant hover:text-brand-on-surface"
                               } ${
                                 item.lockedPolicy
@@ -1168,7 +1174,7 @@ export default function DataGovernanceConsole({
                               onClick={() => handlePolicyChange(item, "HYBRID_OVERRIDE", true)}
                               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
                                 item.currentPolicy === "HYBRID_OVERRIDE"
-                                  ? "bg-sky-600 text-white shadow"
+                                  ? "bg-accent text-accent-on shadow"
                                   : "text-brand-on-surface-variant hover:text-brand-on-surface"
                               } ${
                                 item.lockedPolicy
@@ -1183,7 +1189,7 @@ export default function DataGovernanceConsole({
                               onClick={() => handlePolicyChange(item, "SERVER_SHARED", true)}
                               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
                                 item.currentPolicy === "SERVER_SHARED"
-                                  ? "bg-emerald-600 text-white shadow"
+                                  ? "bg-success text-accent-on shadow"
                                   : "text-brand-on-surface-variant hover:text-brand-on-surface"
                               } ${
                                 item.lockedPolicy
@@ -1199,10 +1205,10 @@ export default function DataGovernanceConsole({
                         {/* 4. Local vs Server Comparison */}
                         <td className="py-4 px-3 whitespace-nowrap">
                           <div className="mb-2">{renderDriftBadge(item)}</div>
-                          <div className="space-y-1 text-xs font-mono bg-brand-surface p-2.5 rounded-lg border border-brand-outline-variant/60">
+                          <div className="space-y-1 text-xs font-mono tabular-nums bg-brand-surface p-2.5 rounded-lg border border-brand-outline-variant/60">
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-brand-on-surface-variant flex items-center gap-1.5">
-                                <HardDrive className="w-3.5 h-3.5 text-slate-400" />
+                                <HardDrive className="w-3.5 h-3.5 text-[var(--fg-muted)]" />
                                 내 PC:
                               </span>
                               <span className="text-brand-on-surface font-bold">
@@ -1211,10 +1217,10 @@ export default function DataGovernanceConsole({
                             </div>
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-brand-on-surface-variant flex items-center gap-1.5">
-                                <Server className="w-3.5 h-3.5 text-emerald-400" />
+                                <Server className="w-3.5 h-3.5 text-success" />
                                 서버:
                               </span>
-                              <span className="text-emerald-400 font-bold">
+                              <span className="text-success font-bold">
                                 {item.serverSummary}
                               </span>
                             </div>
@@ -1267,7 +1273,7 @@ export default function DataGovernanceConsole({
 
       {/* JSON Diff Inspector Modal */}
       {diffTargetItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.55)] backdrop-blur-sm p-4 animate-fade-in">
           <div className="bg-brand-surface border border-brand-outline-variant rounded-xl max-w-5xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-brand-outline-variant bg-brand-surface-high">
               <div className="flex items-center gap-2">
@@ -1287,37 +1293,37 @@ export default function DataGovernanceConsole({
             <div className="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
               <div className="flex flex-col">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold text-slate-200 flex items-center gap-1.5">
-                    <HardDrive className="w-4 h-4 text-slate-400" />
+                  <span className="text-sm font-bold text-[var(--fg-primary)] flex items-center gap-1.5">
+                    <HardDrive className="w-4 h-4 text-[var(--fg-muted)]" />
                     내 PC 저장 데이터
                   </span>
-                  <span className="text-xs font-mono text-brand-on-surface-variant">
+                  <span className="text-xs font-mono tabular-nums text-brand-on-surface-variant">
                     {formatBytes(diffTargetItem.localBytes)}
                   </span>
                 </div>
-                <pre className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-3.5 text-xs font-mono text-brand-on-surface overflow-auto max-h-[52vh]">
+                <pre className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-3.5 text-xs font-mono tabular-nums text-brand-on-surface overflow-auto max-h-[52vh]">
                   {JSON.stringify(diffTargetItem.localRawPreview, null, 2)}
                 </pre>
               </div>
 
               <div className="flex flex-col">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
-                    <Server className="w-4 h-4 text-emerald-400" />
+                  <span className="text-sm font-bold text-success flex items-center gap-1.5">
+                    <Server className="w-4 h-4 text-success" />
                     공용 서버 JSON 데이터
                   </span>
-                  <span className="text-xs font-mono text-brand-on-surface-variant">
+                  <span className="text-xs font-mono tabular-nums text-brand-on-surface-variant">
                     {formatBytes(diffTargetItem.serverBytes)}
                   </span>
                 </div>
-                <pre className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-3.5 text-xs font-mono text-emerald-300 overflow-auto max-h-[52vh]">
+                <pre className="flex-1 bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-3.5 text-xs font-mono tabular-nums text-success overflow-auto max-h-[52vh]">
                   {JSON.stringify(diffTargetItem.serverRawPreview, null, 2)}
                 </pre>
               </div>
             </div>
 
             <div className="px-5 py-3.5 border-t border-brand-outline-variant bg-brand-surface-high flex items-center justify-between">
-              <span className="text-xs text-brand-on-surface-variant font-mono">
+              <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums">
                 키: {diffTargetItem.storageKeysDesc}
               </span>
               <div className="flex items-center gap-2">

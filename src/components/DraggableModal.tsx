@@ -1,99 +1,114 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-interface Props {
+import React, { useState } from "react";
+import { X, GripHorizontal } from "lucide-react";
+
+export interface DraggableModalProps {
   isOpen: boolean;
   onClose: () => void;
-  title: string | React.ReactNode;
-  children: React.ReactNode;
+  title: React.ReactNode;
   icon?: React.ReactNode;
-  className?: string; // e.g. 'max-w-sm'
-  contentClassName?: string; // e.g. 'p-6' or 'p-0'
-  defaultPos?: { x: number, y: number };
+  children: React.ReactNode;
+  width?: string;
+  className?: string;
+  contentClassName?: string;
+  initialPos?: { x: number; y: number };
+  defaultPos?: { x: number; y: number };
 }
 
-export default function DraggableModal({ isOpen, onClose, title, children, icon, className = 'max-w-sm', contentClassName = 'p-6', defaultPos }: Props) {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+export default function DraggableModal({
+  isOpen,
+  onClose,
+  title,
+  icon,
+  children,
+  width = "w-[480px]",
+  className = "",
+  contentClassName = "",
+  initialPos,
+  defaultPos,
+}: DraggableModalProps) {
+  const [pos, setPos] = useState(defaultPos || initialPos || { x: 100, y: 100 });
   const [isDragging, setIsDragging] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0 });
-  const posStart = useRef({ x: 0, y: 0 });
-
-  const prevIsOpen = useRef(isOpen);
-  useEffect(() => {
-    if (isOpen && !prevIsOpen.current) {
-       // Just opened
-       if (defaultPos) {
-           setPos({ x: defaultPos.x, y: defaultPos.y });
-       } else {
-           setPos({ x: 0, y: 0 });
-       }
-    }
-    prevIsOpen.current = isOpen;
-  }, [isOpen, defaultPos?.x, defaultPos?.y]);
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    // Only drag on left click
-    if (e.button !== 0) return;
-    setIsDragging(true);
-    dragStart.current = { x: e.clientX, y: e.clientY };
-    posStart.current = { x: pos.x, y: pos.y };
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging) return;
-    setPos({
-      x: posStart.current.x + (e.clientX - dragStart.current.x),
-      y: posStart.current.y + (e.clientY - dragStart.current.y),
-    });
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    setIsDragging(false);
-    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-  };
 
   if (!isOpen) return null;
 
-  const modalContent = (
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+
+    setIsDragging(true);
+    const startX = e.clientX - pos.x;
+    const startY = e.clientY - pos.y;
+
+    const handleMouseMove = (moveEvent: MouseEvent) => {
+      const nextX = Math.max(
+        12,
+        Math.min(
+          moveEvent.clientX - startX,
+          (typeof window !== "undefined" ? window.innerWidth : 1200) - 320
+        )
+      );
+      const nextY = Math.max(
+        12,
+        Math.min(
+          moveEvent.clientY - startY,
+          (typeof window !== "undefined" ? window.innerHeight : 800) - 120
+        )
+      );
+      setPos({ x: nextX, y: nextY });
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+  };
+
+  return (
     <div
-      style={{ zIndex: 2147483647 }}
-      className={`fixed inset-0 pointer-events-none flex animate-fade-slide-up ${defaultPos ? 'items-start justify-start' : 'items-center justify-center'}`}
+      data-ui-v2="draggable-modal"
+      style={{
+        left: `${pos.x}px`,
+        top: `${pos.y}px`,
+        boxShadow: "var(--elevation-2)",
+      }}
+      className={`fixed z-[110] bg-[var(--sys-surface-default)] border border-[var(--sys-border-strong)] rounded-lg flex flex-col overflow-hidden text-[var(--sys-fg-primary)] ${width} max-h-[85vh] ${className} ${
+        isDragging ? "opacity-95 select-none" : ""
+      }`}
     >
-      {/* Backdrop */}
+      {/* Header (44px standard, .type-section-title) */}
       <div
-        style={{ zIndex: 2147483646 }}
-        className="absolute inset-0 bg-brand-surface-lowest/60 backdrop-blur-xs pointer-events-auto"
-        onClick={onClose}
-      />
-      
-      {/* Draggable window */}
-      <div 
-        className={`bg-brand-surface border border-brand-outline-variant rounded-2xl w-full flex flex-col shadow-2xl relative pointer-events-auto max-h-[92vh] overflow-hidden ${className}`}
-        style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, zIndex: 2147483647 }}
+        onMouseDown={handleMouseDown}
+        className="h-[44px] px-4 border-b border-[var(--sys-border-default)] bg-[var(--sys-surface-subtle)] flex items-center justify-between gap-2 cursor-move select-none shrink-0"
       >
-        <div 
-          className="flex justify-between items-center px-6 pt-5 pb-3 cursor-move select-none border-b border-brand-outline-variant"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-        >
-          <div className="flex items-center gap-2 text-sm font-bold text-brand-on-surface">
-             {icon}
-             <span>{title}</span>
+        <div className="flex items-center gap-2 min-w-0">
+          <GripHorizontal className="w-4 h-4 text-[var(--sys-fg-muted)] shrink-0" />
+          {icon && <span className="shrink-0 flex items-center">{icon}</span>}
+          <div className="type-section-title truncate flex items-center gap-2 min-w-0">
+            {title}
           </div>
-          <button onPointerDown={(e) => e.stopPropagation()} onClick={onClose} className="text-brand-outline hover:text-brand-on-surface cursor-pointer p-1 transition-colors">
-            <X className="w-4.5 h-4.5" />
-          </button>
         </div>
-        <div className={contentClassName}>
-          {children}
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="p-1 rounded-md text-[var(--sys-fg-muted)] hover:text-[var(--sys-fg-primary)] hover:bg-[var(--sys-surface-default)] transition-colors cursor-pointer shrink-0"
+          aria-label="닫기"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Body (single scroll area) */}
+      <div className={`p-4 overflow-y-auto flex-1 min-h-0 ${contentClassName}`}>
+        {children}
       </div>
     </div>
   );
-
-  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 }

@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { SideDrawer, Button } from "../../shared/ui";
 import {
   X,
   Coins,
@@ -122,38 +122,33 @@ export default function BulkMetricsModal({
   const compoundInflationRate = ((multiplierNumber - 1) * 100).toFixed(2);
   const escalationFactor = multiplierNumber.toFixed(4);
 
-  const modalMarkup = (
+  return (
     <>
-      <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-slide-up">
-        <div
-          className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {/* Header */}
-          <div className="px-6 py-4 border-b border-brand-outline-variant flex items-center justify-between bg-brand-surface-low">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-primary/10 border border-brand-primary/20 text-brand-primary">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-brand-on-surface font-sans">
-                  벌크재 프로젝트 지표 (Metrics & Index)
-                </h2>
-                <p className="text-xs text-brand-on-surface-variant font-sans mt-0.5">
-                  호선일정(본함 견적일) 및 CE대시보드(견적환율)와 연동된 기준 지표를 설정합니다.
-                </p>
-              </div>
+      <SideDrawer
+        isOpen={isOpen}
+        onClose={onClose}
+        title="벌크재 프로젝트 지표 (Metrics & Index)"
+        subtitle="호선일정(본함 견적일) 및 CE대시보드(견적환율)와 연동된 기준 지표를 설정합니다."
+        width="620px"
+        footer={
+          <div className="flex items-center justify-between gap-2 w-full">
+            <span className="text-xs text-[var(--fg-muted)]">
+              * 연동 데이터는 호선일정 및 CE대시보드와 동기화됩니다.
+            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+                취소
+              </Button>
+              <Button type="button" variant="primary" size="sm" onClick={handleSave}>
+                <Check className="w-3.5 h-3.5" />
+                지표 저장 및 연동
+              </Button>
             </div>
-            <button
-              onClick={onClose}
-              className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-all duration-200 active:scale-95 cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
           </div>
-
-          {/* Body */}
-          <div className="p-6 overflow-y-auto space-y-6 text-sm font-sans">
+        }
+      >
+        {/* Body */}
+        <div className="p-6 space-y-6 text-sm">
             {/* 1. 발주 시점(예상) 및 기준 시점 (호선일정 연동) */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -161,7 +156,7 @@ export default function BulkMetricsModal({
                   <Calendar className="w-3.5 h-3.5 text-brand-primary" />
                   발주 시점(예상) 및 기준 시점
                 </h3>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-brand-surface-high border border-brand-outline-variant text-brand-on-surface-variant font-medium font-sans flex items-center gap-1.5">
+                <span className="text-xs px-2.5 py-0.5 rounded-md bg-brand-surface-high border border-brand-outline-variant text-brand-on-surface-variant font-medium font-sans flex items-center gap-1.5">
                   <Link2 className="w-3 h-3 text-brand-primary" />
                   호선일정 '본함 견적일 기준' 연동
                 </span>
@@ -173,9 +168,9 @@ export default function BulkMetricsModal({
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-xs font-medium text-brand-on-surface font-sans flex items-center gap-1">
                       <span>발주 시점(예상)</span>
-                      <span className="text-[11px] text-brand-on-surface-variant font-mono">(연동값)</span>
+                      <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums">(연동값)</span>
                     </label>
-                    <span className="text-xs text-brand-on-surface-variant font-mono">
+                    <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums">
                       목표 연도: <strong className="text-brand-on-surface font-semibold">{draft.targetYear}년</strong>
                     </span>
                   </div>
@@ -193,11 +188,11 @@ export default function BulkMetricsModal({
                         targetYear: !isNaN(parsed) && parsed > 1900 ? parsed : draft.targetYear,
                       });
                     }}
-                    className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono font-medium text-xs focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono tabular-nums font-medium text-xs focus:border-brand-primary outline-none transition-all"
                   />
                   <div className="mt-2 flex items-center justify-between text-xs text-brand-on-surface-variant">
                     <span>호선일정 본함 견적일:</span>
-                    <span className="text-brand-on-surface-variant font-mono font-medium">
+                    <span className="text-brand-on-surface-variant font-mono tabular-nums font-medium">
                       {shipInflationQuoteDate || "2030-06-01"}
                     </span>
                   </div>
@@ -219,11 +214,11 @@ export default function BulkMetricsModal({
                         baseYear: parseInt(e.target.value) || 2024,
                       })
                     }
-                    className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-brand-on-surface font-mono font-semibold text-xs focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-brand-on-surface font-mono tabular-nums font-semibold text-xs focus:border-brand-primary outline-none transition-all"
                   />
                   <div className="mt-2 flex items-center justify-between text-xs text-brand-on-surface-variant">
                     <span>견적 시점 차이:</span>
-                    <span className="text-brand-on-surface font-mono font-medium">
+                    <span className="text-brand-on-surface font-mono tabular-nums font-medium">
                       {yearsDiff}개년 ({draft.baseYear}년 → {draft.targetYear}년)
                     </span>
                   </div>
@@ -235,13 +230,13 @@ export default function BulkMetricsModal({
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-on-surface-variant font-sans flex items-center gap-1.5">
-                  <Percent className="w-3.5 h-3.5 text-amber-400" />
+                  <Percent className="w-3.5 h-3.5 text-warning" />
                   연간 물가상승률 (Inflation Rate)
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsIndexModalOpen(true)}
-                  className="text-xs text-amber-400 hover:text-amber-300 font-sans font-medium flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1 rounded-md border border-amber-500/25 transition-all duration-200 active:scale-95 cursor-pointer"
+                  className="text-xs text-warning hover:text-warning font-sans font-medium flex items-center gap-1.5 bg-warning-soft hover:bg-warning-soft px-2.5 py-1 rounded-md border border-warning/25 transition-all duration-200 active:scale-95 cursor-pointer"
                   title="제목열(물가상승 현가화) 호선별 연간 물가지수 목록 조회 및 엑셀 연동"
                 >
                   <Table className="w-3.5 h-3.5" />
@@ -270,9 +265,9 @@ export default function BulkMetricsModal({
                           inflationRate: parseFloat(e.target.value) || 0,
                         })
                       }
-                      className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-amber-400 font-mono font-bold text-sm focus:border-amber-400 outline-none group-hover:border-brand-outline transition-colors"
+                      className="w-full bg-brand-surface-lowest px-3 py-2 rounded-lg border border-brand-outline-variant text-warning font-mono tabular-nums font-bold text-sm focus:border-warning/35 outline-none group-hover:border-brand-outline transition-colors"
                     />
-                    <span className="absolute right-8 top-2.5 text-xs text-brand-on-surface-variant font-mono">
+                    <span className="absolute right-8 top-2.5 text-xs text-brand-on-surface-variant font-mono tabular-nums">
                       %/년
                     </span>
                     <button
@@ -281,13 +276,13 @@ export default function BulkMetricsModal({
                         e.stopPropagation();
                         setIsIndexModalOpen(true);
                       }}
-                      className="absolute right-2 top-2.5 p-0.5 text-brand-on-surface-variant hover:text-amber-400 rounded transition-colors"
+                      className="absolute right-2 top-2.5 p-0.5 text-brand-on-surface-variant hover:text-warning rounded transition-colors"
                       title="호선별 연간 물가지수 팝업 열기"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <span className="text-[11px] text-brand-on-surface-variant mt-1.5 block font-sans">
+                  <span className="text-xs text-brand-on-surface-variant mt-1.5 block font-sans">
                     * 위 입력창을 클릭하여 분야/호선별 연간 물가지수를 조회·적용할 수 있습니다.
                   </span>
                 </div>
@@ -296,7 +291,7 @@ export default function BulkMetricsModal({
                 <div className="w-full sm:w-1/2 bg-brand-surface-lowest p-3.5 rounded-lg border border-brand-outline-variant text-xs space-y-2">
                   <div className="flex justify-between items-center text-brand-on-surface-variant font-sans">
                     <span>연간 인플레이션율:</span>
-                    <span className="font-mono font-semibold text-brand-on-surface">
+                    <span className="font-mono tabular-nums font-semibold text-brand-on-surface">
                       +{draft.inflationRate}% / 년
                     </span>
                   </div>
@@ -312,24 +307,24 @@ export default function BulkMetricsModal({
                         <HelpCircle className="w-3 h-3" />
                       </button>
                     </span>
-                    <strong className="text-amber-400 font-mono font-bold text-xs">
+                    <strong className="text-warning font-mono tabular-nums font-bold text-xs">
                       +{compoundInflationRate}%
                     </strong>
                   </div>
-                  <div className="flex justify-between items-center text-brand-on-surface-variant text-[11px] pt-1.5 border-t border-brand-outline-variant/60 font-sans">
+                  <div className="flex justify-between items-center text-brand-on-surface-variant text-xs pt-1.5 border-t border-brand-outline-variant/60 font-sans">
                     <span>단가 보정 승수(Escalation):</span>
-                    <span className="text-brand-on-surface font-mono font-semibold">
+                    <span className="text-brand-on-surface font-mono tabular-nums font-semibold">
                       ×{escalationFactor}배
                     </span>
                   </div>
 
                   {showExplanation && (
-                    <div className="p-2.5 mt-1.5 rounded-lg bg-brand-surface border border-brand-outline-variant text-[11px] text-brand-on-surface-variant leading-relaxed animate-fade-slide-up font-sans">
+                    <div className="p-2.5 mt-1.5 rounded-lg bg-brand-surface border border-brand-outline-variant text-xs text-brand-on-surface-variant leading-relaxed animate-fade-slide-up font-sans">
                       <strong className="text-brand-on-surface">* 물가보정 승수(Escalation Factor)란?</strong>
                       <br />
                       과거 기준단가를 {yearsDiff}개년 후 미래 발주시점 단가로 인상 변환하는 복리 배수입니다.
                       <br />
-                      <span className="font-mono">수식: (1 + {draft.inflationRate / 100})^{yearsDiff} = {escalationFactor}배 (원가 대비 +{compoundInflationRate}% 인상)</span>
+                      <span className="font-mono tabular-nums">수식: (1 + {draft.inflationRate / 100})^{yearsDiff} = {escalationFactor}배 (원가 대비 +{compoundInflationRate}% 인상)</span>
                     </div>
                   )}
                 </div>
@@ -340,11 +335,11 @@ export default function BulkMetricsModal({
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-on-surface-variant font-sans flex items-center gap-1.5">
-                  <Coins className="w-3.5 h-3.5 text-emerald-400" />
+                  <Coins className="w-3.5 h-3.5 text-success" />
                   견적환율 (CE대시보드 연동)
                 </h3>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-brand-surface-high border border-brand-outline-variant text-brand-on-surface-variant font-medium font-sans flex items-center gap-1.5">
-                  <Link2 className="w-3 h-3 text-emerald-400" />
+                <span className="text-xs px-2.5 py-0.5 rounded-md bg-brand-surface-high border border-brand-outline-variant text-brand-on-surface-variant font-medium font-sans flex items-center gap-1.5">
+                  <Link2 className="w-3 h-3 text-success" />
                   CE대시보드 견적환율 실시간 동기화
                 </span>
               </div>
@@ -364,9 +359,9 @@ export default function BulkMetricsModal({
                         usdKrw: parseFloat(e.target.value) || 1340,
                       })
                     }
-                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono text-xs font-semibold focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono tabular-nums text-xs font-semibold focus:border-brand-primary outline-none transition-all"
                   />
-                  <span className="text-[11px] text-brand-on-surface-variant font-mono mt-1 block">
+                  <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums mt-1 block">
                     $1 = ₩{draft.usdKrw.toLocaleString()}
                   </span>
                 </div>
@@ -385,9 +380,9 @@ export default function BulkMetricsModal({
                         usdEur: parseFloat(e.target.value) || 1.16,
                       })
                     }
-                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono text-xs font-semibold focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono tabular-nums text-xs font-semibold focus:border-brand-primary outline-none transition-all"
                   />
-                  <span className="text-[11px] text-brand-on-surface-variant font-mono mt-1 block">
+                  <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums mt-1 block">
                     1 EUR = ${draft.usdEur}
                   </span>
                 </div>
@@ -405,9 +400,9 @@ export default function BulkMetricsModal({
                         usdJpy: parseFloat(e.target.value) || 159,
                       })
                     }
-                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono text-xs font-semibold focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono tabular-nums text-xs font-semibold focus:border-brand-primary outline-none transition-all"
                   />
-                  <span className="text-[11px] text-brand-on-surface-variant font-mono mt-1 block">
+                  <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums mt-1 block">
                     $1 = ¥{draft.usdJpy}
                   </span>
                 </div>
@@ -426,39 +421,16 @@ export default function BulkMetricsModal({
                         usdGbp: parseFloat(e.target.value) || 1.3,
                       })
                     }
-                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono text-xs font-semibold focus:border-brand-primary outline-none transition-all"
+                    className="w-full bg-brand-surface-lowest px-2.5 py-1.5 mt-1.5 rounded-lg border border-brand-outline-variant text-brand-on-surface-variant font-mono tabular-nums text-xs font-semibold focus:border-brand-primary outline-none transition-all"
                   />
-                  <span className="text-[11px] text-brand-on-surface-variant font-mono mt-1 block">
+                  <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums mt-1 block">
                     1 GBP = ${draft.usdGbp}
                   </span>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Footer */}
-          <div className="px-6 py-4 border-t border-brand-outline-variant bg-brand-surface-low flex items-center justify-between font-sans">
-            <span className="text-xs text-brand-on-surface-variant">
-              * 연동 데이터(회색)는 호선일정 및 CE대시보드와 유기적으로 동기화됩니다.
-            </span>
-            <div className="flex items-center gap-2.5">
-              <button
-                onClick={onClose}
-                className="px-4 py-2 rounded-lg bg-brand-surface-high border border-brand-outline-variant text-xs font-medium text-brand-on-surface hover:bg-brand-surface-highest transition-all duration-200 active:scale-95 cursor-pointer font-sans"
-              >
-                취소
-              </button>
-              <button
-                onClick={handleSave}
-                className="px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary/90 text-xs font-semibold text-brand-on-primary flex items-center gap-1.5 transition-all duration-200 active:scale-95 shadow-xs cursor-pointer font-sans"
-              >
-                <Check className="w-3.5 h-3.5" />
-                지표 저장 및 연동
-              </button>
-            </div>
-          </div>
         </div>
-      </div>
+      </SideDrawer>
 
       {/* 호선별 연간 물가지수 서브 팝업 */}
       <ShipInflationIndexModal
@@ -480,8 +452,4 @@ export default function BulkMetricsModal({
       />
     </>
   );
-
-  return typeof document !== "undefined"
-    ? createPortal(modalMarkup, document.body)
-    : modalMarkup;
 }

@@ -53,51 +53,54 @@ export default function ChangelogViewer({
   }, [dbPath]);
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[9000] flex items-center justify-center p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl max-w-2xl w-full h-[80vh] flex flex-col animate-fade-slide-up">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-brand-outline-variant bg-brand-surface-lowest rounded-t-xl">
-          <div className="flex items-center gap-2 text-brand-on-surface">
-            <History className="w-5 h-5 text-brand-primary" />
-            <h2 className="font-bold font-title-md">
+    <div
+      data-ui-v2="changelog-viewer"
+      className="fixed inset-0 bg-[rgba(15,23,42,0.55)] backdrop-blur-xs z-[9000] flex items-center justify-center p-4"
+    >
+      <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl shadow-2xl max-w-2xl w-full h-[80vh] flex flex-col animate-fade-slide-up">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-default)] bg-[var(--surface-subtle)] rounded-t-xl">
+          <div className="flex items-center gap-2 text-[var(--fg-primary)]">
+            <History className="w-5 h-5 text-[var(--accent)]" />
+            <h2 className="type-section-title">
               작업 이력 (실시간 포렌식)
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-brand-surface-high rounded-lg transition-colors text-brand-outline-variant hover:text-brand-on-surface cursor-pointer"
+            className="p-2 hover:bg-[var(--surface-default)] rounded-lg transition-colors text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 bg-brand-surface space-y-3">
+        <div className="flex-1 overflow-y-auto p-4 bg-[var(--surface-default)] space-y-3">
           {loading ? (
-            <p className="text-center text-sm text-brand-outline-variant p-4">
+            <p className="text-center type-body text-[var(--fg-muted)] p-4">
               분석 중...
             </p>
           ) : logs.length === 0 ? (
-            <p className="text-center text-sm text-brand-outline-variant p-4">
+            <p className="text-center type-body text-[var(--fg-muted)] p-4">
               오늘 기록된 변경 내역이 없습니다.
             </p>
           ) : (
             logs.map((log, i) => (
               <div
                 key={i}
-                className="flex gap-4 p-3 bg-brand-surface-lowest border border-brand-outline-variant rounded-lg"
+                className="flex gap-4 p-3 bg-[var(--surface-subtle)] border border-[var(--border-default)] rounded-lg"
               >
-                <div className="w-8 h-8 rounded-full bg-brand-surface-high flex items-center justify-center text-brand-primary shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[var(--accent-soft)] flex items-center justify-center text-[var(--accent)] shrink-0">
                   <User className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-semibold text-sm text-brand-on-surface truncate">
+                    <span className="font-semibold type-grid-cell text-[var(--fg-primary)] truncate">
                       {log.userName} {log.machineName ? `(${log.machineName})` : ""}
                     </span>
-                    <span className="text-[10px] text-brand-on-surface-variant font-mono">
+                    <span className="type-caption text-[var(--fg-muted)] font-mono tabular-nums">
                       {new Date(log.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
-                  <p className="text-xs text-brand-on-surface-variant break-words whitespace-pre-wrap">
+                  <p className="type-grid-cell text-[var(--fg-secondary)] break-words whitespace-pre-wrap">
                     {log.action}
                   </p>
                 </div>

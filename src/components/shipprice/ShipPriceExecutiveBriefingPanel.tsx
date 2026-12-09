@@ -515,7 +515,10 @@ export default function ShipPriceExecutiveBriefingPanel({
     `${val > 0 ? "+" : ""}${formatShipPriceValue(val, "USD", unitScale)}`;
 
   return (
-    <div className="bg-brand-surface border border-brand-outline-variant rounded-xl overflow-hidden shadow-sm">
+    <div
+      data-ui-v2="ship-price-executive-briefing"
+      className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl overflow-hidden shadow-sm"
+    >
       {/* 상단 접이식(Collapsible) 헤더 바 */}
       <div className="px-5 py-3.5 bg-brand-surface-high/70 border-b border-brand-outline flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3.5">
@@ -626,11 +629,11 @@ export default function ShipPriceExecutiveBriefingPanel({
           <div className="px-4 py-3.5 rounded-xl bg-brand-surface-low border border-brand-outline flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <FileText className="w-5 h-5 text-brand-on-surface-variant shrink-0" />
-              <p className="text-[15px] text-brand-on-surface leading-relaxed">
+              <p className="type-section-title text-brand-on-surface leading-relaxed">
                 <strong className="font-bold text-brand-on-surface">{compareProject.name}</strong>{" "}
                 대비 <strong className="font-bold text-brand-on-surface">{baseProject.name}</strong>의
                 총원가 차이는{" "}
-                <strong className="font-extrabold text-brand-on-surface underline decoration-brand-outline-variant underline-offset-4 tabular-nums">
+                <strong className="font-bold text-brand-on-surface underline decoration-brand-outline-variant underline-offset-4 tabular-nums">
                   {fmtSignedUsd(analysis.totalDiffUsd)} ({scaleLabel}) ·{" "}
                   {formatKrwEok(analysis.totalDiffUsd)} (
                   {analysis.totalDiffPct >= 0 ? "+" : ""}
@@ -735,7 +738,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                   <button
                     type="button"
                     onClick={handleAddCardSubmit}
-                    className="px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary-container text-white font-bold text-sm shrink-0 cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary-container text-accent-on font-bold text-sm shrink-0 cursor-pointer transition-colors"
                   >
                     등록
                   </button>
@@ -750,7 +753,7 @@ export default function ShipPriceExecutiveBriefingPanel({
             <div className="xl:col-span-4 rounded-xl bg-brand-surface-low border border-brand-outline p-4 flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between border-b border-brand-outline pb-2.5 mb-3">
-                  <span className="text-[15px] font-bold text-brand-on-surface">
+                  <span className="type-section-title font-bold text-brand-on-surface">
                     01. 선가 차이 요인별 분해
                   </span>
                   <span className="text-xs font-medium text-brand-on-surface-variant">
@@ -770,7 +773,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                       </div>
                     </div>
                     <div className="text-right tabular-nums shrink-0">
-                      <div className="text-base font-extrabold text-brand-on-surface">
+                      <div className="text-base font-bold text-brand-on-surface">
                         {fmtSignedUsd(analysis.totalDiffUsd)} {scaleLabel}
                       </div>
                       <div className="text-xs text-brand-on-surface-variant">
@@ -790,7 +793,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                       </div>
                     </div>
                     <div className="text-right tabular-nums shrink-0">
-                      <div className="text-base font-extrabold text-brand-on-surface">
+                      <div className="text-base font-bold text-brand-on-surface">
                         {fmtSignedUsd(analysis.specAndEquipJustifiedUsd)} {scaleLabel}
                       </div>
                       <div className="text-xs text-brand-on-surface-variant">
@@ -810,7 +813,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                       </div>
                     </div>
                     <div className="text-right tabular-nums shrink-0">
-                      <div className="text-base font-extrabold text-brand-on-surface">
+                      <div className="text-base font-bold text-brand-on-surface">
                         {fmtSignedUsd(analysis.foreignFxImpactUsd)} {scaleLabel}
                       </div>
                       <div className="text-xs text-brand-on-surface-variant">
@@ -822,7 +825,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                   {/* Step 4: 결론 */}
                   <div className="p-3.5 rounded-lg bg-brand-surface-high border border-brand-outline-variant flex items-center justify-between gap-2">
                     <div>
-                      <div className="font-extrabold text-brand-on-surface text-sm">
+                      <div className="font-bold text-brand-on-surface text-sm">
                         ④ 보정 후 실질 건조원가 차이
                       </div>
                       <div className="text-xs text-brand-on-surface-variant mt-0.5">
@@ -830,7 +833,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                       </div>
                     </div>
                     <div className="text-right tabular-nums shrink-0">
-                      <div className="text-base font-extrabold text-brand-on-surface">
+                      <div className="text-base font-bold text-brand-on-surface">
                         {fmtSignedUsd(analysis.netOperationalDiffUsd)} {scaleLabel}
                       </div>
                       <div className="text-xs text-brand-on-surface-variant">
@@ -854,7 +857,7 @@ export default function ShipPriceExecutiveBriefingPanel({
             <div className="xl:col-span-5 rounded-xl bg-brand-surface-low border border-brand-outline p-4 flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-outline pb-2.5 mb-3">
-                  <span className="text-[15px] font-bold text-brand-on-surface">
+                  <span className="type-section-title font-bold text-brand-on-surface">
                     02. 주요 장비 추가 · 사양 변경 내역
                   </span>
                   <div className="flex items-center gap-1">
@@ -920,7 +923,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <div className="text-right tabular-nums">
-                            <div className="text-sm font-extrabold text-brand-on-surface">
+                            <div className="text-sm font-bold text-brand-on-surface">
                               {fmtSignedUsd(card.impactUsd)} {scaleLabel}
                             </div>
                             <div className="text-xs text-brand-on-surface-variant">
@@ -966,7 +969,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                           )}
                         </div>
                         <div className="text-right tabular-nums shrink-0">
-                          <div className="text-sm font-extrabold text-brand-on-surface">
+                          <div className="text-sm font-bold text-brand-on-surface">
                             {fmtSignedUsd(sig.amountUsd)} {scaleLabel}
                           </div>
                           <div className="text-xs text-brand-on-surface-variant">
@@ -1002,7 +1005,7 @@ export default function ShipPriceExecutiveBriefingPanel({
             <div className="xl:col-span-3 rounded-xl bg-brand-surface-low border border-brand-outline p-4 flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between border-b border-brand-outline pb-2.5 mb-3">
-                  <span className="text-[15px] font-bold text-brand-on-surface">
+                  <span className="type-section-title font-bold text-brand-on-surface">
                     03. 비목별 주요 증감
                   </span>
                   <span className="text-xs font-medium text-brand-on-surface-variant">
@@ -1030,7 +1033,7 @@ export default function ShipPriceExecutiveBriefingPanel({
                             (외자 {sig.foreignPct}%)
                           </span>
                         </div>
-                        <span className="text-sm font-extrabold text-brand-on-surface tabular-nums shrink-0">
+                        <span className="text-sm font-bold text-brand-on-surface tabular-nums shrink-0">
                           {fmtSignedUsd(sig.diffUsd)} {scaleLabel}
                         </span>
                       </div>

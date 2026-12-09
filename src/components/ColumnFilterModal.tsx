@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { Filter, X, Check, Search, RotateCcw, ArrowUpDown, DollarSign, Layers, CheckSquare, Square, Hash, AlertCircle } from "lucide-react";
 import { Column, Requirement } from "../types";
 import { resolveColumnValue } from "./Spreadsheet";
+import { SideDrawer, Button, Badge } from "../shared/ui";
 
 export interface ColumnFilterModalProps {
   isOpen: boolean;
@@ -468,57 +469,46 @@ export default function ColumnFilterModal({
     }).length;
   }, [activeTab, filterMode, numOp, numVal, numVal2, textOp, textVal, selectedValues, requirements, column, columns, tabDataMap, tabs, exchangeRates]);
 
-  const modalLeft = coords ? Math.max(10, Math.min(coords.left, (typeof window !== "undefined" ? window.innerWidth : 1200) - 380)) : 100;
-  const modalTop = coords ? Math.max(10, Math.min(coords.top, (typeof window !== "undefined" ? window.innerHeight : 800) - 520)) : 100;
-
   return (
-    <>
-      <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-[2147483646]"
-        onClick={onClose}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          onClose();
-        }}
-      />
-      <div
-        style={{
-          top: modalTop,
-          left: modalLeft,
-          position: "fixed",
-          zIndex: 2147483647,
-        }}
-        className="w-[370px] bg-brand-surface border border-brand-outline-variant/90 rounded-2xl shadow-2xl p-4 animate-fade-slide-up flex flex-col gap-3 text-brand-on-surface select-none"
-        onMouseDown={(e) => e.stopPropagation()}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-brand-outline-variant/60">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-brand-primary/15 text-brand-primary flex items-center justify-center shrink-0">
-              <Filter className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold text-sm text-brand-on-surface truncate">
-                  {column.label || column.id}
-                </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded font-mono bg-brand-surface-high border border-brand-outline-variant text-brand-on-surface-variant shrink-0">
-                  {isNumericCol ? "숫자/금액" : "텍스트"}
-                </span>
-              </div>
-              <p className="text-[11px] text-brand-on-surface-variant truncate">
-                열 전용 데이터 필터링 조건 설정
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg hover:bg-brand-surface-high text-brand-on-surface-variant hover:text-brand-on-surface transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      modal={false}
+      width={420}
+      title={
+        <div className="flex items-center gap-2 min-w-0">
+          <Filter className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span className="truncate">{column.label || column.id}</span>
+          <Badge tone="neutral">{isNumericCol ? "숫자/금액" : "텍스트"}</Badge>
         </div>
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+            onClick={handleClear}
+          >
+            필터 해제
+          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<Check className="w-3.5 h-3.5" />}
+              onClick={handleApply}
+            >
+              필터 적용
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-3 text-[var(--sys-fg-primary)] select-none">
 
         {/* Tab Switcher */}
         <div className="flex bg-brand-surface-lowest p-1 rounded-xl border border-brand-outline-variant/60 text-xs">
@@ -527,7 +517,7 @@ export default function ColumnFilterModal({
             onClick={() => setActiveTab("condition")}
             className={`flex-1 py-1.5 rounded-lg font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === "condition"
-                ? "bg-brand-primary text-white shadow-xs"
+                ? "bg-brand-primary text-accent-on shadow-xs"
                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
             }`}
           >
@@ -539,7 +529,7 @@ export default function ColumnFilterModal({
             onClick={() => setActiveTab("checklist")}
             className={`flex-1 py-1.5 rounded-lg font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === "checklist"
-                ? "bg-brand-primary text-white shadow-xs"
+                ? "bg-brand-primary text-accent-on shadow-xs"
                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
             }`}
           >
@@ -556,13 +546,13 @@ export default function ColumnFilterModal({
               <span className="text-xs font-semibold text-brand-on-surface-variant">
                 필터 조건 모드
               </span>
-              <div className="flex items-center gap-1 bg-brand-surface-high p-0.5 rounded-lg border border-brand-outline-variant/50 text-[11px]">
+              <div className="flex items-center gap-1 bg-brand-surface-high p-0.5 rounded-lg border border-brand-outline-variant/50 text-xs">
                 <button
                   type="button"
                   onClick={() => setFilterMode("number")}
                   className={`px-2 py-0.5 rounded font-medium transition-colors ${
                     filterMode === "number"
-                      ? "bg-brand-primary text-white font-bold"
+                      ? "bg-brand-primary text-accent-on font-bold"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -573,7 +563,7 @@ export default function ColumnFilterModal({
                   onClick={() => setFilterMode("text")}
                   className={`px-2 py-0.5 rounded font-medium transition-colors ${
                     filterMode === "text"
-                      ? "bg-brand-primary text-white font-bold"
+                      ? "bg-brand-primary text-accent-on font-bold"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -586,7 +576,7 @@ export default function ColumnFilterModal({
             {filterMode === "number" && (
               <div className="space-y-2.5 bg-brand-surface-high/50 p-3 rounded-xl border border-brand-outline-variant/60">
                 <div>
-                  <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                  <label className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                     비교 연산자
                   </label>
                   <select
@@ -608,7 +598,7 @@ export default function ColumnFilterModal({
 
                 {numOp !== "empty" && numOp !== "not_empty" && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                    <label className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                       {numOp === "between" ? "최소값 (Min)" : "기준 값"}
                     </label>
                     <input
@@ -617,14 +607,14 @@ export default function ColumnFilterModal({
                       onChange={(e) => setNumVal(e.target.value)}
                       placeholder={numOp === "eq" ? "0 (정확히 0원만 검색)" : "예: 10000000 (쉼표 자동 처리)"}
                       autoFocus
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded-lg px-2.5 py-1.5 text-xs text-brand-on-surface font-mono focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded-lg px-2.5 py-1.5 text-xs text-brand-on-surface font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary"
                     />
                   </div>
                 )}
 
                 {numOp === "between" && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                    <label className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                       최대값 (Max)
                     </label>
                     <input
@@ -632,14 +622,14 @@ export default function ColumnFilterModal({
                       value={numVal2}
                       onChange={(e) => setNumVal2(e.target.value)}
                       placeholder="예: 50000000"
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded-lg px-2.5 py-1.5 text-xs text-brand-on-surface font-mono focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded-lg px-2.5 py-1.5 text-xs text-brand-on-surface font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary"
                     />
                   </div>
                 )}
 
                 {/* Quick numeric buttons */}
                 <div className="pt-1.5 border-t border-brand-outline-variant/40">
-                  <span className="block text-[10px] font-semibold text-brand-on-surface-variant mb-1">
+                  <span className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                     ⚡ 빠른 조건 바로가기
                   </span>
                   <div className="flex flex-wrap gap-1">
@@ -649,7 +639,7 @@ export default function ColumnFilterModal({
                         setNumOp("eq");
                         setNumVal("0");
                       }}
-                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-[10px] font-mono text-amber-400 border border-amber-500/30 font-bold transition-colors cursor-pointer"
+                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-xs font-mono tabular-nums text-warning border border-warning/30 font-bold transition-colors cursor-pointer"
                       title="값이 0인 항목만 정확히 추출 (0원/0만)"
                     >
                       = 0 (0원 전용)
@@ -660,7 +650,7 @@ export default function ColumnFilterModal({
                         setNumOp("gt");
                         setNumVal("0");
                       }}
-                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-[10px] font-mono text-emerald-400 border border-emerald-500/30 font-bold transition-colors cursor-pointer"
+                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-xs font-mono tabular-nums text-success border border-success/30 font-bold transition-colors cursor-pointer"
                       title="0 초과인 항목만 추출"
                     >
                       &gt; 0 (0 초과)
@@ -671,7 +661,7 @@ export default function ColumnFilterModal({
                         setNumOp("gte");
                         setNumVal("100000000");
                       }}
-                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-[10px] font-mono text-blue-400 border border-blue-500/30 font-bold transition-colors cursor-pointer"
+                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-xs font-mono tabular-nums text-accent border border-accent/30 font-bold transition-colors cursor-pointer"
                       title="1억 이상 항목 추출"
                     >
                       ≥ 1억
@@ -682,7 +672,7 @@ export default function ColumnFilterModal({
                         setNumOp("gte");
                         setNumVal("10000000");
                       }}
-                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-[10px] font-mono text-indigo-400 border border-indigo-500/30 font-bold transition-colors cursor-pointer"
+                      className="px-2 py-1 rounded bg-brand-surface hover:bg-brand-surface-highest text-xs font-mono tabular-nums text-accent border border-accent/30 font-bold transition-colors cursor-pointer"
                       title="1,000만 이상 항목 추출"
                     >
                       ≥ 1,000만
@@ -696,7 +686,7 @@ export default function ColumnFilterModal({
             {filterMode === "text" && (
               <div className="space-y-2.5 bg-brand-surface-high/50 p-3 rounded-xl border border-brand-outline-variant/60">
                 <div>
-                  <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                  <label className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                     텍스트 조건
                   </label>
                   <select
@@ -716,7 +706,7 @@ export default function ColumnFilterModal({
 
                 {textOp !== "empty" && textOp !== "not_empty" && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                    <label className="block text-xs font-semibold text-brand-on-surface-variant mb-1">
                       검색어
                     </label>
                     <input
@@ -748,7 +738,7 @@ export default function ColumnFilterModal({
               />
             </div>
 
-            <div className="flex items-center justify-between text-[11px] px-1 text-brand-on-surface-variant">
+            <div className="flex items-center justify-between text-xs px-1 text-brand-on-surface-variant">
               <button
                 type="button"
                 onClick={handleSelectAllValues}
@@ -765,7 +755,7 @@ export default function ColumnFilterModal({
                 전체 해제
               </button>
               <span>|</span>
-              <span className="font-mono text-brand-primary font-bold">
+              <span className="font-mono tabular-nums text-brand-primary font-bold">
                 {selectedValues.length} / {distinctValues.length}개 선택됨
               </span>
             </div>
@@ -793,7 +783,7 @@ export default function ColumnFilterModal({
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                             isChecked
-                              ? "bg-brand-primary border-brand-primary text-white"
+                              ? "bg-brand-primary border-brand-primary text-accent-on"
                               : "border-brand-outline-variant bg-brand-surface"
                           }`}
                         >
@@ -801,7 +791,7 @@ export default function ColumnFilterModal({
                         </div>
                         <span className="truncate">{item.value}</span>
                       </div>
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-brand-surface border border-brand-outline-variant/50 text-brand-on-surface-variant shrink-0">
+                      <span className="text-xs font-mono tabular-nums px-1.5 py-0.2 rounded bg-brand-surface border border-brand-outline-variant/50 text-brand-on-surface-variant shrink-0">
                         {item.count}건
                       </span>
                     </div>
@@ -813,49 +803,19 @@ export default function ColumnFilterModal({
         )}
 
         {/* Status Match Bar */}
-        <div className="flex items-center justify-between px-3 py-2 bg-brand-surface-lowest rounded-xl border border-brand-outline-variant/60 text-xs">
-          <span className="text-brand-on-surface-variant flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
+        <div className="flex items-center justify-between px-3 py-2 bg-[var(--sys-surface-subtle)] rounded-md border border-[var(--sys-border-default)] text-xs">
+          <span className="text-[var(--sys-fg-secondary)] flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[var(--status-success-fg)] inline-block" />
             예상 일치 행수:
           </span>
-          <span className="font-mono font-bold text-brand-on-surface text-sm">
-            <strong className="text-emerald-400">{matchCount}</strong> / {requirements.length}건
-            <span className="text-[10px] text-brand-on-surface-variant font-normal ml-1">
+          <span className="font-mono tabular-nums font-bold text-[var(--sys-fg-primary)] text-sm">
+            <strong className="text-[var(--status-success-fg)]">{matchCount}</strong> / {requirements.length}건
+            <span className="text-xs text-[var(--sys-fg-muted)] font-normal ml-1">
               ({requirements.length > 0 ? Math.round((matchCount / requirements.length) * 100) : 0}%)
             </span>
           </span>
         </div>
-
-        {/* Actions Footer */}
-        <div className="flex items-center justify-between pt-2 border-t border-brand-outline-variant/60">
-          <button
-            type="button"
-            onClick={handleClear}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high rounded-lg transition-colors cursor-pointer border border-brand-outline-variant/60"
-            title="이 열의 모든 필터 제거"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            필터 해제
-          </button>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3 py-1.5 text-xs rounded-lg border border-brand-outline-variant hover:bg-brand-surface-high text-brand-on-surface-variant transition-colors cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={handleApply}
-              className="px-4 py-1.5 text-xs rounded-lg bg-brand-primary text-white font-bold hover:bg-brand-primary/90 transition-colors shadow-sm cursor-pointer flex items-center gap-1"
-            >
-              <Check className="w-3.5 h-3.5" />
-              필터 적용
-            </button>
-          </div>
-        </div>
       </div>
-    </>
+    </SideDrawer>
   );
 }

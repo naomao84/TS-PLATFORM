@@ -44,6 +44,8 @@ import ServerSaveDebuggerModal, { SaveAttemptLogEntry } from "./components/Serve
 import { createInitialBulkData } from "./components/bulk/bulkData";
 import { Requirement, Assignee, Column, TimelineConfig, ShipInfoConfig, DataGovernanceState, SidebarGroupId } from "./types";
 import { applyServerGovernanceToLocal } from "./utils/dataGovernanceEngine";
+import { isDocumentLightMode } from "./utils/themeColorAdapter";
+import { getDocumentDensity, useDocumentDensity } from "./shared/ui";
 import { saveOfflineCache, loadOfflineCache, purgeOversizedLocalStorage } from "./utils/safeOfflineStorage";
 import {
   reconcileExtraTabProperty3Way,
@@ -919,6 +921,7 @@ export default function App() {
   // 1. Core State
   const [tabs, setTabs] = useState<TabItem[]>(DEFAULT_TABS);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  useDocumentDensity();
   const [llmLogs, setLlmLogs] = useState<any[]>([]);
   const [tabDataMap, setTabDataMap] = useState<Record<string, TabData>>({});
   const [assigneesPool, setAssigneesPool] = useState<Assignee[]>([]);
@@ -1707,11 +1710,12 @@ useEffect(() => {
       if (!data || typeof data !== "object") return;
 
       if (data.type === "PDF_PROCESSOR_READY") {
-        const isLight = document.documentElement.classList.contains("light-theme");
+        const isLight = isDocumentLightMode();
         pdfIframeRef.current?.contentWindow?.postMessage(
           {
             type: "INIT_PDF_STATE",
             theme: isLight ? "light" : "dark",
+            density: getDocumentDensity(),
             dbPath: dbPath,
           },
           "*"
@@ -1719,7 +1723,7 @@ useEffect(() => {
       } else if (data.type === "EXPORT_TO_REQUIREMENTS") {
         handleExportFromPdf(data.payload);
       } else if (data.type === "HULLOUTF_READY") {
-        const isLight = document.documentElement.classList.contains("light-theme");
+        const isLight = isDocumentLightMode();
         const curMap = statesRef.current?.tabDataMap || tabDataMap;
         const targetTabId =
           currentTab === "outfitting_contacts" ||
@@ -1730,6 +1734,7 @@ useEffect(() => {
           {
             type: "INIT_HULLOUTF_STATE",
             theme: isLight ? "light" : "dark",
+            density: getDocumentDensity(),
             dbPath: dbPath,
             tabId: targetTabId,
             tabData: curMap[targetTabId] || {
@@ -1808,21 +1813,29 @@ useEffect(() => {
     ollamaStatus,
   ]);
 
-  // Sync theme changes with PDF & HullOutf iframes
+  // Sync theme and density changes with PDF & HullOutf iframes
   useEffect(() => {
     const observer = new MutationObserver(() => {
-      const isLight = document.documentElement.classList.contains("light-theme");
-      const msg = {
+      const isLight = isDocumentLightMode();
+      const density = getDocumentDensity();
+      const themeMsg = {
         type: "THEME_CHANGE",
         theme: isLight ? "light" : "dark",
+        density,
       };
-      pdfIframeRef.current?.contentWindow?.postMessage(msg, "*");
-      hullOutfIframeRef.current?.contentWindow?.postMessage(msg, "*");
+      const densityMsg = {
+        type: "DENSITY_CHANGE",
+        density,
+      };
+      pdfIframeRef.current?.contentWindow?.postMessage(themeMsg, "*");
+      hullOutfIframeRef.current?.contentWindow?.postMessage(themeMsg, "*");
+      pdfIframeRef.current?.contentWindow?.postMessage(densityMsg, "*");
+      hullOutfIframeRef.current?.contentWindow?.postMessage(densityMsg, "*");
     });
 
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class"],
+      attributeFilter: ["class", "data-theme", "data-density"],
     });
 
     return () => observer.disconnect();
@@ -1848,6 +1861,8 @@ useEffect(() => {
     hullOutfIframeRef.current?.contentWindow?.postMessage(
       {
         type: "SYNC_HULLOUTF_STATE",
+        theme: isDocumentLightMode() ? "light" : "dark",
+        density: getDocumentDensity(),
         tabId: targetTabId,
         tabData: tabDataMap[targetTabId],
         tabDataMap,
@@ -6836,7 +6851,7 @@ initServer();
               <button
                 type="button"
                 onClick={() => handleSelectUser(currentUser)}
-                className="px-3.5 py-1.5 bg-brand-primary hover:bg-brand-primary-container text-white text-xs font-medium rounded-lg transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
+                className="px-3.5 py-1.5 bg-accent hover:bg-accent-hover text-accent-on text-xs font-medium rounded-lg transition-colors shrink-0 flex items-center gap-1 cursor-pointer"
               >
                 <span>이 계정으로 바로 시작</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -6870,7 +6885,7 @@ initServer();
           {/* 작업자 목록 그리드 */}
           <div className="text-xs font-semibold text-brand-on-surface-variant mb-2 flex items-center justify-between px-1">
             <span>스프레드시트 및 프로젝트 작업자 ({filteredUsers.length}명)</span>
-            <span className="text-[11px] text-brand-on-surface-variant/70">클릭하여 선택</span>
+            <span className="text-xs text-brand-on-surface-variant/70">클릭하여 선택</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto pr-1 flex-1 custom-scrollbar min-h-[140px] max-h-[36vh] mb-4">
@@ -6891,8 +6906,8 @@ initServer();
                     <div
                       className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${
                         isCurrent
-                          ? "bg-brand-primary text-white"
-                          : "bg-brand-surface-highest group-hover:bg-brand-primary group-hover:text-white text-brand-on-surface"
+                          ? "bg-accent text-accent-on"
+                          : "bg-brand-surface-highest group-hover:bg-accent group-hover:text-accent-on text-brand-on-surface"
                       }`}
                     >
                       {user.name.slice(0, 1)}
@@ -6901,7 +6916,7 @@ initServer();
                       <div className="font-semibold text-sm truncate flex items-center gap-1">
                         <span className="truncate">{user.name}</span>
                         {isCurrent && (
-                          <span className="text-[10px] px-1 py-0.2 rounded bg-brand-primary/20 text-brand-primary shrink-0">
+                          <span className="text-xs px-1 py-0.2 rounded bg-brand-primary/20 text-brand-primary shrink-0">
                             최근
                           </span>
                         )}
@@ -6960,7 +6975,7 @@ initServer();
                 type="button"
                 onClick={handleCreateAndSelectUser}
                 disabled={!newUserName.trim()}
-                className="px-4 py-2 bg-brand-primary hover:bg-brand-primary-container disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2 bg-accent hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed text-accent-on text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>등록 및 시작</span>
@@ -6975,13 +6990,18 @@ initServer();
   return (
     <div
       id="b2b-management-app"
-      className="bg-brand-surface-lowest text-brand-on-surface font-sans overflow-hidden flex h-screen"
+      className="bg-[var(--sys-surface-canvas)] text-[var(--sys-fg-primary)] font-sans overflow-hidden flex h-screen"
     >
-      {/* 1. Sidebar Left Panel */}
-      <div className={`transition-all duration-300 ${isSidebarOpen ? 'w-16 lg:w-[220px]' : 'w-0 overflow-hidden'} shrink-0 relative z-20`}>
+      {/* 1. Sidebar Left Panel (220px Expanded / 56px Collapsed Icon Rail) */}
+      <div
+        className={`transition-[width] duration-150 ${
+          isSidebarOpen ? "w-[220px]" : "w-[56px]"
+        } shrink-0 relative z-20`}
+      >
         <Sidebar
           currentTab={currentTab}
           tabs={tabs}
+          isCollapsed={!isSidebarOpen}
           onTauriSave={handleTauriSave}
           onTauriOpen={handleTauriOpen}
           onExportHtml={handleExportHtml}
@@ -7000,7 +7020,7 @@ initServer();
       </div>
 
       {/* 2. Main Workstage Content (offsetted due to sidebar width) */}
-      <div className={`flex-1 flex flex-col h-full overflow-hidden transition-all duration-300 min-w-0 relative ${isSidebarOpen ? '' : 'ml-0'}`}>
+      <div className="flex-1 flex flex-col h-full overflow-hidden transition-all duration-150 min-w-0 relative">
         {/* Top Navbar */}
         <NavBar
           onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -7027,18 +7047,18 @@ initServer();
 
         {/* 서버(JSON) 미저장 발생 시 가운데 반투명 '잠시만 기다려주세요' 자동 조치 팝업 (조치 완료 시 자동 종료) */}
         {(isAutoRecoveringSave || hasUnsavedServerChanges) && (
-          <div className="fixed inset-0 z-[190] flex items-center justify-center bg-slate-950/30 backdrop-blur-[2px] pointer-events-auto animate-in fade-in duration-150 px-4">
-            <div className="bg-slate-900/88 backdrop-blur-md border border-slate-700/80 text-white px-7 py-6 rounded-2xl shadow-2xl max-w-md w-full text-center">
+          <div data-ui-v2="auto-recover-overlay" className="fixed inset-0 z-[190] flex items-center justify-center bg-[rgba(15,23,42,0.45)] backdrop-blur-[2px] pointer-events-auto animate-in fade-in duration-150 px-4">
+            <div className="bg-[var(--surface-default)] border border-[var(--border-strong)] text-[var(--fg-primary)] px-7 py-6 rounded-2xl shadow-2xl max-w-md w-full text-center">
               {isAutoRecoveringSave || isQuickForceSaving ? (
                 <div className="flex flex-col items-center">
-                  <div className="w-11 h-11 rounded-full border-3 border-sky-400/30 border-t-sky-400 animate-spin mb-4" />
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <div className="w-11 h-11 rounded-full border-3 border-accent/30 border-t-accent animate-spin mb-4" />
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--fg-primary)] tracking-tight">
                     데이터 미저장으로 인해 조치 중입니다
                   </h3>
-                  <p className="text-sm font-semibold text-sky-300 mt-1">
+                  <p className="text-sm font-semibold text-accent mt-1">
                     잠시만 기다려주세요...
                   </p>
-                  <p className="text-xs text-slate-300/90 mt-2.5 leading-relaxed">
+                  <p className="text-xs text-[var(--fg-secondary)] mt-2.5 leading-relaxed">
                     {isQuickForceSaving
                       ? "서버 파일(JSON)에 최신 데이터를 즉시 기록하고 검증하고 있습니다. 완료되면 이 안내창은 자동으로 닫힙니다."
                       : "서버 최신 버전과 자동 동기화 및 재저장을 진행하고 있습니다. 조치가 완료되면 이 안내창은 자동으로 종료됩니다."}
@@ -7046,13 +7066,13 @@ initServer();
                 </div>
               ) : (
                 <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mb-3">
-                    <AlertTriangle className="w-5 h-5 text-amber-300" />
+                  <div className="w-10 h-10 rounded-full bg-warning-soft border border-warning/35 flex items-center justify-center mb-3">
+                    <AlertTriangle className="w-5 h-5 text-warning" />
                   </div>
-                  <h3 className="text-base font-bold text-white tracking-tight">
+                  <h3 className="text-base font-bold text-[var(--fg-primary)] tracking-tight">
                     데이터 자동 저장 확인이 필요합니다
                   </h3>
-                  <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[var(--fg-secondary)] mt-1.5 leading-relaxed">
                     공유 폴더 잠금 또는 버전 차이로 인해 자동 저장이 대기 중입니다. 아래 버튼을 누르면 현재 화면 내용으로 즉시 저장되고 이 창이 닫힙니다.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2 mt-4 w-full">
@@ -7060,9 +7080,9 @@ initServer();
                       type="button"
                       onClick={() => handleForceSaveToServer()}
                       disabled={isQuickForceSaving}
-                      className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md cursor-pointer transition-all"
+                      className="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-on font-bold text-xs sm:text-sm shadow-md cursor-pointer transition-all"
                     >
-                      ⚡ 지금 즉시 저장 (자동 해결)
+                      지금 즉시 저장 (자동 해결)
                     </button>
                     <button
                       type="button"
@@ -7070,16 +7090,16 @@ initServer();
                         setIsAutoRecoveringSave(true);
                         handleRetryNormalSave();
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer transition-all"
+                      className="px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-strong)] text-[var(--fg-primary)] font-semibold text-xs sm:text-sm cursor-pointer transition-all"
                     >
-                      🔄 다시 시도
+                      다시 시도
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowServerSaveDebugger(true)}
-                      className="px-3 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700 text-slate-300 font-medium text-xs cursor-pointer transition-all"
+                      className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-secondary)] font-medium text-xs cursor-pointer transition-all"
                     >
-                      🔍 저장 상태 보기
+                      저장 상태 보기
                     </button>
                   </div>
                 </div>
@@ -7182,7 +7202,7 @@ initServer();
                               ),
                             );
                           }}
-                          className="text-lg sm:text-xl font-extrabold text-brand-on-surface tracking-tight font-title-md bg-transparent border-b-2 border-transparent focus:border-brand-primary outline-none transition-colors min-w-[160px] max-w-[360px]"
+                          className="text-lg sm:text-xl font-bold text-brand-on-surface tracking-tight font-title-md bg-transparent border-b-2 border-transparent focus:border-brand-primary outline-none transition-colors min-w-[160px] max-w-[360px]"
                           placeholder="대시보드 제목"
                           title="클릭하여 탭 대시보드 제목 수정"
                         />
@@ -7231,7 +7251,7 @@ initServer();
                           onClick={() => setWorkspaceViewMode("sheet_only")}
                           className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                             workspaceViewMode === "sheet_only"
-                              ? "bg-emerald-600 text-white shadow-xs"
+                              ? "bg-success-soft text-success border border-success/35 shadow-xs"
                               : "text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high/60"
                           }`}
                           title="상단 요약/차트 위젯을 모두 숨기고 즉시 스프레드시트(표)만 화면 전체로 넓게 봅니다"
@@ -7243,7 +7263,7 @@ initServer();
                           onClick={() => setWorkspaceViewMode("dashboard_only")}
                           className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                             workspaceViewMode === "dashboard_only"
-                              ? "bg-amber-600 text-white shadow-xs"
+                              ? "bg-warning-soft text-warning border border-warning/35 shadow-xs"
                               : "text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high/60"
                           }`}
                           title="스프레드시트를 잠시 숨기고 대시보드 요약 카드와 차트/타임라인만 모아서 봅니다"
@@ -7265,7 +7285,7 @@ initServer();
                           >
                             <Layout className="w-3.5 h-3.5 text-brand-primary" />
                             <span>위젯 · 도구</span>
-                            <span className="px-1.5 py-0.2 rounded-full bg-brand-surface text-[10px] font-mono font-bold text-brand-primary border border-brand-outline-variant">
+                            <span className="px-1.5 py-0.2 rounded-full bg-brand-surface text-xs font-mono font-bold text-brand-primary border border-brand-outline-variant">
                               {(getTabWidgets(currentTab) || []).length}
                             </span>
                           </button>
@@ -7275,7 +7295,7 @@ initServer();
                                 <h4 className="text-xs font-bold text-brand-on-surface">
                                   현재 탭 위젯 구성
                                 </h4>
-                                <span className="text-[10px] text-brand-on-surface-variant">
+                                <span className="text-xs text-brand-on-surface-variant">
                                   {(getTabWidgets(currentTab) || []).length}개 활성
                                 </span>
                               </div>
@@ -7619,7 +7639,7 @@ initServer();
 
                               {/* 시스템 진단 도구 수납 구역 */}
                               <div className="mt-2.5 pt-2.5 border-t border-brand-outline-variant/50">
-                                <div className="text-[10px] font-bold text-brand-on-surface-variant mb-1.5 px-1">
+                                <div className="text-xs font-bold text-brand-on-surface-variant mb-1.5 px-1">
                                   시스템 · 다중 접속 진단 도구
                                 </div>
                                 <button
@@ -7630,16 +7650,16 @@ initServer();
                                   }}
                                   className={`w-full flex items-center justify-between py-1.5 px-2.5 border rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                                     showAgentSimulator
-                                      ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/50"
+                                      ? "bg-success-soft text-success border-success/40"
                                       : "bg-brand-surface border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-high"
                                   }`}
                                   title="20인 오프라인 동시 접속 및 델타 동기화 무결성 자체 검수 시뮬레이터 열기/닫기"
                                 >
                                   <span className="flex items-center gap-1.5">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                    <ShieldCheck className="w-3.5 h-3.5 text-success" />
                                     <span>20인 동시성 검수 시뮬레이터</span>
                                   </span>
-                                  <span className="text-[10px] font-mono">
+                                  <span className="text-xs font-mono">
                                     {showAgentSimulator ? "켜짐" : "실행"}
                                   </span>
                                 </button>

@@ -4,8 +4,8 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { X, Plus, Trash2, Check, Calculator, Layers, ArrowRight, HelpCircle } from "lucide-react";
+import { SideDrawer, Button } from "../../shared/ui";
 import { BULK_FIELDS } from "./bulkData";
 import { Requirement } from "../../types";
 import { resolveColumnValue } from "../Spreadsheet";
@@ -390,35 +390,47 @@ export default function BulkFormulaModal({
     onClose();
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-slide-up">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-2xl shadow-2xl max-w-2xl w-full flex flex-col overflow-hidden text-brand-on-surface">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-brand-outline-variant flex items-center justify-between bg-brand-surface-high">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center border border-violet-500/30">
-              <Calculator className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-brand-on-surface flex items-center gap-2">
-                <span>분석 시트 금액열 세부탭 연동 및 수식 설정</span>
-              </h3>
-              <p className="text-xs text-brand-on-surface-variant">
-                세부탭 및 견적금액 필드를 드롭박스로 선택하거나, 여러 세부탭의 합계를(+/-)로 합산 연동합니다.
-              </p>
-            </div>
+  return (
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      title="분석 시트 금액열 세부탭 연동 및 수식 설정"
+      subtitle="세부탭 및 견적금액 필드를 드롭박스로 선택하거나, 여러 세부탭의 합계를(+/-)로 합산 연동합니다."
+      width="680px"
+      footer={
+        <div className="flex items-center justify-between gap-2 w-full">
+          <div>
+            {mode === "single" && onApplyColumnLinkage && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  const colObj = getSubTabAmountColumns(singleTabId).find((c) => c.id === singleAmountColId);
+                  onApplyColumnLinkage(selectedTargetColId, singleAmountColId, colObj?.rawLabel || singleAmountColId);
+                  onClose();
+                }}
+                title="선택한 항목을 14개 모든 분야에 각각 해당 분야 세부탭 데이터로 일괄 연동합니다"
+              >
+                <Layers className="w-3.5 h-3.5 text-success" />
+                <span>14개 분야별 각각 연동 적용</span>
+              </Button>
+            )}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface cursor-pointer transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button type="button" variant="primary" size="sm" onClick={handleSave}>
+              <Check className="w-3.5 h-3.5" />
+              <span>수식 적용 및 실시간 반영</span>
+            </Button>
+          </div>
         </div>
-
-        {/* Body */}
-        <div className="p-5 flex flex-col gap-4 overflow-y-auto max-h-[75vh] custom-scrollbar">
+      }
+    >
+      {/* Body */}
+      <div className="p-5 flex flex-col gap-4">
           {/* Target Row (Field) Selector */}
           {allRows.length > 0 && onSelectTargetRow && (
             <div className="flex items-center justify-between p-3 bg-brand-surface-high/60 rounded-xl border border-brand-outline-variant">
@@ -447,14 +459,14 @@ export default function BulkFormulaModal({
           {targetAmountCols && targetAmountCols.length > 0 && (
             <div className="flex items-center justify-between p-3 bg-brand-surface-high/60 rounded-xl border border-brand-outline-variant">
               <label className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                <Calculator className="w-3.5 h-3.5 text-violet-400" />
+                <Calculator className="w-3.5 h-3.5 text-chart-6" />
                 <span>설정 대상 견적금액 열:</span>
               </label>
               <div className="flex items-center gap-2">
                 <select
                   value={selectedTargetColId}
                   onChange={(e) => setSelectedTargetColId(e.target.value)}
-                  className="px-3 py-1.5 bg-brand-surface text-xs font-bold text-brand-on-surface border border-brand-outline-variant rounded-lg focus:outline-none focus:border-violet-500 cursor-pointer"
+                  className="px-3 py-1.5 bg-brand-surface text-xs font-bold text-brand-on-surface border border-brand-outline-variant rounded-lg focus:outline-none focus:border-chart-6/35 cursor-pointer"
                 >
                   {targetAmountCols.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -469,7 +481,7 @@ export default function BulkFormulaModal({
                       onResetFormulaOverride(targetRow.id, selectedTargetColId);
                       onClose();
                     }}
-                    className="px-2.5 py-1 text-xs text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg transition-colors cursor-pointer"
+                    className="px-2.5 py-1 text-xs text-warning hover:text-warning bg-warning-soft hover:bg-warning-soft border border-warning/30 rounded-lg transition-colors cursor-pointer"
                     title="수동 수식을 삭제하고 세부탭 열 명칭 기반 자동 매핑으로 복원합니다"
                   >
                     자동 매핑으로 복원
@@ -486,7 +498,7 @@ export default function BulkFormulaModal({
               onClick={() => setMode("single")}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 mode === "single"
-                  ? "bg-brand-primary text-white shadow-sm"
+                  ? "bg-brand-primary text-accent-on shadow-sm"
                   : "text-brand-on-surface-variant hover:text-brand-on-surface"
               }`}
             >
@@ -497,7 +509,7 @@ export default function BulkFormulaModal({
               onClick={() => setMode("multi")}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 mode === "multi"
-                  ? "bg-violet-600 text-white shadow-sm"
+                  ? "bg-chart-6 text-accent-on shadow-sm"
                   : "text-brand-on-surface-variant hover:text-brand-on-surface"
               }`}
             >
@@ -532,7 +544,7 @@ export default function BulkFormulaModal({
 
               <div>
                 <label className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5 mb-1.5">
-                  <Calculator className="w-3.5 h-3.5 text-emerald-400" />
+                  <Calculator className="w-3.5 h-3.5 text-success" />
                   <span>2. 가져올 견적금액 항목(열) 선택</span>
                 </label>
                 <select
@@ -548,8 +560,8 @@ export default function BulkFormulaModal({
                 </select>
               </div>
 
-              <p className="text-[11px] text-brand-on-surface-variant flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <p className="text-xs text-brand-on-surface-variant flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-success" />
                 선택한 세부탭의 해당 금액 합계 및 SWBS 코드가 실시간 연동 집계됩니다.
               </p>
             </div>
@@ -559,14 +571,14 @@ export default function BulkFormulaModal({
           {mode === "multi" && (
             <div className="bg-brand-surface-high/50 p-4 rounded-xl border border-brand-outline-variant flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-violet-400 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-chart-6 flex items-center gap-1.5">
                   <Calculator className="w-3.5 h-3.5" />
                   <span>세부탭 수식 구성 (각 항별 덧셈 / 뺄셈)</span>
                 </label>
                 <button
                   type="button"
                   onClick={handleAddTerm}
-                  className="px-2.5 py-1 bg-violet-600/20 hover:bg-violet-600/30 text-violet-400 border border-violet-500/30 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                  className="px-2.5 py-1 bg-chart-6/20 hover:bg-chart-6/30 text-chart-6 border border-chart-6/30 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>항 추가</span>
@@ -587,8 +599,8 @@ export default function BulkFormulaModal({
                       <select
                         value={term.op}
                         onChange={(e) => handleTermChange(idx, "op", e.target.value)}
-                        className={`w-14 px-2 py-1.5 bg-brand-surface-high border rounded text-xs font-bold font-mono text-center cursor-pointer ${
-                          term.op === "+" ? "text-emerald-400 border-emerald-500/30" : "text-rose-400 border-rose-500/30"
+                        className={`w-14 px-2 py-1.5 bg-brand-surface-high border rounded text-xs font-bold font-mono tabular-nums text-center cursor-pointer ${
+                          term.op === "+" ? "text-success border-success/30" : "text-danger border-danger/30"
                         }`}
                       >
                         <option value="+">+</option>
@@ -599,7 +611,7 @@ export default function BulkFormulaModal({
                       <select
                         value={term.tabId}
                         onChange={(e) => handleTermChange(idx, "tabId", e.target.value)}
-                        className="flex-1 min-w-[140px] px-3 py-1.5 bg-brand-surface-high border border-brand-outline-variant rounded text-xs font-medium text-brand-on-surface focus:outline-none focus:border-violet-500 cursor-pointer"
+                        className="flex-1 min-w-[140px] px-3 py-1.5 bg-brand-surface-high border border-brand-outline-variant rounded text-xs font-medium text-brand-on-surface focus:outline-none focus:border-chart-6/35 cursor-pointer"
                       >
                         {BULK_FIELDS.map((f, fIdx) => (
                           <option key={f.id} value={f.id}>
@@ -612,7 +624,7 @@ export default function BulkFormulaModal({
                       <select
                         value={term.amountColId || "quote_amount"}
                         onChange={(e) => handleTermChange(idx, "amountColId", e.target.value)}
-                        className="w-36 px-2 py-1.5 bg-brand-surface-high border border-brand-outline-variant rounded text-xs font-medium text-brand-on-surface focus:outline-none focus:border-violet-500 cursor-pointer"
+                        className="w-36 px-2 py-1.5 bg-brand-surface-high border border-brand-outline-variant rounded text-xs font-medium text-brand-on-surface focus:outline-none focus:border-chart-6/35 cursor-pointer"
                       >
                         {amountCols.map((col) => (
                           <option key={col.id} value={col.id}>
@@ -641,7 +653,7 @@ export default function BulkFormulaModal({
               </div>
 
               {/* Formula String Preview */}
-              <div className="p-2.5 bg-violet-500/10 border border-violet-500/20 rounded-lg text-xs font-mono text-violet-300">
+              <div className="p-2.5 bg-chart-6/10 border border-chart-6/20 rounded-lg text-xs font-mono tabular-nums text-chart-6">
                 수식:{" "}
                 {terms
                   .map((t, i) => {
@@ -658,65 +670,25 @@ export default function BulkFormulaModal({
             <div className="text-xs font-bold text-brand-on-surface-variant">연산 결과 실시간 미리보기</div>
             <div className="flex items-baseline justify-between">
               <span className="text-sm font-semibold text-brand-on-surface">견적금액 합계:</span>
-              <span className={`text-lg font-extrabold font-sans ${previewAmount < 0 ? "text-rose-400" : "text-emerald-400"}`}>
+              <span className={`text-lg font-bold font-sans ${previewAmount < 0 ? "text-danger" : "text-success"}`}>
                 ₩{previewAmount.toLocaleString()}원
               </span>
             </div>
 
             {/* SWBS (100) ~ (700) Breakdown */}
             <div className="pt-2 border-t border-brand-outline-variant/60 flex flex-col gap-1.5">
-              <span className="text-[11px] font-bold text-brand-on-surface-variant">SWBS 항목별 합산금액:</span>
+              <span className="text-xs font-bold text-brand-on-surface-variant">SWBS 항목별 합산금액:</span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-sans">
                 {Object.entries(previewSwbs).map(([k, val]) => (
                   <div key={k} className="px-2 py-1 bg-brand-surface rounded border border-brand-outline-variant flex justify-between">
-                    <span className="text-brand-on-surface-variant text-[11px]">{k.toUpperCase()}</span>
+                    <span className="text-brand-on-surface-variant text-xs">{k.toUpperCase()}</span>
                     <span className="font-semibold text-brand-on-surface">₩{val.toLocaleString()}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Footer */}
-        <div className="px-5 py-3 border-t border-brand-outline-variant bg-brand-surface-high flex items-center justify-between gap-2">
-          <div>
-            {mode === "single" && onApplyColumnLinkage && (
-              <button
-                type="button"
-                onClick={() => {
-                  const colObj = getSubTabAmountColumns(singleTabId).find((c) => c.id === singleAmountColId);
-                  onApplyColumnLinkage(selectedTargetColId, singleAmountColId, colObj?.rawLabel || singleAmountColId);
-                  onClose();
-                }}
-                className="px-3 py-2 text-xs font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
-                title="선택한 항목을 14개 모든 분야에 각각 해당 분야 세부탭 데이터로 일괄 연동합니다"
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>14개 분야별 각각 연동 적용</span>
-              </button>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface rounded-lg transition-colors cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={handleSave}
-              className="px-4 py-2 text-xs font-bold bg-brand-primary text-white hover:bg-brand-primary/90 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
-            >
-              <Check className="w-3.5 h-3.5" />
-              <span>수식 적용 및 실시간 반영</span>
-            </button>
-          </div>
-        </div>
       </div>
-    </div>,
-    document.body
+    </SideDrawer>
   );
 }

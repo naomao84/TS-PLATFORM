@@ -278,7 +278,7 @@ export default function GlossaryManager({ onClose, glossary, saveGlossary }: Pro
           <button onClick={handleExportJson} className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-surface-highest text-sm rounded hover:bg-brand-outline-variant transition-colors">
             <Download className="w-4 h-4" /> JSON 내보내기
           </button>
-          <button onClick={handleSave} className="flex items-center gap-1.5 px-4 py-1.5 bg-brand-primary text-white text-sm rounded hover:bg-brand-primary-container transition-colors ml-2">
+          <button onClick={handleSave} className="flex items-center gap-1.5 px-4 py-1.5 bg-brand-primary text-accent-on text-sm rounded hover:bg-brand-primary-container transition-colors ml-2">
             <Save className="w-4 h-4" /> 저장 후 닫기
           </button>
           <button onClick={onClose} className="p-1.5 text-brand-on-surface-variant hover:bg-brand-surface-high rounded">
@@ -325,7 +325,7 @@ export default function GlossaryManager({ onClose, glossary, saveGlossary }: Pro
           <button 
             onClick={handleAddNew}
             disabled={!newTerm.trim() || !newTranslation.trim()}
-            className="flex items-center gap-1 px-4 py-1.5 bg-brand-primary text-white text-sm rounded hover:bg-brand-primary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium w-full sm:w-auto justify-center"
+            className="flex items-center gap-1 px-4 py-1.5 bg-brand-primary text-accent-on text-sm rounded hover:bg-brand-primary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium w-full sm:w-auto justify-center"
           >
             <Plus className="w-4 h-4" /> 추가
           </button>
@@ -349,7 +349,7 @@ export default function GlossaryManager({ onClose, glossary, saveGlossary }: Pro
             <div key={group.letter} className="break-inside-avoid bg-brand-surface border border-brand-outline-variant rounded shadow-sm overflow-hidden flex flex-col">
               <div className="bg-brand-surface-high py-1.5 px-3 font-bold text-sm text-brand-primary border-b border-brand-outline-variant sticky top-0 z-10 flex items-center justify-between">
                 <span>{group.letter}</span>
-                <span className="text-[10px] font-normal text-brand-on-surface-variant bg-brand-surface-lowest px-1.5 py-0.5 rounded border border-brand-outline">
+                <span className="type-caption tabular-nums font-normal text-brand-on-surface-variant bg-brand-surface-lowest px-1.5 py-0.5 rounded border border-brand-outline">
                   {group.items.filter(e => e.term || e.translation).length} 항목
                 </span>
               </div>
@@ -373,7 +373,7 @@ export default function GlossaryManager({ onClose, glossary, saveGlossary }: Pro
                     <select
                       value={entry.wbsGroup || ''}
                       onChange={(e) => handleUpdate(entry.id, 'wbsGroup', e.target.value)}
-                      className="w-[25%] min-w-0 bg-transparent border border-transparent focus:border-brand-primary focus:bg-brand-surface-lowest focus:outline-none p-1 text-[10px] sm:text-xs rounded text-brand-on-surface"
+                      className="w-[25%] min-w-0 bg-transparent border border-transparent focus:border-brand-primary focus:bg-brand-surface-lowest focus:outline-none p-1 type-caption sm:text-xs rounded text-brand-on-surface"
                     >
                       <option value="">WBS</option>
                       {WBS_GROUPS.map(g => (

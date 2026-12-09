@@ -412,7 +412,10 @@ export default function OutfittingContactsDashboard({
     );
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 gap-3 font-sans text-brand-on-surface select-none">
+    <div
+      data-ui-v2="outfitting-contacts-dashboard"
+      className="flex flex-col flex-1 min-h-0 gap-3 font-sans text-[var(--fg-primary)] select-none"
+    >
       {/* 상단 심플 필터 바 (사용자 지정 열 필터 + 장비별/업체별 보기) */}
       <div className="bg-brand-surface border border-brand-outline-variant/60 rounded-xl px-4 py-3 shadow-xs flex flex-col gap-2.5">
         {/* 1열: 보기 정렬 토글 & 필터 적용 열 선택 */}
@@ -428,7 +431,7 @@ export default function OutfittingContactsDashboard({
               onClick={() => setQuickFocusMode("all")}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 quickFocusMode === "all"
-                  ? "bg-brand-primary text-white"
+                  ? "bg-brand-primary text-accent-on"
                   : "bg-brand-surface-low text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant/50"
               }`}
             >
@@ -445,7 +448,7 @@ export default function OutfittingContactsDashboard({
               }}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                 quickFocusMode === "by_equip"
-                  ? "bg-brand-primary text-white"
+                  ? "bg-brand-primary text-accent-on"
                   : "bg-brand-surface-low text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant/50"
               }`}
             >
@@ -463,7 +466,7 @@ export default function OutfittingContactsDashboard({
               }}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                 quickFocusMode === "by_vendor"
-                  ? "bg-brand-primary text-white"
+                  ? "bg-brand-primary text-accent-on"
                   : "bg-brand-surface-low text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant/50"
               }`}
             >
@@ -477,7 +480,7 @@ export default function OutfittingContactsDashboard({
               <button
                 type="button"
                 onClick={handleResetAllFilters}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-2.5 py-1 rounded-lg text-xs font-semibold text-warning bg-warning/10 hover:bg-warning/20 border border-warning/30 flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
                 필터 초기화
@@ -492,7 +495,7 @@ export default function OutfittingContactsDashboard({
                 className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface border border-brand-outline-variant flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 text-brand-primary" />
-                <span>필터 열 선택 ({validActiveFilterCols.length}개 열)</span>
+                <span className="tabular-nums">필터 열 선택 ({validActiveFilterCols.length}개 열)</span>
                 <ChevronDown className="w-3.5 h-3.5 text-brand-on-surface-variant" />
               </button>
 
@@ -512,7 +515,7 @@ export default function OutfittingContactsDashboard({
                           );
                         } catch {}
                       }}
-                      className="text-[11px] text-brand-primary hover:underline cursor-pointer font-normal"
+                      className="type-caption text-brand-primary hover:underline cursor-pointer font-normal"
                     >
                       기본값
                     </button>
@@ -564,7 +567,7 @@ export default function OutfittingContactsDashboard({
                 className="flex flex-wrap items-center gap-1.5 min-h-[28px]"
               >
                 <span className="w-28 shrink-0 text-xs font-bold text-brand-on-surface-variant truncate flex items-center gap-1">
-                  <span className="px-1.5 py-0.5 rounded bg-brand-surface-high text-brand-on-surface text-[11px] font-bold">
+                  <span className="px-1.5 py-0.5 rounded bg-brand-surface-high text-brand-on-surface type-caption font-bold">
                     {colLetter}열
                   </span>
                   <span className="truncate" title={col.label}>
@@ -577,7 +580,7 @@ export default function OutfittingContactsDashboard({
                   onClick={() => handleSelectFilterValue(col.id, "ALL")}
                   className={`px-2.5 py-0.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                     currentVal === "ALL"
-                      ? "bg-brand-primary text-white"
+                      ? "bg-brand-primary text-accent-on"
                       : "bg-brand-surface-low text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant/40"
                   }`}
                 >
@@ -593,13 +596,13 @@ export default function OutfittingContactsDashboard({
                       onClick={() => handleSelectFilterValue(col.id, opt.value)}
                       className={`px-2.5 py-0.5 rounded-md text-xs font-medium transition-colors cursor-pointer max-w-[220px] truncate ${
                         active
-                          ? "bg-brand-primary text-white font-bold"
+                          ? "bg-brand-primary text-accent-on font-bold"
                           : "bg-brand-surface-low text-brand-on-surface hover:bg-brand-surface-high border border-brand-outline-variant/40"
                       }`}
                       title={`${opt.value} (${opt.count}건)`}
                     >
                       {opt.value}{" "}
-                      <span className="opacity-70 text-[11px]">({opt.count})</span>
+                      <span className="opacity-70 type-caption tabular-nums">({opt.count})</span>
                     </button>
                   );
                 })}

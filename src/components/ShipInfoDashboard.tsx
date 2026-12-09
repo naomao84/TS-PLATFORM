@@ -2436,7 +2436,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
   };
 
   return (
-    <div className="h-full w-full flex flex-col relative">
+    <div
+      data-ui-v2="ship-info-dashboard"
+      className="h-full w-full flex flex-col relative bg-[var(--surface-canvas)] text-[var(--fg-primary)]"
+    >
       <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={onFileChange} />
       <input type="file" ref={jsonInputRef} className="hidden" accept=".json" onChange={onJsonImport} />
       
@@ -2541,18 +2544,18 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 <Filter className="w-3.5 h-3.5" />
                 <span>항목 필터</span>
                 {visibleSpecIds !== null ? (
-                  <span className="bg-brand-primary text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                  <span className="bg-[var(--sys-accent)] text-[var(--sys-fg-on-accent)] type-caption px-1.5 py-0.5 rounded font-bold tabular-nums">
                     {visibleSpecIds.size}/{allNonGroupSpecs.length}
                   </span>
                 ) : (
-                  <span className="text-[10px] opacity-70">전체</span>
+                  <span className="type-caption opacity-70">전체</span>
                 )}
               </button>
               {visibleSpecIds !== null && (
                 <button
                   type="button"
                   onClick={handleResetSpecFilter}
-                  className="p-1.5 bg-brand-error/10 hover:bg-brand-error/20 text-brand-error rounded-md text-xs transition-colors flex items-center gap-1"
+                  className="p-1.5 bg-[var(--status-danger-soft-bg)] hover:opacity-90 text-[var(--status-danger-fg)] rounded-md type-caption transition-colors flex items-center gap-1"
                   title="선택항목 초기화 (전체 항목 다시 표시)"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -2573,7 +2576,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               />
               {tableSearchQuery && (
                 <div className="absolute right-1 flex items-center gap-0.5 text-xs">
-                  <span className="text-[10px] text-brand-on-surface-variant px-1 font-medium select-none">
+                  <span className="type-caption text-brand-on-surface-variant px-1 font-medium select-none tabular-nums">
                     {searchMatchedSpecs.length > 0 ? `${tableSearchMatchIndex + 1}/${searchMatchedSpecs.length}` : '0'}
                   </span>
                   <button
@@ -2618,7 +2621,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     updateConfig({ isCompareMode: checked });
                   }} 
                 />
-                <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${isCompareMode ? 'translate-x-5' : 'translate-x-1'}`} />
+                <span className={`inline-block h-3 w-3 transform rounded-full bg-[var(--surface-default)] transition-transform ${isCompareMode ? 'translate-x-5' : 'translate-x-1'}`} />
               </div>
               <span className={`text-sm font-bold ${isCompareMode ? 'text-brand-primary' : 'text-brand-on-surface-variant'}`}>비교 모드 ({selectedProjectIds.size}개)</span>
             </label>
@@ -2640,7 +2643,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
             )}
             {/* Spreadsheet Zoom Controls */}
             <div className="flex items-center gap-1 bg-brand-surface-high border border-brand-outline rounded-md p-1 shadow-2xs">
-              <span className="text-[11px] text-brand-on-surface-variant font-medium ml-1 select-none">확대/축소:</span>
+              <span className="type-caption text-brand-on-surface-variant font-medium ml-1 select-none">확대/축소:</span>
               <button
                 type="button"
                 onClick={() => setSheetZoom(prev => Math.round(Math.max(0.5, prev - 0.1) * 100) / 100)}
@@ -2649,7 +2652,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               >
                 -
               </button>
-              <span className="text-xs font-mono px-1 font-bold text-brand-primary min-w-[42px] text-center select-none" title="현재 배율 (Ctrl + 마우스 휠 조절)">
+              <span className="text-xs font-mono tabular-nums px-1 font-bold text-brand-primary min-w-[42px] text-center select-none" title="현재 배율 (Ctrl + 마우스 휠 조절)">
                 {Math.round(sheetZoom * 100)}%
               </span>
               <button
@@ -2664,7 +2667,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 <button
                   type="button"
                   onClick={() => setSheetZoom(1.0)}
-                  className="px-1.5 py-0.5 text-[10px] bg-brand-surface hover:bg-brand-surface-highest rounded text-brand-on-surface-variant font-medium transition-colors ml-0.5"
+                  className="px-1.5 py-0.5 type-caption tabular-nums bg-brand-surface hover:bg-brand-surface-highest rounded text-brand-on-surface-variant font-medium transition-colors ml-0.5"
                   title="100% 원본 배율로 리셋"
                 >
                   100%
@@ -2696,11 +2699,11 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               await runExcelExportOrAudit(true);
               setIsExcelAuditModalOpen(true);
             }}
-            className={`px-2.5 py-1.5 rounded-md text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+            className={`px-2.5 py-1.5 rounded-md type-caption font-bold border transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap tabular-nums ${
               excelAuditReport
                 ? excelAuditReport.passed
-                  ? 'bg-emerald-500/15 border-emerald-500/45 text-emerald-400 hover:bg-emerald-500/25'
-                  : 'bg-amber-500/15 border-amber-500/45 text-amber-400 hover:bg-amber-500/25'
+                  ? 'bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)] hover:opacity-90'
+                  : 'bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)] hover:opacity-90'
                 : 'bg-brand-surface-high border-brand-outline text-brand-on-surface hover:bg-brand-surface-highest'
             }`}
             title="앱에서 보고 있는 필터링된 항목과 엑셀에서 추출된 항목이 100% 일치하는지 5인 검수 전문가 AGENT 전수 대조 리포트를 확인합니다"
@@ -2756,7 +2759,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   >
                     <Filter className="w-3.5 h-3.5" />
                     {visibleSpecIds !== null && (
-                      <span className="text-[10px] bg-brand-primary text-white px-1 rounded-full">{visibleSpecIds.size}</span>
+                      <span className="type-caption bg-[var(--sys-accent)] text-[var(--sys-fg-on-accent)] px-1 rounded tabular-nums">{visibleSpecIds.size}</span>
                     )}
                   </button>
                 </div>
@@ -2784,7 +2787,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     style={{ width: 300, minWidth: 300, maxWidth: 300 }}
                   >
                     {isFirstProject && (
-                      <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-brand-surface-highest border border-brand-primary/40 text-brand-primary text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1 select-none pointer-events-none z-10">
+                      <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-brand-surface-highest border border-brand-primary/40 text-brand-primary type-caption font-bold px-2 py-0.5 rounded shadow-xs flex items-center gap-1 select-none pointer-events-none z-10">
                         <Sparkles className="w-2.5 h-2.5" />
                         <span>기준 프로젝트</span>
                       </div>
@@ -2850,7 +2853,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                       color: adaptTextColorForTheme(imageRowProps.textColor, isLightMode) || undefined,
                       textDecoration: imageRowProps.isUnderline ? 'underline' : undefined,
                     }}
-                    className={`font-semibold ${imageRowProps.isDimmed ? 'opacity-60 text-slate-400' : ''}`}
+                    className={`font-semibold ${imageRowProps.isDimmed ? 'opacity-60 text-[var(--sys-fg-muted)]' : ''}`}
                   >
                     형상
                   </span>
@@ -2888,7 +2891,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     style={{ height: 160 }}
                   >
                     {url ? (
-                      <div className="relative w-full group rounded-md overflow-hidden bg-white flex items-center justify-center" style={{ height: 140 }}>
+                      <div className="relative w-full group rounded-md overflow-hidden bg-[var(--surface-default)] flex items-center justify-center" style={{ height: 140 }}>
                         <img
                           src={url}
                           alt={proj.title}
@@ -2906,11 +2909,11 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                             }
                           }}
                         />
-                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
-                          <button onClick={() => setExpandedImage(url)} className="p-1.5 bg-white/20 hover:bg-white/40 rounded text-white" title="확대">
+                        <div className="absolute inset-0 bg-[rgba(15,23,42,0.50)] opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+                          <button onClick={() => setExpandedImage(url)} className="p-1.5 bg-[var(--surface-subtle)] hover:bg-[var(--surface-subtle)] rounded text-[var(--fg-primary)]" title="확대">
                             <Maximize2 className="w-4 h-4" />
                           </button>
-                          <button onClick={() => triggerUpload(proj.id)} className="p-1.5 bg-white/20 hover:bg-white/40 rounded text-white" title="변경">
+                          <button onClick={() => triggerUpload(proj.id)} className="p-1.5 bg-[var(--surface-subtle)] hover:bg-[var(--surface-subtle)] rounded text-[var(--fg-primary)]" title="변경">
                             <RefreshCw className="w-4 h-4" />
                           </button>
                         </div>
@@ -2956,7 +2959,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     }`}>
                       <div className="flex items-center gap-1 w-full px-2 py-2 group/grp">
                         {spec.isLocked ? (
-                          <div className="text-amber-500 shrink-0 mr-0.5" title="행 위치 잠김 (우클릭하여 해제 가능)">
+                          <div className="text-[var(--status-warning-fg)] shrink-0 mr-0.5" title="행 위치 잠김 (우클릭하여 해제 가능)">
                             <Lock className="w-4 h-4" />
                           </div>
                         ) : (
@@ -3035,7 +3038,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                             value={val} 
                             onChange={(e: any) => handleUpdateSpecData(p.id, spec.id, e.target.value)}
                             onPaste={(e: any) => handleCellPaste(e, spec.id, p.id)}
-                            className="bg-transparent border-none outline-none w-full px-3 py-1.5 text-right font-bold text-brand-primary focus:ring-1 focus:ring-brand-primary rounded placeholder:text-brand-on-surface-variant/40"
+                            className="bg-transparent border-none outline-none w-full px-3 py-1.5 text-right font-bold tabular-nums text-brand-primary focus:ring-1 focus:ring-brand-primary rounded placeholder:text-brand-on-surface-variant/40"
                             placeholder={spec.label.toUpperCase() === 'TYPE' ? "함종 입력" : ""}
                           />
                         </td>
@@ -3066,7 +3069,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   }`}>
                     <div className="flex items-center gap-1.5 w-full px-2 py-1.5 h-full pl-6">
                       {spec.isLocked ? (
-                        <div className="text-amber-500 shrink-0" title="행 위치 잠김 (우클릭하여 해제 가능)">
+                        <div className="text-[var(--status-warning-fg)] shrink-0" title="행 위치 잠김 (우클릭하여 해제 가능)">
                           <Lock className="w-4 h-4" />
                         </div>
                       ) : (
@@ -3078,10 +3081,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         <button
                           type="button"
                           onClick={() => setMemoModal({ isOpen: true, specId: spec.id, label: spec.label, memo: spec.memo || '' })}
-                          className="shrink-0 text-amber-500 hover:text-amber-600 p-0.5 rounded transition-transform hover:scale-110"
+                          className="shrink-0 text-[var(--status-warning-fg)] hover:opacity-80 p-0.5 rounded transition-transform hover:scale-110"
                           title={`메모: ${spec.memo}`}
                         >
-                          <StickyNote className="w-3.5 h-3.5 fill-amber-400/20" />
+                          <StickyNote className="w-3.5 h-3.5 fill-[var(--status-warning-soft-bg)]" />
                         </button>
                       )}
                       <div className="flex flex-col w-full min-w-0">
@@ -3094,7 +3097,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               onContextMenu={(e: any) => handleContextMenu(e, spec)}
                               onPaste={(e: any) => handleCellPaste(e, spec.id, 'label')}
                               className={`bg-transparent border-none outline-none w-full text-brand-on-surface p-0 leading-tight ${
-                                spec.isDimmed ? 'opacity-60 text-slate-400 dark:text-slate-500 font-normal' : 'font-semibold'
+                                spec.isDimmed ? 'opacity-60 text-[var(--sys-fg-muted)] font-normal' : 'font-semibold'
                               } ${spec.isUnderline ? 'underline underline-offset-2' : ''} ${
                                 spec.formula ? 'font-bold' : ''
                               }`}
@@ -3110,7 +3113,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               e.stopPropagation();
                               handleContextMenu(e, spec);
                             }}
-                            className="text-[11px] font-semibold text-indigo-400 select-none cursor-pointer hover:underline mt-0.5"
+                            className="type-caption font-semibold text-[var(--sys-accent)] select-none cursor-pointer hover:underline mt-0.5"
                             title={`제원비 분석 적용 중 (기준: ${projects.find(p => p.id === spec.ratioBaseProjectId)?.title || '기준'}) - 클릭하여 변경 또는 해제`}
                           >
                             (제원비)
@@ -3126,8 +3129,8 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                           }} 
                           className={`p-0.5 rounded transition-colors ${
                             spec.isRatioMode 
-                              ? 'text-indigo-400 hover:text-indigo-300 bg-indigo-500/10' 
-                              : 'text-brand-on-surface-variant hover:text-indigo-400'
+                              ? 'text-[var(--sys-accent)] bg-[var(--status-info-soft-bg)]' 
+                              : 'text-brand-on-surface-variant hover:text-[var(--sys-accent)]'
                           }`} 
                           title="수식 및 제원비 분석 메뉴"
                         >
@@ -3148,7 +3151,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   <td 
                     className={`sticky z-10 border-b border-r border-brand-outline p-0 ${
                       isFormulaRow 
-                        ? 'bg-blue-950/60 border-blue-500/30' 
+                        ? 'bg-[var(--status-info-soft-bg)] border-[var(--status-info-border)]' 
                         : 'bg-brand-surface'
                     }`} 
                     style={{ left: 250 }}
@@ -3178,9 +3181,9 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         onContextMenu={(e) => handleCellContextMenu(e, spec, p)}
                         className={`border-b border-r border-brand-outline p-0 relative transition-colors ${
                           isFormulaRow 
-                            ? 'bg-blue-950/60 border-blue-500/40 text-blue-200 font-semibold shadow-inner' 
+                            ? 'bg-[var(--status-info-soft-bg)] border-[var(--status-info-border)] text-[var(--sys-accent)] font-semibold' 
                             : isRatioBase
-                              ? 'bg-indigo-950/50 ring-1 ring-inset ring-indigo-500/30'
+                              ? 'bg-[var(--status-info-soft-bg)] ring-1 ring-inset ring-[var(--status-info-border)]'
                               : isBaseline 
                                 ? 'bg-brand-primary/5' 
                                 : ''
@@ -3198,10 +3201,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               onPaste={(e: any) => handleCellPaste(e, spec.id, p.id)}
                               onContextMenu={(e: any) => handleCellContextMenu(e, spec, p)}
                               readOnly={isFormulaRow}
-                              className={`bg-transparent border-none outline-none w-full text-right transition-colors p-0 m-0 leading-snug ${
-                                spec.isDimmed ? 'opacity-60 text-slate-400 dark:text-slate-500' : ''
-                              } ${isDiff ? 'text-brand-error font-bold' : 'text-brand-on-surface'} ${
-                                isFormulaRow ? 'cursor-not-allowed font-bold text-indigo-200' : ''
+                              className={`bg-transparent border-none outline-none w-full text-right tabular-nums transition-colors p-0 m-0 leading-snug ${
+                                spec.isDimmed ? 'opacity-60 text-[var(--sys-fg-muted)]' : ''
+                              } ${isDiff ? 'text-[var(--status-danger-fg)] font-bold' : 'text-brand-on-surface'} ${
+                                isFormulaRow ? 'cursor-not-allowed font-bold text-[var(--sys-accent)]' : ''
                               }`}
                               style={{
                                 color: isFormulaRow ? undefined : (adaptTextColorForTheme(spec.textColor, isLightMode) || undefined),
@@ -3209,18 +3212,18 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               }}
                               placeholder={isFormulaRow ? "자동 계산됨" : "-"}
                             />
-                            <div className="text-xs font-semibold leading-none -mt-0.5 tracking-tight text-right w-full flex items-center justify-end">
+                            <div className="type-caption font-semibold tabular-nums leading-none -mt-0.5 tracking-tight text-right w-full flex items-center justify-end">
                               {isRatioBase ? (
-                                <span className="text-indigo-400 font-bold">
+                                <span className="text-[var(--sys-accent)] font-bold">
                                   (1.0)
                                 </span>
                               ) : (
                                 <span className={`font-bold ${
                                   parseFloat(ratioVal || '1') > 1.0
-                                    ? 'text-emerald-400'
+                                    ? 'text-[var(--status-success-fg)]'
                                     : parseFloat(ratioVal || '1') < 1.0
-                                      ? 'text-rose-400'
-                                      : 'text-indigo-300'
+                                      ? 'text-[var(--status-danger-fg)]'
+                                      : 'text-[var(--sys-accent)]'
                                 }`}>
                                   ({ratioVal !== null ? ratioVal : '-'})
                                 </span>
@@ -3235,10 +3238,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               onPaste={(e: any) => handleCellPaste(e, spec.id, p.id)}
                               onContextMenu={(e: any) => handleCellContextMenu(e, spec, p)}
                               readOnly={isFormulaRow}
-                              className={`bg-transparent border-none outline-none flex-1 px-2 py-1.5 text-right transition-colors ${
-                                spec.isDimmed ? 'opacity-60 text-slate-400 dark:text-slate-500' : ''
-                              } ${isDiff ? 'text-brand-error font-bold' : 'text-brand-on-surface'} ${
-                                isFormulaRow ? 'cursor-not-allowed font-bold text-indigo-200' : ''
+                              className={`bg-transparent border-none outline-none flex-1 px-2 py-1.5 text-right tabular-nums transition-colors ${
+                                spec.isDimmed ? 'opacity-60 text-[var(--sys-fg-muted)]' : ''
+                              } ${isDiff ? 'text-[var(--status-danger-fg)] font-bold' : 'text-brand-on-surface'} ${
+                                isFormulaRow ? 'cursor-not-allowed font-bold text-[var(--sys-accent)]' : ''
                               }`}
                               style={{
                                 color: isFormulaRow ? undefined : (adaptTextColorForTheme(spec.textColor, isLightMode) || undefined),
@@ -3265,7 +3268,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                       <button
                         type="button"
                         onClick={handleResetSpecFilter}
-                        className="mt-2 px-3 py-1.5 bg-brand-primary text-white rounded text-xs font-bold hover:bg-brand-primary/90 flex items-center gap-1.5 shadow-sm"
+                        className="mt-2 px-3 py-1.5 bg-brand-primary text-accent-on rounded text-xs font-bold hover:bg-brand-primary/90 flex items-center gap-1.5 shadow-sm"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>항목 필터 초기화 (전체 표시)</span>
@@ -3282,11 +3285,11 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
 
       {/* Expanded Image Modal */}
       {expandedImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={() => setExpandedImage(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.80)] backdrop-blur-sm p-4" onClick={() => setExpandedImage(null)}>
           <div className="relative max-w-full max-h-full">
             <button 
               onClick={() => setExpandedImage(null)}
-              className="absolute -top-12 right-0 p-2 text-white hover:text-brand-primary bg-black/50 rounded-full"
+              className="absolute -top-12 right-0 p-2 text-[var(--fg-primary)] hover:text-brand-primary bg-[rgba(15,23,42,0.50)] rounded-full"
             >
               <X className="w-6 h-6" />
             </button>
@@ -3297,7 +3300,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
 
       {/* Row Config & Formula & Item Filter Modal (Draggable) */}
       {rowConfigModal.isOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" onClick={() => setRowConfigModal({ isOpen: false, specId: null, activeTab: 'filter' })}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(15,23,42,0.50)] backdrop-blur-sm p-4" onClick={() => setRowConfigModal({ isOpen: false, specId: null, activeTab: 'filter' })}>
           <div 
             className="bg-brand-surface p-6 rounded-xl shadow-2xl border border-brand-outline flex flex-col max-h-[92vh] w-[1240px] max-w-[96vw] transition-transform duration-75" 
             style={{ transform: `translate(${modalPos.x}px, ${modalPos.y}px)` }}
@@ -3328,11 +3331,11 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         : '항목 표시 필터 및 행 관리'}
                   </span>
                   {visibleSpecIds !== null && (
-                    <span className="text-xs bg-brand-primary/10 text-brand-primary font-medium px-2 py-0.5 rounded-full">
+                    <span className="type-caption bg-brand-primary/10 text-brand-primary font-medium px-2 py-0.5 rounded tabular-nums">
                       필터 적용 중 ({visibleSpecIds.size}/{allNonGroupSpecs.length})
                     </span>
                   )}
-                  <span className="text-[11px] text-brand-on-surface-variant font-normal bg-brand-surface-high px-2 py-0.5 rounded ml-2">
+                  <span className="type-caption text-brand-on-surface-variant font-normal bg-brand-surface-high px-2 py-0.5 rounded ml-2">
                     헤더를 마우스로 드래그하여 이동
                   </span>
                 </h3>
@@ -3350,14 +3353,14 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
             <div className="bg-brand-surface-high p-3.5 rounded-lg mb-4 border border-brand-outline flex flex-col gap-3 shrink-0">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-start gap-3">
-                  <div className={`p-2 rounded-md ${isRowLocked ? 'bg-amber-500/10 text-amber-500' : 'bg-brand-surface text-brand-on-surface-variant'}`}>
+                  <div className={`p-2 rounded-md ${isRowLocked ? 'bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)]' : 'bg-brand-surface text-brand-on-surface-variant'}`}>
                     {isRowLocked ? <Lock className="w-5 h-5" /> : <Unlock className="w-5 h-5" />}
                   </div>
                   <div>
                     <div className="font-bold text-brand-on-surface text-sm flex items-center gap-2">
                       <span>행 위치 및 텍스트 디자인 서식</span>
                       {isRowLocked && (
-                        <span className="text-xs bg-amber-500/20 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded font-medium">
+                        <span className="type-caption bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] px-1.5 py-0.5 rounded font-medium">
                           위치 고정됨
                         </span>
                       )}
@@ -3436,14 +3439,14 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     }`}
                   >
                     <span 
-                      className="w-3 h-3 rounded-full border border-black/20 shrink-0" 
+                      className="w-3 h-3 rounded-full border border-[var(--border-default)] shrink-0" 
                       style={{ backgroundColor: c.color || '#94a3b8' }} 
                     />
                     <span>{c.label}</span>
                   </button>
                 ))}
                 <div className="flex items-center gap-1 ml-auto">
-                  <span className="text-[11px] text-brand-on-surface-variant font-medium">직접 선택:</span>
+                  <span className="type-caption text-brand-on-surface-variant font-medium">직접 선택:</span>
                   <input
                     type="color"
                     value={rowTextColor || '#38bdf8'}
@@ -3495,7 +3498,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     )}
                   </div>
                   {isRowRatioMode && (
-                    <span className="text-[11px] text-brand-on-surface-variant font-normal">
+                    <span className="type-caption text-brand-on-surface-variant font-normal">
                       * 기준 프로젝트 대비 비율만 숫자로 표기됩니다 (예: 1.1, 0.9, 기준: 1.0)
                     </span>
                   )}
@@ -3505,7 +3508,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               {/* Row Memo Input in Modal */}
               {!rowConfigModal.isImageRow && rowConfigModal.specId && (
                 <div className="flex items-center gap-2 bg-brand-surface p-2 rounded border border-brand-outline/60">
-                  <StickyNote className="w-4 h-4 text-amber-500 shrink-0" />
+                  <StickyNote className="w-4 h-4 text-[var(--status-warning-fg)] shrink-0" />
                   <span className="text-xs font-semibold text-brand-on-surface shrink-0">행 메모:</span>
                   <input
                     type="text"
@@ -3532,7 +3535,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 >
                   <ListFilter className="w-4 h-4" />
                   <span>항목 표시 필터</span>
-                  <span className="text-xs bg-brand-surface-high px-1.5 py-0.5 rounded-full">
+                  <span className="type-caption bg-brand-surface-high px-1.5 py-0.5 rounded tabular-nums">
                     {tempVisibleSpecIds.size}/{allNonGroupSpecs.length}
                   </span>
                 </button>
@@ -3550,7 +3553,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                     <Calculator className="w-4 h-4" />
                     <span>수식 설정</span>
                     {specs.find(s => s.id === rowConfigModal.specId)?.formula && (
-                      <span className="text-[10px] bg-brand-primary text-white px-1.5 py-0.2 rounded-full">
+                      <span className="type-caption bg-brand-primary text-accent-on px-1.5 py-0.5 rounded">
                         설정됨
                       </span>
                     )}
@@ -3594,7 +3597,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                           onClick={() => setFilterLayoutMode('grouped')}
                           className={`px-2 py-1 text-xs rounded flex items-center gap-1 transition-all ${
                             filterLayoutMode === 'grouped'
-                              ? 'bg-brand-primary text-white font-bold shadow-xs'
+                              ? 'bg-brand-primary text-accent-on font-bold shadow-xs'
                               : 'text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high'
                           }`}
                           title="그룹별 분류 4열 보기"
@@ -3607,7 +3610,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                           onClick={() => setFilterLayoutMode('flat')}
                           className={`px-2 py-1 text-xs rounded flex items-center gap-1 transition-all ${
                             filterLayoutMode === 'flat'
-                              ? 'bg-brand-primary text-white font-bold shadow-xs'
+                              ? 'bg-brand-primary text-accent-on font-bold shadow-xs'
                               : 'text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high'
                           }`}
                           title="전체 항목 통합 4열 보기"
@@ -3664,10 +3667,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   {/* Summary Status */}
                   <div className="flex items-center justify-between text-xs px-1 text-brand-on-surface-variant">
                     <span>
-                      총 <strong className="text-brand-on-surface">{allNonGroupSpecs.length}</strong>개 항목 중 <strong className="text-brand-primary">{tempVisibleSpecIds.size}</strong>개 표시 선택됨 (화면 4열 정렬)
+                      총 <strong className="text-brand-on-surface tabular-nums">{allNonGroupSpecs.length}</strong>개 항목 중 <strong className="text-brand-primary tabular-nums">{tempVisibleSpecIds.size}</strong>개 표시 선택됨 (화면 4열 정렬)
                     </span>
                     {tempVisibleSpecIds.size < allNonGroupSpecs.length && (
-                      <span className="text-amber-600 dark:text-amber-400 font-medium">
+                      <span className="text-[var(--status-warning-fg)] font-medium tabular-nums">
                         ({allNonGroupSpecs.length - tempVisibleSpecIds.size}개 숨김 처리됨)
                       </span>
                     )}
@@ -3719,7 +3722,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                                   <Layers className="w-3.5 h-3.5 text-brand-primary" />
                                   <span>{g.group ? g.group.label : '기본 항목'}</span>
                                 </span>
-                                <span className="text-[11px] text-brand-on-surface-variant bg-brand-surface px-1.5 py-0.5 rounded border border-brand-outline/60 font-medium">
+                                <span className="type-caption tabular-nums text-brand-on-surface-variant bg-brand-surface px-1.5 py-0.5 rounded border border-brand-outline/60 font-medium">
                                   {groupSelectedCount} / {g.children.length}
                                 </span>
                               </div>
@@ -3727,7 +3730,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               <button
                                 type="button"
                                 onClick={() => setTempVisibleSpecIds(new Set(g.children.map(c => c.id)))}
-                                className="text-[11px] text-brand-primary font-medium hover:underline px-2 py-0.5 rounded hover:bg-brand-primary/10 transition-colors"
+                                className="type-caption text-brand-primary font-medium hover:underline px-2 py-0.5 rounded hover:bg-brand-primary/10 transition-colors"
                                 title="이 그룹의 하위 항목만 화면에 표시"
                               >
                                 이 그룹만
@@ -3764,17 +3767,17 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                                         {c.label}
                                       </span>
                                       {c.description && (
-                                        <span className="text-[10px] text-brand-on-surface-variant shrink-0 bg-brand-surface-high px-1 py-0.2 rounded border border-brand-outline/40">
+                                        <span className="type-caption text-brand-on-surface-variant shrink-0 bg-brand-surface-high px-1 py-0.5 rounded border border-brand-outline/40">
                                           {c.description}
                                         </span>
                                       )}
                                       {c.isLocked && (
-                                        <span className="flex items-center gap-0.5 text-[10px] text-amber-500 font-medium shrink-0" title="위치잠금">
+                                        <span className="flex items-center gap-0.5 type-caption text-[var(--status-warning-fg)] font-medium shrink-0" title="위치잠금">
                                           <Lock className="w-2.5 h-2.5" />
                                         </span>
                                       )}
                                       {c.formula && (
-                                        <span className="text-[9px] bg-brand-primary/10 text-brand-primary px-1 py-0.2 rounded font-bold shrink-0" title="수식">
+                                        <span className="type-caption bg-brand-primary/10 text-brand-primary px-1 py-0.5 rounded font-bold shrink-0" title="수식">
                                           fx
                                         </span>
                                       )}
@@ -3783,7 +3786,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                                     <button
                                       type="button"
                                       onClick={() => setTempVisibleSpecIds(new Set([c.id]))}
-                                      className="opacity-0 group-hover/item:opacity-100 text-[10px] text-brand-primary hover:underline px-1 py-0.5 transition-opacity shrink-0 ml-1 rounded hover:bg-brand-primary/10"
+                                      className="opacity-0 group-hover/item:opacity-100 type-caption text-brand-primary hover:underline px-1 py-0.5 transition-opacity shrink-0 ml-1 rounded hover:bg-brand-primary/10"
                                       title="이 항목만 단독으로 화면에 표시"
                                     >
                                       단독
@@ -3841,24 +3844,24 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                                         {c.label}
                                       </span>
                                       {c.description && (
-                                        <span className="text-[10px] text-brand-on-surface-variant shrink-0 bg-brand-surface-high px-1 py-0.2 rounded border border-brand-outline/40">
+                                        <span className="type-caption text-brand-on-surface-variant shrink-0 bg-brand-surface-high px-1 py-0.5 rounded border border-brand-outline/40">
                                           {c.description}
                                         </span>
                                       )}
                                     </div>
                                     {parentGroup && (
-                                      <span className="text-[9px] text-brand-on-surface-variant/80 truncate">
+                                      <span className="type-caption text-brand-on-surface-variant/80 truncate">
                                         {parentGroup.label}
                                       </span>
                                     )}
                                   </div>
                                   {c.isLocked && (
-                                    <span className="flex items-center gap-0.5 text-[10px] text-amber-500 font-medium shrink-0" title="위치잠금">
+                                    <span className="flex items-center gap-0.5 type-caption text-[var(--status-warning-fg)] font-medium shrink-0" title="위치잠금">
                                       <Lock className="w-2.5 h-2.5" />
                                     </span>
                                   )}
                                   {c.formula && (
-                                    <span className="text-[9px] bg-brand-primary/10 text-brand-primary px-1 py-0.2 rounded font-bold shrink-0" title="수식">
+                                    <span className="type-caption bg-brand-primary/10 text-brand-primary px-1 py-0.5 rounded font-bold shrink-0" title="수식">
                                       fx
                                     </span>
                                   )}
@@ -3867,7 +3870,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                                 <button
                                   type="button"
                                   onClick={() => setTempVisibleSpecIds(new Set([c.id]))}
-                                  className="opacity-0 group-hover/item:opacity-100 text-[10px] text-brand-primary hover:underline px-1 py-0.5 transition-opacity shrink-0 ml-1 rounded hover:bg-brand-primary/10"
+                                  className="opacity-0 group-hover/item:opacity-100 type-caption text-brand-primary hover:underline px-1 py-0.5 transition-opacity shrink-0 ml-1 rounded hover:bg-brand-primary/10"
                                   title="이 항목만 단독으로 화면에 표시"
                                 >
                                   단독
@@ -3899,7 +3902,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         <span className="w-2 h-2 rounded-full bg-brand-primary" />
                         4개 항목 연속 수식 조합:
                       </span>
-                      <span className="text-[11px] text-brand-primary font-mono bg-brand-surface px-2.5 py-0.5 rounded border border-brand-outline font-bold shadow-2xs">
+                      <span className="type-caption text-brand-primary font-mono bg-brand-surface px-2.5 py-0.5 rounded border border-brand-outline font-bold shadow-2xs">
                         {(() => {
                           const parts: string[] = [];
                           for (let i = 0; i < 7; i++) {
@@ -4022,7 +4025,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                             onClick={() => setRowDecimalPlaces(dp)}
                             className={`px-2.5 py-1 text-xs rounded border transition-colors ${
                               rowDecimalPlaces === dp
-                                ? 'bg-brand-primary text-white border-brand-primary font-bold shadow-xs'
+                                ? 'bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs'
                                 : 'bg-brand-surface border-brand-outline hover:bg-brand-surface-high text-brand-on-surface'
                             }`}
                           >
@@ -4030,19 +4033,19 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                           </button>
                         ))}
                       </div>
-                      <span className="text-[11px] text-brand-on-surface-variant">
+                      <span className="type-caption text-brand-on-surface-variant">
                         (수식 계산 결과의 표시 소수점 단위를 설정합니다)
                       </span>
                     </div>
 
                     {/* Live Preview of Calculation */}
                     <div className="bg-brand-surface p-2.5 rounded-lg border border-brand-outline/60 mt-3 flex flex-col gap-1.5">
-                      <div className="text-[11px] font-semibold text-brand-on-surface flex items-center justify-between">
+                      <div className="type-caption font-semibold text-brand-on-surface flex items-center justify-between">
                         <span className="flex items-center gap-1.5 text-brand-primary font-bold">
                           <Sparkles className="w-3.5 h-3.5" />
                           계산 결과 실시간 미리보기:
                         </span>
-                        <span className="text-[10px] text-brand-on-surface-variant font-mono">
+                        <span className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
                           (소수점 {rowDecimalPlaces}자리 적용 기준)
                         </span>
                       </div>
@@ -4083,7 +4086,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                           return (
                             <div key={p.id} className="bg-brand-surface-high/60 px-2.5 py-1.5 rounded border border-brand-outline/50 flex items-center justify-between text-xs">
                               <span className="text-brand-on-surface-variant truncate max-w-[90px]">{p.title}:</span>
-                              <span className="font-mono font-bold text-brand-primary">{previewVal || '-'}</span>
+                              <span className="font-mono tabular-nums font-bold text-brand-primary">{previewVal || '-'}</span>
                             </div>
                           );
                         })}
@@ -4103,10 +4106,10 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                       <button
                         type="button"
                         onClick={() => handleApplyFormula()}
-                        className="px-5 py-2 bg-brand-primary text-white rounded hover:bg-brand-primary/90 font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+                        className="px-4 py-1.5 bg-brand-surface border border-brand-primary text-brand-primary rounded hover:bg-brand-primary/10 font-bold text-xs transition-colors flex items-center gap-1.5"
                       >
                         <Check className="w-4 h-4" />
-                        <span>수식 설정 적용 및 저장</span>
+                        <span>수식 미리 적용</span>
                       </button>
                     </div>
                   </div>
@@ -4115,23 +4118,56 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between gap-3 mt-4 border-t border-brand-outline pt-4 shrink-0">
+            <div className="flex items-center justify-between gap-3 mt-4 border-t border-[var(--border-default)] pt-4 shrink-0">
               <div className="flex items-center gap-2">
                 {rowConfigModal.activeTab === 'config' && rowConfigModal.specId && !specs.find(s => s.id === rowConfigModal.specId)?.isGroup && (
                   <button 
                     type="button"
                     onClick={handleResetFormula} 
-                    className="px-3 py-1.5 border border-brand-error text-brand-error rounded hover:bg-brand-error/10 text-xs transition-colors flex items-center gap-1 font-medium"
+                    className="px-3 py-1.5 border border-[var(--status-danger-border)] text-[var(--status-danger-fg)] rounded hover:bg-[var(--status-danger-soft-bg)] type-control transition-colors flex items-center gap-1 font-medium"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>수식 초기화</span>
                   </button>
                 )}
-                {visibleSpecIds !== null && rowConfigModal.activeTab === 'filter' && (
+                {rowConfigModal.specId && (!tempVisibleSpecIds.has(rowConfigModal.specId) || (visibleSpecIds !== null && !visibleSpecIds.has(rowConfigModal.specId))) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const targetId = rowConfigModal.specId!;
+                      setTempVisibleSpecIds(prev => {
+                        const next = new Set(prev);
+                        next.add(targetId);
+                        return next;
+                      });
+                      if (visibleSpecIds !== null) {
+                        const nextVis = new Set(visibleSpecIds);
+                        nextVis.add(targetId);
+                        const nextHidden = (latestDataRef.current.shipInfoConfig?.hiddenRowIds || []).filter(id => id !== targetId);
+                        if (nextVis.size >= allNonGroupSpecs.length || nextHidden.length === 0) {
+                          handleResetSpecFilter();
+                        } else {
+                          const visArr = Array.from(nextVis);
+                          setVisibleSpecIds(nextVis);
+                          try {
+                            localStorage.setItem(`ship_info_visible_rows_${tabId}`, JSON.stringify(visArr));
+                            localStorage.setItem(`ship_info_hidden_rows_${tabId}`, JSON.stringify(nextHidden));
+                          } catch {}
+                          updateConfig({ visibleRowIds: visArr, hiddenRowIds: nextHidden });
+                        }
+                      }
+                    }}
+                    className="px-3 py-1.5 bg-[var(--surface-subtle)] hover:bg-[var(--sys-surface-raised)] text-[var(--fg-primary)] type-control rounded border border-[var(--border-default)] flex items-center gap-1.5 transition-colors"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>행 숨김 해제</span>
+                  </button>
+                )}
+                {visibleSpecIds !== null && (
                   <button
                     type="button"
                     onClick={handleResetSpecFilter}
-                    className="px-3 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface text-xs rounded border border-brand-outline flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-1.5 bg-[var(--surface-subtle)] hover:bg-[var(--sys-surface-raised)] text-[var(--fg-primary)] type-control rounded border border-[var(--border-default)] flex items-center gap-1.5 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>필터 해제 (전체 항목 표시)</span>
@@ -4143,14 +4179,14 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 <button 
                   type="button"
                   onClick={() => setRowConfigModal({ isOpen: false, specId: null, activeTab: 'filter' })} 
-                  className="px-4 py-2 border border-brand-outline text-brand-on-surface rounded hover:bg-brand-surface-high text-xs font-medium transition-colors"
+                  className="px-4 py-2 border border-[var(--border-default)] text-[var(--fg-secondary)] rounded hover:bg-[var(--surface-subtle)] type-control font-medium transition-colors"
                 >
                   취소
                 </button>
                 <button 
                   type="button"
                   onClick={rowConfigModal.activeTab === 'config' ? () => handleApplyFormula() : saveRowConfig} 
-                  className="px-4 py-2 bg-brand-primary text-white rounded hover:bg-brand-primary/90 font-bold text-xs shadow-sm transition-colors flex items-center gap-1"
+                  className="px-4 py-2 bg-[var(--accent)] text-[var(--accent-on)] rounded hover:bg-[var(--accent-hover)] font-bold type-control shadow-sm transition-colors flex items-center gap-1"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>{rowConfigModal.activeTab === 'config' ? '수식 적용 및 저장' : '설정 및 선택 항목 적용'}</span>
@@ -4176,7 +4212,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               <span className="font-bold text-sm text-brand-primary truncate max-w-[280px]">
                 {(rowContextMenu.spec.label || '').replace(/^[,#\s]+/, (m) => (m.includes('#') || m.includes(',')) ? '' : m) || '선택 항목'}
               </span>
-              <span className="text-[10px] bg-brand-surface-high px-2 py-0.5 rounded text-brand-on-surface-variant font-medium shrink-0">
+              <span className="type-caption bg-brand-surface-high px-2 py-0.5 rounded text-brand-on-surface-variant font-medium shrink-0">
                 행 속성 및 수식 / 제원비
               </span>
             </div>
@@ -4193,7 +4229,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
           <div className="grid grid-cols-2 gap-3.5">
             {/* Left Column: 행 설정 & 수식 */}
             <div className="flex flex-col gap-1 pr-2 border-r border-brand-outline/60">
-              <div className="text-[11px] font-bold text-brand-on-surface-variant px-1 pb-1 flex items-center gap-1.5">
+              <div className="type-caption font-bold text-brand-on-surface-variant px-1 pb-1 flex items-center gap-1.5">
                 <Settings2 className="w-3.5 h-3.5 text-brand-primary" />
                 <span>행 설정 및 수식</span>
               </div>
@@ -4211,16 +4247,16 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   <Calculator className="w-3.5 h-3.5 text-brand-primary" />
                   <span>수식 설정</span>
                   {rowContextMenu.spec.formula ? (
-                    <span className="ml-auto text-[9px] bg-brand-primary text-white px-1.5 py-0.2 rounded font-bold">fx 설정됨</span>
+                    <span className="ml-auto type-caption bg-brand-primary text-accent-on px-1.5 py-0.5 rounded font-bold">fx 설정됨</span>
                   ) : (
-                    <span className="ml-auto text-[9px] text-brand-on-surface-variant">미설정</span>
+                    <span className="ml-auto type-caption text-brand-on-surface-variant">미설정</span>
                   )}
                 </button>
               )}
 
               {/* Quick Decimal Precision Selector (if row has formula or normal numeric) */}
               {!rowContextMenu.spec.isGroup && (
-                <div className="bg-brand-surface-high/40 p-1.5 rounded-md border border-brand-outline/40 my-0.5 flex items-center justify-between gap-1 text-[11px]">
+                <div className="bg-brand-surface-high/40 p-1.5 rounded-md border border-brand-outline/40 my-0.5 flex items-center justify-between gap-1 type-caption">
                   <span className="text-brand-on-surface-variant font-medium shrink-0">소수점 자릿수:</span>
                   <div className="flex items-center gap-0.5">
                     {[0, 1, 2, 3].map(dp => {
@@ -4237,9 +4273,9 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                               spec: { ...prev.spec, decimalPlaces: dp }
                             } : null);
                           }}
-                          className={`w-5 h-5 rounded text-[10px] font-bold transition-colors ${
+                          className={`w-5 h-5 rounded type-caption tabular-nums font-bold transition-colors ${
                             isActive
-                              ? 'bg-brand-primary text-white shadow-2xs'
+                              ? 'bg-brand-primary text-accent-on shadow-2xs'
                               : 'bg-brand-surface hover:bg-brand-surface-high text-brand-on-surface border border-brand-outline/40'
                           }`}
                           title={`소수점 ${dp}자리로 설정`}
@@ -4261,7 +4297,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 }}
                 className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-brand-on-surface hover:bg-brand-surface-high rounded-md transition-colors text-left"
               >
-                {rowContextMenu.spec.isLocked ? <Lock className="w-3.5 h-3.5 text-amber-500" /> : <Unlock className="w-3.5 h-3.5 text-brand-on-surface-variant" />}
+                {rowContextMenu.spec.isLocked ? <Lock className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" /> : <Unlock className="w-3.5 h-3.5 text-brand-on-surface-variant" />}
                 <span>{rowContextMenu.spec.isLocked ? '행 위치 잠금 해제' : '행 위치 잠금'}</span>
               </button>
 
@@ -4321,9 +4357,9 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 }}
                 className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-brand-on-surface hover:bg-brand-surface-high rounded-md transition-colors text-left"
               >
-                <StickyNote className="w-3.5 h-3.5 text-amber-500" />
+                <StickyNote className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
                 <span>{rowContextMenu.spec.memo ? '메모 수정' : '메모 삽입'}</span>
-                {rowContextMenu.spec.memo && <span className="ml-auto text-[10px] text-amber-500 font-bold">있음</span>}
+                {rowContextMenu.spec.memo && <span className="ml-auto type-caption text-[var(--status-warning-fg)] font-bold">있음</span>}
               </button>
 
               <div className="h-px bg-brand-outline/40 my-0.5" />
@@ -4398,35 +4434,35 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
 
             {/* Right Column: 제원비 분석 (기준 대비 증감 비율) */}
             <div className="flex flex-col gap-1 pl-1">
-              <div className="text-[11px] font-bold text-indigo-400 px-1 pb-1 flex items-center justify-between">
+              <div className="type-caption font-bold text-[var(--sys-accent)] px-1 pb-1 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <Percent className="w-3.5 h-3.5" />
                   제원비 분석 (비율 계산)
                 </span>
                 {rowContextMenu.spec.isRatioMode ? (
-                  <span className="text-[9px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.2 rounded font-bold border border-indigo-500/30">
+                  <span className="type-caption bg-[var(--status-info-soft-bg)] text-[var(--sys-accent)] px-1.5 py-0.5 rounded font-bold border border-[var(--status-info-border)]">
                     분석중
                   </span>
                 ) : (
-                  <span className="text-[9px] text-brand-on-surface-variant font-medium">
+                  <span className="type-caption text-brand-on-surface-variant font-medium">
                     미적용
                   </span>
                 )}
               </div>
 
-              <p className="text-[11px] text-brand-on-surface-variant leading-tight px-1 mb-1">
+              <p className="type-caption text-brand-on-surface-variant leading-tight px-1 mb-1">
                 기준 호선 대비 배수<strong className="text-brand-on-surface font-semibold">(1.0, 1.15 등)</strong>를 원본 데이터 아래행에 괄호로 표기합니다.
               </p>
 
               {rowContextMenu.spec.isRatioMode ? (
-                <div className="bg-indigo-950/20 border border-indigo-500/30 rounded-lg p-2.5 flex flex-col gap-1.5">
+                <div className="bg-[var(--status-info-soft-bg)] border border-[var(--status-info-border)] rounded-lg p-2.5 flex flex-col gap-1.5">
                   <div className="text-xs text-brand-on-surface">
                     현재 기준:{' '}
-                    <strong className="text-indigo-400 font-bold">
+                    <strong className="text-[var(--sys-accent)] font-bold">
                       {projects.find(p => p.id === rowContextMenu.spec.ratioBaseProjectId)?.title || '선택됨'} (1.0)
                     </strong>
                   </div>
-                  <div className="text-[11px] font-semibold text-brand-on-surface-variant mt-1">
+                  <div className="type-caption font-semibold text-brand-on-surface-variant mt-1">
                     기준 프로젝트 변경:
                   </div>
                   <div className="flex flex-col gap-1 max-h-[150px] overflow-y-auto pr-0.5">
@@ -4440,13 +4476,13 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         }}
                         className={`flex items-center justify-between px-2.5 py-1.5 text-xs rounded text-left transition-colors ${
                           rowContextMenu.spec.ratioBaseProjectId === p.id
-                            ? 'bg-indigo-600/30 text-indigo-300 font-bold border border-indigo-500/50'
+                            ? 'bg-[var(--status-info-soft-bg)] text-[var(--sys-accent)] font-bold border border-[var(--status-info-border)]'
                             : 'bg-brand-surface hover:bg-brand-surface-high text-brand-on-surface border border-brand-outline/50'
                         }`}
                       >
                         <span className="truncate">↳ {p.title} 기준</span>
                         {rowContextMenu.spec.ratioBaseProjectId === p.id && (
-                          <Check className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[var(--sys-accent)] shrink-0" />
                         )}
                       </button>
                     ))}
@@ -4465,7 +4501,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                 </div>
               ) : (
                 <div className="bg-brand-surface-high/60 border border-brand-outline/60 rounded-lg p-2.5 flex flex-col gap-1.5">
-                  <div className="text-[11px] font-semibold text-brand-on-surface-variant">
+                  <div className="type-caption font-semibold text-brand-on-surface-variant">
                     기준 프로젝트 선택 (클릭 시 분석 시작):
                   </div>
                   <div className="flex flex-col gap-1 max-h-[180px] overflow-y-auto pr-0.5">
@@ -4479,7 +4515,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                         }}
                         className="flex items-center gap-2 px-2.5 py-1.5 text-xs rounded bg-brand-surface hover:bg-brand-primary/15 hover:text-brand-primary text-brand-on-surface border border-brand-outline/60 text-left transition-colors font-medium"
                       >
-                        <Target className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                        <Target className="w-3.5 h-3.5 text-[var(--sys-accent)] shrink-0" />
                         <span className="truncate">{p.title} 기준 계산</span>
                       </button>
                     ))}
@@ -4507,7 +4543,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               <span className="font-bold text-xs text-brand-primary truncate">
                 {(cellContextMenu.spec.label || '').replace(/^[,#\s]+/, (m) => (m.includes('#') || m.includes(',')) ? '' : m)}
               </span>
-              <span className="text-[11px] text-brand-on-surface-variant font-medium truncate">
+              <span className="type-caption text-brand-on-surface-variant font-medium truncate">
                 선택 프로젝트: {cellContextMenu.project.title}
               </span>
             </div>
@@ -4530,18 +4566,18 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               }}
               className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors text-left font-bold ${
                 cellContextMenu.spec.isRatioMode && cellContextMenu.spec.ratioBaseProjectId === cellContextMenu.project.id
-                  ? 'bg-indigo-600/25 text-indigo-300 border border-indigo-500/40'
+                  ? 'bg-[var(--status-info-soft-bg)] text-[var(--sys-accent)] border border-[var(--status-info-border)]'
                   : 'bg-brand-primary/10 hover:bg-brand-primary/20 text-brand-primary border border-brand-primary/30'
               }`}
             >
-              <Target className="w-4 h-4 shrink-0 text-indigo-400" />
+              <Target className="w-4 h-4 shrink-0 text-[var(--sys-accent)]" />
               <div className="flex flex-col">
                 <span>
                   {cellContextMenu.spec.isRatioMode && cellContextMenu.spec.ratioBaseProjectId === cellContextMenu.project.id
                     ? `✓ 현재 [${cellContextMenu.project.title}] 기준 분석 중 (1.0)`
                     : `이 셀([${cellContextMenu.project.title}])을 기준 프로젝트로 설정`}
                 </span>
-                <span className="text-[10px] opacity-80 font-normal">
+                <span className="type-caption opacity-80 font-normal">
                   타 프로젝트 대비 제원비(1.1, 0.9 등) 계산
                 </span>
               </div>
@@ -4567,7 +4603,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
 
           {/* Switch to other projects quickly */}
           <div className="px-1 py-1">
-            <span className="text-[10px] font-bold text-brand-on-surface-variant mb-1 block px-1">
+            <span className="type-caption font-bold text-brand-on-surface-variant mb-1 block px-1">
               다른 프로젝트 기준으로 변경:
             </span>
             <div className="flex flex-col gap-0.5 max-h-[120px] overflow-y-auto px-0.5">
@@ -4581,13 +4617,13 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
                   }}
                   className={`flex items-center justify-between px-2 py-1 text-xs rounded hover:bg-brand-surface-high text-left transition-colors ${
                     cellContextMenu.spec.isRatioMode && cellContextMenu.spec.ratioBaseProjectId === p.id
-                      ? 'font-bold text-indigo-300 bg-indigo-500/15'
+                      ? 'font-bold text-[var(--sys-accent)] bg-[var(--status-info-soft-bg)]'
                       : 'text-brand-on-surface'
                   }`}
                 >
                   <span className="truncate">{p.title} 기준</span>
                   {cellContextMenu.spec.isRatioMode && cellContextMenu.spec.ratioBaseProjectId === p.id && (
-                    <Check className="w-3 h-3 text-indigo-400 ml-1 shrink-0" />
+                    <Check className="w-3 h-3 text-[var(--sys-accent)] ml-1 shrink-0" />
                   )}
                 </button>
               ))}
@@ -4614,11 +4650,11 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
 
       {/* Row Memo Editor Modal */}
       {memoModal.isOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" onClick={() => setMemoModal({ isOpen: false, specId: '', label: '', memo: '' })}>
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[rgba(15,23,42,0.50)] backdrop-blur-sm p-4" onClick={() => setMemoModal({ isOpen: false, specId: '', label: '', memo: '' })}>
           <div className="bg-brand-surface p-5 rounded-xl shadow-2xl border border-brand-outline w-[440px] max-w-full flex flex-col gap-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-brand-outline pb-2">
               <div className="flex items-center gap-2">
-                <StickyNote className="w-4 h-4 text-amber-500" />
+                <StickyNote className="w-4 h-4 text-[var(--status-warning-fg)]" />
                 <h4 className="font-bold text-sm text-brand-on-surface">
                   행 메모 작성 ({memoModal.label})
                 </h4>
@@ -4661,7 +4697,7 @@ export default function ShipInfoDashboard({ tabId, data, onUpdateData, dbPath }:
               <button
                 type="button"
                 onClick={() => handleSaveSpecMemo(memoModal.specId, memoModal.memo)}
-                className="px-3.5 py-1.5 text-xs bg-brand-primary text-white rounded font-bold hover:bg-brand-primary/90"
+                className="px-3.5 py-1.5 text-xs bg-brand-primary text-accent-on rounded font-bold hover:bg-brand-primary/90"
               >
                 저장
               </button>

@@ -3037,7 +3037,10 @@ export default function BulkAnalysisDashboard({
   const activeCompShort = (activeCompColDef?.label || "견적금액(2)").replace(/견적금액|\s+/g, "").replace(/[()]/g, "") || "2";
 
   return (
-    <div className="flex flex-col flex-1 gap-2.5 min-h-0">
+    <div
+      data-ui-v2="bulk-analysis-dashboard"
+      className="flex flex-col flex-1 gap-2.5 min-h-0 bg-[var(--surface-canvas)] text-[var(--fg-primary)]"
+    >
       {/* 1. Sub-Tabs Navigation (15 tabs) - 스프레드시트 바로 위 배치 및 직관적 전환 */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-brand-surface border border-brand-outline-variant rounded-xl px-2.5 py-1.5 shadow-xs shrink-0">
         <div className={`flex items-center gap-1.5 min-w-0 flex-1 ${isSubTabWrap ? "flex-wrap" : "overflow-x-auto pb-0.5 custom-scrollbar"}`}>
@@ -3062,7 +3065,7 @@ export default function BulkAnalysisDashboard({
                     ? "14개 세부 분야의 견적금액·비율·증감액·SWBS를 종합 분석하는 메인 요약 시트입니다."
                     : `[${subTab.name}] 세부탭 (${itemCount}개 품목)\n• 현재 비교열 합계: ₩${Math.round(fieldCompAmt).toLocaleString()}원\n(클릭하여 ${subTab.name} 세부 시트로 이동)`
                 }
-                className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-sans whitespace-nowrap transition-all duration-200 active:scale-95 border cursor-pointer shrink-0 ${
+                className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg type-control font-sans whitespace-nowrap transition-all duration-200 active:scale-95 border cursor-pointer shrink-0 ${
                   subTab.isSummary && !isSubTabWrap ? "sticky left-0 z-10" : ""
                 } ${
                   isActive
@@ -3078,10 +3081,10 @@ export default function BulkAnalysisDashboard({
                   {subTab.isSummary ? "📊 분석(종합)" : `${sIdx}. ${subTab.name}`}
                 </span>
                 <span
-                  className={`text-[11px] px-1.5 py-0.2 rounded font-mono tabular-nums transition-colors font-bold ${
+                  className={`type-caption px-1.5 py-0.2 rounded font-mono tabular-nums transition-colors font-bold ${
                     isActive
                       ? subTab.isSummary
-                        ? "bg-black/30 text-white font-bold"
+                        ? "bg-[var(--surface-subtle)] text-[var(--fg-primary)] font-bold"
                         : "bg-brand-primary/20 text-brand-primary font-bold"
                       : "bg-brand-surface-lowest text-brand-on-surface-variant/80 font-medium"
                   }`}
@@ -3106,7 +3109,7 @@ export default function BulkAnalysisDashboard({
                 return next;
               });
             }}
-            className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+            className={`px-2 py-1.5 rounded-lg border type-caption font-semibold transition-all cursor-pointer ${
               isSubTabWrap
                 ? "bg-brand-primary/15 border-brand-primary/40 text-brand-primary"
                 : "bg-brand-surface-low border-brand-outline-variant text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -3122,7 +3125,7 @@ export default function BulkAnalysisDashboard({
               <button
                 type="button"
                 onClick={handleAddComparisonAmountCol}
-                className="px-2.5 py-1.5 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
+                className="px-2.5 py-1.5 bg-[var(--status-success-soft-bg)] hover:opacity-90 border border-[var(--status-success-border)] text-[var(--status-success-fg)] rounded-lg type-control font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
                 title="14개 세부 분야 탭 및 분석 탭에 새로운 차수(예: 견적금액(3)) 열과 일괄 수식을 추가하고 즉시 연동합니다"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -3138,7 +3141,7 @@ export default function BulkAnalysisDashboard({
                     <button
                       type="button"
                       onClick={() => handleRemoveComparisonAmountCol(lastCol.id)}
-                      className="px-2.5 py-1.5 bg-rose-600/15 hover:bg-rose-600/25 border border-rose-500/30 text-rose-400 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
+                      className="px-2.5 py-1.5 bg-[var(--status-danger-soft-bg)] hover:opacity-90 border border-[var(--status-danger-border)] text-[var(--status-danger-fg)] rounded-lg type-control font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
                       title={`마지막 비교 금액 열 [${lastCol.label}] 삭제`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -3162,10 +3165,10 @@ export default function BulkAnalysisDashboard({
                     openColumnLinkageModal(targetCol);
                   }
                 }}
-                className="px-2.5 py-1.5 bg-violet-600/15 hover:bg-violet-600/25 border border-violet-500/30 text-violet-400 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
+                className="px-2.5 py-1.5 bg-[var(--surface-subtle)] hover:bg-[var(--sys-surface-raised)] border border-[var(--border-default)] text-[var(--fg-primary)] rounded-lg type-control font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs"
                 title="견적금액 열에 대해 14개 분야별 연동 항목을 개별 설정합니다"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>분야별 연동 설정</span>
               </button>
 
@@ -3178,11 +3181,11 @@ export default function BulkAnalysisDashboard({
                   setFormulaTargetColId(swbsBaseColumnId || "amount_1");
                   setIsFormulaModalOpen(true);
                 }}
-                className="px-3 py-1.5 bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-violet-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
+                className="px-3 py-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] text-[var(--accent-on)] rounded-lg type-control font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
                 title="분석 시트의 금액열을 특정 세부탭 견적금액 합계 또는 여러 세부탭 수식(+/-)으로 연동합니다"
               >
-                <Calculator className="w-3.5 h-3.5 text-violet-400" />
-                <span className="text-xs font-bold">금액 연동 수식 설정</span>
+                <Calculator className="w-3.5 h-3.5 text-[var(--accent-on)]" />
+                <span className="type-control font-bold">금액 연동 수식 설정</span>
               </button>
             </div>
           ) : (
@@ -3193,14 +3196,14 @@ export default function BulkAnalysisDashboard({
                   (r) => r.customColumns?.field === activeSubTabInfo.name || r.title === activeSubTabInfo.name
                 );
                 return (
-                  <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-surface-low border border-brand-outline-variant text-[11px]">
+                  <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-surface-low border border-brand-outline-variant type-caption">
                     <span className="text-brand-on-surface-variant font-medium">
                       [{activeSubTabInfo.name}] 분석탭 연동 합계:
                     </span>
                     {currentAmountCols.slice(0, 3).map((aCol, idx) => {
                       const v = parseNum(summaryRow?.customColumns?.[aCol.id]);
                       return (
-                        <span key={aCol.id} className="font-mono tabular-nums font-semibold text-emerald-400">
+                        <span key={aCol.id} className="font-mono num-cell font-semibold text-[var(--status-success-fg)]">
                           {idx > 0 && <span className="text-brand-outline mx-1">·</span>}
                           {aCol.label}: ₩{Math.round(v).toLocaleString()}
                         </span>
@@ -3212,7 +3215,7 @@ export default function BulkAnalysisDashboard({
               <button
                 type="button"
                 onClick={() => handleSelectSubTab("analysis")}
-                className="px-2.5 py-1.5 bg-brand-primary/15 hover:bg-brand-primary/25 border border-brand-primary/40 text-brand-primary rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                className="px-2.5 py-1.5 bg-brand-primary/15 hover:bg-brand-primary/25 border border-brand-primary/40 text-brand-primary rounded-lg type-control font-semibold flex items-center gap-1 transition-all cursor-pointer"
                 title="분석(종합) 요약 시트로 즉시 돌아갑니다"
               >
                 <span>← 분석 요약 시트</span>
@@ -3226,10 +3229,10 @@ export default function BulkAnalysisDashboard({
                   setSpecRatioSelectedIds([]);
                   setIsSpecRatioModalOpen(true);
                 }}
-                className="px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
+                className="px-3 py-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent)] text-[var(--accent-on)] rounded-lg type-control font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
                 title="호선기본정보 탭의 제원비를 행별로 선택 적용하거나 선택 모드를 통해 일괄 설정합니다"
               >
-                <Percent className="w-3.5 h-3.5 text-indigo-400" />
+                <Percent className="w-3.5 h-3.5 text-[var(--accent-on)]" />
                 <span>적용 제원비 설정</span>
               </button>
             </div>
@@ -3248,7 +3251,7 @@ export default function BulkAnalysisDashboard({
             </div>
 
             <div className="flex items-center gap-1.5 bg-brand-surface-low border border-brand-outline rounded-lg px-2.5 py-1 shadow-2xs">
-              <span className="text-[11px] font-semibold text-brand-on-surface-variant">기준열(A)</span>
+              <span className="type-caption font-semibold text-brand-on-surface-variant">기준열(A)</span>
               <select
                 value={activeDiffBaseId}
                 onChange={(e) => handleUpdateDiffConfig(e.target.value, activeDiffCompId, activeDiffDirection)}
@@ -3272,7 +3275,7 @@ export default function BulkAnalysisDashboard({
             </button>
 
             <div className="flex items-center gap-1.5 bg-brand-surface-low border border-brand-outline rounded-lg px-2.5 py-1 shadow-2xs">
-              <span className="text-[11px] font-semibold text-brand-on-surface-variant">비교열(B)</span>
+              <span className="type-caption font-semibold text-brand-on-surface-variant">비교열(B)</span>
               <select
                 value={activeDiffCompId}
                 onChange={(e) => handleUpdateDiffConfig(activeDiffBaseId, e.target.value, activeDiffDirection)}
@@ -3296,17 +3299,17 @@ export default function BulkAnalysisDashboard({
                   activeDiffDirection === "B_MINUS_A" ? "A_MINUS_B" : "B_MINUS_A"
                 )
               }
-              className={`px-2.5 py-1 rounded-lg border font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
+              className={`px-2.5 py-1 rounded-lg border font-bold type-control flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
                 activeDiffDirection === "B_MINUS_A"
-                  ? "bg-emerald-600/15 border-emerald-500/40 text-emerald-400 hover:bg-emerald-600/25"
-                  : "bg-sky-600/15 border-sky-500/40 text-sky-400 hover:bg-sky-600/25"
+                  ? "bg-[var(--status-success-soft-bg)] border-[var(--status-success-border)] text-[var(--status-success-fg)] hover:opacity-90"
+                  : "bg-[var(--status-info-soft-bg)] border-[var(--status-info-border)] text-[var(--status-info-fg)] hover:opacity-90"
               }`}
               title="클릭하여 차이 및 증감율 계산 방향 전환"
             >
               <span>
                 {activeDiffDirection === "B_MINUS_A" ? "B - A (증가분)" : "A - B (역비교)"}
               </span>
-              <span className="text-[10px] opacity-75 font-normal">
+              <span className="type-caption opacity-75 font-normal">
                 ({activeDiffDirection === "B_MINUS_A" ? `${activeCompShort}차 - ${activeBaseShort}차` : `${activeBaseShort}차 - ${activeCompShort}차`})
               </span>
             </button>
@@ -3325,13 +3328,13 @@ export default function BulkAnalysisDashboard({
                   return next;
                 });
               }}
-              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg border type-control font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 isAnalyticsPanelOpen
-                  ? "bg-indigo-500/20 border-indigo-500/45 text-indigo-200"
+                  ? "bg-[var(--status-info-soft-bg)] border-[var(--status-info-border)] text-[var(--status-info-fg)]"
                   : "bg-brand-surface-low border-brand-outline text-brand-on-surface-variant hover:text-brand-on-surface"
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-indigo-400" />
+              <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>열 연계 구조 & 비교 그래프</span>
               {isAnalyticsPanelOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
@@ -3347,13 +3350,13 @@ export default function BulkAnalysisDashboard({
                   return next;
                 });
               }}
-              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg border type-control font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 isGuideOpen
-                  ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
+                  ? "bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-border)] text-[var(--status-warning-fg)]"
                   : "bg-brand-surface-low border-brand-outline text-brand-on-surface-variant hover:text-brand-on-surface"
               }`}
             >
-              <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
+              <Lightbulb className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
               <span>연동 가이드 & 계산 원리</span>
               {isGuideOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
@@ -3463,28 +3466,28 @@ export default function BulkAnalysisDashboard({
               <div className="flex flex-wrap items-center gap-4 text-xs">
                 <div className="flex items-center gap-1.5">
                   <span className="text-brand-on-surface-variant">{baseLbl}(A):</span>
-                  <span className="font-mono tabular-nums font-bold text-brand-on-surface">
+                  <span className="font-mono num-cell font-bold text-brand-on-surface">
                     ₩{Math.round(baseTotal).toLocaleString()}
                   </span>
                 </div>
                 <span className="text-brand-outline">·</span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-brand-on-surface-variant">{compLbl}(B):</span>
-                  <span className="font-mono tabular-nums font-bold text-emerald-400">
+                  <span className="font-mono num-cell font-bold text-[var(--status-success-fg)]">
                     ₩{Math.round(compTotal).toLocaleString()}
                   </span>
                 </div>
                 <span className="text-brand-outline">·</span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-brand-on-surface-variant">순증감액:</span>
-                  <span className={`font-mono tabular-nums font-bold ${totalDiff > 0 ? "text-rose-400" : totalDiff < 0 ? "text-blue-400" : "text-zinc-400"}`}>
+                  <span className={`font-mono num-cell font-bold ${totalDiff > 0 ? "text-[var(--status-danger-fg)]" : totalDiff < 0 ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"}`}>
                     {totalDiff > 0 ? `▲ ₩${Math.round(totalDiff).toLocaleString()}` : totalDiff < 0 ? `▼ ₩${Math.round(Math.abs(totalDiff)).toLocaleString()}` : "-"}
                   </span>
                 </div>
                 <span className="text-brand-outline">·</span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-brand-on-surface-variant">총 증감율:</span>
-                  <span className={`font-mono tabular-nums font-bold ${totalDiffPct > 0 ? "text-rose-400" : totalDiffPct < 0 ? "text-blue-400" : "text-zinc-400"}`}>
+                  <span className={`font-mono num-cell font-bold ${totalDiffPct > 0 ? "text-[var(--status-danger-fg)]" : totalDiffPct < 0 ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"}`}>
                     {totalDiffPct > 0 ? `▲${totalDiffPct.toFixed(1)}%` : totalDiffPct < 0 ? `▼${Math.abs(totalDiffPct).toFixed(1)}%` : "0.0%"}
                   </span>
                 </div>
@@ -3494,7 +3497,7 @@ export default function BulkAnalysisDashboard({
             {/* Tab 1: Column Lineage & Calculation Formula Matrix */}
             {analyticsTab === "lineage" && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-brand-on-surface-variant">
+                <div className="flex items-center justify-between type-caption text-brand-on-surface-variant">
                   <span>
                     아래 표는 현재 <strong>[분석]</strong> 시트의 각 제목열이 <strong>14개 세부 분야 탭(선체~함수품)</strong>의 어느 제목열 및 수식과 연계되어 계산되는지 실시간으로 보여줍니다.
                   </span>
@@ -3504,7 +3507,7 @@ export default function BulkAnalysisDashboard({
                 </div>
 
                 <div className="border border-brand-outline-variant rounded-lg overflow-hidden">
-                  <table className="w-full text-left border-collapse text-[11px]">
+                  <table className="w-full text-left border-collapse type-caption">
                     <thead className="bg-brand-surface-low border-b border-brand-outline-variant text-brand-on-surface-variant font-semibold">
                       <tr>
                         <th className="py-2 px-3">분석 시트 제목열</th>
@@ -3527,11 +3530,11 @@ export default function BulkAnalysisDashboard({
                           <tr key={`lineage-${amtCol.id}`} className="hover:bg-brand-surface-high/40 transition-colors">
                             <td className="py-2 px-3 font-bold text-brand-on-surface">
                               {amtCol.label}
-                              <span className="ml-1.5 text-[10px] font-mono text-brand-on-surface-variant">
+                              <span className="ml-1.5 type-caption font-mono text-brand-on-surface-variant">
                                 (비율({cIdx}) 자동짝꿍)
                               </span>
                             </td>
-                            <td className="py-2 px-3 text-emerald-400 font-semibold">
+                            <td className="py-2 px-3 text-[var(--status-success-fg)] font-semibold">
                               14개 세부탭 합계 연동
                             </td>
                             <td className="py-2 px-3 font-mono text-brand-on-surface">
@@ -3539,7 +3542,7 @@ export default function BulkAnalysisDashboard({
                             </td>
                             <td className="py-2 px-3 font-mono">
                               {detectedFormula ? (
-                                <span className="text-indigo-300 font-semibold">
+                                <span className="text-[var(--accent)] font-semibold">
                                   𝑓x = {detectedFormula} ({formulaTabsCount}/14개 탭 적용됨)
                                 </span>
                               ) : (
@@ -3548,14 +3551,14 @@ export default function BulkAnalysisDashboard({
                                 </span>
                               )}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono tabular-nums font-bold text-emerald-400">
+                            <td className="py-2 px-3 num-cell font-mono font-bold text-[var(--status-success-fg)]">
                               ₩{Math.round(sumVal).toLocaleString()}
                             </td>
                             <td className="py-2 px-3 text-right">
                               <button
                                 type="button"
                                 onClick={() => openColumnLinkageModal(amtCol)}
-                                className="px-2 py-1 rounded bg-brand-surface-high hover:bg-brand-primary hover:text-white text-brand-on-surface border border-brand-outline-variant font-semibold transition-colors cursor-pointer"
+                                className="px-2 py-1 rounded bg-brand-surface-high hover:bg-brand-primary hover:text-accent-on text-brand-on-surface border border-brand-outline-variant font-semibold transition-colors cursor-pointer"
                               >
                                 연동 설정
                               </button>
@@ -3568,7 +3571,7 @@ export default function BulkAnalysisDashboard({
                         <td className="py-2 px-3 font-bold text-brand-on-surface">
                           {activeDiffCol?.label || "견적금액 차이"}
                         </td>
-                        <td className="py-2 px-3 text-violet-400 font-semibold">
+                        <td className="py-2 px-3 text-[var(--accent)] font-semibold">
                           차수 간 차액 공식
                         </td>
                         <td className="py-2 px-3 font-mono text-brand-on-surface">
@@ -3577,7 +3580,7 @@ export default function BulkAnalysisDashboard({
                         <td className="py-2 px-3 text-brand-on-surface-variant">
                           상단 비교 대상 바에서 기준열(A)/비교열(B) 실시간 전환
                         </td>
-                        <td className={`py-2 px-3 text-right font-mono tabular-nums font-bold ${totalDiff > 0 ? "text-rose-400" : totalDiff < 0 ? "text-blue-400" : "text-zinc-400"}`}>
+                        <td className={`py-2 px-3 num-cell font-mono font-bold ${totalDiff > 0 ? "text-[var(--status-danger-fg)]" : totalDiff < 0 ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"}`}>
                           {totalDiff > 0 ? `▲ ₩${Math.round(totalDiff).toLocaleString()}` : totalDiff < 0 ? `▼ ₩${Math.round(Math.abs(totalDiff)).toLocaleString()}` : "-"}
                         </td>
                         <td className="py-2 px-3 text-right text-brand-on-surface-variant">자동 계산</td>
@@ -3587,7 +3590,7 @@ export default function BulkAnalysisDashboard({
                         <td className="py-2 px-3 font-bold text-brand-on-surface">
                           증감율 ({activeDiffDirection === "A_MINUS_B" ? `${activeCompShort}차 → ${activeBaseShort}차` : `${activeBaseShort}차 → ${activeCompShort}차`})
                         </td>
-                        <td className="py-2 px-3 text-amber-400 font-semibold">
+                        <td className="py-2 px-3 text-[var(--status-warning-fg)] font-semibold">
                           차수 간 증감율 공식
                         </td>
                         <td className="py-2 px-3 font-mono text-brand-on-surface">
@@ -3596,7 +3599,7 @@ export default function BulkAnalysisDashboard({
                         <td className="py-2 px-3 text-brand-on-surface-variant">
                           각 분야별 및 전체 합계 모두 백분율(%)로 정밀 산출
                         </td>
-                        <td className={`py-2 px-3 text-right font-mono tabular-nums font-bold ${totalDiffPct > 0 ? "text-rose-400" : totalDiffPct < 0 ? "text-blue-400" : "text-zinc-400"}`}>
+                        <td className={`py-2 px-3 num-cell font-mono font-bold ${totalDiffPct > 0 ? "text-[var(--status-danger-fg)]" : totalDiffPct < 0 ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"}`}>
                           {totalDiffPct > 0 ? `▲${totalDiffPct.toFixed(1)}%` : totalDiffPct < 0 ? `▼${Math.abs(totalDiffPct).toFixed(1)}%` : "0.0%"}
                         </td>
                         <td className="py-2 px-3 text-right text-brand-on-surface-variant">자동 계산</td>
@@ -3611,7 +3614,7 @@ export default function BulkAnalysisDashboard({
             {analyticsTab === "variance" && (
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-brand-on-surface-variant">
+                  <span className="type-caption text-brand-on-surface-variant">
                     막대 그래프 클릭 시 해당 세부 분야 탭(선체, 방식, 선장 등)으로 즉시 이동합니다.
                   </span>
                   <div className="flex items-center gap-1">
@@ -3625,7 +3628,7 @@ export default function BulkAnalysisDashboard({
                         key={sOpt.id}
                         type="button"
                         onClick={() => setVarianceSortMode(sOpt.id as any)}
-                        className={`px-2 py-1 rounded text-[11px] font-medium transition-colors cursor-pointer ${
+                        className={`px-2 py-1 rounded type-caption font-medium transition-colors cursor-pointer ${
                           varianceSortMode === sOpt.id
                             ? "bg-brand-surface-high text-brand-primary border border-brand-primary/40 font-bold"
                             : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -3653,17 +3656,17 @@ export default function BulkAnalysisDashboard({
                       >
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] text-brand-on-surface-variant">{fi.index}.</span>
+                            <span className="font-mono type-caption text-brand-on-surface-variant">{fi.index}.</span>
                             <span className="font-bold text-brand-on-surface group-hover:text-brand-primary transition-colors">
                               {fi.name}
                             </span>
-                            <span className="text-[10px] text-brand-on-surface-variant">({fi.itemCount} · 비중 {sharePct}%)</span>
+                            <span className="type-caption text-brand-on-surface-variant">({fi.itemCount} · 비중 {sharePct}%)</span>
                           </div>
-                          <div className="flex items-center gap-2 font-mono tabular-nums text-[11px]">
-                            <span className="font-bold text-emerald-400">₩{Math.round(fi.compAmt).toLocaleString()}</span>
+                          <div className="flex items-center gap-2 font-mono num-cell type-caption">
+                            <span className="font-bold text-[var(--status-success-fg)]">₩{Math.round(fi.compAmt).toLocaleString()}</span>
                             <span
                               className={`font-semibold ${
-                                fi.diffAmt > 0 ? "text-rose-400" : fi.diffAmt < 0 ? "text-blue-400" : "text-zinc-500"
+                                fi.diffAmt > 0 ? "text-[var(--status-danger-fg)]" : fi.diffAmt < 0 ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"
                               }`}
                             >
                               {fi.diffAmt > 0
@@ -3678,20 +3681,20 @@ export default function BulkAnalysisDashboard({
                         {/* Dual Comparison Bars */}
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="w-8 text-[10px] text-brand-on-surface-variant font-mono">기준A</span>
+                            <span className="w-8 type-caption text-brand-on-surface-variant font-mono">기준A</span>
                             <div className="flex-1 h-2 bg-brand-surface rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-slate-500/70 rounded-full transition-all duration-300"
+                                className="h-full bg-fg-muted/70 rounded-full transition-all duration-300"
                                 style={{ width: `${baseWidthPct}%` }}
                               />
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="w-8 text-[10px] text-emerald-400 font-mono">비교B</span>
+                            <span className="w-8 type-caption text-[var(--status-success-fg)] font-mono">비교B</span>
                             <div className="flex-1 h-2 bg-brand-surface rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full transition-all duration-300 ${
-                                  fi.diffAmt > 0 ? "bg-rose-400" : fi.diffAmt < 0 ? "bg-sky-400" : "bg-emerald-400"
+                                  fi.diffAmt > 0 ? "bg-[var(--chart-5)]" : fi.diffAmt < 0 ? "bg-[var(--chart-4)]" : "bg-[var(--chart-2)]"
                                 }`}
                                 style={{ width: `${compWidthPct}%` }}
                               />
@@ -3709,11 +3712,11 @@ export default function BulkAnalysisDashboard({
             {analyticsTab === "swbs" && (
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-brand-on-surface-variant">
+                  <span className="type-caption text-brand-on-surface-variant">
                     14개 세부 분야 품목들의 <strong>[swbs code]</strong> 앞자리(100~700) 기준 구조별 금액 분포입니다.
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-brand-on-surface-variant font-semibold">SWBS 집계 기준열:</span>
+                    <span className="type-caption text-brand-on-surface-variant font-semibold">SWBS 집계 기준열:</span>
                     <select
                       value={swbsBaseColumnId}
                       onChange={(e) => setSwbsBaseColumnId(e.target.value)}
@@ -3740,13 +3743,13 @@ export default function BulkAnalysisDashboard({
                           <span className="font-bold text-brand-on-surface">
                             SWBS {sw.code} <span className="font-normal text-brand-on-surface-variant">· {sw.name}</span>
                           </span>
-                          <span className="font-mono tabular-nums font-bold text-cyan-300">
+                          <span className="font-mono num-cell font-bold text-[var(--chart-1)]">
                             ₩{Math.round(sw.sum).toLocaleString()} ({pct}%)
                           </span>
                         </div>
                         <div className="w-full h-2 bg-brand-surface rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-cyan-400 rounded-full transition-all duration-300"
+                            className="h-full bg-[var(--chart-1)] rounded-full transition-all duration-300"
                             style={{ width: `${Math.min(100, Number(pct))}%` }}
                           />
                         </div>
@@ -3762,13 +3765,13 @@ export default function BulkAnalysisDashboard({
 
       {/* 1-2. 접이식 연동 가이드 & 계산 원리 배너 */}
       {isSummaryTab && isGuideOpen && (
-        <div className="bg-gradient-to-r from-brand-surface-high/80 via-brand-surface to-brand-surface-high/80 border border-brand-outline-variant rounded-xl p-3.5 text-xs shadow-xs animate-in fade-in duration-200 shrink-0">
+        <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-3.5 text-xs shadow-xs animate-in fade-in duration-200 shrink-0">
           <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-brand-outline-variant/60">
             <div className="flex items-center gap-2 text-brand-primary font-bold">
-              <Lightbulb className="w-4 h-4 text-amber-400" />
+              <Lightbulb className="w-4 h-4 text-[var(--status-warning-fg)]" />
               <span>벌크재 분석 세부탭(14개 분야) ↔ 분석 종합 시트 연동 및 계산 공식 안내</span>
             </div>
-            <span className="text-[11px] text-brand-on-surface-variant">
+            <span className="type-caption text-brand-on-surface-variant">
               * 시간이 지나도 잊지 않고 직관적으로 작업할 수 있는 표준 가이드입니다.
             </span>
           </div>
@@ -3776,24 +3779,24 @@ export default function BulkAnalysisDashboard({
           <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">
             {/* Card 1: 견적금액(N) */}
             <div className="bg-brand-surface-low border border-brand-outline-variant rounded-lg p-2.5 flex flex-col gap-1">
-              <span className="font-bold text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="font-bold text-[var(--status-success-fg)] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-success-fg)]" />
                 ① 견적금액(N) 연동
               </span>
-              <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+              <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                 선체, 의장, 배관, 전기 등 <strong>14개 세부 분야 탭</strong>의 해당 차수(N차) 견적금액 합계가 각 분야별 행으로 실시간 자동 집계됩니다.
               </p>
             </div>
 
             {/* Card 2: 비율(N) */}
             <div className="bg-brand-surface-low border border-brand-outline-variant rounded-lg p-2.5 flex flex-col gap-1">
-              <span className="font-bold text-sky-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+              <span className="font-bold text-[var(--status-info-fg)] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-info-fg)]" />
                 ② 비율(N) 계산 공식
               </span>
-              <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+              <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                 전체 견적금액 총합계 대비 각 분야별 점유율을 백분율로 계산합니다.
-                <code className="block mt-1 font-mono text-[10px] text-sky-300 bg-sky-950/40 px-1.5 py-0.5 rounded border border-sky-800/30">
+                <code className="block mt-1 font-mono type-caption text-[var(--status-info-fg)] bg-[var(--status-info-soft-bg)] px-1.5 py-0.5 rounded border border-[var(--status-info-border)]">
                   (분야금액 / 총액) × 100%
                 </code>
               </p>
@@ -3801,13 +3804,13 @@ export default function BulkAnalysisDashboard({
 
             {/* Card 3: 견적금액 차이 */}
             <div className="bg-brand-surface-low border border-brand-outline-variant rounded-lg p-2.5 flex flex-col gap-1">
-              <span className="font-bold text-violet-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
+              <span className="font-bold text-[var(--accent)] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                 ③ 견적금액 차이 공식
               </span>
-              <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+              <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                 상단에서 지정한 <strong>비교열(B)</strong>과 <strong>기준열(A)</strong> 간의 금액 차액입니다.
-                <code className="block mt-1 font-mono text-[10px] text-violet-300 bg-violet-950/40 px-1.5 py-0.5 rounded border border-violet-800/30">
+                <code className="block mt-1 font-mono type-caption text-[var(--accent)] bg-[var(--accent-soft)] px-1.5 py-0.5 rounded border border-[var(--status-info-border)]">
                   {activeDiffDirection === "B_MINUS_A" ? "[비교열(B)] - [기준열(A)]" : "[기준열(A)] - [비교열(B)]"}
                 </code>
               </p>
@@ -3815,21 +3818,21 @@ export default function BulkAnalysisDashboard({
 
             {/* Card 4: 증감율 */}
             <div className="bg-brand-surface-low border border-brand-outline-variant rounded-lg p-2.5 flex flex-col gap-1">
-              <span className="font-bold text-amber-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <span className="font-bold text-[var(--status-warning-fg)] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning-fg)]" />
                 ④ 증감율 계산 공식
               </span>
-              <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+              <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                 기준열 대비 비교열의 증가/감소율을 기호(▲/▼)와 함께 실시간 표기합니다.
-                <code className="block mt-1 font-mono text-[10px] text-amber-300 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/30">
+                <code className="block mt-1 font-mono type-caption text-[var(--status-warning-fg)] bg-[var(--status-warning-soft-bg)] px-1.5 py-0.5 rounded border border-[var(--status-warning-border)]">
                   ((비교열 - 기준열) / 기준열) × 100%
                 </code>
               </p>
             </div>
           </div>
 
-          <div className="mt-2.5 pt-2 border-t border-brand-outline-variant/60 flex items-center justify-between text-[11px]">
-            <span className="text-emerald-400/90 font-medium">
+          <div className="mt-2.5 pt-2 border-t border-brand-outline-variant/60 flex items-center justify-between type-caption">
+            <span className="text-[var(--status-success-fg)] font-medium">
               💡 <strong>신규 차수(예: 견적금액(3)) 추가 팁:</strong> 우측 상단의 <strong>[+ 차수 세트 추가]</strong> 버튼을 누르면 14개 세부탭과 분석탭에 일괄 자동 생성되어 복잡한 수동 작업 없이 바로 사용할 수 있습니다.
             </span>
             <button
@@ -3974,7 +3977,7 @@ export default function BulkAnalysisDashboard({
       {cellContextMenu &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999999] flex items-center justify-center bg-black/65 backdrop-blur-xs p-3 animate-fade-slide-up"
+            className="fixed inset-0 z-[9999999] flex items-center justify-center bg-[rgba(15,23,42,0.65)] backdrop-blur-xs p-3 animate-fade-slide-up"
             onClick={() => setCellContextMenu(null)}
           >
             <div
@@ -3985,7 +3988,7 @@ export default function BulkAnalysisDashboard({
               {/* Header */}
               <div className="flex items-center justify-between px-1 border-b border-brand-outline-variant/60 pb-3 mb-3 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center border border-violet-500/30 shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center border border-[var(--status-info-border)] shrink-0">
                     <Calculator className="w-4.5 h-4.5" />
                   </div>
                   <div>
@@ -4015,7 +4018,7 @@ export default function BulkAnalysisDashboard({
                   }
                   className={`flex-1 py-2 px-3 rounded-lg font-bold transition-all text-center cursor-pointer flex items-center justify-center gap-1.5 ${
                     cellContextMenu.scopeMode !== "single_field"
-                      ? "bg-brand-primary text-white shadow-xs"
+                      ? "bg-brand-primary text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -4029,7 +4032,7 @@ export default function BulkAnalysisDashboard({
                   }
                   className={`flex-1 py-2 px-3 rounded-lg font-bold transition-all text-center cursor-pointer flex items-center justify-center gap-1.5 ${
                     cellContextMenu.scopeMode === "single_field"
-                      ? "bg-brand-primary text-white shadow-xs"
+                      ? "bg-brand-primary text-accent-on shadow-xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
                   }`}
                 >
@@ -4106,7 +4109,7 @@ export default function BulkAnalysisDashboard({
                       {/* Right: Currency Toggle & Rate Badge */}
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1">
-                          <Coins className="w-3.5 h-3.5 text-amber-400" />
+                          <Coins className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
                           <span>표시 화폐:</span>
                         </span>
                         <div className="inline-flex p-0.5 bg-brand-surface rounded-lg border border-brand-outline-variant text-xs">
@@ -4117,7 +4120,7 @@ export default function BulkAnalysisDashboard({
                             }
                             className={`px-2.5 py-1 rounded-md font-bold transition-all cursor-pointer ${
                               (cellContextMenu.targetCurrency || "KRW") === "KRW"
-                                ? "bg-brand-primary text-white shadow-xs"
+                                ? "bg-brand-primary text-accent-on shadow-xs"
                                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
                             }`}
                           >
@@ -4130,7 +4133,7 @@ export default function BulkAnalysisDashboard({
                             }
                             className={`px-2.5 py-1 rounded-md font-bold transition-all cursor-pointer ${
                               cellContextMenu.targetCurrency === "USD"
-                                ? "bg-brand-primary text-white shadow-xs"
+                                ? "bg-brand-primary text-accent-on shadow-xs"
                                 : "text-brand-on-surface-variant hover:text-brand-on-surface"
                             }`}
                           >
@@ -4191,7 +4194,7 @@ export default function BulkAnalysisDashboard({
                               >
                                 {/* 1. Field Name */}
                                 <div className="col-span-3 flex items-center gap-2">
-                                  <span className="text-xs text-brand-on-surface-variant font-mono font-bold w-5">
+                                  <span className="text-xs text-brand-on-surface-variant font-mono font-bold w-5 tabular-nums">
                                     {idx + 1}.
                                   </span>
                                   <span className="font-bold text-brand-on-surface text-sm">{f.name}</span>
@@ -4268,24 +4271,24 @@ export default function BulkAnalysisDashboard({
                                 </div>
 
                                 {/* 4. Live calculated & converted sum */}
-                                <div className="col-span-3 text-right">
-                                  <span className="font-mono font-bold text-emerald-400 block text-sm tabular-nums">
+                                <div className="col-span-3 num-cell">
+                                  <span className="font-mono font-bold text-[var(--status-success-fg)] block text-sm num-cell">
                                     {targetCur === "USD"
                                       ? `$${Math.round(convertedSum).toLocaleString()}`
                                       : `₩${Math.round(convertedSum).toLocaleString()}원`}
                                   </span>
                                   <div className="flex items-center justify-end gap-1.5 mt-0.5">
                                     <span
-                                      className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold ${
+                                      className={`type-caption px-1.5 py-0.2 rounded font-mono font-semibold ${
                                         sourceCur === "USD"
-                                          ? "bg-blue-500/15 text-blue-400 border border-blue-500/30"
-                                          : "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                                          ? "bg-[var(--status-info-soft-bg)] text-[var(--status-info-fg)] border border-[var(--status-info-border)]"
+                                          : "bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] border border-[var(--status-success-border)]"
                                       }`}
                                     >
                                       LAW: {sourceCur}
                                     </span>
                                     {sourceCur !== targetCur && (
-                                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 font-semibold">
+                                      <span className="type-caption px-1.5 py-0.2 rounded bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)] font-semibold">
                                         환산됨
                                       </span>
                                     )}
@@ -4308,7 +4311,7 @@ export default function BulkAnalysisDashboard({
                                   <span>14개 분야 총 합계 ({targetCur}):</span>
                                 </span>
                                 <div className="text-right flex items-center gap-2">
-                                  <span className="text-emerald-400 font-mono font-extrabold text-base tabular-nums">
+                                  <span className="text-[var(--status-success-fg)] font-mono font-bold text-base num-cell">
                                     {targetCur === "USD"
                                       ? `$${Math.round(totalSum).toLocaleString()}`
                                       : `₩${Math.round(totalSum).toLocaleString()}원`}
@@ -4334,7 +4337,7 @@ export default function BulkAnalysisDashboard({
                             handleResetColumnLinkage(cellContextMenu.colId);
                             setCellContextMenu(null);
                           }}
-                          className="py-2 px-3.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-xl flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                          className="py-2 px-3.5 bg-[var(--status-warning-soft-bg)] hover:opacity-90 text-[var(--status-warning-fg)] border border-[var(--status-warning-border)] rounded-xl flex items-center gap-1.5 type-control font-bold transition-colors cursor-pointer"
                           title="열 연동 설정을 초기화하고 기본 자동 매핑 규칙으로 복원합니다"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
@@ -4360,7 +4363,7 @@ export default function BulkAnalysisDashboard({
                             );
                             setCellContextMenu(null);
                           }}
-                          className="py-2 px-5 bg-brand-primary hover:bg-brand-primary/90 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md flex items-center gap-1.5"
+                          className="py-2 px-5 bg-brand-primary hover:bg-brand-primary/90 text-accent-on rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md flex items-center gap-1.5"
                         >
                           <Check className="w-4 h-4" />
                           <span>14개 분야별 연동 및 화폐({cellContextMenu.targetCurrency || "KRW"}) 저장</span>
@@ -4384,7 +4387,7 @@ export default function BulkAnalysisDashboard({
                             }
                             setCellContextMenu(null);
                           }}
-                          className="py-1.5 px-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-lg flex items-center gap-1 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                          className="py-1.5 px-2.5 bg-[var(--status-warning-soft-bg)] hover:opacity-90 text-[var(--status-warning-fg)] border border-[var(--status-warning-border)] rounded-lg flex items-center gap-1 type-control font-bold transition-colors cursor-pointer shrink-0"
                           title="이 행의 수동 지정을 해제하고 기본 자동 매핑으로 복원합니다"
                         >
                           <RefreshCw className="w-3 h-3" />
@@ -4435,7 +4438,7 @@ export default function BulkAnalysisDashboard({
                       {/* 2. 금액 열 선택 */}
                       <div>
                         <label className="block text-xs font-bold text-brand-on-surface-variant mb-1.5 flex items-center gap-1">
-                          <Calculator className="w-3.5 h-3.5 text-emerald-400" />
+                          <Calculator className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
                           <span>2. 가져올 견적금액 항목(열) 선택</span>
                         </label>
                         {(() => {
@@ -4546,9 +4549,9 @@ export default function BulkAnalysisDashboard({
                               <span className="font-bold text-brand-on-surface text-sm">{tabName}</span>
                             </div>
                             <div className="flex justify-between items-center pt-1.5 border-t border-brand-outline-variant/40">
-                              <span className="font-semibold text-emerald-400">집계 합계 ({targetCur}):</span>
-                              <div className="text-right">
-                                <span className="font-bold text-emerald-400 font-mono text-base block tabular-nums">
+                              <span className="font-semibold text-[var(--status-success-fg)]">집계 합계 ({targetCur}):</span>
+                              <div className="num-cell">
+                                <span className="font-bold text-[var(--status-success-fg)] font-mono text-base block num-cell">
                                   {targetCur === "USD"
                                     ? `$${Math.round(finalAmt).toLocaleString()}`
                                     : `₩${Math.round(finalAmt).toLocaleString()}원`}
@@ -4580,7 +4583,7 @@ export default function BulkAnalysisDashboard({
                                 );
                                 setCellContextMenu(null);
                               }}
-                              className="flex-1 py-2.5 px-4 bg-brand-primary hover:bg-brand-primary/90 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
+                              className="flex-1 py-2.5 px-4 bg-brand-primary hover:bg-brand-primary/90 text-accent-on rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                             >
                               <Check className="w-4 h-4" />
                               <span>현재 행만 개별 적용 ({targetCur})</span>
@@ -4600,9 +4603,9 @@ export default function BulkAnalysisDashboard({
                           setIsFormulaModalOpen(true);
                           setCellContextMenu(null);
                         }}
-                        className="w-full py-2.5 px-4 bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                        className="w-full py-2.5 px-4 bg-[var(--surface-subtle)] hover:bg-[var(--sys-surface-raised)] text-[var(--fg-primary)] border border-[var(--border-default)] rounded-xl flex items-center justify-center gap-1.5 type-control font-bold transition-colors cursor-pointer"
                       >
-                        <Calculator className="w-4 h-4" />
+                        <Calculator className="w-4 h-4 text-[var(--accent)]" />
                         <span>상세 수식 설정 (단일 / 다중 +/- 수식)...</span>
                       </button>
                     </div>

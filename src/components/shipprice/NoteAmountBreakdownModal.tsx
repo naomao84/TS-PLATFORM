@@ -32,6 +32,7 @@ import {
   evaluateSafeFormulaExpression,
   getCEDashboardItemsForLinking,
 } from "./shipPriceData";
+import { FullWorkspaceOverlay, Button, Badge } from "../../shared/ui";
 
 interface NoteAmountBreakdownModalProps {
   isOpen: boolean;
@@ -63,22 +64,22 @@ const CATEGORY_META: Record<
 > = {
   additional: {
     defaultLabel: "추가금액",
-    badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/40",
-    accentBorder: "border-indigo-500",
+    badgeClass: "bg-accent-soft text-accent border-accent/40",
+    accentBorder: "border-accent/35",
     description:
       "사양 추가, 옵션 반영 등 기준 원가 외에 별도로 발생할 수 있는 항목들을 입력하거나 CE 대시보드에서 선택 연동하여 합산 산출합니다.",
   },
   unreflected: {
     defaultLabel: "미반영금액",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/40",
-    accentBorder: "border-amber-500",
+    badgeClass: "bg-warning-soft text-warning border-warning/40",
+    accentBorder: "border-warning/35",
     description:
       "현재 견적 또는 원가 집계에 아직 반영되지 않은 미확정·누락·추후 정산 항목들을 입력하거나 CE 대시보드에서 선택 연동하여 합산 산출합니다.",
   },
   other: {
     defaultLabel: "기타금액",
-    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-    accentBorder: "border-emerald-500",
+    badgeClass: "bg-success-soft text-success border-success/40",
+    accentBorder: "border-success/35",
     description:
       "예비비, 리스크 버퍼, 대안 사양 비교치 등 기타 참고용 금액 데이터를 여러 건 입력하거나 CE 대시보드에서 선택 연동하여 합산 산출합니다.",
   },
@@ -510,39 +511,66 @@ export default function NoteAmountBreakdownModal({
     onClose();
   };
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 font-sans"
-      onClick={onClose}
-    >
-      <div
-        className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* 모달 헤더 */}
-        <div className="px-5 py-4 bg-brand-surface-lowest border-b border-brand-outline-variant flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-brand-surface-high border border-brand-outline-variant flex items-center justify-center shrink-0">
-              <Calculator className="w-4 h-4 text-brand-primary" />
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Calculator className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+          <span className="truncate">
+            [{item.code} {item.label}] 노트 내부 금액 합산 산출기
+          </span>
+          <Badge tone="neutral">단위: {scaleLabel}</Badge>
+        </div>
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="type-caption text-[var(--sys-fg-secondary)]">
+                현재 [{getCategoryLabel(activeCat)}] 합계 ({currentItems.length}건):
+              </span>
+              <span className="text-sm font-bold text-[var(--sys-fg-primary)] type-mono">
+                {formatShipPriceValue(activeSumUsd, "USD", unitScale)}
+              </span>
             </div>
-            <div className="min-w-0">
-              <h3 className="text-base font-bold text-brand-on-surface truncate">
-                [{item.code} {item.label}] 노트 내부 금액 합산 산출기
-              </h3>
-              <p className="text-xs text-brand-on-surface-variant">
-                여러 건의 세부 데이터를 수기/수식(예: =123+50)으로 입력하거나 CE 대시보드 항목을 선택하여 연동합니다 (단위: {scaleLabel})
-              </p>
+
+            <div className="h-4 w-[1px] bg-[var(--sys-border-default)] hidden sm:block" />
+
+            <div className="flex items-center gap-2 type-caption text-[var(--sys-fg-secondary)]">
+              <span>3개 항목 총합(참고):</span>
+              <span className="font-semibold text-[var(--sys-fg-primary)] type-mono">
+                {formatShipPriceValue(combinedAllThreeUsd, "USD", unitScale)}
+              </span>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
 
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="ghost"
+              size="sm"
+              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+              onClick={() => setItemsForCat(activeCat, () => [])}
+            >
+              현재 탭 초기화
+            </Button>
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<Check className="w-3.5 h-3.5" />}
+              onClick={handleSave}
+            >
+              합산 결과 반영
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex flex-col text-[var(--sys-fg-primary)]">
         {/* 상단 카테고리 전환 탭 & 타이틀 직접 편집 + 액션 버튼 */}
         <div className="px-5 pt-3.5 pb-3 bg-brand-surface-low border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -586,7 +614,7 @@ export default function NoteAmountBreakdownModal({
               }}
               className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 showCePicker
-                  ? "bg-brand-primary text-white border-brand-primary"
+                  ? "bg-brand-primary text-accent-on border-brand-primary"
                   : "bg-brand-surface hover:bg-brand-surface-high text-brand-on-surface border-brand-outline-variant"
               }`}
             >
@@ -597,7 +625,7 @@ export default function NoteAmountBreakdownModal({
             <button
               type="button"
               onClick={handleAddRow}
-              className="px-3 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-container text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-container text-accent-on text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{getCategoryLabel(activeCat)} 행 추가</span>
@@ -707,7 +735,7 @@ export default function NoteAmountBreakdownModal({
                       className="px-3 py-2 flex items-center justify-between gap-3 hover:bg-brand-surface-high/40 text-xs"
                     >
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                        <span className="px-1.5 py-0.5 rounded bg-brand-surface-low border border-brand-outline text-brand-on-surface-variant tabular-nums shrink-0 font-mono text-[11px]">
+                        <span className="px-1.5 py-0.5 rounded bg-brand-surface-low border border-brand-outline text-brand-on-surface-variant tabular-nums shrink-0 font-mono tabular-nums text-xs">
                           {r.reqId}
                         </span>
                         <div className="flex flex-col min-w-0 flex-1">
@@ -716,13 +744,13 @@ export default function NoteAmountBreakdownModal({
                               {r.title}
                             </span>
                             {!r.isApplied && (
-                              <span className="text-[10.5px] text-amber-400 shrink-0">
+                              <span className="text-xs text-warning shrink-0">
                                 (미적용 항목)
                               </span>
                             )}
                           </div>
                           {r.extraDisplayInfo && (
-                            <div className="text-[11px] text-brand-on-surface-variant truncate mt-0.5 opacity-80">
+                            <div className="text-xs text-brand-on-surface-variant truncate mt-0.5 opacity-80">
                               {r.extraDisplayInfo}
                             </div>
                           )}
@@ -736,7 +764,7 @@ export default function NoteAmountBreakdownModal({
                         <button
                           type="button"
                           onClick={() => handleSelectCeRowToLink(r)}
-                          className="px-2.5 py-1 rounded bg-brand-primary hover:bg-brand-primary-container text-white text-xs font-medium cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-brand-primary hover:bg-brand-primary-container text-accent-on text-xs font-medium cursor-pointer"
                         >
                           {targetRowIdForCeLink ? "이 행에 연동" : "+ 선택 추가"}
                         </button>
@@ -751,7 +779,7 @@ export default function NoteAmountBreakdownModal({
 
         {/* 데이터 입력 테이블 */}
         <div
-          className="flex-1 overflow-y-auto p-5 outline-none"
+          className="p-5 outline-none"
           tabIndex={0}
           onPaste={(e) => {
             // 입력창 외부(빈 영역 등)에서 Ctrl+V 시에도 엑셀 다중 행이 즉시 추가되도록 지원
@@ -778,7 +806,7 @@ export default function NoteAmountBreakdownModal({
                 <button
                   type="button"
                   onClick={handleAddRow}
-                  className="px-3.5 py-1.5 rounded-lg bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface hover:text-white border border-brand-outline-variant text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-brand-surface-high hover:bg-brand-primary text-brand-on-surface hover:text-accent-on border border-brand-outline-variant text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>직접 입력 행 추가하기</span>
@@ -837,7 +865,7 @@ export default function NoteAmountBreakdownModal({
                         <td className="py-1.5 px-2.5 border-r border-brand-outline-variant">
                           <div className="flex items-center gap-1.5">
                             {entry.ceLinkedReqId && (
-                              <span className="px-1.5 py-0.5 rounded bg-brand-primary/15 text-brand-primary text-[11px] font-semibold shrink-0">
+                              <span className="px-1.5 py-0.5 rounded bg-brand-primary/15 text-brand-primary text-xs font-semibold shrink-0">
                                 CE연동
                               </span>
                             )}
@@ -940,58 +968,8 @@ export default function NoteAmountBreakdownModal({
             </div>
           )}
         </div>
-
-        {/* 하단 합산 요약 및 저장 바 */}
-        <div className="px-5 py-3.5 bg-brand-surface-lowest border-t border-brand-outline-variant flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-brand-on-surface-variant">
-                현재 [{getCategoryLabel(activeCat)}] 합계 ({currentItems.length}건):
-              </span>
-              <span className="text-base font-bold text-brand-on-surface tabular-nums">
-                {formatShipPriceValue(activeSumUsd, "USD", unitScale)}
-              </span>
-            </div>
-
-            <div className="h-4 w-[1px] bg-brand-outline-variant hidden sm:block" />
-
-            <div className="flex items-center gap-2 text-xs text-brand-on-surface-variant">
-              <span>3개 항목 총합(참고):</span>
-              <span className="font-semibold text-brand-on-surface tabular-nums">
-                {formatShipPriceValue(combinedAllThreeUsd, "USD", unitScale)}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setItemsForCat(activeCat, () => [])}
-              className="px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-xs font-medium text-brand-on-surface-variant hover:text-brand-on-surface flex items-center gap-1 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>현재 탭 초기화</span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3.5 py-1.5 rounded-lg bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-sm font-medium text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={handleSave}
-              className="px-4 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-container text-white text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Check className="w-4 h-4" />
-              <span>합산 결과 반영</span>
-            </button>
-          </div>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }
 

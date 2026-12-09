@@ -61,6 +61,7 @@ import {
   adaptCellBgStyleForTheme,
   adaptTextColorForTheme,
 } from "../utils/themeColorAdapter";
+import { Badge } from "../shared/ui/Badge";
 
 // Safe TrendingUp icon component to prevent runtime ReferenceError in any environment
 const TrendingUp = (props: React.SVGProps<SVGSVGElement> & { className?: string }) => (
@@ -272,10 +273,10 @@ export const getColumnDividerBorderStyle = (
   isHeader = false,
 ): React.CSSProperties => {
   if (!col || !col.dividerBorder || col.dividerBorder === "none") return {};
-  const lineColor = isLightMode ? "#0284c7" : "#38bdf8";
+  const lineColor = "var(--accent)";
   const glowColor = isLightMode
-    ? "rgba(2, 132, 199, 0.25)"
-    : "rgba(56, 189, 248, 0.38)";
+    ? "color-mix(in oklch, var(--accent) 25%, transparent)"
+    : "color-mix(in oklch, var(--accent) 38%, transparent)";
   const borderSpec = `4px double ${lineColor}`;
   if (col.dividerBorder === "left") {
     return {
@@ -881,9 +882,9 @@ export default function Spreadsheet({
   const hierarchyCol = columns.find(c => c.id === 'hierarchy_level') as any || {};
   const hierarchyColorLevel = hierarchyCol.hierarchyColorLevel ?? 0;
   const defaultHierarchyColors = useMemo(() => ({
-    1: "var(--color-brand-surface-highest)",
-    2: "var(--color-brand-surface-high)",
-    3: "var(--color-brand-surface-low)",
+    1: "var(--sys-brand-surface-highest)",
+    2: "var(--sys-brand-surface-high)",
+    3: "var(--sys-brand-surface-low)",
   }), []);
   const defaultHierarchyLinkedCols = useMemo(() => ["title", "custom_en"], []);
   const hierarchyColors = hierarchyCol.hierarchyColors ?? defaultHierarchyColors;
@@ -9590,7 +9591,7 @@ const [isTranslating, setIsTranslating] = useState(false);
     (isHeader = false): React.CSSProperties => {
       if (isHeader) {
         return {
-          backgroundColor: "var(--color-brand-surface-lowest)",
+          backgroundColor: "var(--sys-brand-surface-lowest)",
         };
       }
       return {};
@@ -9628,7 +9629,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             (colId === "checkbox" && frozenOffsets.frozenIndex === -1) ||
             colId === frozenOffsets.lastColId;
 
-          const frozenHeaderBg = isLightMode ? "#94a3b8" : "#242f42";
+          const frozenHeaderBg = "var(--border-default)";
           base = {
             ...base,
             position: "sticky",
@@ -9636,7 +9637,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             zIndex: isHeader ? 40 : 15,
             backgroundColor: isHeader
               ? frozenHeaderBg
-              : "var(--row-bg, var(--color-brand-surface))",
+              : "var(--row-bg, var(--sys-brand-surface))",
           };
 
           if (isLastFrozen) {
@@ -9779,7 +9780,7 @@ const [isTranslating, setIsTranslating] = useState(false);
       const effectiveType = col.type || "text";
 
       const unifiedIndicatorColor =
-        "bg-slate-800/95 text-sky-400/80 border-slate-700/85 hover:bg-slate-700/95 dark:bg-slate-900/95 dark:text-sky-400/80 dark:border-slate-700/85";
+        "bg-[var(--surface-default)] text-accent border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]";
 
       // 0. 벌크재 분석 요약 시트 전용 연동 배지
       if ((col as any).headerLinkageBadge) {
@@ -9833,7 +9834,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `[${compLbl}] 금액에서 [${baseLbl}] 금액을 차감하여 행별 증감 차액을 계산합니다.`,
             ruleLabel: "계산 수식",
-            formulaBox: `${expr}  (${isDiffUsd ? "USD $" : "KRW ₩"})`,
+            formulaBox: `${expr} (${isDiffUsd ? "USD $" : "KRW ₩"})`,
             appliedSettings: [
               { label: "비교 대상 열", value: `[${compLbl}] vs [${baseLbl}]` },
               { label: "표시 통화", value: `${isDiffUsd ? "$ 달러 (USD)" : "₩ 원화 (KRW)"} (1$ = ₩${Number(defaultUsdRate).toLocaleString()})` },
@@ -9983,7 +9984,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `[${amtCol}] 열의 금액을 [${currCol}] 열의 통화 코드에 맞춰 아래 환율로 계산해 달러($)로 표시합니다.`,
             ruleLabel: "환산 방식",
-            formulaBox: `KRW: [${amtCol}] ÷ ${Number(usdKrw).toLocaleString()}  |  EUR: × ${usdEur}  |  JPY: ÷ ${usdJpy}  |  GBP: × ${usdGbp}  |  USD: × 1`,
+            formulaBox: `KRW: [${amtCol}] ÷ ${Number(usdKrw).toLocaleString()} | EUR: × ${usdEur} | JPY: ÷ ${usdJpy} | GBP: × ${usdGbp} | USD: × 1`,
             appliedSettings: [
               { label: "가져오는 금액 열", value: `[${amtCol}]` },
               { label: "가져오는 화폐 열", value: `[${currCol}]` },
@@ -10080,7 +10081,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `입력된 숫자에 천 단위 콤마(,)${isKrw || isUsd ? `와 화폐 기호(${isKrw ? "₩" : "$"})` : ""}를 적용하여 표시하는 숫자 열입니다.`,
             ruleLabel: "적용 서식",
-            formulaBox: `표시 형식: ${sampleFormatted}  (${unitStr}${col.decimalPlaces !== undefined ? `, 소수점 ${col.decimalPlaces}자리` : ", 정수 기본"})`,
+            formulaBox: `표시 형식: ${sampleFormatted} (${unitStr}${col.decimalPlaces !== undefined ? `, 소수점 ${col.decimalPlaces}자리` : ", 정수 기본"})`,
             appliedSettings: [
               { label: "열 속성 유형", value: "숫자 (Number)" },
               { label: "화폐 단위 표기", value: unitStr },
@@ -10210,7 +10211,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `'${tName}' 탭의 [${retName}] 열 데이터를 ${matchModeDesc} 기준으로 가져와 표시합니다.`,
             ruleLabel: "참조 규칙",
-            formulaBox: `'${tName}' 탭 ▸ [${retName}] 열  (매칭: ${matchModeDesc})`,
+            formulaBox: `'${tName}' 탭 ▸ [${retName}] 열 (매칭: ${matchModeDesc})`,
             appliedSettings: [
               { label: "참조 대상 탭", value: `'${tName}'` },
               { label: "가져오는 열", value: `[${retName}]` },
@@ -10236,7 +10237,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `'호선기본정보' 탭에서 대상 호선의 [${specName}] 사양 수치를 가져와 표시합니다.`,
             ruleLabel: "참조 규칙",
-            formulaBox: `호선기본정보 탭 ▸ [${specName}]  (대상: ${projDesc})`,
+            formulaBox: `호선기본정보 탭 ▸ [${specName}] (대상: ${projDesc})`,
             appliedSettings: [
               { label: "가져오는 사양", value: `[${specName}]` },
               { label: "대상 호선 기준", value: projDesc },
@@ -10367,7 +10368,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `[${targetLabel}] 열의 열 속성(${targetTypeLabel})과 셀 데이터를 단방향 읽기 전용으로 실시간 연동하여 그대로 표시합니다.`,
             ruleLabel: "연동 수식",
-            formulaBox: `=[${targetLabel}]  (원본 열 속성 및 데이터 1:1 실시간 연동)`,
+            formulaBox: `=[${targetLabel}] (원본 열 속성 및 데이터 1:1 실시간 연동)`,
             appliedSettings: [
               { label: "연동 원본 열", value: `[${targetLabel}]` },
               { label: "상속 속성", value: targetTypeLabel },
@@ -10419,7 +10420,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `[${linkedLbl}] 열에 입력된 코드의 앞 3자리를 추출하여 WBS 분류 코드로 자동 표시합니다.`,
             ruleLabel: "추출 수식",
-            formulaBox: `LEFT([${linkedLbl}], 3)  (앞 3자리 문자 자동 추출)`,
+            formulaBox: `LEFT([${linkedLbl}], 3) (앞 3자리 문자 자동 추출)`,
             appliedSettings: [
               { label: "가져오는 기준 열", value: `[${linkedLbl}]` },
               { label: "대시보드 연동", value: "상단 CE 대시보드 SWBS 그룹별 집계 기준" },
@@ -10473,7 +10474,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             popupSpec: {
               summary: `한 셀 안에 여러 개의 체크 항목을 줄바꿈으로 등록하고 개별 완료 여부를 체크합니다.`,
               ruleLabel: "동작 방식",
-              formulaBox: `클릭: 개별 항목 체크(✓) 전환  |  더블클릭: 줄바꿈으로 항목 편집`,
+              formulaBox: `클릭: 개별 항목 체크(✓) 전환 | 더블클릭: 줄바꿈으로 항목 편집`,
               appliedSettings: [
                 { label: "속성 유형", value: "다중 체크박스" },
                 { label: "체크 시 효과", value: "체크 완료된 줄의 텍스트 어둡게 표시" },
@@ -10515,7 +10516,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 : `클릭하여 각 행의 선택 여부(✓)를 전환하는 체크박스 열입니다.`,
             ruleLabel: "동작 규칙",
             formulaBox: isPrimaryApply
-              ? `체크(✓): 정상 표시 및 집계 반영  |  미체크: 행 전체 텍스트 어둡게 처리 및 합산 제외`
+              ? `체크(✓): 정상 표시 및 집계 반영 | 미체크: 행 전체 텍스트 어둡게 처리 및 합산 제외`
               : isAltApply
                 ? `체크(✓): 해당 대체 견적 금액 채택 (타 대체견적 체크 자동 해제)`
                 : `클릭 시 체크(✓) ↔ 해제 전환`,
@@ -10579,7 +10580,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           popupSpec: {
             summary: `항목의 중요도를 '높음 / 중간 / 낮음' 3단계 배지로 구분하여 표시합니다.`,
             ruleLabel: "적용 옵션",
-            formulaBox: `높음 (HIGH)  |  중간 (MEDIUM)  |  낮음 (LOW)`,
+            formulaBox: `높음 (HIGH) | 중간 (MEDIUM) | 낮음 (LOW)`,
             appliedSettings: [
               { label: "필터 연동", value: "상단 필터 바에서 우선순위별 모아보기 지원" },
             ],
@@ -10781,17 +10782,20 @@ const [isTranslating, setIsTranslating] = useState(false);
   ]);
 
   return (
-    <div className="bg-brand-surface border border-brand-outline rounded-[1.5rem] shadow-xl overflow-hidden flex flex-col flex-1 min-h-[500px] animate-fade-slide-up delay-100">
+    <div
+      data-ui-v2="spreadsheet"
+      className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl shadow-sm overflow-hidden flex flex-col flex-1 min-h-[500px] animate-fade-slide-up delay-100"
+    >
       {/* 1. SpreadSheet Compact & Grouped Toolbar */}
       <div
-        className="header-scalable-area px-3.5 sm:px-4 py-2.5 border-b border-brand-outline-variant bg-brand-surface-low flex flex-col justify-between gap-2 origin-top-left transition-all"
+        className="header-scalable-area px-3.5 sm:px-4 py-2 border-b border-[var(--border-default)] bg-[var(--surface-subtle)] flex flex-col justify-between gap-2 origin-top-left transition-all"
         style={{ zoom: "var(--header-zoom, 1)" }}
       >
-        {/* Row 1: Consolidated 4-Cluster Action Bar (All controls unified to h-8) */}
-        <div className="flex flex-wrap items-center gap-2 w-full">
+        {/* Row 1: Consolidated 4-Cluster Action Bar (Harmonized with --density-control-height / 40px bar) */}
+        <div className="flex flex-wrap items-center gap-2 w-full min-h-[40px]">
           {/* [그룹 1: 편집 · 행 추가 · 다중 선택] */}
           <div className="flex items-center gap-1.5">
-            <div className="flex bg-brand-surface border border-brand-outline-variant rounded-lg overflow-hidden shrink-0 h-8">
+            <div className="flex bg-[var(--surface-default)] border border-[var(--border-default)] rounded-lg overflow-hidden shrink-0 h-[var(--density-control-height)]">
               <button
                 onClick={handleUndo}
                 disabled={historyRef.current.length === 0}
@@ -10812,7 +10816,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             </div>
 
             {/* 통합 행 추가 스플릿 버튼 (+ 새 요구사항 | ↑상단) */}
-            <div className="flex bg-brand-surface border border-brand-outline-variant rounded-lg shadow-2xs divide-x divide-brand-outline-variant h-8 overflow-hidden shrink-0">
+            <div className="flex bg-brand-surface border border-brand-outline-variant rounded-lg shadow-2xs divide-x divide-brand-outline-variant h-[var(--density-control-height)] overflow-hidden shrink-0">
               <button
                 id="btn-spreadsheet-add-row"
                 onClick={handleAddRow}
@@ -10824,7 +10828,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               </button>
               <button
                 onClick={handleAddRowTop}
-                className="px-2 h-full text-brand-on-surface-variant hover:text-brand-on-surface text-[11px] font-medium hover:bg-brand-surface-high active:scale-95 transition-all flex items-center justify-center gap-0.5 cursor-pointer"
+                className="px-2 h-full text-brand-on-surface-variant hover:text-brand-on-surface type-caption font-medium hover:bg-brand-surface-high active:scale-95 transition-all flex items-center justify-center gap-0.5 cursor-pointer"
                 title="표 맨 첫 번째 행(최상단)에 새 요구사항 추가"
               >
                 <span>↑상단</span>
@@ -10839,9 +10843,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                 }
                 setIsSelectionMode(!isSelectionMode);
               }}
-              className={`h-8 px-2.5 border ${
+              className={`h-[var(--density-control-height)] px-2.5 border ${
                 isSelectionMode
-                  ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                  ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                   : "bg-brand-surface border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-high font-medium"
               } text-xs rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer shrink-0`}
               title="다중 열/행 선택 모드 (단축키: 숫자 1 왼쪽 ` 키). 켜진 상태에서 제목열을 Ctrl/Shift 클릭하여 여러 열의 속성을 한 번에 복사·변경할 수 있습니다."
@@ -10849,7 +10853,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <CheckCircle className="w-3.5 h-3.5" />
               <span>선택모드 (`)</span>
               {isSelectionMode && selectedColumnIds.length > 0 && (
-                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px] font-mono">
+                <span className="px-1.5 py-0.2 bg-accent-on/20 rounded-full type-caption font-mono">
                   열 {selectedColumnIds.length}
                 </span>
               )}
@@ -10859,7 +10863,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <button
                 id="btn-spreadsheet-delete-bulk"
                 onClick={handleDeleteSelected}
-                className="h-8 px-3 bg-red-900 text-white text-xs font-bold rounded-lg hover:bg-red-800 active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer border border-red-950 shrink-0 shadow-xs"
+                className="h-[var(--density-control-height)] px-3 bg-danger text-accent-on text-xs font-bold rounded-lg hover:bg-danger/90 active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer border border-danger shrink-0 shadow-xs"
                 title="체크박스로 선택된 행들을 일괄 삭제합니다"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -10875,7 +10879,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             <button
               id="btn-spreadsheet-single-line"
               onClick={toggleSingleLineView}
-              className={`h-8 px-2.5 border text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer shrink-0 ${
+              className={`h-[var(--density-control-height)] px-2.5 border text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer shrink-0 ${
                 isSingleLineView
                   ? "bg-brand-primary-container/20 border-brand-primary text-brand-primary font-bold"
                   : "bg-brand-surface border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-high"
@@ -10887,7 +10891,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             </button>
 
             {/* 트리뷰 토글 + 기준열 설정 화살표 */}
-            <div className="relative flex bg-brand-surface border border-brand-outline-variant rounded-lg h-8 divide-x divide-brand-outline-variant shrink-0">
+            <div className="relative flex bg-brand-surface border border-brand-outline-variant rounded-lg h-[var(--density-control-height)] divide-x divide-brand-outline-variant shrink-0">
               <button
                 onClick={() => setShowTreeView(!showTreeView)}
                 onContextMenu={(e) => {
@@ -10907,7 +10911,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <button
                 type="button"
                 onClick={() => setShowTreeViewSettings(!showTreeViewSettings)}
-                className="px-1.5 h-full text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high rounded-r-lg text-[10px] cursor-pointer"
+                className="px-1.5 h-full text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high rounded-r-lg type-caption cursor-pointer"
                 title="트리뷰를 표시할 기준 열 선택"
               >
                 ▾
@@ -10955,7 +10959,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             <div className="relative shrink-0">
               <button
                 onClick={() => setShowHierarchyPopup(!showHierarchyPopup)}
-                className={`h-8 px-2.5 border border-brand-outline-variant text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                className={`h-[var(--density-control-height)] px-2.5 border border-brand-outline-variant text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
                   hierarchyColorLevel > 0
                     ? "bg-brand-primary/15 text-brand-primary border-brand-primary/40 font-bold"
                     : "bg-brand-surface hover:bg-brand-surface-high text-brand-on-surface"
@@ -10967,14 +10971,14 @@ const [isTranslating, setIsTranslating] = useState(false);
               </button>
               {hierarchyMenuPos && (
                 <div
-                  className="fixed bg-[#2e3138] border border-[#454a54] rounded-lg shadow-2xl py-2 z-[9999] text-sm text-white w-64 animate-fade-slide-up"
+                  className="fixed bg-[var(--surface-default)] border border-[var(--border-strong)] rounded-lg shadow-2xl py-2 z-[9999] text-sm text-[var(--fg-primary)] w-64 animate-fade-slide-up"
                   style={{
                     left: Math.min(hierarchyMenuPos.x, window.innerWidth - 260),
                     top: hierarchyMenuPos.y,
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="px-4 py-1 text-xs font-semibold text-brand-on-surface-variant mb-1 border-b border-[#454a54] pb-2">
+                  <div className="px-4 py-1 text-xs font-semibold text-[var(--fg-secondary)] mb-1 border-b border-[var(--border-default)] pb-2">
                     계층(Lv.) 설정
                   </div>
                   <div className="px-2">
@@ -11021,7 +11025,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       <span>양방향 동기화</span>
                     </label>
                   </div>
-                  <div className="border-t border-[#454a54] my-1 mx-2"></div>
+                  <div className="border-t border-[var(--border-default)] my-1 mx-2"></div>
                   <div className="px-2 flex flex-col gap-1">
                     <label
                       className="flex items-center gap-2 p-2 hover:bg-brand-surface-high rounded cursor-pointer transition-colors"
@@ -11051,22 +11055,22 @@ const [isTranslating, setIsTranslating] = useState(false);
                 </div>
               )}
               {showHierarchyPopup && (
-                <div className="absolute top-full left-0 mt-1 w-auto whitespace-nowrap min-w-[320px] bg-[#2e3138] border border-[#454a54] rounded-lg shadow-2xl py-1 z-50 animate-fade-slide-up text-white overflow-hidden">
+                <div className="absolute top-full left-0 mt-1 w-auto whitespace-nowrap min-w-[320px] bg-[var(--surface-default)] border border-[var(--border-strong)] rounded-lg shadow-2xl py-1 z-50 animate-fade-slide-up text-[var(--fg-primary)] overflow-hidden">
                   <button
                     onClick={() => {
                       setHierarchyColorLevel(0);
                       setShowHierarchyPopup(false);
                     }}
-                    className={`w-full text-left px-3 py-2.5 text-sm hover:bg-white/10 transition-colors flex items-center gap-2 ${hierarchyColorLevel === 0 ? "font-bold text-brand-primary" : ""}`}
+                    className={`w-full text-left px-3 py-2.5 text-sm hover:bg-[var(--surface-subtle)] transition-colors flex items-center gap-2 ${hierarchyColorLevel === 0 ? "font-bold text-brand-primary" : ""}`}
                   >
-                    <div className="w-2.5 h-2.5 rounded-full border border-white/50" />
+                    <div className="w-2.5 h-2.5 rounded-full border border-[var(--border-strong)]" />
                     사용 안 함
                   </button>
-                  <div className="h-px bg-white/10 my-1 mx-2" />
+                  <div className="h-px bg-[var(--border-default)] my-1 mx-2" />
                   {[1, 2, 3].map((level) => (
                     <div
                       key={level}
-                      className="flex items-center justify-between px-3 py-1.5 hover:bg-white/10 transition-colors group"
+                      className="flex items-center justify-between px-3 py-1.5 hover:bg-[var(--surface-subtle)] transition-colors group"
                     >
                       <button
                         onClick={() => {
@@ -11076,7 +11080,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         className={`flex-1 text-left text-sm cursor-pointer flex items-center gap-2 ${hierarchyColorLevel === level ? "font-bold text-brand-primary" : ""}`}
                       >
                         <div
-                          className={`w-2.5 h-2.5 rounded-full ${hierarchyColorLevel === level ? "bg-brand-primary" : "border border-white/50"}`}
+                          className={`w-2.5 h-2.5 rounded-full ${hierarchyColorLevel === level ? "bg-brand-primary" : "border border-[var(--border-strong)]"}`}
                         />
                         LV.{level} 색상 활성
                       </button>
@@ -11098,12 +11102,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                               e.stopPropagation();
                               setHierarchyColors((p) => ({ ...p, [level]: color }));
                             }}
-                            className={`w-4 h-4 rounded-full border ${hierarchyColors[level] === color ? "border-brand-primary scale-125" : "border-white/20 hover:scale-110"} transition-transform shadow-sm`}
+                            className={`w-4 h-4 rounded-full border ${hierarchyColors[level] === color ? "border-brand-primary scale-125" : "border-[var(--border-strong)] hover:scale-110"} transition-transform shadow-sm`}
                             style={{ backgroundColor: color }}
                             title={`색상 선택: ${color}`}
                           />
                         ))}
-                        <div className="w-px h-4 bg-white/20 mx-1" />
+                        <div className="w-px h-4 bg-[var(--border-default)] mx-1" />
                         <input
                           type="color"
                           title={`LV.${level} 사용자 지정 색상`}
@@ -11122,7 +11126,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               [level]: e.target.value,
                             }))
                           }
-                          className="w-5 h-5 p-0 border border-white/20 rounded cursor-pointer shrink-0 bg-transparent rounded-full overflow-hidden"
+                          className="w-5 h-5 p-0 border border-[var(--border-strong)] rounded cursor-pointer shrink-0 bg-transparent rounded-full overflow-hidden"
                         />
                       </div>
                     </div>
@@ -11141,7 +11145,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 });
                 setShowAssigneeManager(true);
               }}
-              className="h-8 px-2.5 bg-brand-surface border border-brand-outline-variant text-brand-on-surface text-xs font-medium rounded-lg hover:bg-brand-surface-high active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer shrink-0"
+              className="h-[var(--density-control-height)] px-2.5 bg-brand-surface border border-brand-outline-variant text-brand-on-surface text-xs font-medium rounded-lg hover:bg-brand-surface-high active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer shrink-0"
               title="담당자 풀(명단) 추가·수정·삭제 관리"
             >
               <Users className="w-3.5 h-3.5 text-brand-primary" />
@@ -11155,7 +11159,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           <div className="flex flex-wrap items-center gap-1.5">
             {/* 통화 전환 토글 (₩ 원화 / $ 달러) */}
             <div
-              className={`flex items-center gap-1 px-2 h-8 bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0 ${
+              className={`flex items-center gap-1 px-2 h-[var(--density-control-height)] bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0 ${
                 disableCurrencyToggle ? "opacity-65 cursor-not-allowed" : ""
               }`}
               title={
@@ -11164,13 +11168,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                   : "시트 전체 금액 및 SWBS 표시 통화 전환 (원화 ₩ ↔ 달러 $)"
               }
             >
-              <DollarSign className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <DollarSign className="w-3.5 h-3.5 text-success shrink-0" />
               <div className="flex items-center bg-brand-surface-lowest p-0.5 rounded border border-brand-outline">
                 <button
                   type="button"
                   disabled={disableCurrencyToggle}
                   onClick={() => handleSwbsCurrencyModeToggle("KRW")}
-                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition-all ${
+                  className={`px-1.5 py-0.5 rounded type-caption font-bold transition-all ${
                     swbsCurrencyMode === "KRW"
                       ? "bg-brand-primary text-brand-on-primary shadow-2xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -11183,7 +11187,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   type="button"
                   disabled={disableCurrencyToggle}
                   onClick={() => handleSwbsCurrencyModeToggle("USD")}
-                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition-all ${
+                  className={`px-1.5 py-0.5 rounded type-caption font-bold transition-all ${
                     swbsCurrencyMode === "USD"
                       ? "bg-brand-primary text-brand-on-primary shadow-2xs"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -11205,19 +11209,19 @@ const [isTranslating, setIsTranslating] = useState(false);
                   setShowQuoteMetricsModal(true);
                 }}
                 onWheel={handleExchangeRateWheel}
-                className={`h-8 px-2.5 border text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                className={`h-[var(--density-control-height)] px-2.5 border text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
                   showQuoteMetricsModal
                     ? "bg-brand-primary/20 border-brand-primary text-brand-primary shadow-xs"
                     : "bg-brand-surface border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-high"
                 }`}
                 title="견적지표 설정 (1. 환율, 2. 물가상승률, 3. 호선별 연간 물가지수 통합 입력 팝업)"
               >
-                <Coins className="w-3.5 h-3.5 text-emerald-400" />
+                <Coins className="w-3.5 h-3.5 text-success" />
                 <span>견적지표</span>
-                <span className="text-[11px] px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30 font-mono">
+                <span className="type-caption px-1.5 py-0.2 rounded bg-success/15 text-success font-bold border border-success/30 font-mono">
                   ₩{(quoteExchangeRates.USD_KRW || 1340).toLocaleString()}
                 </span>
-                <span className="text-[11px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30 font-mono">
+                <span className="type-caption px-1.5 py-0.2 rounded bg-warning/15 text-warning font-bold border border-warning/30 font-mono">
                   {bulkInflationRate >= 0 ? `+${bulkInflationRate.toFixed(1)}%` : `${bulkInflationRate.toFixed(1)}%`}
                 </span>
               </button>
@@ -11228,7 +11232,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   onClose={() => setShowQuoteMetricsModal(false)}
                   title={
                     <div className="flex items-center gap-2">
-                      <Coins className="w-4 h-4 text-emerald-400" />
+                      <Coins className="w-4 h-4 text-success" />
                       <span className="font-bold text-brand-on-surface text-sm">
                         견적지표 설정 (환율 · 물가상승률 · 호선별 연간 물가지수)
                       </span>
@@ -11245,10 +11249,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-brand-outline-variant/40">
                         <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold">
+                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-success/20 text-success type-caption font-bold">
                             1
                           </span>
-                          <Coins className="w-3.5 h-3.5 text-emerald-400" />
+                          <Coins className="w-3.5 h-3.5 text-success" />
                           <span>환율 (USD 원가 환산 기준)</span>
                         </span>
                         <button
@@ -11268,21 +11272,21 @@ const [isTranslating, setIsTranslating] = useState(false);
                             setTempExchangeRates(defaults);
                             handleApplyQuoteExchangeRates(defaults);
                           }}
-                          className="text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface hover:underline cursor-pointer"
+                          className="type-caption text-brand-on-surface-variant hover:text-brand-on-surface hover:underline cursor-pointer"
                         >
                           기본값 복원
                         </button>
                       </div>
 
-                      <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+                      <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                         원화, EURO, 엔화, GBP 원가를 미국 달러(USD)로 환산할 때 적용되는 기준 환율입니다.
                       </p>
 
                       <div className="grid grid-cols-2 gap-2.5 bg-brand-surface-high/40 p-2.5 rounded-lg border border-brand-outline-variant/50">
                         <div className="flex items-center justify-between gap-2">
                           <label className="text-xs text-brand-on-surface font-medium flex flex-col">
-                            <span className="text-emerald-400 font-bold">원/달러</span>
-                            <span className="text-[10px] text-brand-outline-variant">(1 USD = ₩)</span>
+                            <span className="text-success font-bold">원/달러</span>
+                            <span className="type-caption text-brand-outline-variant">(1 USD = ₩)</span>
                           </label>
                           <input
                             type="number"
@@ -11298,15 +11302,15 @@ const [isTranslating, setIsTranslating] = useState(false);
                               setTempExchangeRates(nextRates);
                               handleApplyQuoteExchangeRates(nextRates);
                             }}
-                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-emerald-400"
+                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-success"
                             placeholder="1340"
                           />
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
                           <label className="text-xs text-brand-on-surface font-medium flex flex-col">
-                            <span className="text-blue-400 font-bold">달러/유로</span>
-                            <span className="text-[10px] text-brand-outline-variant">(1 EUR = $)</span>
+                            <span className="text-accent font-bold">달러/유로</span>
+                            <span className="type-caption text-brand-outline-variant">(1 EUR = $)</span>
                           </label>
                           <input
                             type="number"
@@ -11322,15 +11326,15 @@ const [isTranslating, setIsTranslating] = useState(false);
                               setTempExchangeRates(nextRates);
                               handleApplyQuoteExchangeRates(nextRates);
                             }}
-                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-blue-400"
+                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-accent"
                             placeholder="1.16"
                           />
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
                           <label className="text-xs text-brand-on-surface font-medium flex flex-col">
-                            <span className="text-amber-400 font-bold">엔화/달러</span>
-                            <span className="text-[10px] text-brand-outline-variant">(1 USD = ¥)</span>
+                            <span className="text-warning font-bold">엔화/달러</span>
+                            <span className="type-caption text-brand-outline-variant">(1 USD = ¥)</span>
                           </label>
                           <input
                             type="number"
@@ -11345,15 +11349,15 @@ const [isTranslating, setIsTranslating] = useState(false);
                               setTempExchangeRates(nextRates);
                               handleApplyQuoteExchangeRates(nextRates);
                             }}
-                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-amber-400"
+                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-warning"
                             placeholder="159"
                           />
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
                           <label className="text-xs text-brand-on-surface font-medium flex flex-col">
-                            <span className="text-purple-400 font-bold">GBP (파운드)</span>
-                            <span className="text-[10px] text-brand-outline-variant">(1 GBP = $)</span>
+                            <span className="text-chart-6 font-bold">GBP (파운드)</span>
+                            <span className="type-caption text-brand-outline-variant">(1 GBP = $)</span>
                           </label>
                           <input
                             type="number"
@@ -11369,24 +11373,24 @@ const [isTranslating, setIsTranslating] = useState(false);
                               setTempExchangeRates(nextRates);
                               handleApplyQuoteExchangeRates(nextRates);
                             }}
-                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-purple-400"
+                            className="w-24 bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-right tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-primary font-semibold text-chart-6"
                             placeholder="1.30"
                           />
                         </div>
                       </div>
 
-                      <div className="p-2 bg-brand-surface-high/60 border border-brand-outline-variant/40 rounded-lg text-[10px] flex items-center justify-between text-brand-on-surface-variant">
+                      <div className="p-2 bg-brand-surface-high/60 border border-brand-outline-variant/40 rounded-lg type-caption flex items-center justify-between text-brand-on-surface-variant">
                         <span className="font-semibold text-brand-on-surface">💡 자동 환산 미리보기:</span>
                         <div className="flex items-center gap-3">
                           <span>
                             ₩1,340,000 →{" "}
-                            <strong className="font-mono text-emerald-400">
+                            <strong className="font-mono text-success">
                               ${Math.round(1340000 / (tempExchangeRates.USD_KRW || 1340)).toLocaleString()}
                             </strong>
                           </span>
                           <span>
                             €1,000 →{" "}
-                            <strong className="font-mono text-blue-400">
+                            <strong className="font-mono text-accent">
                               ${Math.round(1000 * (tempExchangeRates.USD_EUR || 1.16)).toLocaleString()}
                             </strong>
                           </span>
@@ -11395,17 +11399,17 @@ const [isTranslating, setIsTranslating] = useState(false);
                     </div>
 
                     {/* 물가상승률 vs 호선별 연간 물가지수 연동 관계 안내 카드 */}
-                    <div className="p-3 bg-brand-surface-high/60 border border-brand-primary/30 rounded-xl space-y-1.5 text-[11px] leading-relaxed">
+                    <div className="p-3 bg-brand-surface-high/60 border border-brand-primary/30 rounded-xl space-y-1.5 type-caption leading-relaxed">
                       <div className="font-bold text-brand-primary flex items-center gap-1.5">
                         <TrendingUp className="w-3.5 h-3.5 shrink-0" />
                         <span>물가상승률 vs 호선별 연간 물가지수 연동 관계 안내</span>
                       </div>
                       <div className="grid grid-cols-1 gap-1.5 text-brand-on-surface-variant">
                         <div className="p-2 rounded-lg bg-brand-surface/80 border border-brand-outline-variant/50">
-                          <strong className="text-amber-400">② 물가상승률 (+{bulkInflationRate.toFixed(1)}%)</strong>: 공통 단일 연간 상승률(%)로, <strong className="text-brand-on-surface">'물가상승 현가화(벌크재)'</strong> 열의 기본 상승률 및 호선별 개별 물가지수가 매칭되지 않은 행의 공통 상승률로 연동되어 <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-amber-300 font-mono">금액 × (1 + 상승률%/100)^경과년수</code>로 반영됩니다.
+                          <strong className="text-warning">② 물가상승률 (+{bulkInflationRate.toFixed(1)}%)</strong>: 공통 단일 연간 상승률(%)로, <strong className="text-brand-on-surface">'물가상승 현가화(벌크재)'</strong> 열의 기본 상승률 및 호선별 개별 물가지수가 매칭되지 않은 행의 공통 상승률로 연동되어 <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-warning font-mono">금액 × (1 + 상승률%/100)^경과년수</code>로 반영됩니다.
                         </div>
                         <div className="p-2 rounded-lg bg-brand-surface/80 border border-brand-outline-variant/50">
-                          <strong className="text-brand-primary">③ 호선별 연간 물가지수 (기준: 100, INF/년)</strong>: 각 행의 <strong className="text-brand-on-surface">'기준호선' 또는 '호선명'</strong>과 매칭되는 호선별 개별 연간 물가지수입니다. <strong className="text-brand-on-surface">'물가상승 현가화'</strong> 열에서 매칭된 호선의 <strong className="text-brand-on-surface">INF/년</strong> 값(예: <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-sky-300 font-mono">103.5</code> = 연 +3.5% 배율 <code className="font-mono">1.035</code>, 또는 <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-sky-300 font-mono">3.5</code> = 연 +3.5%)이 우선 적용되어 기준일~대상일 기간만큼 복리 현가화 금액이 실시간 계산됩니다.
+                          <strong className="text-brand-primary">③ 호선별 연간 물가지수 (기준: 100, INF/년)</strong>: 각 행의 <strong className="text-brand-on-surface">'기준호선' 또는 '호선명'</strong>과 매칭되는 호선별 개별 연간 물가지수입니다. <strong className="text-brand-on-surface">'물가상승 현가화'</strong> 열에서 매칭된 호선의 <strong className="text-brand-on-surface">INF/년</strong> 값(예: <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-accent font-mono">103.5</code> = 연 +3.5% 배율 <code className="font-mono">1.035</code>, 또는 <code className="px-1 py-0.5 rounded bg-brand-surface-lowest text-accent font-mono">3.5</code> = 연 +3.5%)이 우선 적용되어 기준일~대상일 기간만큼 복리 현가화 금액이 실시간 계산됩니다.
                         </div>
                       </div>
                     </div>
@@ -11417,19 +11421,19 @@ const [isTranslating, setIsTranslating] = useState(false);
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-brand-outline-variant/40">
                         <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-extrabold">
+                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-warning/20 text-warning type-caption font-bold">
                             2
                           </span>
-                          <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
+                          <TrendingUp className="w-3.5 h-3.5 text-warning" />
                           <span>물가상승률 (벌크재 현가화 연동)</span>
                         </span>
-                        <span className="text-sm font-extrabold font-mono text-amber-400">
+                        <span className="text-sm font-bold font-mono text-warning">
                           {bulkInflationRate >= 0 ? `+${bulkInflationRate.toFixed(1)}%` : `${bulkInflationRate.toFixed(1)}%`}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
-                        기준 <strong className="text-amber-400 font-bold">+3.0%</strong>가 적용되며, 마우스 휠 스크롤 또는 슬라이더로 조절할 수 있습니다.
+                      <p className="type-caption text-brand-on-surface-variant leading-relaxed">
+                        기준 <strong className="text-warning font-bold">+3.0%</strong>가 적용되며, 마우스 휠 스크롤 또는 슬라이더로 조절할 수 있습니다.
                       </p>
 
                       <div className="bg-brand-surface-high/60 p-2.5 rounded-lg border border-brand-outline-variant/50 space-y-2">
@@ -11442,7 +11446,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             step="0.1"
                             value={bulkInflationRate}
                             onChange={(e) => handleUpdateBulkInflationRate(parseFloat(e.target.value) || 0)}
-                            className="w-full accent-amber-400 cursor-pointer h-1.5 bg-brand-surface-lowest rounded-lg"
+                            className="w-full accent-warning cursor-pointer h-1.5 bg-brand-surface-lowest rounded-lg"
                           />
                           <span className="text-xs text-brand-on-surface-variant font-mono">15%</span>
                         </div>
@@ -11464,7 +11468,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           <button
                             type="button"
                             onClick={() => handleUpdateBulkInflationRate(3.0)}
-                            className="px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 font-bold text-xs border border-amber-500/30 cursor-pointer"
+                            className="px-2.5 py-1 rounded bg-warning/15 hover:bg-warning/25 text-warning font-bold text-xs border border-warning/30 cursor-pointer"
                           >
                             기준 3.0%
                           </button>
@@ -11490,7 +11494,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <div className="p-3.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2.5 shadow-2xs">
                       <div className="flex justify-between items-center pb-1.5 border-b border-brand-outline-variant/40">
                         <span className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-primary/20 text-brand-primary text-[10px] font-extrabold">
+                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-primary/20 text-brand-primary type-caption font-bold">
                             3
                           </span>
                           <span>호선별 연간 물가지수 (기준: 100)</span>
@@ -11535,7 +11539,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 );
                               }
                             }}
-                            className="text-[10px] px-2 py-0.5 rounded bg-brand-primary/10 hover:bg-brand-primary/20 text-brand-primary border border-brand-primary/30 font-semibold transition-colors cursor-pointer"
+                            className="type-caption px-2 py-0.5 rounded bg-brand-primary/10 hover:bg-brand-primary/20 text-brand-primary border border-brand-primary/30 font-semibold transition-colors cursor-pointer"
                             title="호선일정 탭에 새로 추가되거나 변경된 모든 행을 불러옵니다"
                           >
                             호선일정 탭 행 동기화
@@ -11543,7 +11547,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           <button
                             type="button"
                             onClick={() => setIsInflationRatesExpanded(!isInflationRatesExpanded)}
-                            className="text-[10px] text-brand-primary hover:underline px-1 py-0.5 rounded transition-colors cursor-pointer"
+                            className="type-caption text-brand-primary hover:underline px-1 py-0.5 rounded transition-colors cursor-pointer"
                           >
                             {isInflationRatesExpanded ? "간략히 접기" : "전체 펼치기"}
                           </button>
@@ -11552,7 +11556,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                       {isInflationRatesExpanded ? (
                         <div className="border border-brand-outline-variant rounded-lg overflow-hidden bg-brand-surface text-xs">
-                          <div className="grid grid-cols-[2fr_1.5fr_2fr_2fr_30px] gap-1 bg-brand-surface-high p-1.5 border-b border-brand-outline-variant font-semibold text-brand-on-surface text-[11px]">
+                          <div className="grid grid-cols-[2fr_1.5fr_2fr_2fr_30px] gap-1 bg-brand-surface-high p-1.5 border-b border-brand-outline-variant font-semibold text-brand-on-surface type-caption">
                             <div className="px-1 truncate">기준호선</div>
                             <div className="px-1 truncate text-center">INF/년</div>
                             <div className="px-1 truncate">호선명</div>
@@ -11589,7 +11593,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             }}
                           >
                             {shipInflationRates.length === 0 && (
-                              <div className="text-center py-4 text-[10px] text-brand-outline-variant italic">
+                              <div className="text-center py-4 type-caption text-brand-outline-variant italic">
                                 엑셀에서 복사(Ctrl+C) 후 여기에 붙여넣기(Ctrl+V) 하세요.
                               </div>
                             )}
@@ -11649,7 +11653,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                     newRates.splice(idx, 1);
                                     handleUpdateShipInflationRates(newRates);
                                   }}
-                                  className="text-red-500 hover:bg-red-500/10 rounded w-full h-full flex items-center justify-center transition-colors cursor-pointer"
+                                  className="text-danger hover:bg-danger/10 rounded w-full h-full flex items-center justify-center transition-colors cursor-pointer"
                                 >
                                   ✕
                                 </button>
@@ -11665,14 +11669,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   { word: "", rate: 0, baseShip: "", note: "" },
                                 ])
                               }
-                              className="text-[11px] px-2 py-1 bg-brand-surface border border-brand-outline-variant rounded hover:bg-brand-surface-highest transition-colors cursor-pointer w-full"
+                              className="type-caption px-2 py-1 bg-brand-surface border border-brand-outline-variant rounded hover:bg-brand-surface-highest transition-colors cursor-pointer w-full"
                             >
                               + 항목 추가
                             </button>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-2 border border-brand-outline-variant rounded-lg bg-brand-surface text-[10px] text-brand-on-surface-variant flex justify-between items-center">
+                        <div className="p-2 border border-brand-outline-variant rounded-lg bg-brand-surface type-caption text-brand-on-surface-variant flex justify-between items-center">
                           <span>총 {shipInflationRates.length}개의 호선별 물가지수 설정됨</span>
                           <button
                             type="button"
@@ -11692,7 +11696,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           handleApplyQuoteExchangeRates(tempExchangeRates);
                           setShowQuoteMetricsModal(false);
                         }}
-                        className="px-4 py-1.5 text-xs rounded-lg bg-brand-primary text-white font-semibold hover:bg-brand-primary-high transition-colors cursor-pointer shadow-xs"
+                        className="px-4 py-1.5 text-xs rounded-lg bg-brand-primary text-accent-on font-semibold hover:bg-accent-hover transition-colors cursor-pointer shadow-xs"
                       >
                         적용 및 닫기
                       </button>
@@ -11704,7 +11708,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
             {/* 스프레드시트 폰트 크기 조절기 */}
             <div
-              className="flex items-center gap-1 px-2 h-8 bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0 select-none"
+              className="flex items-center gap-1 px-2 h-[var(--density-control-height)] bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0 select-none"
               title="스프레드시트 폰트 크기 조절 (마우스 휠 또는 - / + 버튼)"
               onWheel={(e) => {
                 e.preventDefault();
@@ -11712,7 +11716,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 handleUpdateSpreadsheetFontSize(spreadsheetFontSize + (e.deltaY < 0 ? 1 : -1));
               }}
             >
-              <span className="font-semibold text-brand-on-surface-variant text-[11px]">글자크기</span>
+              <span className="font-semibold text-brand-on-surface-variant type-caption">글자크기</span>
               <button
                 type="button"
                 onClick={() => handleUpdateSpreadsheetFontSize(spreadsheetFontSize - 1)}
@@ -11723,7 +11727,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               </button>
               <span
                 onClick={() => handleUpdateSpreadsheetFontSize(12)}
-                className="min-w-[30px] text-center font-mono font-bold text-brand-primary cursor-pointer hover:underline text-[11px]"
+                className="min-w-[30px] text-center font-mono font-bold text-brand-primary cursor-pointer hover:underline type-caption"
                 title="클릭 시 기본 크기(12px)로 초기화"
               >
                 {spreadsheetFontSize}px
@@ -11740,7 +11744,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
             {/* SWBS 연동기준 선택기 */}
             {onSwbsBaseColumnChange && (
-              <div className="flex items-center gap-1 px-2 h-8 bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0">
+              <div className="flex items-center gap-1 px-2 h-[var(--density-control-height)] bg-brand-surface border border-brand-outline-variant rounded-lg text-xs shadow-2xs shrink-0">
                 <Layers className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                 <span className="hidden xl:inline font-semibold text-brand-on-surface-variant">SWBS기준:</span>
                 <select
@@ -11772,7 +11776,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             />
 
             {/* 가장 자주 쓰는 현재 시트 Excel 내보내기 원클릭 + 엑셀 COM 병합 + 추가 파일 메뉴 스플릿 */}
-            <div className="relative flex bg-brand-surface border border-brand-outline-variant rounded-lg h-8 divide-x divide-brand-outline-variant shadow-2xs">
+            <div className="relative flex bg-brand-surface border border-brand-outline-variant rounded-lg h-[var(--density-control-height)] divide-x divide-brand-outline-variant shadow-2xs">
               <button
                 id="btn-spreadsheet-export"
                 onClick={() => {
@@ -11789,7 +11793,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     : "현재 시트 데이터를 Excel(.xlsx) 파일로 즉시 내보내기 (3-Way 병합용 원본 스냅샷 자동 내장)"
                 }
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <Download className="w-3.5 h-3.5 text-success" />
                 <span>
                   {onExportBulkExcel ? "Excel 내보내기 (15시트)" : "Excel 내보내기"}
                 </span>
@@ -11805,10 +11809,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                       setShowExcelComSyncModal(true);
                     }
                   }}
-                  className="px-2.5 h-full text-xs font-semibold text-indigo-300 hover:bg-indigo-500/15 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-2.5 h-full text-xs font-semibold text-accent hover:bg-accent/15 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   title="DRM으로 암호화된 엑셀을 MS Excel에 열어둔 상태에서 COM 메모리(pywin32)로 직접 읽어와 다중 사용자 변경점과 3-Way 스마트 병합합니다"
                 >
-                  <RefreshCw className="w-3.5 h-3.5 text-indigo-400" />
+                  <RefreshCw className="w-3.5 h-3.5 text-accent" />
                   <span>엑셀 COM 병합</span>
                 </button>
               )}
@@ -11823,7 +11827,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 title="전체 시트 일괄 Excel 저장 및 JSON 백업/불러오기 메뉴"
               >
                 <span>파일·백업</span>
-                <span className="text-[10px]">▾</span>
+                <span className="type-caption">▾</span>
               </button>
 
               {showFileMenuDropdown && (
@@ -11833,7 +11837,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     onClick={() => setShowFileMenuDropdown(false)}
                   />
                   <div className="absolute right-0 top-full mt-1.5 w-60 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-2xl py-1.5 z-50 animate-fade-slide-up text-xs">
-                    <div className="px-3 py-1 text-[10px] font-bold text-brand-on-surface-variant border-b border-brand-outline-variant/50 mb-1">
+                    <div className="px-3 py-1 type-caption font-bold text-brand-on-surface-variant border-b border-brand-outline-variant/50 mb-1">
                       Excel 내보내기 및 JSON 데이터 백업
                     </div>
                     <button
@@ -11844,10 +11848,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                       }}
                       className="w-full px-3 py-2 text-left hover:bg-brand-surface flex items-center gap-2 text-brand-on-surface font-medium cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <Download className="w-3.5 h-3.5 text-success shrink-0" />
                       <div>
                         <div className="font-semibold">현재 시트 Excel 내보내기</div>
-                        <div className="text-[10px] text-brand-on-surface-variant">현재 보고 있는 표만 .xlsx 저장</div>
+                        <div className="type-caption text-brand-on-surface-variant">현재 보고 있는 표만 .xlsx 저장</div>
                       </div>
                     </button>
                     {onExportBulkExcel && (
@@ -11857,12 +11861,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           setShowFileMenuDropdown(false);
                           onExportBulkExcel();
                         }}
-                        className="w-full px-3 py-2 text-left hover:bg-brand-surface flex items-center gap-2 text-teal-300 font-medium cursor-pointer border-t border-brand-outline-variant/30"
+                        className="w-full px-3 py-2 text-left hover:bg-brand-surface flex items-center gap-2 text-success font-medium cursor-pointer border-t border-brand-outline-variant/30"
                       >
-                        <Download className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                        <Download className="w-3.5 h-3.5 text-success shrink-0" />
                         <div>
                           <div className="font-bold">전체 15개 시트 Excel 일괄 저장</div>
-                          <div className="text-[10px] text-brand-on-surface-variant">벌크재 전 분야 시트를 통합 파일로 저장</div>
+                          <div className="type-caption text-brand-on-surface-variant">벌크재 전 분야 시트를 통합 파일로 저장</div>
                         </div>
                       </button>
                     )}
@@ -11919,21 +11923,20 @@ const [isTranslating, setIsTranslating] = useState(false);
           <div className="flex flex-wrap items-center justify-between gap-2 w-full">
             <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
               {/* 실시간 행 개수 카운터 배지 */}
-              <div
-                className={`h-8 px-2.5 rounded-lg border text-xs font-mono font-bold flex items-center gap-1.5 shrink-0 ${
+              <Badge
+                tone={
                   filteredAndSortedRequirements.length !== requirements.length
-                    ? "bg-brand-primary/15 border-brand-primary/40 text-brand-primary"
-                    : "bg-brand-surface border-brand-outline-variant text-brand-on-surface-variant"
-                }`}
+                    ? "accent"
+                    : "neutral"
+                }
+                className="h-[var(--density-control-height)] px-2.5 rounded-lg font-mono font-bold tabular-nums shrink-0"
                 title="현재 화면에 필터링되어 표시 중인 행 수 / 전체 데이터 행 수"
               >
-                <span>
-                  표시 {filteredAndSortedRequirements.length} / 전체 {requirements.length}행
-                </span>
-              </div>
+                표시 {filteredAndSortedRequirements.length} / 전체 {requirements.length}행
+              </Badge>
 
               {/* 통합 검색창 (ESC 초기화 지원) */}
-              <div className="relative w-full sm:w-64 h-8 flex items-center shrink-0">
+              <div className="relative w-full sm:w-64 h-[var(--density-control-height)] flex items-center shrink-0">
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-brand-outline-variant w-3.5 h-3.5 pointer-events-none" />
                 <input
                   type="text"
@@ -11945,7 +11948,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }
                   }}
                   placeholder="통합 검색 (ID, 명칭, 담당자, 내용... ESC 해제)"
-                  className="w-full pl-8 pr-7 h-8 bg-brand-surface-lowest text-xs border border-brand-outline-variant rounded-lg text-brand-on-surface placeholder:text-brand-outline-variant focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all"
+                  className="w-full pl-8 pr-7 h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border border-brand-outline-variant rounded-lg text-brand-on-surface placeholder:text-brand-outline-variant focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all"
                 />
                 {searchTerm && (
                   <button
@@ -11962,7 +11965,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <button
                 type="button"
                 onClick={() => setShowDetailedFilterBar(!showDetailedFilterBar)}
-                className={`h-8 px-2.5 border rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                className={`h-[var(--density-control-height)] px-2.5 border rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
                   showDetailedFilterBar || activeFilterChips.length > 0
                     ? "bg-brand-primary/15 border-brand-primary/50 text-brand-primary"
                     : "bg-brand-surface border-brand-outline-variant text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high"
@@ -11972,11 +11975,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <Filter className="w-3.5 h-3.5" />
                 <span>상세 조건 필터</span>
                 {activeFilterChips.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-brand-primary text-white text-[10px] font-mono font-bold">
+                  <span className="px-1.5 py-0.2 rounded-full bg-brand-primary text-accent-on type-caption font-mono font-bold">
                     {activeFilterChips.length}
                   </span>
                 )}
-                <span className="text-[10px]">{showDetailedFilterBar ? "▴" : "▾"}</span>
+                <span className="type-caption">{showDetailedFilterBar ? "▴" : "▾"}</span>
               </button>
 
               {/* 상위 X% 필터 바로가기 버튼 & 슬라이더 팝오버 */}
@@ -11985,21 +11988,21 @@ const [isTranslating, setIsTranslating] = useState(false);
                   type="button"
                   onClick={() => setShowTopPercentPopup(!showTopPercentPopup)}
                   onWheel={handleTopPercentWheel}
-                  className={`h-8 px-2.5 border rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
+                  className={`h-[var(--density-control-height)] px-2.5 border rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer select-none ${
                     topPercentFilter !== null && topPercentFilter > 0
-                      ? "bg-amber-500/20 border-amber-500/60 text-amber-400 font-bold shadow-xs"
+                      ? "bg-warning/20 border-warning/60 text-warning font-bold shadow-xs"
                       : "bg-brand-surface border-brand-outline-variant text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high"
                   }`}
                   title="전체 데이터에서 상위 X% 이상 고액/핵심 항목만 추출 (마우스 휠로 % 조절 가능)"
                 >
-                  <Sparkles className={`w-3.5 h-3.5 ${topPercentFilter !== null ? "text-amber-400 animate-pulse" : "text-brand-primary"}`} />
+                  <Sparkles className={`w-3.5 h-3.5 ${topPercentFilter !== null ? "text-warning animate-pulse" : "text-brand-primary"}`} />
                   <span>상위% 추출</span>
                   {topPercentFilter !== null && topPercentFilter > 0 ? (
-                    <span className="font-mono px-1.5 py-0.2 bg-amber-500/20 text-amber-400 rounded text-[11px] font-bold border border-amber-500/30">
+                    <span className="font-mono px-1.5 py-0.2 bg-warning/20 text-warning rounded type-caption font-bold border border-warning/30">
                       상위 {topPercentFilter}%
                     </span>
                   ) : (
-                    <span className="text-[10px] text-brand-outline-variant">(꺼짐)</span>
+                    <span className="type-caption text-brand-outline-variant">(꺼짐)</span>
                   )}
                 </button>
 
@@ -12011,7 +12014,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   >
                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-brand-outline-variant/50">
                       <span className="text-xs font-bold flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-warning" />
                         상위 % 데이터 필터링
                       </span>
                       <button
@@ -12022,12 +12025,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                       </button>
                     </div>
 
-                    <p className="text-[11px] text-brand-on-surface-variant mb-2.5 leading-relaxed">
+                    <p className="type-caption text-brand-on-surface-variant mb-2.5 leading-relaxed">
                       선택한 열의 금액/수치가 전체 데이터 중 <strong>상위 X% 이내</strong>에 해당하는 핵심 항목만 추출합니다.
                     </p>
 
                     <div className="mb-2.5">
-                      <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                      <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1">
                         기준 분석 열
                       </label>
                       <select
@@ -12048,13 +12051,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <div className="bg-brand-surface-high/50 p-2.5 rounded-lg border border-brand-outline-variant/40 mb-2.5 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-brand-on-surface">적용 상위 비율:</span>
-                        <span className="text-sm font-extrabold font-mono text-amber-400">
+                        <span className="text-sm font-bold font-mono text-warning">
                           상위 {topPercentFilter !== null ? topPercentFilter : 5}%
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-brand-on-surface-variant font-mono">1%</span>
+                        <span className="type-caption text-brand-on-surface-variant font-mono">1%</span>
                         <input
                           type="range"
                           min="1"
@@ -12062,9 +12065,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                           step="1"
                           value={topPercentFilter !== null ? topPercentFilter : 5}
                           onChange={(e) => handleUpdateTopPercent(parseInt(e.target.value, 10))}
-                          className="w-full accent-amber-400 cursor-pointer h-1.5 bg-brand-surface rounded-lg"
+                          className="w-full accent-warning cursor-pointer h-1.5 bg-brand-surface rounded-lg"
                         />
-                        <span className="text-[10px] text-brand-on-surface-variant font-mono">100%</span>
+                        <span className="type-caption text-brand-on-surface-variant font-mono">100%</span>
                       </div>
 
                       <div className="flex items-center justify-between gap-1 pt-1 border-t border-brand-outline-variant/40">
@@ -12073,9 +12076,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                             key={pct}
                             type="button"
                             onClick={() => handleUpdateTopPercent(pct)}
-                            className={`flex-1 py-0.5 text-[10px] font-mono rounded border transition-colors cursor-pointer ${
+                            className={`flex-1 py-0.5 type-caption font-mono rounded border transition-colors cursor-pointer ${
                               topPercentFilter === pct
-                                ? "bg-amber-500/20 border-amber-500/60 text-amber-400 font-bold"
+                                ? "bg-warning/20 border-warning/60 text-warning font-bold"
                                 : "border-brand-outline-variant hover:bg-brand-surface-high text-brand-on-surface-variant"
                             }`}
                           >
@@ -12092,7 +12095,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           setTopPercentFilter(null);
                           setShowTopPercentPopup(false);
                         }}
-                        className="text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface hover:underline cursor-pointer"
+                        className="type-caption text-brand-on-surface-variant hover:text-brand-on-surface hover:underline cursor-pointer"
                       >
                         필터 끄기
                       </button>
@@ -12102,7 +12105,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           if (topPercentFilter === null) setTopPercentFilter(5);
                           setShowTopPercentPopup(false);
                         }}
-                        className="px-3 py-1 bg-brand-primary text-white text-xs font-bold rounded-lg hover:bg-brand-primary/90 transition-colors cursor-pointer shadow-sm"
+                        className="px-3 py-1 bg-brand-primary text-accent-on text-xs font-bold rounded-lg hover:bg-brand-primary/90 transition-colors cursor-pointer shadow-sm"
                       >
                         필터 적용
                       </button>
@@ -12117,7 +12120,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   {activeFilterChips.map((chip) => (
                     <span
                       key={chip.key}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-brand-primary/15 border border-brand-primary/40 text-brand-primary text-[11px] font-semibold"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-brand-primary/15 border border-brand-primary/40 text-brand-primary type-caption font-semibold"
                     >
                       <span>{chip.label}</span>
                       <button
@@ -12132,7 +12135,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   ))}
                   <button
                     onClick={clearAllFilters}
-                    className="h-7 px-2 bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 text-[11px] font-semibold rounded-lg transition-all flex items-center gap-1 cursor-pointer shrink-0"
+                    className="h-7 px-2 bg-danger/15 border border-danger/30 text-danger hover:bg-danger/25 type-caption font-semibold rounded-lg transition-all flex items-center gap-1 cursor-pointer shrink-0"
                     title="적용된 모든 검색어 및 조건 필터를 한 번에 초기화합니다"
                   >
                     <X className="w-3 h-3" />
@@ -12153,7 +12156,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   title="클릭하여 상단/머리말 및 표 배율 상세 설정 열기"
                 >
                   <span className="text-xs text-brand-outline-variant font-medium">상단</span>
-                  <span className="font-mono font-bold text-inherit">{Math.round(headerZoom * 100)}%</span>
+                  <span className="font-mono tabular-nums font-bold text-inherit">{Math.round(headerZoom * 100)}%</span>
                 </button>
 
                 <div className="w-px h-3.5 bg-brand-outline-variant/60" />
@@ -12166,7 +12169,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   title="클릭하여 상단/머리말 및 표 배율 상세 설정 열기"
                 >
                   <span className="text-xs text-brand-outline-variant font-medium">표</span>
-                  <span className="font-mono font-bold text-inherit">{Math.round(sheetZoom * 100)}%</span>
+                  <span className="font-mono tabular-nums font-bold text-inherit">{Math.round(sheetZoom * 100)}%</span>
                 </button>
 
                 <div className="w-px h-3.5 bg-brand-outline-variant/60" />
@@ -12206,7 +12209,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-semibold flex items-center gap-1">
                         📑 상단 / 머리말 배율
-                        <span className="text-[10px] text-brand-outline-variant font-normal">(헤더, 툴바, 필터)</span>
+                        <span className="type-caption text-brand-outline-variant font-normal">(헤더, 툴바, 필터)</span>
                       </span>
                       <span className="text-xs font-mono font-bold text-brand-primary">
                         {Math.round(headerZoom * 100)}%
@@ -12245,9 +12248,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                           key={val}
                           type="button"
                           onClick={() => handleSetHeaderZoom(val)}
-                          className={`flex-1 py-0.5 text-[10px] font-mono rounded border transition-colors cursor-pointer ${
+                          className={`flex-1 py-0.5 type-caption font-mono rounded border transition-colors cursor-pointer ${
                             Math.abs(headerZoom - val) < 0.02
-                              ? "bg-brand-primary text-white border-brand-primary font-bold"
+                              ? "bg-brand-primary text-accent-on border-brand-primary font-bold"
                               : "border-brand-outline-variant/60 hover:bg-brand-surface-high text-brand-on-surface-variant"
                           }`}
                         >
@@ -12262,9 +12265,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-xs font-semibold flex items-center gap-1">
                         📊 스프레드시트 표 배율
-                        <span className="text-[10px] text-brand-outline-variant font-normal">(셀, 데이터 행)</span>
+                        <span className="type-caption text-brand-outline-variant font-normal">(셀, 데이터 행)</span>
                       </span>
-                      <span className="text-xs font-mono font-bold text-emerald-400">
+                      <span className="text-xs font-mono font-bold text-success">
                         {Math.round(sheetZoom * 100)}%
                       </span>
                     </div>
@@ -12284,7 +12287,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         step="0.05"
                         value={sheetZoom}
                         onChange={(e) => handleSetSheetZoom(parseFloat(e.target.value))}
-                        className="flex-1 accent-emerald-500 h-1.5 bg-brand-surface rounded cursor-pointer"
+                        className="flex-1 accent-success h-1.5 bg-brand-surface rounded cursor-pointer"
                       />
                       <button
                         type="button"
@@ -12301,9 +12304,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                           key={val}
                           type="button"
                           onClick={() => handleSetSheetZoom(val)}
-                          className={`flex-1 py-0.5 text-[10px] font-mono rounded border transition-colors cursor-pointer ${
+                          className={`flex-1 py-0.5 type-caption font-mono rounded border transition-colors cursor-pointer ${
                             Math.abs(sheetZoom - val) < 0.02
-                              ? "bg-emerald-600 text-white border-emerald-600 font-bold"
+                              ? "bg-success text-accent-on border-success font-bold"
                               : "border-brand-outline-variant/60 hover:bg-brand-surface-high text-brand-on-surface-variant"
                           }`}
                         >
@@ -12339,8 +12342,8 @@ const [isTranslating, setIsTranslating] = useState(false);
                   </div>
 
                   {/* 안내 문구 */}
-                  <div className="text-[10px] text-brand-outline-variant bg-brand-surface-lowest p-2 rounded border border-brand-outline-variant/30 leading-relaxed">
-                    💡 <strong className="text-brand-on-surface-variant">단축키:</strong> 마우스 커서를 올린 위치(상단 머리말 또는 표)에서 <code className="px-1 py-0.2 rounded bg-brand-surface-high font-mono text-[9px]">Ctrl + 휠</code>을 굴리면 해당 구역만 즉시 독립 배율 조절이 가능합니다.
+                  <div className="type-caption text-brand-outline-variant bg-brand-surface-lowest p-2 rounded border border-brand-outline-variant/30 leading-relaxed">
+                    💡 <strong className="text-brand-on-surface-variant">단축키:</strong> 마우스 커서를 올린 위치(상단 머리말 또는 표)에서 <code className="px-1 py-0.2 rounded bg-brand-surface-high font-mono type-caption">Ctrl + 휠</code>을 굴리면 해당 구역만 즉시 독립 배율 조절이 가능합니다.
                   </div>
                 </div>
               )}
@@ -12353,7 +12356,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <select
                 value={swbsFilter}
                 onChange={(e) => setSwbsFilter(e.target.value)}
-                className={`h-8 bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
+                className={`h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
                   swbsFilter !== "ALL"
                     ? "border-brand-primary text-brand-primary font-bold bg-brand-primary/10"
                     : "border-brand-outline-variant text-brand-on-surface"
@@ -12372,7 +12375,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 onChange={(e) =>
                   setLevelFilter(e.target.value === "ALL" ? "ALL" : Number(e.target.value))
                 }
-                className={`h-8 bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
+                className={`h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
                   levelFilter !== "ALL"
                     ? "border-brand-primary text-brand-primary font-bold bg-brand-primary/10"
                     : "border-brand-outline-variant text-brand-on-surface"
@@ -12389,7 +12392,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value as Priority | "ALL")}
-                className={`h-8 bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
+                className={`h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
                   priorityFilter !== "ALL"
                     ? "border-brand-primary text-brand-primary font-bold bg-brand-primary/10"
                     : "border-brand-outline-variant text-brand-on-surface"
@@ -12404,7 +12407,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as Status | "ALL")}
-                className={`h-8 bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
+                className={`h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
                   statusFilter !== "ALL"
                     ? "border-brand-primary text-brand-primary font-bold bg-brand-primary/10"
                     : "border-brand-outline-variant text-brand-on-surface"
@@ -12430,7 +12433,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     return next;
                   });
                 }}
-                className={`h-8 bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
+                className={`h-[var(--density-control-height)] bg-brand-surface-lowest text-xs border rounded-lg px-2.5 focus:outline-none focus:ring-1 focus:ring-brand-primary transition-all cursor-pointer ${
                   columnSearchTerms["assignees"]
                     ? "border-brand-primary text-brand-primary font-bold bg-brand-primary/10"
                     : "border-brand-outline-variant text-brand-on-surface"
@@ -12710,12 +12713,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           className={`py-1.5 px-1.5 text-center relative group/top-th ${
                             targetTop
                               ? isTopAllMinimized
-                                ? "border-x border-t border-b-0 border-purple-400/50 bg-purple-950/35 text-purple-200 cursor-grab active:cursor-grabbing"
-                                : "border-x-2 border-t-2 border-b border-purple-400/70 bg-purple-950/30 text-purple-100 font-bold shadow-sm cursor-grab active:cursor-grabbing transition-all"
+                                ? "border-x border-t border-b-0 border-chart-6/50 bg-chart-6/15 text-chart-6 cursor-grab active:cursor-grabbing"
+                                : "border-x-2 border-t-2 border-b border-chart-6/70 bg-chart-6/15 text-chart-6 font-bold shadow-sm cursor-grab active:cursor-grabbing transition-all"
                               : "border-r border-brand-outline-variant"
-                          } ${isThisTopSpanDragged ? "opacity-50 ring-2 ring-purple-400" : ""} ${
+                          } ${isThisTopSpanDragged ? "opacity-50 ring-2 ring-chart-6" : ""} ${
                             isThisTopSpanDragOver
-                              ? "!bg-purple-500/35 ring-2 ring-inset ring-purple-300 border-l-4 !border-l-purple-400"
+                              ? "!bg-chart-6/35 ring-2 ring-inset ring-chart-6 border-l-4 !border-l-purple-400"
                               : ""
                           }`}
                           style={{
@@ -12812,14 +12815,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 className="flex items-center justify-center w-full min-h-[22px]"
                                 title={`최상위 컬럼 '${targetTop}' 전체 숨김 중 (클릭 시 펼치기, 우클릭: 최상위 컬럼 관리)`}
                               >
-                                <EyeOff className="w-3.5 h-3.5 text-purple-300" />
+                                <EyeOff className="w-3.5 h-3.5 text-chart-6" />
                               </div>
                             ) : isEditingThisTopSpan ? (
                               <input
                                 autoFocus
                                 type="text"
                                 defaultValue={targetTop}
-                                className="w-full px-1.5 py-0.5 text-xs text-center bg-brand-surface border border-purple-400 text-brand-on-surface rounded outline-none focus:ring-1 focus:ring-purple-400 shadow-sm"
+                                className="w-full px-1.5 py-0.5 text-xs text-center bg-brand-surface border border-chart-6 text-brand-on-surface rounded outline-none focus:ring-1 focus:ring-chart-6 shadow-sm"
                                 onClick={(e) => e.stopPropagation()}
                                 onDoubleClick={(e) => e.stopPropagation()}
                                 onMouseDown={(e) => e.stopPropagation()}
@@ -12850,7 +12853,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 )}
                                 <div className="flex items-center justify-center gap-1.5 w-full min-h-[22px]">
                                   <span
-                                    className="cursor-grab active:cursor-grabbing hover:underline hover:text-purple-200 transition-colors truncate select-none flex items-center gap-1"
+                                    className="cursor-grab active:cursor-grabbing hover:underline hover:text-chart-6 transition-colors truncate select-none flex items-center gap-1"
                                     title="드래그하여 최상위 컬럼 전체 열 이동 / 더블클릭: 이름 수정 / 우클릭: 최상위 컬럼 관리"
                                     onDoubleClick={(e) => {
                                       e.stopPropagation();
@@ -12863,7 +12866,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 <button
                                   type="button"
                                   title="최상위 컬럼명 수정"
-                                  className="p-0.5 rounded hover:bg-brand-surface-high transition-colors cursor-pointer text-brand-on-surface-variant hover:text-purple-200 opacity-60 group-hover/top-th:opacity-100"
+                                  className="p-0.5 rounded hover:bg-brand-surface-high transition-colors cursor-pointer text-brand-on-surface-variant hover:text-chart-6 opacity-60 group-hover/top-th:opacity-100"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setHoveredGroupInfo(null);
@@ -12999,11 +13002,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 ? "border-x border-t border-b-0 border-brand-primary/40 bg-brand-surface-highest text-brand-on-surface cursor-pointer"
                                 : `border-x-2 border-t-2 border-b-0 border-brand-primary/60 bg-brand-surface-highest text-brand-on-surface font-semibold shadow-sm cursor-context-menu transition-colors ${
                                     isParentGroupSelected
-                                      ? "ring-2 ring-inset ring-purple-400 !bg-purple-500/20"
+                                      ? "ring-2 ring-inset ring-chart-6 !bg-chart-6/20"
                                       : ""
                                   }`
-                              : "border-r border-brand-outline-variant"
-                          }`}
+ : "border-r border-brand-outline-variant"
+ }`}
                           style={{
                             width: spanWidth,
                             minWidth: spanWidth,
@@ -13106,7 +13109,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 className="flex items-center justify-center w-full min-h-[22px]"
                                 title={`상위 컬럼 '${targetGroup}' 전체 숨김 중 (클릭 시 펼치기, 우클릭: 상위컬럼 관리)`}
                               >
-                                <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+                                <EyeOff className="w-3.5 h-3.5 text-warning" />
                               </div>
                             ) : isEditingThisParentSpan ? (
                               <input
@@ -13253,7 +13256,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 }}
               >
                 <div
-                  className="w-4 h-4 inline-flex items-center justify-center rounded border border-gray-500 bg-transparent cursor-pointer transition-colors mb-[2px]"
+                  className="w-4 h-4 inline-flex items-center justify-center rounded border border-[var(--border-strong)] bg-transparent cursor-pointer transition-colors mb-[2px]"
                   onClick={() =>
                     handleSelectAll(
                       filteredAndSortedRequirements.length > 0 &&
@@ -13370,7 +13373,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         className="absolute left-0 top-0 bottom-0 flex items-center pointer-events-none z-30"
                         title="좌측: 작업영역 | 우측(이 열부터): 참고영역"
                       >
-                        <span className="bg-amber-500 text-slate-950 text-[8px] font-black px-1 py-0.2 rounded-r shadow-sm leading-tight">
+                        <span className="bg-warning text-[var(--accent-on)] type-caption font-bold px-1 py-0.2 rounded-r shadow-sm leading-tight">
                           참고▶
                         </span>
                       </div>
@@ -13380,7 +13383,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         className="absolute right-0 top-0 bottom-0 flex items-center pointer-events-none z-30"
                         title="좌측(이 열까지): 작업영역 | 우측: 참고영역"
                       >
-                        <span className="bg-amber-500 text-slate-950 text-[8px] font-black px-1 py-0.2 rounded-l shadow-sm leading-tight">
+                        <span className="bg-warning text-[var(--accent-on)] type-caption font-bold px-1 py-0.2 rounded-l shadow-sm leading-tight">
                           ◀작업|참고▶
                         </span>
                       </div>
@@ -13427,7 +13430,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 setEditingColumnNameId(null);
                               }
                             }}
-                            className="font-semibold flex-1 mr-0.5 bg-brand-surface-lowest border border-brand-primary text-brand-on-surface focus:outline-none focus:ring-1 focus:ring-brand-primary rounded px-1 w-full text-[13px] resize-none overflow-hidden"
+                            className="font-semibold flex-1 mr-0.5 bg-brand-surface-lowest border border-brand-primary text-brand-on-surface focus:outline-none focus:ring-1 focus:ring-brand-primary rounded px-1 w-full type-grid-cell resize-none overflow-hidden"
                             onBlur={(e) => {
                               const val = e.target.value.trim();
                               if (val && val !== col.label) {
@@ -13566,7 +13569,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             <div
                               className={`flex flex-col items-center justify-between w-full h-full min-h-[34px] flex-1 mr-0.5 cursor-text transition-all ${
                                 col.isDimmed
-                                  ? "text-slate-400 dark:text-slate-600 font-normal hover:text-slate-500"
+                                  ? "text-[var(--fg-muted)] font-normal hover:text-[var(--fg-muted)]"
                                   : ""
                               }`}
                               onMouseEnter={(e) => {
@@ -13596,7 +13599,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 <span className="font-semibold line-clamp-2 leading-[1.15] break-words whitespace-pre-wrap text-center">
                                   {isSelectionMode && selectedColumnIds.includes(col.id) && (
                                     <span
-                                      className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-brand-primary text-brand-on-primary text-[9px] font-black mr-1 shrink-0 shadow-sm"
+                                      className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-brand-primary text-brand-on-primary type-caption font-bold mr-1 shrink-0 shadow-sm"
                                     >
                                       ✓
                                     </span>
@@ -13636,7 +13639,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                         prev === col.id ? null : col.id
                                       );
                                     }}
-                                    className={`max-w-full inline-flex items-center justify-center px-1 py-[1px] rounded-[2px] border text-[9px] font-sans font-medium leading-none tracking-tight truncate cursor-pointer transition-all ${
+                                    className={`max-w-full inline-flex items-center justify-center px-1 py-[1px] rounded-[2px] border type-caption font-sans font-medium leading-none tracking-tight truncate cursor-pointer transition-all ${
                                       isPinned ? "ring-1 ring-brand-primary/70 " : ""
                                     }${propBadge.colorClass}`}
                                   >
@@ -13649,7 +13652,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         })()
                       ) : (
                         <span
-                          className="text-brand-outline-variant font-bold mx-auto text-[10px] tracking-widest cursor-pointer group-hover:text-brand-primary"
+                          className="text-brand-outline-variant font-bold mx-auto type-caption tracking-widest cursor-pointer group-hover:text-brand-primary"
                           title={
                             isRep && col.groupName
                               ? `상위 컬럼 '${col.groupName}' 전체 숨김 중 (클릭 시 펼치기, 우클릭: 상위컬럼 관리)`
@@ -13682,7 +13685,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           <button
                             type="button"
                             title="AI 키워드 도출 작업 진행 중 (클릭하여 실시간 작업현황 보기)"
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand-primary text-white text-[10px] font-mono shadow-xs animate-pulse hover:bg-brand-primary/90 cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-brand-primary text-accent-on type-caption font-mono shadow-xs animate-pulse hover:bg-brand-primary/90 cursor-pointer shrink-0"
                             onClick={(e) => {
                               e.stopPropagation();
                               setShowKeywordConfigColId(col.id);
@@ -13702,7 +13705,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             }}
                           >
                             <Sparkles className="w-3 h-3 text-brand-primary" />
-                            <span className="text-[10px] font-semibold text-brand-on-surface">작업현황</span>
+                            <span className="type-caption font-semibold text-brand-on-surface">작업현황</span>
                           </button>
                         ) : null
                       )}
@@ -13795,7 +13798,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         );
                         setShowPasteColumnsModal(true);
                       }}
-                      className="flex items-center justify-center gap-1 px-2 py-0.5 rounded text-[11px] bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/25 font-semibold transition-all cursor-pointer whitespace-nowrap w-full"
+                      className="flex items-center justify-center gap-1 px-2 py-0.5 rounded type-caption bg-success/15 border border-success/40 text-success hover:bg-success/25 font-semibold transition-all cursor-pointer whitespace-nowrap w-full"
                       title="복사해둔 열 속성 템플릿을 즉시 새 열로 붙여넣습니다"
                     >
                       <ClipboardPaste className="w-3 h-3 shrink-0" />
@@ -13816,7 +13819,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 style={getCellStickyStyle("index", true)}
                 title="각 숫자/금액 열의 합계 행입니다 (우클릭으로 특정 열 합계 제외 가능)"
               >
-                <span className="text-[10px] font-mono font-bold text-emerald-400/90">∑</span>
+                <span className="type-caption font-mono font-bold text-success/90">∑</span>
               </th>
 
               {/* 2. 체크박스 열: 합계 라벨 */}
@@ -13828,7 +13831,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 }}
                 title="하단 필터링된 데이터 기준 열별 합계"
               >
-                <span className="text-[10px] font-bold text-brand-on-surface-variant">합계</span>
+                <span className="type-caption font-bold text-brand-on-surface-variant">합계</span>
               </th>
 
               {/* 3. 컬럼별 합계 (숫자 존재 시 총합계 서식, 비숫자열은 어두운 회색 '-') */}
@@ -13862,8 +13865,8 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }}
                     className={`px-2 py-1.5 border-r border-brand-outline-variant text-sm transition-all bg-brand-surface-lowest font-sans ${
                       info?.isNumeric
-                        ? "text-right font-bold text-brand-on-surface tabular-nums"
-                        : "text-center font-normal text-zinc-500/40 dark:text-zinc-600/40 select-none"
+                        ? "num-cell font-bold text-brand-on-surface tabular-nums"
+                        : "text-center font-normal text-fg-muted/40 select-none"
                     }`}
                     title={
                       info?.isNumeric
@@ -13872,10 +13875,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }
                   >
                     {isMinimized ? (
-                      <span className="text-xs text-zinc-500/40">·</span>
+                      <span className="text-xs text-fg-muted/40">·</span>
                     ) : info?.isNumeric ? (
                       col.id === "amount_diff" || col.id.endsWith("_diff") ? (
-                        <span className={`font-bold tracking-tight font-sans text-sm tabular-nums ${info.sum > 0 ? "text-rose-400" : info.sum < 0 ? "text-blue-400" : "text-zinc-500"}`}>
+                        <span className={`font-bold tracking-tight font-sans text-sm tabular-nums ${info.sum > 0 ? "text-danger" : info.sum < 0 ? "text-accent" : "text-[var(--fg-muted)]"}`}>
                           {info.formatted}
                         </span>
                       ) : col.id.startsWith("ratio_") || col.id === "ratio" ? (
@@ -13883,12 +13886,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           {info.formatted}
                         </span>
                       ) : (
-                        <span className="text-emerald-400 font-bold tracking-tight font-sans text-sm tabular-nums">
+                        <span className="text-success font-bold tracking-tight font-sans text-sm tabular-nums">
                           {info.formatted}
                         </span>
                       )
                     ) : (
-                      <span className="text-zinc-500/40 dark:text-zinc-600/40 font-sans text-sm">
+                      <span className="text-fg-muted/40 font-sans text-sm">
                         -
                       </span>
                     )}
@@ -13897,7 +13900,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               })}
 
               {/* 4. 열 추가 더미 th */}
-              <th className="px-2 py-1.5 border-brand-outline-variant bg-brand-surface-lowest/95 text-center text-zinc-500/30 text-xs w-[150px]">
+              <th className="px-2 py-1.5 border-brand-outline-variant bg-brand-surface-lowest/95 text-center text-fg-muted/30 text-xs w-[150px]">
                 -
               </th>
             </tr>
@@ -14127,9 +14130,9 @@ const [isTranslating, setIsTranslating] = useState(false);
           <div className="space-y-4">
             {/* 복사된 열 속성 빠른 적용 배너 */}
             {copiedColumnTemplates.length > 0 && !editingColumnDefId && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl space-y-2">
+              <div className="p-3 bg-success/10 border border-success/30 rounded-xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-success">
                     <ClipboardPaste className="w-4 h-4 shrink-0" />
                     <span>복사된 열 속성 템플릿 ({copiedColumnTemplates.length}개)</span>
                   </div>
@@ -14146,12 +14149,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                       );
                       setShowPasteColumnsModal(true);
                     }}
-                    className="text-[11px] text-emerald-400 hover:underline font-semibold cursor-pointer"
+                    className="type-caption text-success hover:underline font-semibold cursor-pointer"
                   >
                     일괄 붙여넣기 창 열기 &rarr;
                   </button>
                 </div>
-                <p className="text-[11px] text-brand-on-surface-variant">
+                <p className="type-caption text-brand-on-surface-variant">
                   아래 항목을 클릭하면 복사된 열의 속성(수식, 기준설정, 화폐단위 등)이 이 폼에 즉시 적용됩니다:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -14160,11 +14163,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                       key={idx}
                       type="button"
                       onClick={() => applyTemplateToModalInputs(tmpl)}
-                      className="px-2.5 py-1 text-xs bg-brand-surface border border-emerald-500/40 hover:bg-emerald-500/20 text-brand-on-surface rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                      className="px-2.5 py-1 text-xs bg-brand-surface border border-success/40 hover:bg-success/20 text-brand-on-surface rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5"
                       title={`'${tmpl.label}' (${tmpl.type || "text"}) 속성 불러오기`}
                     >
                       <span className="font-semibold">{tmpl.label}</span>
-                      <span className="text-[10px] text-emerald-400 font-mono">({tmpl.type || "text"})</span>
+                      <span className="type-caption text-success font-mono">({tmpl.type || "text"})</span>
                     </button>
                   ))}
                 </div>
@@ -14198,13 +14201,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                       }
                       className={`w-full px-3 py-2 bg-brand-surface text-sm border rounded-lg focus:ring-1 focus:outline-none ${
                         duplicateTitleCol
-                          ? "border-rose-500 focus:ring-rose-500 text-rose-200"
+                          ? "border-danger focus:ring-danger text-danger"
                           : "border-brand-outline-variant focus:ring-brand-primary"
                       }`}
                     />
                     {duplicateTitleCol && (
-                      <div className="flex items-start gap-1.5 px-2.5 py-1.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-[11px] text-rose-300">
-                        <AlertCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-1.5 px-2.5 py-1.5 rounded-md bg-danger/15 border border-danger/40 type-caption text-danger">
+                        <AlertCircle className="w-3.5 h-3.5 text-danger shrink-0 mt-0.5" />
                         <span>
                           이미 동일한 제목열 <strong>'{duplicateTitleCol.label}'</strong>이(가) 존재합니다. 중복된 이름으로는 열을 생성하거나 저장할 수 없습니다.
                         </span>
@@ -14219,7 +14222,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <label className="block text-xs text-brand-on-surface-variant font-bold">
                   열 속성 유형 선택 (카테고리별 정리)
                 </label>
-                <span className="text-[10px] text-brand-primary font-medium">
+                <span className="type-caption text-brand-primary font-medium">
                   목적에 맞는 유형을 선택하면 하단 안내가 표시됩니다
                 </span>
               </div>
@@ -14313,7 +14316,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <span className="text-xs font-bold text-brand-primary flex items-center gap-1.5">
                       셀 연동 설정 (원본 열 속성 및 데이터 연동)
                     </span>
-                    <span className="text-[10px] text-brand-on-surface-variant font-medium bg-brand-surface px-2 py-0.5 rounded border border-brand-outline-variant">
+                    <span className="type-caption text-brand-on-surface-variant font-medium bg-brand-surface px-2 py-0.5 rounded border border-brand-outline-variant">
                       단방향 읽기 전용
                     </span>
                   </div>
@@ -14454,7 +14457,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <div className="space-y-3 p-3.5 bg-brand-surface border border-brand-outline-variant rounded-xl shadow-xs">
                 <div className="flex items-center gap-2 pb-2 border-b border-brand-outline-variant/50">
                   <span className="text-xs font-bold text-brand-primary">데이터 참조 설정</span>
-                  <span className="text-[11px] text-brand-on-surface-variant">다른 탭(예: 호선일정 등)의 특정 열 데이터를 실시간으로 가져옵니다.</span>
+                  <span className="type-caption text-brand-on-surface-variant">다른 탭(예: 호선일정 등)의 특정 열 데이터를 실시간으로 가져옵니다.</span>
                 </div>
                 <div>
                   <label className="block text-xs text-brand-on-surface-variant font-medium mb-1.5">
@@ -14516,7 +14519,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 {dataRefMatchModeInput === "custom" && (
                   <div className="grid grid-cols-2 gap-2 pt-1 border-t border-brand-outline-variant/40">
                     <div>
-                      <label className="block text-[11px] text-brand-on-surface-variant mb-1">내 시트 기준 열</label>
+                      <label className="block type-caption text-brand-on-surface-variant mb-1">내 시트 기준 열</label>
                       <select
                         value={dataRefMatchMyColIdInput}
                         onChange={(e) => setDataRefMatchMyColIdInput(e.target.value)}
@@ -14531,7 +14534,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-brand-on-surface-variant mb-1">대상 시트 비교 열</label>
+                      <label className="block type-caption text-brand-on-surface-variant mb-1">대상 시트 비교 열</label>
                       <select
                         value={dataRefMatchTargetColIdInput}
                         onChange={(e) => setDataRefMatchTargetColIdInput(e.target.value)}
@@ -14581,7 +14584,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <div className="space-y-3.5 p-3.5 bg-brand-surface border border-brand-outline-variant rounded-xl shadow-xs">
                   <div className="flex items-center gap-2 pb-2 border-b border-brand-outline-variant/50">
                     <span className="text-xs font-bold text-brand-primary">호선기본정보 DATA 연동 설정</span>
-                    <span className="text-[11px] text-brand-on-surface-variant">호선기본정보의 특정 사양 DATA(제원, LBD, 수식 등)를 행/열 조합으로 실시간 연동합니다.</span>
+                    <span className="type-caption text-brand-on-surface-variant">호선기본정보의 특정 사양 DATA(제원, LBD, 수식 등)를 행/열 조합으로 실시간 연동합니다.</span>
                   </div>
 
                   {/* 1. 대상 호선기본정보 탭 선택 */}
@@ -14639,7 +14642,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <div className="grid grid-cols-2 gap-2">
                       {/* 1단계: 그룹 선택 */}
                       <div>
-                        <label className="block text-[11px] text-brand-on-surface-variant mb-1 font-medium">
+                        <label className="block type-caption text-brand-on-surface-variant mb-1 font-medium">
                           1단계: 사양 그룹(대분류)
                         </label>
                         <select
@@ -14661,7 +14664,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                       {/* 2단계: 세부 항목 선택 */}
                       <div>
-                        <label className="block text-[11px] text-brand-on-surface-variant mb-1 font-medium">
+                        <label className="block type-caption text-brand-on-surface-variant mb-1 font-medium">
                           2단계: 세부 사양 항목(가져올 행)
                         </label>
                         <select
@@ -14691,11 +14694,11 @@ const [isTranslating, setIsTranslating] = useState(false);
             })()}
             {newColumnType === "wbs" && (
               <div className="space-y-3">
-                <p className="text-[10px] text-brand-outline-variant leading-relaxed">
+                <p className="type-caption text-brand-outline-variant leading-relaxed">
                   특정 열의 앞 3글자(WBS)를 자동으로 추출하여 표시합니다.
                 </p>
                 <div>
-                  <label className="block text-[11px] text-brand-on-surface-variant font-medium mb-1">
+                  <label className="block type-caption text-brand-on-surface-variant font-medium mb-1">
                     추출 대상 열
                   </label>
                   <select
@@ -14715,7 +14718,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             )}
             {(newColumnType === "inflation_pv" || newColumnType === "inflation_pv_bulk") && (
               <div className="space-y-3">
-                <p className="text-[10px] text-brand-outline-variant leading-relaxed">
+                <p className="type-caption text-brand-outline-variant leading-relaxed">
                   {newColumnType === "inflation_pv_bulk"
                     ? "벌크재 분야별 기준단가에 물가상승률을 적용하여 목표 발주 시점 금액으로 현가화(Escalation)합니다."
                     : "금액을 물가지수를 적용하여 현가화합니다. 참조 탭에서 견적일과 발주일을 가져와 개월 수 차이를 계산하고, 항목의 특정 단어별 상승률을 반영합니다."}
@@ -14758,7 +14761,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       ? "물가상승 기준 설정"
                       : "참조 탭(Dates Tab) 설정 영역"}
                   </h4>
-                  <p className="text-[10px] text-brand-on-surface-variant">
+                  <p className="type-caption text-brand-on-surface-variant">
                     {newColumnType === "inflation_pv_bulk"
                       ? "벌크재 분석 하위 분야 시트에서 기준일과 예상 발주 시점을 연동합니다."
                       : "다른 탭에서 날짜(견적일, 발주일)를 가져오기 위한 설정입니다. VLOOKUP처럼 두 탭을 연결할 매치 키를 지정하세요."}
@@ -14821,7 +14824,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   {newColumnType !== "inflation_pv_bulk" && (
                     <div className="flex gap-2">
                       <div className="flex-1">
-                        <label className="block text-[11px] text-brand-on-surface-variant font-medium mb-1.5">
+                        <label className="block type-caption text-brand-on-surface-variant font-medium mb-1.5">
                           현재 탭 매치 키
                         </label>
                         <select
@@ -14841,7 +14844,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         </select>
                       </div>
                       <div className="flex-1">
-                        <label className="block text-[11px] text-brand-on-surface-variant font-medium mb-1.5">
+                        <label className="block type-caption text-brand-on-surface-variant font-medium mb-1.5">
                           참조 탭 매치 키
                         </label>
                         <select
@@ -14869,7 +14872,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                   <div className="flex gap-2 pt-1 border-t border-brand-outline-variant/50">
                     <div className="flex-1">
-                      <label className="block text-[11px] text-brand-on-surface-variant font-medium mb-1.5">
+                      <label className="block type-caption text-brand-on-surface-variant font-medium mb-1.5">
                         가져올 견적일(기준일)
                       </label>
                       <select
@@ -14921,7 +14924,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       </select>
                     </div>
                     <div className="flex-1">
-                      <label className="block text-[11px] text-brand-on-surface-variant font-medium mb-1.5">
+                      <label className="block type-caption text-brand-on-surface-variant font-medium mb-1.5">
                         가져올 발주일(대상일)
                       </label>
                       <select
@@ -14987,7 +14990,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-brand-on-surface">
                           <span className="text-brand-on-surface-variant">상단 견적지표 물가상승률 기준: </span>
-                          <strong className="text-amber-400 font-bold font-mono">연 {bulkInflationRate.toFixed(1)}%</strong>
+                          <strong className="text-warning font-bold font-mono">연 {bulkInflationRate.toFixed(1)}%</strong>
                         </div>
                         <button
                           type="button"
@@ -15010,7 +15013,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             step="0.1"
                             value={bulkInflationRateInput}
                             onChange={(e) => setBulkInflationRateInput(parseFloat(e.target.value) || 0)}
-                            className="w-full px-3 py-1.5 bg-brand-surface-high text-xs font-mono font-bold text-amber-400 border border-brand-outline-variant rounded focus:ring-1 focus:ring-brand-primary focus:outline-none pr-8"
+                            className="w-full px-3 py-1.5 bg-brand-surface-high text-xs font-mono font-bold text-warning border border-brand-outline-variant rounded focus:ring-1 focus:ring-brand-primary focus:outline-none pr-8"
                           />
                           <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-on-surface-variant">%</span>
                         </div>
@@ -15025,7 +15028,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         <div className="font-semibold text-brand-on-surface">
                           상단 '견적지표' 팝업과 연동됨 (총 {shipInflationRates.length}개 호선 물가지수)
                         </div>
-                        <div className="text-[11px] text-brand-outline-variant">
+                        <div className="type-caption text-brand-outline-variant">
                           호선별 연간 물가지수 (기준: 100) 목록은 스프레드시트 상단 '견적지표'에서 통합 관리됩니다.
                         </div>
                       </div>
@@ -15054,7 +15057,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setCurrencyUnitInput("NONE")}
                       className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                         currencyUnitInput === "NONE"
-                          ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                          ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                           : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                       }`}
                     >
@@ -15065,7 +15068,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setCurrencyUnitInput("USD")}
                       className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                         currencyUnitInput === "USD"
-                          ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                          ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                           : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                       }`}
                     >
@@ -15076,7 +15079,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setCurrencyUnitInput("KRW")}
                       className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                         currencyUnitInput === "KRW"
-                          ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                          ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                           : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                       }`}
                     >
@@ -15090,7 +15093,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <div className="space-y-3 p-3.5 bg-brand-surface-high/50 border border-brand-outline-variant rounded-xl">
                 <div className="flex justify-between items-center">
                   <label className="block text-xs text-brand-on-surface font-bold flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-mono text-[11px]">fx</span>
+                    <span className="px-1.5 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-mono type-caption">fx</span>
                     수식 작성기 (열 이름 클릭으로 자동 입력)
                   </label>
                   <button
@@ -15114,7 +15117,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 {/* 함수에서 제목열 드롭다운 선택 연동 (제목열 텍스트 변경 시에도 자동 연동 유지) */}
                 <div className="p-2.5 bg-brand-surface border border-brand-primary/40 rounded-lg space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-brand-primary flex items-center gap-1">
+                    <span className="type-caption font-bold text-brand-primary flex items-center gap-1">
                       🔗 함수 및 참조 제목열 선택 연동 (제목열 이름 수정 시에도 수식 자동 유지)
                     </span>
                   </div>
@@ -15223,14 +15226,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                       });
                     return (
                       <div className="pt-1 border-t border-brand-outline-variant/50 flex flex-wrap items-center gap-1">
-                        <span className="text-[10px] text-brand-on-surface-variant font-semibold mr-1">
+                        <span className="type-caption text-brand-on-surface-variant font-semibold mr-1">
                           연동된 제목열:
                         </span>
                         {linkedCols.map((item, idx) =>
                           item.col ? (
                             <span
                               key={`linked-col-badge-${idx}-${item.col.id}`}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-success/15 border border-success/40 text-success type-caption font-mono"
                               title={`고유 ID(${item.col.id})로 연동되어 제목열 텍스트 변경 시에도 수식이 자동 유지됩니다`}
                             >
                               ✓ [{item.col.label.replace(/\r?\n/g, " ")}]
@@ -15238,7 +15241,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           ) : (
                             <span
                               key={`unlinked-col-badge-${idx}`}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-mono"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-warning/15 border border-warning/40 text-warning type-caption font-mono"
                             >
                               [{item.token}]
                             </span>
@@ -15252,7 +15255,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 {/* 클릭하여 수식에 열 참조 [열이름] 즉시 삽입 (오타 방지) */}
                 <div className="p-2.5 bg-brand-surface border border-brand-outline-variant/70 rounded-lg space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-brand-on-surface-variant">
+                    <span className="type-caption font-bold text-brand-on-surface-variant">
                       📌 현재 시트 제목열 클릭하여 수식에 넣기:
                     </span>
                     <div className="flex items-center gap-1">
@@ -15261,7 +15264,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           key={op}
                           type="button"
                           onClick={() => setFormulaInput((prev) => `${prev} ${op} `.replace(/\s+/g, " "))}
-                          className="w-5 h-5 rounded bg-brand-surface-high hover:bg-brand-primary hover:text-white text-brand-on-surface font-mono text-xs font-bold border border-brand-outline-variant transition-colors cursor-pointer flex items-center justify-center"
+                          className="w-5 h-5 rounded bg-brand-surface-high hover:bg-brand-primary hover:text-accent-on text-brand-on-surface font-mono text-xs font-bold border border-brand-outline-variant transition-colors cursor-pointer flex items-center justify-center"
                           title={`연산자 ${op} 추가`}
                         >
                           {op}
@@ -15280,7 +15283,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             const token = `[${c.label}]`;
                             setFormulaInput((prev) => (prev ? `${prev}${prev.endsWith(" ") || prev.endsWith("(") ? "" : " "}${token}` : token));
                           }}
-                          className="px-2 py-0.5 text-[11px] font-mono bg-brand-surface-high hover:bg-brand-primary/20 hover:border-brand-primary text-brand-on-surface rounded border border-brand-outline-variant/70 transition-all cursor-pointer"
+                          className="px-2 py-0.5 type-caption font-mono bg-brand-surface-high hover:bg-brand-primary/20 hover:border-brand-primary text-brand-on-surface rounded border border-brand-outline-variant/70 transition-all cursor-pointer"
                           title={`클릭 시 [${c.label}] 제목열을 수식창에 연동 삽입`}
                         >
                           [{c.label}]
@@ -15291,7 +15294,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                 {/* 빠른 함수 템플릿 삽입 버튼 */}
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="text-[10px] font-semibold text-brand-on-surface-variant mr-1">자주 쓰는 함수:</span>
+                  <span className="type-caption font-semibold text-brand-on-surface-variant mr-1">자주 쓰는 함수:</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -15299,7 +15302,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       const colName = dateCol ? dateCol.label : "날짜열";
                       setFormulaInput(`EDATE([${colName}], 6)`);
                     }}
-                    className="px-2 py-0.5 text-[11px] font-medium bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-white rounded border border-brand-primary/30 transition-all cursor-pointer flex items-center gap-1"
+                    className="px-2 py-0.5 type-caption font-medium bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-accent-on rounded border border-brand-primary/30 transition-all cursor-pointer flex items-center gap-1"
                     title="특정 날짜 기준 +개월수 분석 수식"
                   >
                     <Calendar className="w-3 h-3" />
@@ -15308,35 +15311,35 @@ const [isTranslating, setIsTranslating] = useState(false);
                   <button
                     type="button"
                     onClick={() => setFormulaInput((prev) => prev ? `SUM(${prev})` : "SUM([단가], [비용])")}
-                    className="px-2 py-0.5 text-[11px] bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
+                    className="px-2 py-0.5 type-caption bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
                   >
                     SUM(...)
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormulaInput("AVERAGE([금액1], [금액2])")}
-                    className="px-2 py-0.5 text-[11px] bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
+                    className="px-2 py-0.5 type-caption bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
                   >
                     AVERAGE(...)
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormulaInput("IF([상태] === '완료', '완료됨', '진행중')")}
-                    className="px-2 py-0.5 text-[11px] bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
+                    className="px-2 py-0.5 type-caption bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
                   >
                     IF(...)
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormulaInput("DAYS([마감일], [시작일])")}
-                    className="px-2 py-0.5 text-[11px] bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
+                    className="px-2 py-0.5 type-caption bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
                   >
                     DAYS(...)
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormulaInput("MONTHS([종료일], [시작일])")}
-                    className="px-2 py-0.5 text-[11px] bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
+                    className="px-2 py-0.5 type-caption bg-brand-surface hover:bg-brand-surface-highest text-brand-on-surface-variant rounded border border-brand-outline-variant transition-all cursor-pointer font-mono"
                   >
                     MONTHS(...)
                   </button>
@@ -15349,10 +15352,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                   return (
                     <div className="p-2 bg-brand-surface/80 border border-brand-outline-variant/60 rounded-lg text-xs">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-semibold text-brand-primary flex items-center gap-1">
+                        <span className="type-caption font-semibold text-brand-primary flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> 날짜 열 기준 +개월수 분석 자동 삽입:
                         </span>
-                        <span className="text-[10px] text-brand-outline-variant">원클릭 수식 생성</span>
+                        <span className="type-caption text-brand-outline-variant">원클릭 수식 생성</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {dateCols.map(dc => (
@@ -15362,7 +15365,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             onClick={() => {
                               setFormulaInput(`EDATE([${dc.label}], 6)`);
                             }}
-                            className="px-2 py-0.5 text-[11px] bg-brand-surface text-brand-on-surface hover:border-brand-primary hover:text-brand-primary border border-brand-outline-variant rounded transition-all cursor-pointer font-mono shadow-2xs"
+                            className="px-2 py-0.5 type-caption bg-brand-surface text-brand-on-surface hover:border-brand-primary hover:text-brand-primary border border-brand-outline-variant rounded transition-all cursor-pointer font-mono shadow-2xs"
                             title={`클릭 시 [${dc.label}]에 6개월을 더하는 EDATE 수식 입력`}
                           >
                             📅 [{dc.label}] + 6개월
@@ -15440,19 +15443,19 @@ const [isTranslating, setIsTranslating] = useState(false);
                         ? previewVal.toLocaleString()
                         : String(previewVal ?? "-");
                     return (
-                      <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
-                        <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
+                      <div className="p-2.5 rounded-lg bg-success/10 border border-success/30 flex items-center justify-between text-xs">
+                        <span className="text-success font-semibold flex items-center gap-1.5">
                           <Check className="w-3.5 h-3.5" />
                           수식이 유효합니다 (실시간 계산 가능)
                         </span>
-                        <span className="font-mono text-brand-on-surface bg-brand-surface px-2 py-0.5 rounded border border-emerald-500/30">
-                          1행 결과 미리보기: <strong className="text-emerald-400">{formattedPreview}</strong>
+                        <span className="font-mono text-brand-on-surface bg-brand-surface px-2 py-0.5 rounded border border-success/30">
+                          1행 결과 미리보기: <strong className="text-success">{formattedPreview}</strong>
                         </span>
                       </div>
                     );
                   } catch (err: any) {
                     return (
-                      <p className="text-red-400 text-xs font-medium bg-red-500/10 p-2 rounded-lg border border-red-500/30">
+                      <p className="text-danger text-xs font-medium bg-danger/10 p-2 rounded-lg border border-danger/30">
                         🚨 수식 오류: {err.message}
                       </p>
                     );
@@ -15491,7 +15494,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 : null;
               return (
                 <div>
-                  <p className="text-[10px] text-brand-outline-variant mt-1 mb-2">
+                  <p className="type-caption text-brand-outline-variant mt-1 mb-2">
                     외환 금액을 환율 정보를 통해 환산합니다. 기준이 되는 금액 열과
                     화폐 열을 선택하세요. (※ 금액 대상 열에는 숫자 외 화폐기호나 문자가 없어야 합니다)
                   </p>
@@ -15518,7 +15521,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }}
                     className={`w-full px-3 py-2 bg-brand-surface text-sm border rounded-lg focus:ring-1 focus:outline-none cursor-pointer mb-2 ${
                       amountValidation && !amountValidation.isValid
-                        ? "border-rose-500 focus:ring-rose-500 text-rose-200"
+                        ? "border-danger focus:ring-danger text-danger"
                         : "border-brand-outline-variant focus:ring-brand-primary"
                     }`}
                   >
@@ -15534,16 +15537,16 @@ const [isTranslating, setIsTranslating] = useState(false);
                     })}
                   </select>
                   {amountValidation && !amountValidation.isValid && (
-                    <div className="mb-3 p-3 rounded-lg bg-rose-500/15 border border-rose-500/40 space-y-2">
-                      <div className="flex items-start gap-2 text-xs text-rose-200 leading-relaxed whitespace-pre-line">
-                        <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="mb-3 p-3 rounded-lg bg-danger/15 border border-danger/40 space-y-2">
+                      <div className="flex items-start gap-2 text-xs text-danger leading-relaxed whitespace-pre-line">
+                        <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
                         <span>{amountValidation.warningMessage}</span>
                       </div>
                       <div className="flex items-center justify-end gap-2 pt-1">
                         <button
                           type="button"
                           onClick={() => handleSanitizeUsdAmountColumn(currencyAmountColIdInput)}
-                          className="px-2.5 py-1 rounded bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                          className="px-2.5 py-1 rounded bg-danger hover:bg-danger/90 text-accent-on type-caption font-semibold cursor-pointer transition-colors"
                         >
                           숫자 외 문자 및 화폐단위 속성 일괄 정리
                         </button>
@@ -15571,12 +15574,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <label className="block text-xs text-brand-on-surface-variant font-medium mb-1.5 mt-2">
                   수동 환율 설정 (미국 달러 USD 원가 환산 기준)
                 </label>
-                <p className="text-[10px] text-brand-outline-variant mb-2">
+                <p className="type-caption text-brand-outline-variant mb-2">
                   원화, EURO, 엔화, GBP 원가를 미국 달러(USD) 원가로 변경 시 적용되는 환율입니다.
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] text-brand-outline-variant mb-1">
+                    <label className="block type-caption text-brand-outline-variant mb-1">
                       원/달러 (1 USD = ₩)
                     </label>
                     <input
@@ -15590,12 +15593,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           USD: Number(e.target.value),
                         })
                       }
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-emerald-400 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-success focus:outline-none focus:ring-1 focus:ring-brand-primary"
                       placeholder="1340"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-brand-outline-variant mb-1">
+                    <label className="block type-caption text-brand-outline-variant mb-1">
                       달러/유로 (1 EUR = $)
                     </label>
                     <input
@@ -15609,12 +15612,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           EUR: Number(e.target.value),
                         })
                       }
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-blue-400 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-accent focus:outline-none focus:ring-1 focus:ring-brand-primary"
                       placeholder="1.16"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-brand-outline-variant mb-1">
+                    <label className="block type-caption text-brand-outline-variant mb-1">
                       엔화/달러 (1 USD = ¥)
                     </label>
                     <input
@@ -15627,12 +15630,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                           JPY: Number(e.target.value),
                         })
                       }
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-amber-400 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-warning focus:outline-none focus:ring-1 focus:ring-brand-primary"
                       placeholder="159"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-brand-outline-variant mb-1">
+                    <label className="block type-caption text-brand-outline-variant mb-1">
                       GBP (1 GBP = $)
                     </label>
                     <input
@@ -15646,7 +15649,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           GBP: Number(e.target.value),
                         })
                       }
-                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-purple-400 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                      className="w-full bg-brand-surface border border-brand-outline-variant rounded px-2 py-1 text-xs text-brand-on-surface font-semibold text-chart-6 focus:outline-none focus:ring-1 focus:ring-brand-primary"
                       placeholder="1.30"
                     />
                   </div>
@@ -15750,13 +15753,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                     <span className="text-xs font-bold text-brand-primary flex items-center gap-1.5">
                       부분견적 합산 설정 (A~E 다중 견적 비교)
                     </span>
-                    <span className="text-[10px] text-brand-on-surface-variant font-medium bg-brand-surface px-2 py-0.5 rounded border border-brand-outline-variant">
+                    <span className="type-caption text-brand-on-surface-variant font-medium bg-brand-surface px-2 py-0.5 rounded border border-brand-outline-variant">
                       최대 5개 견적 비교 (중복 선택 방지)
                     </span>
                   </div>
 
                   {/* (1) 압축된 설명글 */}
-                  <p className="text-[11px] text-brand-on-surface-variant leading-relaxed">
+                  <p className="type-caption text-brand-on-surface-variant leading-relaxed">
                     기준 견적(A)을 기본 적용하고, 설정한 비교 범위 내 대체 견적(B~E) 중 체크된 최하순위(예: A,B,C 체크 시 C) 항목을 자동 반영합니다.
                   </p>
 
@@ -15764,10 +15767,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                   <div className="p-3 bg-brand-surface/90 rounded-lg border border-brand-outline-variant/80 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-brand-on-surface flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 inline-block"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block"></span>
                         견적 비교 범위 (열별 프로젝트 적용 범위)
                       </span>
-                      <span className="text-[10px] text-indigo-400 font-semibold">
+                      <span className="type-caption text-accent font-semibold">
                         1~{partialCompareMaxRankInput}순위 비교 적용
                       </span>
                     </div>
@@ -15792,12 +15795,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                             }}
                             className={`py-1.5 px-2 rounded-lg border text-center transition-all cursor-pointer ${
                               isSelectedRank
-                                ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                                ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                                 : "bg-brand-surface-high text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                             }`}
                           >
                             <div className="text-xs leading-tight">{item.label}</div>
-                            <div className={`text-[10px] ${isSelectedRank ? "text-white/85" : "opacity-75"}`}>{item.sub}</div>
+                            <div className={`type-caption ${isSelectedRank ? "text-accent-on/85" : "opacity-75"}`}>{item.sub}</div>
                           </button>
                         );
                       })}
@@ -15811,7 +15814,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block"></span>
                         기준 견적 (기본)
                       </span>
-                      <span className="text-[10px] text-brand-primary font-semibold">1순위 확인</span>
+                      <span className="type-caption text-brand-primary font-semibold">1순위 확인</span>
                     </div>
 
                     <div>
@@ -15865,10 +15868,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                   <div className="p-3 bg-brand-surface/90 rounded-lg border border-brand-outline-variant/80 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-brand-on-surface flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-success inline-block"></span>
                         대체 부분견적 설정 (2~{partialCompareMaxRankInput}순위)
                       </span>
-                      <span className="text-[10px] text-emerald-400 font-semibold">최하순위 우선 적용</span>
+                      <span className="type-caption text-success font-semibold">최하순위 우선 적용</span>
                     </div>
 
                     {/* 견적 탭 바 */}
@@ -15888,14 +15891,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                               isOutOfRange
                                 ? 'opacity-35 cursor-not-allowed text-brand-on-surface-variant'
                                 : isActive
-                                  ? 'bg-brand-primary text-white shadow-xs cursor-pointer'
+                                  ? 'bg-brand-primary text-accent-on shadow-xs cursor-pointer'
                                   : 'text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface cursor-pointer'
                             }`}
                           >
                             <span>{q.label}</span>
-                            <span className="text-[10px] opacity-75">({q.priority.replace('순위', '')})</span>
+                            <span className="type-caption opacity-75">({q.priority.replace('순위', '')})</span>
                             {isConfigured && !isOutOfRange && (
-                              <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-300' : 'bg-emerald-400'}`} />
+                              <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-success/80' : 'bg-success'}`} />
                             )}
                           </button>
                         );
@@ -15981,7 +15984,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         onClick={() => setCurrencyUnitInput("NONE")}
                         className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                           currencyUnitInput === "NONE"
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -15992,7 +15995,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         onClick={() => setCurrencyUnitInput("USD")}
                         className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                           currencyUnitInput === "USD"
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16003,7 +16006,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         onClick={() => setCurrencyUnitInput("KRW")}
                         className={`flex-1 py-1.5 px-3 text-xs rounded-lg border font-medium transition-all cursor-pointer ${
                           currencyUnitInput === "KRW"
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16020,7 +16023,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   <span className="text-xs font-bold text-brand-primary">
                     {newColumnType === "formula" ? "수식 결과 서식 및 화폐 단위 설정" : "숫자 열 속성 설정"}
                   </span>
-                  <div className="text-[11px] text-brand-on-surface-variant font-medium">
+                  <div className="type-caption text-brand-on-surface-variant font-medium">
                     {newColumnType === "formula" ? "화폐 단위 및 소수점 표기 서식" : "화폐 단위 및 표기 서식"}
                   </div>
                 </div>
@@ -16030,7 +16033,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       <label className="block text-xs text-brand-on-surface-variant font-medium">
                         화폐 단위 선택 및 적용
                       </label>
-                      <span className="text-[10px] text-brand-outline-variant">
+                      <span className="type-caption text-brand-outline-variant">
                         선택 시 셀에 해당 화폐단위가 즉시 표현됩니다
                       </span>
                     </div>
@@ -16043,7 +16046,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         }}
                         className={`py-1.5 px-2 text-xs rounded-lg border font-medium transition-all cursor-pointer text-center ${
                           currencyUnitInput === "NONE" || !showCurrencyInput
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16057,7 +16060,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         }}
                         className={`py-1.5 px-2 text-xs rounded-lg border font-medium transition-all cursor-pointer text-center ${
                           showCurrencyInput && (currencyUnitInput === "KRW" || currencyUnitInput === "₩")
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16071,7 +16074,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         }}
                         className={`py-1.5 px-2 text-xs rounded-lg border font-medium transition-all cursor-pointer text-center ${
                           showCurrencyInput && (currencyUnitInput === "USD" || currencyUnitInput === "$")
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16085,7 +16088,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         }}
                         className={`py-1.5 px-2 text-xs rounded-lg border font-medium transition-all cursor-pointer text-center ${
                           showCurrencyInput && currencyUnitInput === "원"
-                            ? "bg-brand-primary text-white border-brand-primary font-bold shadow-xs"
+                            ? "bg-brand-primary text-accent-on border-brand-primary font-bold shadow-xs"
                             : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:bg-brand-surface-high"
                         }`}
                       >
@@ -16094,7 +16097,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     </div>
                     {/* 화폐단위 직접 입력 */}
                     <div className="flex items-center gap-2 pt-1">
-                      <span className="text-[11px] text-brand-on-surface-variant shrink-0 font-medium">화폐단위 직접입력:</span>
+                      <span className="type-caption text-brand-on-surface-variant shrink-0 font-medium">화폐단위 직접입력:</span>
                       <input
                         type="text"
                         placeholder="예: ₩, 원, $, USD, EUR, 천원..."
@@ -16132,7 +16135,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             )}
             {newColumnType === "select" && (
               <div>
-                <p className="text-[10px] text-brand-outline-variant mt-1 mb-2">
+                <p className="type-caption text-brand-outline-variant mt-1 mb-2">
                   선택 가능한 옵션들을 쉼표(,)로 구분하여 입력하세요.
                 </p>
                 <label className="block text-xs text-brand-on-surface-variant font-medium mb-1.5">
@@ -16149,7 +16152,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             )}
             {newColumnType === "status" && (
               <div>
-                <p className="text-[10px] text-brand-outline-variant mt-1 mb-2">
+                <p className="type-caption text-brand-outline-variant mt-1 mb-2">
                   할 일, 진행 중, 완료의 3단계 대분류 아래 세부 단계를 추가하여
                   관리합니다.
                 </p>
@@ -16167,7 +16170,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             )}
             {newColumnType === "relation" && (
               <div>
-                <p className="text-[10px] text-brand-outline-variant mt-1 mb-2">
+                <p className="type-caption text-brand-outline-variant mt-1 mb-2">
                   다른 요구사항(ID)들을 연결하여 데이터를 참조합니다.
                 </p>
               </div>
@@ -16272,15 +16275,15 @@ const [isTranslating, setIsTranslating] = useState(false);
           isOpen={!!columnValidationWarningModal}
           onClose={() => setColumnValidationWarningModal(null)}
           title={
-            <span className="text-rose-400 font-bold">
+            <span className="text-danger font-bold">
               {columnValidationWarningModal.title}
             </span>
           }
-          icon={<AlertCircle className="w-5 h-5 text-rose-400" />}
+          icon={<AlertCircle className="w-5 h-5 text-danger" />}
           className="max-w-lg"
         >
           <div className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-brand-on-surface leading-relaxed whitespace-pre-line">
+            <div className="p-3.5 rounded-xl bg-danger/10 border border-danger/30 text-xs text-brand-on-surface leading-relaxed whitespace-pre-line">
               {columnValidationWarningModal.message}
             </div>
             <div className="flex justify-end gap-2">
@@ -16292,7 +16295,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       handleSanitizeUsdAmountColumn(columnValidationWarningModal.targetColId);
                     }
                   }}
-                  className="px-3.5 py-2 bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold rounded-lg cursor-pointer transition-colors"
+                  className="px-3.5 py-2 bg-danger hover:bg-danger/90 text-accent-on text-xs font-semibold rounded-lg cursor-pointer transition-colors"
                 >
                   숫자 외 문자 및 화폐단위 속성 일괄 정리
                 </button>
@@ -16331,7 +16334,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             </button>
             <button
               onClick={executeDeleteColumn}
-              className="px-4 py-2 bg-brand-error text-white text-xs font-semibold rounded-lg hover:opacity-90 cursor-pointer transition-opacity"
+              className="px-4 py-2 bg-brand-error text-accent-on text-xs font-semibold rounded-lg hover:opacity-90 cursor-pointer transition-opacity"
             >
               영구 삭제
             </button>
@@ -16344,7 +16347,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           onClose={() => setShowPasteColumnsModal(false)}
           title={
             <div className="flex items-center gap-2">
-              <ClipboardPaste className="w-5 h-5 text-emerald-400" />
+              <ClipboardPaste className="w-5 h-5 text-success" />
               <span className="font-bold text-brand-on-surface">복사한 열 속성 붙여넣기 및 새 열 생성</span>
             </div>
           }
@@ -16353,12 +16356,12 @@ const [isTranslating, setIsTranslating] = useState(false);
         >
           <div className="space-y-4">
             {/* Description Header Box */}
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl space-y-1">
+            <div className="p-3 bg-success/10 border border-success/30 rounded-xl space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-400">
+                <span className="text-xs font-bold text-success">
                   복사된 {copiedColumnTemplates.length}개 열 속성 대기 중
                 </span>
-                <span className="text-[11px] text-brand-on-surface-variant font-medium">
+                <span className="type-caption text-brand-on-surface-variant font-medium">
                   현재 탭: <strong className="text-brand-on-surface">{activeTabId || "현재 탭"}</strong>
                 </span>
               </div>
@@ -16404,7 +16407,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         setPasteSelectedColIds(copiedColumnTemplates.map((c) => c.sourceColId));
                       }
                     }}
-                    className="text-[11px] text-brand-primary hover:underline cursor-pointer"
+                    className="type-caption text-brand-primary hover:underline cursor-pointer"
                   >
                     {pasteSelectedColIds.length === copiedColumnTemplates.length ? "전체 해제" : "전체 선택"}
                   </button>
@@ -16459,16 +16462,16 @@ const [isTranslating, setIsTranslating] = useState(false);
                             />
                             {/* Type Badge */}
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                              className={`px-2 py-0.5 rounded type-caption font-bold uppercase tracking-wider ${
                                 tmpl.type === "formula"
-                                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                                  ? "bg-accent/20 text-accent border border-accent/30"
                                   : tmpl.type === "inflation_pv_bulk" || tmpl.type === "inflation_pv"
-                                  ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                                  ? "bg-warning/20 text-warning border border-warning/30"
                                   : tmpl.type === "currency_usd" || tmpl.currencyUnit
-                                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                                  ? "bg-success/20 text-success border border-success/30"
                                   : tmpl.type === "data_ref" || tmpl.type === "lookup"
-                                  ? "bg-purple-500/20 text-purple-400 border border-purple-500/30"
-                                  : "bg-zinc-500/20 text-zinc-300 border border-zinc-500/30"
+                                  ? "bg-chart-6/20 text-chart-6 border border-chart-6/30"
+                                  : "bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border border-[var(--border-default)]"
                               }`}
                             >
                               {tmpl.type === "formula"
@@ -16492,48 +16495,48 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 : tmpl.type || "텍스트"}
                             </span>
                             {alreadyExists && (
-                              <span className="text-[10px] text-rose-300 bg-rose-500/15 px-1.5 py-0.5 rounded border border-rose-500/30">
+                              <span className="type-caption text-danger bg-danger/15 px-1.5 py-0.5 rounded border border-danger/30">
                                 ⚠️ 기존 제목열과 중복 (생성 불가 - 명칭 변경 필요)
                               </span>
                             )}
                           </div>
 
                           {/* Attribute Details summary */}
-                          <div className="text-[11px] text-brand-on-surface-variant bg-brand-surface-high/60 p-2 rounded-lg space-y-1 font-sans">
+                          <div className="type-caption text-brand-on-surface-variant bg-brand-surface-high/60 p-2 rounded-lg space-y-1 font-sans">
                             {tmpl.formula && (
-                              <div className="flex items-center gap-1.5 text-blue-400 font-mono">
+                              <div className="flex items-center gap-1.5 text-accent font-mono">
                                 <span className="font-bold">📐 수식:</span>
                                 <span className="truncate max-w-[460px]">{tmpl.formula}</span>
                               </div>
                             )}
                             {(tmpl.type === "inflation_pv_bulk" || tmpl.type === "inflation_pv") && (
-                              <div className="flex items-center gap-2 text-amber-400 flex-wrap">
+                              <div className="flex items-center gap-2 text-warning flex-wrap">
                                 <span>
                                   📈 물가상승률: <strong>연 {tmpl.inflationRate ?? 0}%</strong>
                                 </span>
                                 <span>|</span>
                                 <span>
                                   기준일:{" "}
-                                  <code className="text-[10px]">
+                                  <code className="type-caption">
                                     {tmpl.inflationBaseDateColId || "base_price_date"}
                                   </code>
                                 </span>
                                 <span>&rarr;</span>
                                 <span>
                                   발주예상일:{" "}
-                                  <code className="text-[10px]">
+                                  <code className="type-caption">
                                     {tmpl.inflationTargetDateColId || "order_date_estimate"}
                                   </code>
                                 </span>
                                 {tmpl.inflationRates && tmpl.inflationRates.length > 0 && (
-                                  <span className="text-[10px] text-amber-300">
+                                  <span className="type-caption text-warning">
                                     ({tmpl.inflationRates.length}개 호선 데이터)
                                   </span>
                                 )}
                               </div>
                             )}
                             {(tmpl.currencyUnit || tmpl.showCurrency || tmpl.currency) && (
-                              <div className="flex items-center gap-2 text-emerald-400">
+                              <div className="flex items-center gap-2 text-success">
                                 <span>
                                   💵 화폐 단위: <strong>{tmpl.currencyUnit || tmpl.currency || "KRW"}</strong>
                                 </span>
@@ -16543,17 +16546,17 @@ const [isTranslating, setIsTranslating] = useState(false);
                               </div>
                             )}
                             {tmpl.type === "data_ref" && (
-                              <div className="text-purple-400">
+                              <div className="text-chart-6">
                                 🔗 참조: [{tmpl.dataRefTabId}] &rarr; [{tmpl.dataRefTargetColId}] ({tmpl.dataRefMatchMode || "index"} 매칭)
                               </div>
                             )}
                             {tmpl.options && tmpl.options.length > 0 && (
-                              <div className="text-zinc-400 truncate">
+                              <div className="text-[var(--fg-muted)] truncate">
                                 옵션: {tmpl.options.join(", ")}
                               </div>
                             )}
                             {tmpl.sourceTabId && (
-                              <div className="text-[10px] text-zinc-500">
+                              <div className="type-caption text-[var(--fg-muted)]">
                                 복사된 원본 탭: {tmpl.sourceTabId}
                               </div>
                             )}
@@ -16571,7 +16574,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <button
                 type="button"
                 onClick={handleClearCopiedTemplates}
-                className="px-3 py-1.5 text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border border-rose-500/30 rounded-lg transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-xs text-danger hover:text-danger hover:bg-danger/10 border border-danger/30 rounded-lg transition-colors cursor-pointer"
               >
                 클립보드 비우기
               </button>
@@ -16593,7 +16596,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     )
                   }
                   disabled={pasteSelectedColIds.length === 0}
-                  className="px-4 py-1.8 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-semibold rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-1.8 bg-success hover:bg-success/90 disabled:opacity-50 text-accent-on text-xs font-semibold rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <ClipboardPaste className="w-3.5 h-3.5" />
                   <span>선택된 {pasteSelectedColIds.length}개 열 생성 및 붙여넣기</span>
@@ -16733,7 +16736,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   ) : (
                     <>
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-brand-surface-highest flex items-center justify-center text-[10px] font-bold border border-brand-outline-variant text-brand-on-surface">
+                        <div className="w-6 h-6 rounded-full bg-brand-surface-highest flex items-center justify-center type-caption font-bold border border-brand-outline-variant text-brand-on-surface">
                           {a.name.charAt(0)}
                         </div>
                         <span className="text-xs font-semibold text-brand-on-surface-variant">
@@ -16832,6 +16835,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
           return createPortal(
             <div
+              data-ui-v2="spreadsheet-portal"
               ref={headerPopupRef}
               style={positionStyle}
               className={`bg-brand-surface border border-brand-outline-variant shadow-2xl text-brand-on-surface rounded-2xl z-[99999] ${
@@ -16923,7 +16927,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <div className="p-5 space-y-3.5 text-sm leading-relaxed">
                 {/* 1. 직관적인 적용 내용 한 줄 요약 */}
                 {popupSpec?.summary && (
-                  <p className="text-[15px] text-brand-on-surface font-medium leading-relaxed">
+                  <p className="type-section-title text-brand-on-surface font-medium leading-relaxed">
                     {popupSpec.summary}
                   </p>
                 )}
@@ -16966,11 +16970,11 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                 {/* 4. 간단한 실제 적용 예시 */}
                 {popupSpec?.example && (
-                  <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-2.5">
-                    <span className="text-xs font-semibold text-emerald-400 shrink-0 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
+                  <div className="px-4 py-2.5 rounded-xl bg-success/10 border border-success/25 flex items-center gap-2.5">
+                    <span className="text-xs font-semibold text-success shrink-0 px-2 py-0.5 rounded bg-success/15 border border-success/30">
                       적용 예시
                     </span>
-                    <span className="text-sm text-emerald-200/95 font-normal tabular-nums leading-snug">
+                    <span className="text-sm text-success/95 font-normal tabular-nums leading-snug">
                       {popupSpec.example}
                     </span>
                   </div>
@@ -17006,8 +17010,9 @@ const [isTranslating, setIsTranslating] = useState(false);
 
           return createPortal(
             <div
+              data-ui-v2="spreadsheet-portal"
               style={memoPosStyle}
-              className="z-[999999] pointer-events-none px-3.5 py-2.5 rounded-xl bg-amber-950/95 dark:bg-amber-950/95 border border-amber-400/60 text-amber-100 shadow-2xl text-xs leading-relaxed whitespace-pre-wrap break-words font-sans animate-fade-slide-up"
+              className="z-[999999] pointer-events-none px-3.5 py-2.5 rounded-xl bg-[var(--status-warning-soft-bg)] border border-[var(--status-warning-border)] text-[var(--fg-primary)] shadow-2xl text-xs leading-relaxed whitespace-pre-wrap break-words font-sans animate-fade-slide-up"
             >
               {hoveredMemoPopup.memo}
             </div>,
@@ -17222,11 +17227,11 @@ const [isTranslating, setIsTranslating] = useState(false);
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-brand-on-surface">AI 키워드 도출 작업 중</span>
-              <span className="bg-brand-primary/20 text-brand-primary text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+              <span className="bg-brand-primary/20 text-brand-primary type-caption font-bold px-1.5 py-0.2 rounded-full">
                 {extractionProgress.percentage}%
               </span>
             </div>
-            <span className="text-[11px] text-brand-on-surface-variant font-mono">
+            <span className="type-caption text-brand-on-surface-variant font-mono">
               완료: {extractionProgress.doneCount}/{extractionProgress.total} (분석 중: {extractionProgress.activeCount}건)
             </span>
           </div>
@@ -17464,6 +17469,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
               return (
                 <div
+                  data-ui-v2="spreadsheet-portal"
                   data-spreadsheet-context-menu="true"
                   style={{
                     top: Math.max(10, Math.min(contextMenuPos.y, Math.max(10, (typeof window !== "undefined" ? window.innerHeight : 800) - 480))),
@@ -17483,19 +17489,19 @@ const [isTranslating, setIsTranslating] = useState(false);
                       <div className="mx-2 mb-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="text-xs font-extrabold text-brand-on-surface truncate">
+                            <div className="text-xs font-bold text-brand-on-surface truncate">
                               {isMultiSelected
                                 ? `선택된 ${targetColIds.length}개 열 일괄 관리`
                                 : currentCol?.label || contextMenuColId}
                             </div>
-                            <div className="text-[10px] text-brand-on-surface-variant font-mono truncate mt-0.5">
+                            <div className="type-caption text-brand-on-surface-variant font-mono truncate mt-0.5">
                               {appliedBadge
                                 ? `${appliedBadge.badgeText} (${appliedBadge.typeLabel})`
                                 : `유형: ${currentCol?.type || "text"}`}
                             </div>
                           </div>
                           {isMultiSelected && (
-                            <span className="text-[10px] bg-brand-primary text-white px-2 py-0.5 rounded-full font-mono font-black shrink-0">
+                            <span className="type-caption bg-brand-primary text-accent-on px-2 py-0.5 rounded-full font-mono font-bold shrink-0">
                               {targetColIds.length}개 열
                             </span>
                           )}
@@ -17511,7 +17517,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               <Layers className="w-3.5 h-3.5 shrink-0" />
                               <span>열 속성 · 수식 설정 변경</span>
                             </span>
-                            <kbd className="text-[10px] font-mono bg-black/20 text-white px-1.5 py-0.5 rounded">
+                            <kbd className="type-caption font-mono bg-accent-on/20 text-accent-on px-1.5 py-0.5 rounded">
                               Q
                             </kbd>
                           </button>
@@ -17538,7 +17544,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   );
                                 }
                               }}
-                              className="px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-sky-300 rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors text-[11px] border border-sky-500/30 font-semibold"
+                              className="px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-accent rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors type-caption border border-accent/30 font-semibold"
                             >
                               <span>
                                 {currentCol?.hidePropertyIndicator
@@ -17570,7 +17576,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               }}
                               className={`${
                                 appliedBadge ? "" : "col-span-2"
-                              } px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors text-[11px] border border-brand-outline-variant font-semibold`}
+                              } px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors type-caption border border-brand-outline-variant font-semibold`}
                             >
                               <span>
                                 {columns.some(
@@ -17609,7 +17615,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                   {/* [그룹 1: 보기 및 정렬] */}
                   <div className="mx-2 mb-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
-                    <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                    <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                       보기 및 정렬
                     </div>
@@ -17617,9 +17623,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                     {/* 텍스트 정렬 (왼쪽 / 가운데 / 오른쪽) */}
                     <div onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center gap-1 bg-brand-surface-high/60 p-1 rounded-lg border border-brand-outline-variant/60">
-                        <span className="text-[10px] text-brand-on-surface-variant font-medium px-1.5 shrink-0">정렬:</span>
+                        <span className="type-caption text-brand-on-surface-variant font-medium px-1.5 shrink-0">정렬:</span>
                         <button
-                          className={`flex-1 py-1 rounded text-[11px] font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "left" || !columns.find((c) => c.id === contextMenuColId)?.alignment ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
+                          className={`flex-1 py-1 rounded type-caption font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "left" || !columns.find((c) => c.id === contextMenuColId)?.alignment ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
                           onClick={() => {
                             setColumns((prev) =>
                               prev.map((c) =>
@@ -17632,7 +17638,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           왼쪽
                         </button>
                         <button
-                          className={`flex-1 py-1 rounded text-[11px] font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "center" ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
+                          className={`flex-1 py-1 rounded type-caption font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "center" ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
                           onClick={() => {
                             setColumns((prev) =>
                               prev.map((c) =>
@@ -17645,7 +17651,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           가운데
                         </button>
                         <button
-                          className={`flex-1 py-1 rounded text-[11px] font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "right" ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
+                          className={`flex-1 py-1 rounded type-caption font-medium transition-colors ${columns.find((c) => c.id === contextMenuColId)?.alignment === "right" ? "bg-brand-primary text-brand-on-primary font-bold shadow-xs" : "text-brand-on-surface hover:bg-brand-surface"}`}
                           onClick={() => {
                             setColumns((prev) =>
                               prev.map((c) =>
@@ -17710,7 +17716,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             {minimizedColumns[contextMenuColId] ? "열 펼치기" : "열 숨기기"}
                           </span>
                         </div>
-                        <kbd className="px-1 py-0.2 text-[9px] font-mono text-brand-on-surface-variant bg-brand-surface-high border border-brand-outline-variant rounded">H</kbd>
+                        <kbd className="px-1 py-0.2 type-caption font-mono text-brand-on-surface-variant bg-brand-surface-high border border-brand-outline-variant rounded">H</kbd>
                       </button>
 
                       <button
@@ -17768,8 +17774,8 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                   {/* [그룹 2: 데이터 작업 및 일괄 입력 / 엑셀 연동] */}
                   <div className="mx-2 mb-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
-                    <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0" />
+                    <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <span className="w-1.5 h-1.5 rounded-full bg-success inline-block shrink-0" />
                       데이터 작업 및 일괄 입력
                     </div>
 
@@ -17826,7 +17832,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               ? `데이터 일괄 입력 (선택 ${selectedIds.length}개)`
                               : "데이터 일괄 입력"}
                           </span>
-                          <span className="text-[9px] text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
+                          <span className="type-caption text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
                             (일괄입력)
                           </span>
                         </div>
@@ -17835,21 +17841,21 @@ const [isTranslating, setIsTranslating] = useState(false);
                       {/* 엑셀 복사 (데이터 전용) - 필터링된 상태에서 보여지는 데이터만 복사, 다중 선택된 제목열 모두 복사 */}
                       <button
                         type="button"
-                        className="w-full px-2.5 py-1.5 hover:bg-emerald-500/10 text-brand-on-surface rounded-lg flex items-center gap-2 cursor-pointer transition-colors font-medium text-xs border border-emerald-500/30 text-left"
+                        className="w-full px-2.5 py-1.5 hover:bg-success/10 text-brand-on-surface rounded-lg flex items-center gap-2 cursor-pointer transition-colors font-medium text-xs border border-success/30 text-left"
                         onClick={() => {
                           handleCopyDataForExcel(undefined, targetColIds);
                           setContextMenuColId(null);
                         }}
                         title="선택된 열의 필터링된 전체 내용을 엑셀에 바로 붙여넣을 수 있는 TSV 텍스트로 복사합니다"
                       >
-                        <Copy className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <Copy className="w-3.5 h-3.5 text-success shrink-0" />
                         <div className="flex items-center justify-between w-full truncate">
-                          <span className="truncate text-emerald-400 font-bold">
+                          <span className="truncate text-success font-bold">
                             {isMultiSelected || targetColIds.length > 1
                               ? `엑셀 복사 (선택된 ${targetColIds.length}개 열 / ${filteredAndSortedRequirements.length}행)`
                               : `엑셀 복사 (${filteredAndSortedRequirements.length}행 데이터)`}
                           </span>
-                          <span className="text-[9px] text-emerald-400/80 font-normal shrink-0 ml-1.5 font-mono">
+                          <span className="type-caption text-success/80 font-normal shrink-0 ml-1.5 font-mono">
                             (TSV)
                           </span>
                         </div>
@@ -17872,7 +17878,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               ? `엑셀 붙여넣기 (선택된 ${targetColIds.length}개 열)`
                               : "엑셀 붙여넣기"}
                           </span>
-                          <span className="text-[9px] text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
+                          <span className="type-caption text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
                             (Paste)
                           </span>
                         </div>
@@ -17892,7 +17898,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               ? `열 속성 일괄 복사 (선택된 ${targetColIds.length}개 열)`
                               : "열 속성 복사"}
                           </span>
-                          <span className="text-[9px] text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
+                          <span className="type-caption text-brand-on-surface-variant font-normal shrink-0 ml-1.5">
                             (속성복사)
                           </span>
                         </div>
@@ -17902,13 +17908,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                     {/* [견적금액 차이 비교 설정 섹션] */}
                     {columns.find((c) => c.id === contextMenuColId)?.id === "amount_diff" && (
                       <div className="pt-1 border-t border-brand-outline-variant/50 space-y-1.5" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
-                        <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                        <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                           비교 대상 열 설정 (차이 = 비교열 - 기준열)
                         </div>
                         <div className="p-1.5 space-y-1.5 bg-brand-surface-high/60 rounded-lg border border-brand-outline-variant/40">
                           <div className="flex items-center justify-between text-xs gap-2">
-                            <span className="text-[11px] text-brand-on-surface-variant font-medium shrink-0">기준 열:</span>
+                            <span className="type-caption text-brand-on-surface-variant font-medium shrink-0">기준 열:</span>
                             <select
                               value={(columns.find((c) => c.id === contextMenuColId) as any)?.baseColId || "amount_1"}
                               onChange={(e) => {
@@ -17929,7 +17935,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             </select>
                           </div>
                           <div className="flex items-center justify-between text-xs gap-2">
-                            <span className="text-[11px] text-brand-on-surface-variant font-medium shrink-0">비교 열:</span>
+                            <span className="type-caption text-brand-on-surface-variant font-medium shrink-0">비교 열:</span>
                             <select
                               value={(columns.find((c) => c.id === contextMenuColId) as any)?.compareColId || "amount_2"}
                               onChange={(e) => {
@@ -17959,14 +17965,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                       (columns.find((c) => c.id === contextMenuColId)?.type as string) === "currency" ||
                       columns.find((c) => c.id === contextMenuColId)?.type === "currency_usd") && (
                       <div className="pt-1 border-t border-brand-outline-variant/50 space-y-1.5" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()}>
-                        <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                        <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                           호선/열별 개별 환율 및 화폐 표기 설정
                         </div>
                         <div className="p-1.5 space-y-1.5 bg-brand-surface-high/60 rounded-lg border border-brand-outline-variant/40">
                           {/* 개별 적용 환율 입력 */}
                           <div className="flex items-center justify-between text-xs gap-2">
-                            <span className="text-[11px] text-brand-on-surface-variant font-medium shrink-0">개별 환율 (원/$):</span>
+                            <span className="type-caption text-brand-on-surface-variant font-medium shrink-0">개별 환율 (원/$):</span>
                             <input
                               type="number"
                               placeholder={`기본: ${propQuoteExchangeRates?.USD_KRW || propQuoteExchangeRates?.USD || bulkMetrics?.usdKrw || 1340}`}
@@ -17988,7 +17994,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                   {/* [그룹 3: 서식 및 텍스트 표시 / 색상 및 테두리] */}
                   <div className="mx-2 mb-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
-                    <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                    <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                       서식 및 텍스트 표시
                     </div>
@@ -18111,7 +18117,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           <Palette className="w-3.5 h-3.5 text-brand-primary shrink-0" />
                           <span>열 배경색 및 테두리 색상 설정</span>
                         </span>
-                        <span className="text-[10px] text-brand-on-surface-variant">
+                        <span className="type-caption text-brand-on-surface-variant">
                           {showContextMenuColorPalette ? "접기 ▴" : "펼치기 ▾"}
                         </span>
                       </button>
@@ -18120,12 +18126,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                         <div className="grid grid-cols-2 gap-1.5 pt-1.5 animate-fade-slide-up">
                           {/* 열 배경색 */}
                           <div className="p-2 bg-brand-surface-high/40 rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1.5">
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-brand-on-surface-variant">
+                            <div className="flex items-center justify-between type-caption font-semibold text-brand-on-surface-variant">
                               <span className="flex items-center gap-1">
                                 <Palette className="w-3.5 h-3.5 text-brand-primary" />
                                 열 배경색
                               </span>
-                              <span className="text-[9px] text-zinc-400 font-normal">
+                              <span className="type-caption text-[var(--fg-muted)] font-normal">
                                 {PALETTE_BG_COLORS.find((c) => c.value === (columns.find((x) => x.id === contextMenuColId)?.backgroundColor || "transparent"))?.label || "기본"}
                               </span>
                             </div>
@@ -18136,7 +18142,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   key={`col-bg-${item.value}`}
                                   title={`배경색: ${item.label}`}
                                   className={`w-5 h-5 rounded-full border transition-transform hover:scale-115 cursor-pointer shrink-0 ${
-                                    item.value === "transparent" ? "border-brand-outline-variant bg-transparent flex items-center justify-center text-[9px] text-brand-on-surface-variant" : "border-white/15"
+                                    item.value === "transparent" ? "border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant" : "border-[var(--border-default)]"
                                   } ${
                                     (columns.find((c) => c.id === contextMenuColId)?.backgroundColor || "transparent") === item.value
                                       ? "ring-2 ring-offset-1 ring-brand-primary scale-110"
@@ -18147,7 +18153,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                     backgroundImage:
                                       item.value === "transparent"
                                         ? undefined
-                                        : `linear-gradient(135deg, #0f172a 0%, ${item.value} 100%)`,
+                                        : `linear-gradient(135deg, var(--surface-default) 0%, ${item.value} 100%)`,
                                   }}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -18171,12 +18177,12 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                           {/* 열 테두리 색상 (열 전체 적용) */}
                           <div className="p-2 bg-brand-surface-high/40 rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1.5">
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-brand-on-surface-variant">
+                            <div className="flex items-center justify-between type-caption font-semibold text-brand-on-surface-variant">
                               <span className="flex items-center gap-1">
                                 <Square className="w-3.5 h-3.5 text-brand-primary" />
                                 열 테두리 (전체)
                               </span>
-                              <span className="text-[9px] text-zinc-400 font-normal">
+                              <span className="type-caption text-[var(--fg-muted)] font-normal">
                                 {PALETTE_BORDER_COLORS.find((c) => c.value === (columns.find((x) => x.id === contextMenuColId)?.borderColor || "transparent"))?.label || "기본"}
                               </span>
                             </div>
@@ -18187,7 +18193,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   key={`col-border-${border.value}`}
                                   title={`테두리: ${border.label}`}
                                   className={`w-5 h-5 rounded border-2 transition-transform hover:scale-115 cursor-pointer shrink-0 ${
-                                    border.value === "transparent" ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center text-[9px] text-brand-on-surface-variant" : ""
+                                    border.value === "transparent" ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant" : ""
                                   } ${
                                     (columns.find((c) => c.id === contextMenuColId)?.borderColor || "transparent") === border.value
                                       ? "ring-2 ring-offset-1 ring-brand-primary scale-110"
@@ -18220,13 +18226,13 @@ const [isTranslating, setIsTranslating] = useState(false);
                     {/* 작업영역 / 참고영역 구분 경계선 설정 */}
                     <div className="pt-1.5 border-t border-brand-outline-variant/40 space-y-1.5">
                       <div className="px-1 flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5 select-none">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block shrink-0" />
+                        <span className="type-caption font-bold text-warning uppercase tracking-wider flex items-center gap-1.5 select-none">
+                          <span className="w-1.5 h-1.5 rounded-full bg-warning inline-block shrink-0" />
                           작업영역 / 참고영역 구분 경계선
                         </span>
                         {columns.find((c) => c.id === contextMenuColId)?.dividerBorder &&
                           columns.find((c) => c.id === contextMenuColId)?.dividerBorder !== "none" && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                            <span className="type-caption font-bold px-1.5 py-0.2 rounded bg-warning/20 text-warning border border-warning/40">
                               {columns.find((c) => c.id === contextMenuColId)?.dividerBorder === "left"
                                 ? "좌측 경계 적용중"
                                 : "우측 경계 적용중"}
@@ -18256,14 +18262,14 @@ const [isTranslating, setIsTranslating] = useState(false);
                               );
                             }
                           }}
-                          className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                          className={`px-2 py-1.5 rounded-lg border type-caption font-semibold flex items-center justify-center gap-1 cursor-pointer transition-all ${
                             columns.find((c) => c.id === contextMenuColId)?.dividerBorder === "left"
-                              ? "bg-amber-500/25 border-amber-400 text-amber-300 font-bold shadow-xs"
+                              ? "bg-warning/25 border-warning text-warning font-bold shadow-xs"
                               : "bg-brand-surface-high/60 hover:bg-brand-surface-high border-brand-outline-variant/50 text-brand-on-surface"
                           }`}
                           title="이 열의 좌측 테두리에 굵은 이중 경계선을 적용합니다 (좌측: 작업영역 / 이 열부터 우측: 참고영역)"
                         >
-                          <span className="font-mono font-black text-amber-400">║◀</span>
+                          <span className="font-mono font-bold text-warning">║◀</span>
                           <span>좌측 경계선</span>
                         </button>
                         <button
@@ -18288,15 +18294,15 @@ const [isTranslating, setIsTranslating] = useState(false);
                               );
                             }
                           }}
-                          className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                          className={`px-2 py-1.5 rounded-lg border type-caption font-semibold flex items-center justify-center gap-1 cursor-pointer transition-all ${
                             columns.find((c) => c.id === contextMenuColId)?.dividerBorder === "right"
-                              ? "bg-amber-500/25 border-amber-400 text-amber-300 font-bold shadow-xs"
+                              ? "bg-warning/25 border-warning text-warning font-bold shadow-xs"
                               : "bg-brand-surface-high/60 hover:bg-brand-surface-high border-brand-outline-variant/50 text-brand-on-surface"
                           }`}
                           title="이 열의 우측 테두리에 굵은 이중 경계선을 적용합니다 (이 열까지 좌측: 작업영역 / 우측: 참고영역)"
                         >
                           <span>우측 경계선</span>
-                          <span className="font-mono font-black text-amber-400">▶║</span>
+                          <span className="font-mono font-bold text-warning">▶║</span>
                         </button>
                         <button
                           type="button"
@@ -18313,7 +18319,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               showToast("작업/참고영역 구분 경계선을 해제했습니다.", "info");
                             }
                           }}
-                          className="px-2 py-1.5 rounded-lg border border-brand-outline-variant/50 bg-brand-surface-high/40 hover:bg-brand-surface-high text-[11px] font-medium text-brand-on-surface-variant hover:text-brand-on-surface flex items-center justify-center cursor-pointer transition-colors"
+                          className="px-2 py-1.5 rounded-lg border border-brand-outline-variant/50 bg-brand-surface-high/40 hover:bg-brand-surface-high type-caption font-medium text-brand-on-surface-variant hover:text-brand-on-surface flex items-center justify-center cursor-pointer transition-colors"
                           title="이 열에 적용된 작업/참고영역 구분 경계선을 해제합니다"
                         >
                           경계선 해제
@@ -18331,7 +18337,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     (!columns.some((c) => c.id === "assignees") && contextMenuColId !== "id" && contextMenuColId !== "title" && contextMenuColId !== "hierarchy_level") ||
                     contextMenuColId === "hierarchy_level") && (
                     <div className="mx-2 mb-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
-                      <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                      <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                         <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                         최상위(LV.0) · 상위(LV.1) 컬럼 및 계층
                       </div>
@@ -18481,7 +18487,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                   {/* [그룹 5: 열 설정 및 관리] */}
                   <div className="mx-2 p-2.5 bg-brand-surface border border-brand-outline-variant/80 rounded-xl space-y-2 shadow-xs">
-                    <div className="px-1 text-[10px] font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
+                    <div className="px-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider flex items-center gap-1.5 select-none">
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-primary inline-block shrink-0" />
                       열 설정 및 관리
                     </div>
@@ -18593,7 +18599,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             <Layers className="w-3.5 h-3.5 text-brand-on-surface-variant shrink-0" />
                             <span className="truncate">속성 변경</span>
                           </div>
-                          <kbd className="text-[9px] font-mono text-brand-on-surface-variant bg-brand-surface-high px-1 rounded border border-brand-outline-variant">Q</kbd>
+                          <kbd className="type-caption font-mono text-brand-on-surface-variant bg-brand-surface-high px-1 rounded border border-brand-outline-variant">Q</kbd>
                         </button>
 
                         <button
@@ -18648,6 +18654,7 @@ const [isTranslating, setIsTranslating] = useState(false);
       {showSumColPicker &&
         createPortal(
           <div
+            data-ui-v2="spreadsheet-portal"
             className="fixed inset-0"
             style={{ zIndex: 2147483646 }}
             onClick={() => setShowSumColPicker(null)}
@@ -18662,7 +18669,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               className="w-60 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-2xl p-2 animate-fade-slide-up flex flex-col text-xs text-brand-on-surface"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-2 py-1 text-[11px] font-bold text-brand-on-surface-variant uppercase tracking-wider border-b border-brand-outline-variant/40 flex items-center justify-between mb-1">
+              <div className="px-2 py-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider border-b border-brand-outline-variant/40 flex items-center justify-between mb-1">
                 <span>합계 표시 대상 열 선택</span>
                 <button
                   onClick={() => setShowSumColPicker(null)}
@@ -18685,7 +18692,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         }}
                         className={`w-full px-2.5 py-1.5 text-left rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-brand-primary text-white font-bold"
+                            ? "bg-brand-primary text-accent-on font-bold"
                             : "hover:bg-brand-surface text-brand-on-surface font-medium"
                         }`}
                       >
@@ -18701,7 +18708,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     setSummarySumColId(null);
                     setShowSumColPicker(null);
                   }}
-                  className="w-full text-center px-2 py-1 text-[11px] text-brand-outline hover:text-brand-on-surface hover:bg-brand-surface rounded cursor-pointer"
+                  className="w-full text-center px-2 py-1 type-caption text-brand-outline hover:text-brand-on-surface hover:bg-brand-surface rounded cursor-pointer"
                 >
                   기본(견적금액)으로 초기화
                 </button>
@@ -18715,7 +18722,8 @@ const [isTranslating, setIsTranslating] = useState(false);
       {showBulkSpecRatioModal &&
         createPortal(
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-[2147483647] animate-fade-in"
+            data-ui-v2="spreadsheet-portal"
+            className="fixed inset-0 bg-[rgba(15,23,42,0.55)] backdrop-blur-xs flex items-center justify-center p-4 z-[2147483647] animate-fade-in"
             onClick={() => setShowBulkSpecRatioModal(false)}
           >
             <div
@@ -18725,12 +18733,12 @@ const [isTranslating, setIsTranslating] = useState(false);
               {/* Header */}
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-brand-outline-variant/60 bg-brand-surface-high">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 bg-amber-500/20 text-amber-400 rounded-lg border border-amber-500/30">
+                  <div className="p-1.5 bg-warning/20 text-warning rounded-lg border border-warning/30">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-brand-on-surface">선택 행 제원비 일괄 적용</h3>
-                    <p className="text-[11px] text-brand-on-surface-variant">
+                    <p className="type-caption text-brand-on-surface-variant">
                       호선 기본정보(Ship Info)의 제원비를 선택된 행에 일괄 반영합니다.
                     </p>
                   </div>
@@ -18747,7 +18755,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               <div className="p-5 space-y-4 max-h-[65vh] overflow-y-auto custom-scrollbar">
                 <div className="p-3 bg-brand-surface-high/60 rounded-xl border border-brand-outline-variant/40 flex items-center justify-between">
                   <span className="text-xs font-semibold text-brand-on-surface-variant">적용 대상:</span>
-                  <span className="text-xs font-bold text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-md border border-amber-500/30">
+                  <span className="text-xs font-bold text-warning bg-warning/15 px-2 py-0.5 rounded-md border border-warning/30">
                     {selectedIds.length > 0 ? `선택된 ${selectedIds.length}개 행` : `현재 필터링된 전체 ${filteredAndSortedRequirements.length}개 행`}
                   </span>
                 </div>
@@ -18836,20 +18844,20 @@ const [isTranslating, setIsTranslating] = useState(false);
                               }}
                             >
                               <div className="flex flex-col">
-                                <span className="font-bold text-xs text-brand-on-surface group-hover:text-amber-400 transition-colors">
+                                <span className="font-bold text-xs text-brand-on-surface group-hover:text-warning transition-colors">
                                   {displayName}
                                 </span>
-                                <span className="text-[11px] text-brand-on-surface-variant font-mono">
+                                <span className="type-caption text-brand-on-surface-variant font-mono">
                                   실적: {opt.currVal} / 기준: {opt.baseVal}
                                 </span>
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-extrabold font-mono px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                                <span className="text-sm font-bold font-mono px-2.5 py-1 rounded-lg bg-warning/20 text-warning border border-warning/40">
                                   {opt.ratioStr} 배
                                 </span>
                                 <button
                                   type="button"
-                                  className="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                                  className="px-3 py-1 bg-warning hover:bg-warning text-[var(--fg-primary)] text-xs font-bold rounded-lg transition-colors cursor-pointer"
                                 >
                                   적용
                                 </button>
@@ -18891,7 +18899,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       showToast(`${targetRowIds.length}개 행의 제원비가 초기화되었습니다.`, "info");
                     }
                   }}
-                  className="px-3 py-1.5 text-xs text-rose-400 hover:bg-rose-500/10 rounded-lg font-semibold border border-rose-500/30 transition-colors cursor-pointer"
+                  className="px-3 py-1.5 text-xs text-danger hover:bg-danger/10 rounded-lg font-semibold border border-danger/30 transition-colors cursor-pointer"
                 >
                   제원비 초기화 (1.00)
                 </button>
@@ -18912,6 +18920,7 @@ const [isTranslating, setIsTranslating] = useState(false);
       {rowContextMenu &&
         createPortal(
           <div
+            data-ui-v2="spreadsheet-portal"
             className="fixed inset-0"
             style={{ zIndex: 2147483646 }}
             onClick={() => setRowContextMenu(null)}
@@ -18930,13 +18939,13 @@ const [isTranslating, setIsTranslating] = useState(false);
               onClick={(e) => e.stopPropagation()}
               className="w-60 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-2xl p-1.5 space-y-1 text-brand-on-surface text-xs select-none animate-fade-slide-up"
             >
-              <div className="px-2.5 py-1 text-[11px] font-bold text-brand-on-surface-variant flex items-center justify-between border-b border-brand-outline-variant/40 mb-1">
+              <div className="px-2.5 py-1 type-caption font-bold text-brand-on-surface-variant flex items-center justify-between border-b border-brand-outline-variant/40 mb-1">
                 <span>
                   {selectedIds.length > 0
                     ? `선택된 ${selectedIds.length}개 행 작업`
                     : `'${rowContextMenu.req?.title || rowContextMenu.reqId}' 행`}
                 </span>
-                <span className="text-[10px] text-brand-primary font-mono">
+                <span className="type-caption text-brand-primary font-mono">
                   {selectedIds.length > 0 ? `${selectedIds.length}개 선택` : rowContextMenu.reqId}
                 </span>
               </div>
@@ -18949,12 +18958,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                   handleCopyDataForExcel(targetRows, selectedColumnIds);
                   setRowContextMenu(null);
                 }}
-                className="w-full px-2.5 py-1.5 bg-brand-surface hover:bg-brand-surface-highest text-emerald-400 font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-emerald-500/30 text-left"
+                className="w-full px-2.5 py-1.5 bg-brand-surface hover:bg-brand-surface-highest text-success font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-success/30 text-left"
               >
                 <Copy className="w-3.5 h-3.5 shrink-0" />
                 <div className="flex items-center justify-between w-full">
                   <span>엑셀 복사 (순수 데이터)</span>
-                  <span className="text-[9px] text-emerald-400/80">(TSV)</span>
+                  <span className="type-caption text-success/80">(TSV)</span>
                 </div>
               </button>
 
@@ -18966,12 +18975,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                   handlePasteDataFromExcel(targetRows, selectedColumnIds);
                   setRowContextMenu(null);
                 }}
-                className="w-full px-2.5 py-1.5 bg-brand-surface hover:bg-brand-surface-highest text-blue-400 font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-blue-500/30 text-left"
+                className="w-full px-2.5 py-1.5 bg-brand-surface hover:bg-brand-surface-highest text-accent font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-accent/30 text-left"
               >
                 <ClipboardPaste className="w-3.5 h-3.5 shrink-0" />
                 <div className="flex items-center justify-between w-full">
                   <span>엑셀 붙여넣기 (데이터 반영)</span>
-                  <span className="text-[9px] text-blue-400/80">(Paste)</span>
+                  <span className="type-caption text-accent/80">(Paste)</span>
                 </div>
               </button>
 
@@ -18988,12 +18997,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                   );
                   setRowContextMenu(null);
                 }}
-                className="w-full px-2.5 py-1.5 bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-300 font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-indigo-500/30 text-left"
+                className="w-full px-2.5 py-1.5 bg-accent/15 hover:bg-accent/25 text-accent font-semibold rounded-lg flex items-center gap-2 cursor-pointer transition-colors border border-accent/30 text-left"
               >
-                <Percent className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <Percent className="w-3.5 h-3.5 text-accent shrink-0" />
                 <div className="flex items-center justify-between w-full">
                   <span>적용 제원비(구분) 설정...</span>
-                  <span className="text-[9px] text-indigo-400/80">
+                  <span className="type-caption text-accent/80">
                     {selectedIds.length > 0 ? `(${selectedIds.length}개 행 일괄)` : "(호선기본정보)"}
                   </span>
                 </div>
@@ -19014,7 +19023,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <Settings2 className="w-3.5 h-3.5 text-brand-on-surface-variant shrink-0" />
                 <div className="flex items-center justify-between w-full">
                   <span>행 속성/서식 설정...</span>
-                  <span className="text-[9px] text-brand-on-surface-variant">(속성/서식)</span>
+                  <span className="type-caption text-brand-on-surface-variant">(속성/서식)</span>
                 </div>
               </button>
 
@@ -19057,7 +19066,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     setSelectedIds([]);
                     setRowContextMenu(null);
                   }}
-                  className="w-full px-2.5 py-1 hover:bg-brand-surface rounded-lg text-brand-on-surface-variant text-[11px] text-center cursor-pointer transition-colors"
+                  className="w-full px-2.5 py-1 hover:bg-brand-surface rounded-lg text-brand-on-surface-variant type-caption text-center cursor-pointer transition-colors"
                 >
                   선택 해제
                 </button>
@@ -19078,7 +19087,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           <button
             type="button"
             onClick={() => handleCopyDataForExcel(selectedIds, selectedColumnIds)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-success/15 hover:bg-success/25 border border-success/30 text-success rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
             title="선택된 항목의 순수 데이터를 엑셀에 바로 붙여넣을 수 있는 TSV 형식으로 복사합니다"
           >
             <Copy className="w-3.5 h-3.5" />
@@ -19087,7 +19096,7 @@ const [isTranslating, setIsTranslating] = useState(false);
           <button
             type="button"
             onClick={() => handlePasteDataFromExcel(selectedIds, selectedColumnIds)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/30 text-blue-400 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/15 hover:bg-accent/25 border border-accent/30 text-accent rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
             title="클립보드의 엑셀 데이터를 선택된 항목에 붙여넣습니다"
           >
             <ClipboardPaste className="w-3.5 h-3.5" />
@@ -19104,10 +19113,10 @@ const [isTranslating, setIsTranslating] = useState(false);
                   })
                 );
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/20 hover:bg-accent/30 border border-accent/40 text-accent rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
               title="선택된 모든 행에 대해 호선기본정보 제원비(구분) 및 제원비율을 일괄 설정합니다"
             >
-              <Percent className="w-3.5 h-3.5 text-indigo-400" />
+              <Percent className="w-3.5 h-3.5 text-accent" />
               <span>적용 제원비 설정 ({selectedIds.length}개 행)</span>
             </button>
           )}
@@ -19128,6 +19137,7 @@ const [isTranslating, setIsTranslating] = useState(false);
       {showCurrencyContextMenu &&
         createPortal(
           <div
+            data-ui-v2="spreadsheet-portal"
             className="fixed inset-0"
             style={{ zIndex: 2147483646 }}
             onClick={() => setShowCurrencyContextMenu(null)}
@@ -19141,7 +19151,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-2.5 py-1 text-[11px] text-brand-on-surface-variant font-bold border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
+              <div className="px-2.5 py-1 type-caption text-brand-on-surface-variant font-bold border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
                 <span>합계 표기 및 통화 설정</span>
                 <button
                   onClick={() => setShowCurrencyContextMenu(null)}
@@ -19158,11 +19168,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                   setShowCurrencyContextMenu(null);
                 }}
                 className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-brand-surface transition-colors cursor-pointer ${
-                  currencyDisplayMode === "KRW" ? "text-emerald-400 font-bold bg-emerald-500/10" : "text-brand-on-surface"
+                  currencyDisplayMode === "KRW" ? "text-success font-bold bg-success/10" : "text-brand-on-surface"
                 }`}
               >
                 <span>₩ 원화 (KRW) 로 보기</span>
-                {currencyDisplayMode === "KRW" && <Check className="w-3.5 h-3.5 text-emerald-400" />}
+                {currencyDisplayMode === "KRW" && <Check className="w-3.5 h-3.5 text-success" />}
               </button>
               <button
                 type="button"
@@ -19186,11 +19196,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                   setShowCurrencyContextMenu(null);
                 }}
                 className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-brand-surface transition-colors cursor-pointer ${
-                  currencyDisplayMode === "DUAL" ? "text-amber-400 font-bold bg-amber-500/10" : "text-brand-on-surface"
+                  currencyDisplayMode === "DUAL" ? "text-warning font-bold bg-warning/10" : "text-brand-on-surface"
                 }`}
               >
                 <span>₩ / $ 원화·달러 병행 표기</span>
-                {currencyDisplayMode === "DUAL" && <Check className="w-3.5 h-3.5 text-amber-400" />}
+                {currencyDisplayMode === "DUAL" && <Check className="w-3.5 h-3.5 text-warning" />}
               </button>
 
               <div className="my-1 border-t border-brand-outline-variant/40" />
@@ -19202,7 +19212,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   setShowCurrencyContextMenu(null);
                   setShowSumColPicker(currentPos);
                 }}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-brand-on-surface hover:bg-brand-surface transition-colors cursor-pointer text-[11px]"
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 text-brand-on-surface hover:bg-brand-surface transition-colors cursor-pointer type-caption"
               >
                 <Calculator className="w-3.5 h-3.5 text-brand-primary" />
                 <span>집계 대상 열 변경...</span>
@@ -19225,6 +19235,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               }}
             />
             <div
+              data-ui-v2="spreadsheet-portal"
               data-spreadsheet-context-menu="true"
               style={{
                 top: Math.max(10, Math.min(contextMenuPos.y, Math.max(10, (typeof window !== "undefined" ? window.innerHeight : 800) - 380))),
@@ -19235,13 +19246,13 @@ const [isTranslating, setIsTranslating] = useState(false);
               className="mt-1 w-60 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-2xl py-1.5 animate-fade-slide-up flex flex-col text-xs font-semibold text-brand-on-surface"
               onMouseDown={(e) => e.stopPropagation()}
             >
-            <div className="px-3 py-1 text-[11px] font-bold text-brand-on-surface-variant uppercase tracking-wider border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
+            <div className="px-3 py-1 type-caption font-bold text-brand-on-surface-variant uppercase tracking-wider border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
               <span>상위 컬럼(LV.1): {superContextMenuGroup}</span>
             </div>
 
             {/* 최상위 컬럼(LV.0) 생성 / 다중 상위컬럼 선택 병합 */}
             <button
-              className="w-full px-4 py-2 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-purple-300 bg-purple-500/10 border-b border-brand-outline-variant/30"
+              className="w-full px-4 py-2 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-chart-6 bg-chart-6/10 border-b border-brand-outline-variant/30"
               onClick={() => {
                 const targetGroup = superContextMenuGroup;
                 setSuperContextMenuGroup(null);
@@ -19251,7 +19262,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 });
               }}
             >
-              <Layers className="w-3.5 h-3.5 text-purple-300 shrink-0" />
+              <Layers className="w-3.5 h-3.5 text-chart-6 shrink-0" />
               <span>
                 {selectedParentGroups.length >= 2
                   ? `선택된 ${selectedParentGroups.length}개 상위컬럼 → 최상위 컬럼 병합...`
@@ -19264,7 +19275,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 (c) => c.groupName === superContextMenuGroup && c.topGroupName,
               ) && (
                 <button
-                  className="w-full px-4 py-1.5 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-rose-400 border-b border-brand-outline-variant/30"
+                  className="w-full px-4 py-1.5 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-danger border-b border-brand-outline-variant/30"
                   onClick={() => {
                     const targetGroup = superContextMenuGroup;
                     setSuperContextMenuGroup(null);
@@ -19284,7 +19295,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     );
                   }}
                 >
-                  <Layers className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                  <Layers className="w-3.5 h-3.5 text-danger shrink-0" />
                   <span>이 상위컬럼을 최상위 컬럼(LV.0)에서 분리</span>
                 </button>
               )}
@@ -19343,7 +19354,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                 </>
               ) : (
                 <>
-                  <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+                  <EyeOff className="w-3.5 h-3.5 text-warning" />
                   하위 열 전체 숨기기
                 </>
               )}
@@ -19372,7 +19383,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
             <div className="grid grid-cols-2 gap-1.5 px-2 py-1.5 border-t border-brand-outline-variant/50">
               <div className="p-1.5 bg-brand-surface rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1">
-                <div className="flex items-center gap-1 text-[11px] font-medium text-brand-on-surface-variant">
+                <div className="flex items-center gap-1 type-caption font-medium text-brand-on-surface-variant">
                   <Palette className="w-3.5 h-3.5 text-brand-primary" />
                   상위 배경색
                 </div>
@@ -19383,7 +19394,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       key={`bg-${item.value}`}
                       title={`배경색: ${item.label}`}
                       className={`w-4.5 h-4.5 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
-                        item.value === "transparent" ? "border-brand-outline-variant bg-transparent flex items-center justify-center text-[8px] text-brand-on-surface-variant" : "border-white/15"
+                        item.value === "transparent" ? "border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant" : "border-[var(--border-default)]"
                       } ${
                         (columns.find((c) => c.groupName === superContextMenuGroup)?.groupBg || "transparent") === item.value
                           ? "ring-2 ring-offset-1 ring-brand-primary scale-110"
@@ -19394,7 +19405,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         backgroundImage:
                           item.value === "transparent"
                             ? undefined
-                            : `linear-gradient(135deg, #0f172a 0%, ${item.value} 100%)`,
+                            : `linear-gradient(135deg, var(--surface-default) 0%, ${item.value} 100%)`,
                       }}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -19408,7 +19419,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               </div>
 
               <div className="p-1.5 bg-brand-surface rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1">
-                <div className="flex items-center gap-1 text-[11px] font-medium text-brand-on-surface-variant">
+                <div className="flex items-center gap-1 type-caption font-medium text-brand-on-surface-variant">
                   <Square className="w-3.5 h-3.5 text-brand-primary" />
                   외부 테두리
                 </div>
@@ -19419,7 +19430,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       key={`border-${border.value}`}
                       title={`테두리: ${border.label}`}
                       className={`w-4.5 h-4.5 rounded border-2 transition-transform hover:scale-110 cursor-pointer ${
-                        border.value === "transparent" ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center text-[8px] text-brand-on-surface-variant" : ""
+                        border.value === "transparent" ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant" : ""
                       } ${
                         (columns.find((c) => c.groupName === superContextMenuGroup)?.groupBorderColor || "transparent") === border.value
                           ? "ring-2 ring-offset-1 ring-brand-primary scale-110"
@@ -19473,6 +19484,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               }}
             />
             <div
+              data-ui-v2="spreadsheet-portal"
               data-spreadsheet-context-menu="true"
               style={{
                 top: Math.max(
@@ -19498,15 +19510,15 @@ const [isTranslating, setIsTranslating] = useState(false);
                 position: "fixed",
                 zIndex: 2147483647,
               }}
-              className="mt-1 w-64 bg-brand-surface-high border border-purple-400/60 rounded-xl shadow-2xl py-1.5 animate-fade-slide-up flex flex-col text-xs font-semibold text-brand-on-surface"
+              className="mt-1 w-64 bg-brand-surface-high border border-chart-6/60 rounded-xl shadow-2xl py-1.5 animate-fade-slide-up flex flex-col text-xs font-semibold text-brand-on-surface"
               onMouseDown={(e) => e.stopPropagation()}
             >
-              <div className="px-3 py-1 text-[11px] font-bold text-purple-300 uppercase tracking-wider border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
+              <div className="px-3 py-1 type-caption font-bold text-chart-6 uppercase tracking-wider border-b border-brand-outline-variant/40 mb-1 flex items-center justify-between">
                 <span>최상위 컬럼(LV.0): {superContextMenuTopGroup}</span>
               </div>
 
               <button
-                className="w-full px-4 py-2 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-purple-300"
+                className="w-full px-4 py-2 text-left hover:bg-brand-surface flex items-center gap-2 cursor-pointer transition-colors text-chart-6"
                 onClick={() => {
                   const targetTop = superContextMenuTopGroup;
                   const targetColIds = superContextMenuTopGroupColIds;
@@ -19518,7 +19530,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   });
                 }}
               >
-                <Layers className="w-3.5 h-3.5 text-purple-300" />
+                <Layers className="w-3.5 h-3.5 text-chart-6" />
                 최상위 컬럼 구성(이름·하위컬럼·메모) 설정
               </button>
 
@@ -19551,12 +19563,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                   .filter((c) => c.topGroupName === superContextMenuTopGroup)
                   .every((c) => minimizedColumns[c.id]) ? (
                   <>
-                    <Eye className="w-3.5 h-3.5 text-purple-300" />
+                    <Eye className="w-3.5 h-3.5 text-chart-6" />
                     소속 하위 열 전체 펼치기
                   </>
                 ) : (
                   <>
-                    <EyeOff className="w-3.5 h-3.5 text-amber-400" />
+                    <EyeOff className="w-3.5 h-3.5 text-warning" />
                     소속 하위 열 전체 숨기기
                   </>
                 )}
@@ -19564,8 +19576,8 @@ const [isTranslating, setIsTranslating] = useState(false);
 
               <div className="grid grid-cols-2 gap-1.5 px-2 py-1.5 border-t border-brand-outline-variant/50">
                 <div className="p-1.5 bg-brand-surface rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1">
-                  <div className="flex items-center gap-1 text-[11px] font-medium text-brand-on-surface-variant">
-                    <Palette className="w-3.5 h-3.5 text-purple-300" />
+                  <div className="flex items-center gap-1 type-caption font-medium text-brand-on-surface-variant">
+                    <Palette className="w-3.5 h-3.5 text-chart-6" />
                     최상위 배경색
                   </div>
                   <div className="grid grid-cols-4 gap-1 justify-items-center mt-0.5">
@@ -19576,12 +19588,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                         title={`배경색: ${item.label}`}
                         className={`w-4.5 h-4.5 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
                           item.value === "transparent"
-                            ? "border-brand-outline-variant bg-transparent flex items-center justify-center text-[8px] text-brand-on-surface-variant"
-                            : "border-white/15"
+                            ? "border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
+                            : "border-[var(--border-default)]"
                         } ${
                           (columns.find((c) => c.topGroupName === superContextMenuTopGroup)?.topGroupBg ||
                             "transparent") === item.value
-                            ? "ring-2 ring-offset-1 ring-purple-400 scale-110"
+                            ? "ring-2 ring-offset-1 ring-chart-6 scale-110"
                             : ""
                         }`}
                         style={{
@@ -19589,7 +19601,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           backgroundImage:
                             item.value === "transparent"
                               ? undefined
-                              : `linear-gradient(135deg, #0f172a 0%, ${item.value} 100%)`,
+                              : `linear-gradient(135deg, var(--surface-default) 0%, ${item.value} 100%)`,
                         }}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -19603,8 +19615,8 @@ const [isTranslating, setIsTranslating] = useState(false);
                 </div>
 
                 <div className="p-1.5 bg-brand-surface rounded-lg border border-brand-outline-variant/40 flex flex-col gap-1">
-                  <div className="flex items-center gap-1 text-[11px] font-medium text-brand-on-surface-variant">
-                    <Square className="w-3.5 h-3.5 text-purple-300" />
+                  <div className="flex items-center gap-1 type-caption font-medium text-brand-on-surface-variant">
+                    <Square className="w-3.5 h-3.5 text-chart-6" />
                     외부 테두리
                   </div>
                   <div className="grid grid-cols-4 gap-1 justify-items-center mt-0.5">
@@ -19615,12 +19627,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                         title={`테두리: ${border.label}`}
                         className={`w-4.5 h-4.5 rounded border-2 transition-transform hover:scale-110 cursor-pointer ${
                           border.value === "transparent"
-                            ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center text-[8px] text-brand-on-surface-variant"
+                            ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
                             : ""
                         } ${
                           (columns.find((c) => c.topGroupName === superContextMenuTopGroup)
                             ?.topGroupBorderColor || "transparent") === border.value
-                            ? "ring-2 ring-offset-1 ring-purple-400 scale-110"
+                            ? "ring-2 ring-offset-1 ring-chart-6 scale-110"
                             : ""
                         }`}
                         style={{
@@ -19675,7 +19687,7 @@ const [isTranslating, setIsTranslating] = useState(false);
               ? `최상위 컬럼(LV.0) 설정: ${topGroupMergeModal.editingExistingTopGroup}`
               : "최상위 컬럼(LV.0) 생성 및 다중 상위컬럼 병합"
           }
-          icon={<Layers className="w-5 h-5 text-purple-400" />}
+          icon={<Layers className="w-5 h-5 text-chart-6" />}
         >
           {(() => {
             const allParentGroups = Array.from(
@@ -19710,7 +19722,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       })
                     }
                     placeholder="예: 견적 및 단가 종합 분석, 장비 제원 그룹 등..."
-                    className="w-full px-3 py-2 bg-brand-surface text-sm border border-brand-outline-variant rounded-lg focus:ring-1 focus:ring-purple-400 focus:outline-none text-brand-on-surface"
+                    className="w-full px-3 py-2 bg-brand-surface text-sm border border-brand-outline-variant rounded-lg focus:ring-1 focus:ring-chart-6 focus:outline-none text-brand-on-surface"
                   />
                 </div>
 
@@ -19729,7 +19741,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               selectedParentGroups: [...allParentGroups],
                             })
                           }
-                          className="text-[11px] text-purple-300 hover:underline cursor-pointer"
+                          className="type-caption text-chart-6 hover:underline cursor-pointer"
                         >
                           전체 선택
                         </button>
@@ -19742,7 +19754,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                               selectedParentGroups: [],
                             })
                           }
-                          className="text-[11px] text-brand-on-surface-variant hover:underline cursor-pointer"
+                          className="type-caption text-brand-on-surface-variant hover:underline cursor-pointer"
                         >
                           선택 해제
                         </button>
@@ -19762,7 +19774,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             key={grpName}
                             className={`flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition-colors ${
                               isChecked
-                                ? "bg-purple-500/15 border-purple-400 text-brand-on-surface"
+                                ? "bg-chart-6/15 border-chart-6 text-brand-on-surface"
                                 : "bg-brand-surface hover:bg-brand-surface-high border-brand-outline-variant/60 text-brand-on-surface-variant"
                             }`}
                           >
@@ -19780,20 +19792,20 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   selectedParentGroups: next,
                                 });
                               }}
-                              className="mt-0.5 rounded border-brand-outline text-purple-500"
+                              className="mt-0.5 rounded border-brand-outline text-chart-6"
                             />
                             <div className="min-w-0 flex-1">
                               <div className="font-bold text-xs text-brand-on-surface truncate">
                                 {grpName}{" "}
-                                <span className="text-[10px] font-normal text-brand-on-surface-variant">
+                                <span className="type-caption font-normal text-brand-on-surface-variant">
                                   ({childCols.length}개 열)
                                 </span>
                               </div>
-                              <div className="text-[10px] text-brand-on-surface-variant truncate">
+                              <div className="type-caption text-brand-on-surface-variant truncate">
                                 {childCols.map((c) => c.label).join(", ")}
                               </div>
                               {currentTop && (
-                                <div className="text-[10px] text-purple-300 mt-0.5">
+                                <div className="type-caption text-chart-6 mt-0.5">
                                   현재 최상위: {currentTop}
                                 </div>
                               )}
@@ -19834,9 +19846,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                                 selectedColumnIds: next,
                               });
                             }}
-                            className={`px-2 py-1 rounded border text-[11px] cursor-pointer transition-colors ${
+                            className={`px-2 py-1 rounded border type-caption cursor-pointer transition-colors ${
                               isColChecked
-                                ? "bg-purple-500/20 border-purple-400 text-purple-200 font-semibold"
+                                ? "bg-chart-6/20 border-chart-6 text-chart-6 font-semibold"
                                 : "bg-brand-surface hover:bg-brand-surface-high border-brand-outline-variant/60 text-brand-on-surface-variant"
                             }`}
                           >
@@ -19862,7 +19874,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }
                     rows={2}
                     placeholder="최상위 컬럼 계층의 설명이나 메모를 입력하세요..."
-                    className="w-full px-3 py-1.5 bg-brand-surface text-xs border border-brand-outline-variant rounded-lg focus:ring-1 focus:ring-purple-400 focus:outline-none text-brand-on-surface"
+                    className="w-full px-3 py-1.5 bg-brand-surface text-xs border border-brand-outline-variant rounded-lg focus:ring-1 focus:ring-chart-6 focus:outline-none text-brand-on-surface"
                   />
                 </div>
 
@@ -19885,11 +19897,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                           }
                           className={`w-5 h-5 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
                             item.value === "transparent"
-                              ? "border-brand-outline-variant bg-transparent flex items-center justify-center text-[9px] text-brand-on-surface-variant"
+                              ? "border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
                               : "border-transparent"
                           } ${
                             topGroupMergeModal.bg === item.value
-                              ? "ring-2 ring-offset-1 ring-purple-400"
+                              ? "ring-2 ring-offset-1 ring-chart-6"
                               : ""
                           }`}
                           style={{
@@ -19921,11 +19933,11 @@ const [isTranslating, setIsTranslating] = useState(false);
                           }
                           className={`w-5 h-5 rounded border-2 transition-transform hover:scale-110 cursor-pointer ${
                             border.value === "transparent"
-                              ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center text-[9px] text-brand-on-surface-variant"
+                              ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
                               : ""
                           } ${
                             topGroupMergeModal.borderColor === border.value
-                              ? "ring-2 ring-offset-1 ring-purple-400"
+                              ? "ring-2 ring-offset-1 ring-chart-6"
                               : ""
                           }`}
                           style={{
@@ -20017,7 +20029,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       (topGroupMergeModal.selectedParentGroups.length === 0 &&
                         topGroupMergeModal.selectedColumnIds.length === 0)
                     }
-                    className="px-4 py-1.5 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-500 disabled:opacity-40 cursor-pointer"
+                    className="px-4 py-1.5 bg-chart-6 text-accent-on font-semibold rounded-lg hover:bg-chart-6/90 disabled:opacity-40 cursor-pointer"
                   >
                     최상위 컬럼 병합 적용
                   </button>
@@ -20031,6 +20043,7 @@ const [isTranslating, setIsTranslating] = useState(false);
       {hoveredGroupInfo &&
         createPortal(
           <div
+            data-ui-v2="spreadsheet-portal"
             style={{
               top: Math.min(hoveredGroupInfo.y, window.innerHeight - 220),
               left: Math.min(hoveredGroupInfo.x, window.innerWidth - 320),
@@ -20045,25 +20058,25 @@ const [isTranslating, setIsTranslating] = useState(false);
               </div>
             </div>
             {hoveredGroupInfo.memo ? (
-              <div className="mb-2 p-2 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-200 text-xs leading-relaxed whitespace-pre-wrap">
-                <div className="flex items-center gap-1 font-semibold text-[11px] text-amber-300 mb-1">
+              <div className="mb-2 p-2 bg-warning/10 border border-warning/30 rounded-lg text-warning text-xs leading-relaxed whitespace-pre-wrap">
+                <div className="flex items-center gap-1 font-semibold type-caption text-warning mb-1">
                   <StickyNote className="w-3.5 h-3.5" /> 상위컬럼 메모
                 </div>
                 {hoveredGroupInfo.memo}
               </div>
             ) : (
-              <div className="mb-2 text-[11px] text-brand-outline-variant italic">
+              <div className="mb-2 type-caption text-brand-outline-variant italic">
                 등록된 상위컬럼 메모가 없습니다. (우클릭하여 메모 추가 가능)
               </div>
             )}
-            <div className="text-[11px] text-brand-on-surface-variant font-medium mb-1">
+            <div className="type-caption text-brand-on-surface-variant font-medium mb-1">
               포함된 하위 열 ({hoveredGroupInfo.columns.length}개):
             </div>
             <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto custom-scrollbar">
               {hoveredGroupInfo.columns.map((colLabel, idx) => (
                 <span
                   key={idx}
-                  className="px-1.5 py-0.5 bg-brand-surface text-brand-on-surface rounded text-[10px] border border-brand-outline-variant/40"
+                  className="px-1.5 py-0.5 bg-brand-surface text-brand-on-surface rounded type-caption border border-brand-outline-variant/40"
                 >
                   {colLabel}
                 </span>
@@ -20102,7 +20115,7 @@ const [isTranslating, setIsTranslating] = useState(false);
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs text-brand-on-surface-variant font-medium flex items-center gap-1">
-                  <StickyNote className="w-3.5 h-3.5 text-amber-400" />
+                  <StickyNote className="w-3.5 h-3.5 text-warning" />
                   상위 컬럼 메모 (마우스 호버 시 팝업 표시)
                 </label>
               </div>
@@ -20138,7 +20151,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }
                     className={`w-6 h-6 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
                       item.value === "transparent"
-                        ? "border-brand-outline-variant bg-transparent flex items-center justify-center text-[10px] text-brand-on-surface-variant"
+                        ? "border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
                         : "border-transparent"
                     } ${
                       parentGroupConfigModal.bg === item.value
@@ -20174,7 +20187,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                     }
                     className={`w-6 h-6 rounded border-2 transition-transform hover:scale-110 cursor-pointer ${
                       border.value === "transparent"
-                        ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center text-[10px] text-brand-on-surface-variant"
+                        ? "border-dashed border-brand-outline-variant bg-transparent flex items-center justify-center type-caption text-brand-on-surface-variant"
                         : ""
                     } ${
                       parentGroupConfigModal.borderColor === border.value
@@ -20210,7 +20223,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   </>
                 ) : (
                   <>
-                    <EyeOff className="w-3.5 h-3.5 text-amber-400" /> 하위 열 접기(...)
+                    <EyeOff className="w-3.5 h-3.5 text-warning" /> 하위 열 접기(...)
                   </>
                 )}
               </button>
@@ -20282,7 +20295,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
               {/* 폰트 색상 */}
               <div>
-                <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1.5">
+                <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1.5">
                   폰트 색상 선택
                 </label>
                 <div className="flex flex-wrap gap-2 items-center">
@@ -20369,7 +20382,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                   <Calculator className="w-4 h-4 text-brand-primary" />
                   제원비 분석 (기준 프로젝트 대비 비율 표기)
                 </span>
-                <span className="text-[10px] text-brand-primary font-mono bg-brand-primary/10 px-2 py-0.5 rounded border border-brand-primary/20">
+                <span className="type-caption text-brand-primary font-mono bg-brand-primary/10 px-2 py-0.5 rounded border border-brand-primary/20">
                   비율 숫자 표기 (1.1, 0.9 등)
                 </span>
               </div>
@@ -20380,7 +20393,7 @@ const [isTranslating, setIsTranslating] = useState(false);
 
               <div className="space-y-2.5">
                 <div>
-                  <label className="block text-[11px] font-semibold text-brand-on-surface-variant mb-1">
+                  <label className="block type-caption font-semibold text-brand-on-surface-variant mb-1">
                     기준 프로젝트 열 (타 프로젝트 비교 기준)
                   </label>
                   <select
@@ -20476,11 +20489,11 @@ const [isTranslating, setIsTranslating] = useState(false);
       />}
 
       {previewItem && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(15,23,42,0.55)] backdrop-blur-sm p-4">
           <div className="bg-brand-surface border border-brand-outline-variant/60 rounded-xl shadow-2xl flex flex-col max-w-[92vw] max-h-[92vh] overflow-hidden w-full">
             <div className="flex flex-wrap items-center justify-between px-6 py-4 border-b border-brand-outline-variant/40 gap-3 bg-brand-surface-high/30 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                <div className="p-2 rounded-lg bg-accent/10 text-accent border border-accent/20">
                   {previewItem.type === 'image' ? <FileText className="w-5 h-5" /> : <Table className="w-5 h-5" />}
                 </div>
                 <div>
@@ -20500,7 +20513,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setTablePreviewTab('raw')}
                       className={`px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                         tablePreviewTab === 'raw'
-                          ? 'bg-brand-primary text-white shadow-xs'
+                          ? 'bg-brand-primary text-accent-on shadow-xs'
                           : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                       }`}
                     >
@@ -20511,7 +20524,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setTablePreviewTab('translated')}
                       className={`px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                         tablePreviewTab === 'translated'
-                          ? 'bg-indigo-600 text-white shadow-xs'
+                          ? 'bg-accent text-accent-on shadow-xs'
                           : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                       }`}
                     >
@@ -20522,7 +20535,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                       onClick={() => setTablePreviewTab('bilingual')}
                       className={`px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                         tablePreviewTab === 'bilingual'
-                          ? 'bg-emerald-600 text-white shadow-xs'
+                          ? 'bg-success text-accent-on shadow-xs'
                           : 'text-brand-on-surface-variant hover:text-brand-on-surface'
                       }`}
                     >
@@ -20535,12 +20548,12 @@ const [isTranslating, setIsTranslating] = useState(false);
                     type="button"
                     disabled={isTranslatingPreviewTable}
                     onClick={handleTranslatePreviewTable}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/15 hover:bg-accent/25 text-accent border border-accent/30 rounded-lg text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50"
                   >
                     {isTranslatingPreviewTable ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                     ) : (
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-accent" />
                     )}
                     {previewItem.translatedData ? '표 재번역' : '표 번역 실행'}
                   </button>
@@ -20554,9 +20567,9 @@ const [isTranslating, setIsTranslating] = useState(false);
                         setFlattenModalItem(itemToFlatten);
                       }
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/15 hover:bg-accent/25 text-accent border border-accent/30 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
                   >
-                    <Layers className="w-3.5 h-3.5 text-sky-400" />
+                    <Layers className="w-3.5 h-3.5 text-accent" />
                     단문화 변환
                   </button>
                 </div>
@@ -20580,8 +20593,8 @@ const [isTranslating, setIsTranslating] = useState(false);
                 <div className="w-full flex flex-col gap-4">
                   {/* Summary Banner */}
                   {previewItem.summary && (
-                    <div className="px-4 py-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-xs flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <div className="px-4 py-2.5 rounded-lg bg-accent/10 border border-accent/25 text-xs flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-accent shrink-0" />
                       <span className="font-bold text-brand-on-surface shrink-0">표 1줄 요약:</span>
                       <span className="text-brand-on-surface-variant font-medium">{previewItem.summary}</span>
                     </div>
@@ -20669,7 +20682,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                         </div>
                       ) : (
                         <div className="p-12 flex flex-col items-center justify-center text-center gap-3 border-2 border-dashed border-brand-outline rounded-xl bg-brand-surface/40">
-                          <AlertCircle className="w-8 h-8 text-indigo-400" />
+                          <AlertCircle className="w-8 h-8 text-accent" />
                           <p className="text-sm font-semibold text-brand-on-surface">아직 한국어로 번역되지 않았습니다.</p>
                           <p className="text-xs text-brand-on-surface-variant max-w-md">
                             [표 번역 실행] 버튼을 클릭하면 LLM 또는 오프라인 번역 파이프라인을 통해 모든 셀을 한국어로 번역하고 1줄 핵심 요약을 생성합니다.
@@ -20678,7 +20691,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                             type="button"
                             disabled={isTranslatingPreviewTable}
                             onClick={handleTranslatePreviewTable}
-                            className="mt-2 flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                            className="mt-2 flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-accent-on rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                           >
                             {isTranslatingPreviewTable ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                             지금 표 번역 실행
@@ -20694,7 +20707,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                           <div className="flex flex-col gap-2">
                             <div className="px-3 py-1.5 rounded-t-lg bg-brand-surface-high font-bold text-xs text-brand-on-surface flex items-center justify-between border-t border-x border-brand-outline">
                               <span>[원문] English Table</span>
-                              <span className="text-[11px] text-brand-on-surface-variant font-normal">Original</span>
+                              <span className="type-caption text-brand-on-surface-variant font-normal">Original</span>
                             </div>
                             <div className="overflow-x-auto rounded-b-lg border-2 border-brand-outline shadow-sm bg-brand-surface">
                               <table className="w-full text-xs text-left border-collapse table-auto">
@@ -20705,11 +20718,11 @@ const [isTranslating, setIsTranslating] = useState(false);
 
                           {/* Right: Translated */}
                           <div className="flex flex-col gap-2">
-                            <div className="px-3 py-1.5 rounded-t-lg bg-indigo-950/60 font-bold text-xs text-indigo-200 flex items-center justify-between border-t border-x border-indigo-700/40">
+                            <div className="px-3 py-1.5 rounded-t-lg bg-accent-soft font-bold text-xs text-accent flex items-center justify-between border-t border-x border-accent/30">
                               <span>[번역문] 한국어 표</span>
-                              <span className="text-[11px] text-indigo-300 font-normal">Translated</span>
+                              <span className="type-caption text-accent font-normal">Translated</span>
                             </div>
-                            <div className="overflow-x-auto rounded-b-lg border-2 border-indigo-500/40 shadow-sm bg-brand-surface">
+                            <div className="overflow-x-auto rounded-b-lg border-2 border-accent/40 shadow-sm bg-brand-surface">
                               {previewItem.translatedData ? (
                                 <table className="w-full text-xs text-left border-collapse table-auto">
                                   <tbody>{renderSpans(previewItem.translatedData)}</tbody>
@@ -20720,7 +20733,7 @@ const [isTranslating, setIsTranslating] = useState(false);
                                   <button
                                     type="button"
                                     onClick={handleTranslatePreviewTable}
-                                    className="text-xs text-indigo-400 underline hover:text-indigo-300 cursor-pointer"
+                                    className="text-xs text-accent underline hover:text-accent cursor-pointer"
                                   >
                                     지금 번역 실행
                                   </button>
@@ -23062,9 +23075,9 @@ const SpreadsheetRow = React.memo(
     let rowTextColorClass = "text-brand-on-surface";
     let rowBgDoneClass = "";
     if (isRowUncheckedDimmed) {
-      rowTextColorClass = "text-slate-500 font-normal";
+      rowTextColorClass = "text-[var(--fg-muted)] font-normal";
     } else if (isDone) {
-      rowTextColorClass = "text-slate-500 font-normal";
+      rowTextColorClass = "text-[var(--fg-muted)] font-normal";
       rowBgDoneClass = "done-row";
     } else if (normalizedStatusForDone === "IN_PROGRESS") {
       rowTextColorClass = "text-brand-success font-medium";
@@ -23077,28 +23090,28 @@ const SpreadsheetRow = React.memo(
     const hierarchyLevel = req.indent?.[firstLinkedCol] || req.indent?.['title'] || 0;
     let customRowStyle: React.CSSProperties = {
       "--row-bg": isSelected
-        ? "color-mix(in srgb, var(--color-brand-primary-container) 15%, var(--color-brand-surface))"
-        : "var(--color-brand-surface)",
+        ? "color-mix(in srgb, var(--sys-brand-primary-container) 15%, var(--sys-brand-surface))"
+        : "var(--sys-brand-surface)",
     } as React.CSSProperties;
     if (hierarchyColorLevel > 0 && !isSelected) {
       let baseColor = "";
       if (hierarchyLevel === 0 && hierarchyColorLevel >= 1) {
-        baseColor = hierarchyColors?.[1] || "var(--color-brand-surface-highest)";
+        baseColor = hierarchyColors?.[1] || "var(--sys-brand-surface-highest)";
       } else if (hierarchyLevel === 1 && hierarchyColorLevel >= 2) {
-        baseColor = hierarchyColors?.[2] || "var(--color-brand-surface-high)";
+        baseColor = hierarchyColors?.[2] || "var(--sys-brand-surface-high)";
       } else if (hierarchyLevel === 2 && hierarchyColorLevel >= 3) {
-        baseColor = hierarchyColors?.[3] || "var(--color-brand-surface-low)";
+        baseColor = hierarchyColors?.[3] || "var(--sys-brand-surface-low)";
       }
 
       if (baseColor && isLightModeActive && baseColor.startsWith("#")) {
         baseColor =
           adaptBgColorForTheme(baseColor, true) ||
-          "var(--color-brand-surface-high)";
+          "var(--sys-brand-surface-high)";
       }
 
       if (baseColor) {
         if (isDone) {
-           customRowStyle = { "--row-bg": `color-mix(in srgb, ${baseColor} 40%, var(--color-brand-surface-low))` } as React.CSSProperties;
+           customRowStyle = { "--row-bg": `color-mix(in srgb, ${baseColor} 40%, var(--sys-brand-surface-low))` } as React.CSSProperties;
         } else {
            customRowStyle = { "--row-bg": baseColor } as React.CSSProperties;
         }
@@ -23183,7 +23196,7 @@ const SpreadsheetRow = React.memo(
           className={`${isSingleLineView ? "px-2 py-1" : "p-3"} border-r border-brand-outline-variant text-center select-none align-middle`}
         >
           <div
-            className="w-4 h-4 mx-auto inline-flex items-center justify-center rounded border border-gray-500 bg-transparent cursor-pointer transition-colors"
+            className="w-4 h-4 mx-auto inline-flex items-center justify-center rounded border border-[var(--border-strong)] bg-transparent cursor-pointer transition-colors"
             onClick={(e) => handleSelectRow(req.id, !isSelected, dataIndex, e.shiftKey)}
           >
             {isSelected && (
@@ -23214,13 +23227,13 @@ const SpreadsheetRow = React.memo(
           const isCellDimmed = Boolean(col.isDimmed || isRowUncheckedDimmed);
           const statusFontColor =
             isRowUncheckedDimmed
-              ? "#64748b"
+              ? "var(--fg-muted)"
               : normalizedStatusForDone === "DONE"
-                ? "#64748b"
+                ? "var(--fg-muted)"
                 : normalizedStatusForDone === "IN_PROGRESS"
-                  ? "var(--color-brand-success)"
+                  ? "var(--sys-brand-success)"
                   : normalizedStatusForDone === "TODO"
-                    ? "var(--color-brand-on-surface)"
+                    ? "var(--sys-brand-on-surface)"
                     : null;
 
           const isFrozenCol = baseStickyStyle.position === "sticky";
@@ -23240,12 +23253,12 @@ const SpreadsheetRow = React.memo(
             ...textAlignStyle,
             ...bgStyle,
             ...(isFrozenCol && !bgStyle.backgroundColor
-              ? { backgroundColor: "var(--row-bg, var(--color-brand-surface))" }
+              ? { backgroundColor: "var(--row-bg, var(--sys-brand-surface))" }
               : {}),
             ...borderStyle,
             ...getColumnDividerBorderStyle(col, isLightModeActive, false),
             ...(isCellDimmed && !(isActive && activeField === col.id)
-              ? { color: "#64748b" }
+              ? { color: "var(--fg-muted)" }
               : statusFontColor
                 ? { color: statusFontColor }
                 : {}),
@@ -23293,7 +23306,7 @@ const SpreadsheetRow = React.memo(
                     : "열 펼치기 (클릭)"
                 }
               >
-                <span className="text-brand-outline-variant select-none tracking-widest text-[10px] font-bold mx-auto flex justify-center w-full">
+                <span className="text-brand-outline-variant select-none tracking-widest type-caption font-bold mx-auto flex justify-center w-full">
                   ...
                 </span>
               </td>
@@ -23329,14 +23342,14 @@ const SpreadsheetRow = React.memo(
                   }
                   setActiveCellEditor({ rowId: req.id, field: "id" });
                 }}
-                className={`px-2 py-1 border-r border-brand-outline-variant text-[13px] ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : "cursor-text hover:bg-brand-primary/5"} transition-colors ${isSingleLineView ? "whitespace-nowrap overflow-hidden text-ellipsis" : "whitespace-normal break-words"} align-top relative ${shadowClass}`}
+                className={`px-2 py-1 border-r border-brand-outline-variant type-grid-cell ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : "cursor-text hover:bg-brand-primary/5"} transition-colors ${isSingleLineView ? "whitespace-nowrap overflow-hidden text-ellipsis" : "whitespace-normal break-words"} align-top relative ${shadowClass}`}
                 title={
                   isLockedByOther ? `${lockedByName} 님이 편집 중` : undefined
                 }
               >
                 {isLockedByOther && (
                   <div
-                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                     title={`${lockedByName} 님이 편집 중`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -23382,7 +23395,7 @@ const SpreadsheetRow = React.memo(
               <td
                 key={col.id}
                 style={cellStyle}
-                className={`px-1 py-1 border-r border-brand-outline-variant text-[12px] text-center font-bold text-brand-on-surface-variant/70 align-top transition-colors ${shadowClass}`}
+                className={`px-1 py-1 border-r border-brand-outline-variant type-grid-cell text-center font-bold text-brand-on-surface-variant/70 align-top transition-colors ${shadowClass}`}
               >
                 <select 
                   value={level} 
@@ -23431,7 +23444,7 @@ const SpreadsheetRow = React.memo(
               >
                 {isLockedByOther && (
                   <div
-                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm ${isLockBlinking ? 'animate-pulse' : ''}`}
+                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm ${isLockBlinking ? 'animate-pulse' : ''}`}
                     title={`${lockedByName} 님이 편집 중`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-error animate-pulse"></span>
@@ -23466,7 +23479,7 @@ const SpreadsheetRow = React.memo(
                       }}
                       className="w-full min-h-[70px] p-1.5 bg-brand-surface border border-brand-primary rounded text-xs text-brand-on-surface focus:outline-none resize-y font-normal"
                     />
-                    <div className="text-[9px] text-brand-on-surface-variant mt-0.5">
+                    <div className="type-caption text-brand-on-surface-variant mt-0.5">
                       줄바꿈: Enter | 저장: Ctrl+Enter 또는 바깥 클릭
                     </div>
                   </div>
@@ -23508,7 +23521,7 @@ const SpreadsheetRow = React.memo(
                               <div
                                 className={`w-3.5 h-3.5 rounded border transition-all flex items-center justify-center ${
                                   item.checked
-                                    ? "bg-brand-surface-high border-brand-outline-variant/80 text-brand-on-surface-variant/80 dark:bg-zinc-700/60 dark:border-zinc-600 dark:text-zinc-300"
+                                    ? "bg-brand-surface-high border-brand-outline-variant/80 text-brand-on-surface-variant/80 "
                                     : "border-brand-outline-variant bg-brand-surface group-hover:border-brand-primary/70"
                                 }`}
                               >
@@ -23518,7 +23531,7 @@ const SpreadsheetRow = React.memo(
                             <span
                               className={`text-xs transition-all leading-tight break-words flex-1 ${
                                 item.checked
-                                  ? "text-slate-400 dark:text-zinc-500 font-normal opacity-70"
+                                  ? "text-[var(--fg-muted)] font-normal opacity-70"
                                   : "text-brand-on-surface font-medium"
                               }`}
                             >
@@ -23587,7 +23600,7 @@ const SpreadsheetRow = React.memo(
               >
                 {isLockedByOther && (
                   <div
-                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                     title={`${lockedByName} 님이 편집 중`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -23599,7 +23612,7 @@ const SpreadsheetRow = React.memo(
                    const lockKey = `${activeTabId}:${req.id}:${col.id}_auto_translate`;
                    if (translatingCells.has(cellKey) || (activeLocks && activeLocks[lockKey])) {
                      return (
-                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-1.5 py-0.5 rounded text-[10px] font-medium shadow-sm animate-fade-slide-up z-10" title="번역 중...">
+                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-1.5 py-0.5 rounded type-caption font-medium shadow-sm animate-fade-slide-up z-10" title="번역 중...">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         <span>번역 진행 중...</span>
                       </div>
@@ -23608,7 +23621,7 @@ const SpreadsheetRow = React.memo(
                    const queueIdx = pendingTranslations.findIndex(t => t.reqId === req.id && t.targetColId === col.id);
                    if (queueIdx !== -1) {
                      return (
-                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant px-1.5 py-0.5 rounded text-[10px] font-medium shadow-sm animate-fade-slide-up z-10" title="대기 중">
+                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant px-1.5 py-0.5 rounded type-caption font-medium shadow-sm animate-fade-slide-up z-10" title="대기 중">
                         <span>[대기 ${queueIdx + 1}번째]</span>
                       </div>
                      );
@@ -23714,7 +23727,7 @@ const SpreadsheetRow = React.memo(
                            } else {
                               if (continues) {
                                  // lines.push(
-                                 //    <div key={`I-${d}`} className="absolute top-0 bottom-0 w-[2px] bg-brand-primary/40 pointer-events-none" style={{ left: `${d * 20 + 9}px` }}></div>
+                                 // <div key={`I-${d}`} className="absolute top-0 bottom-0 w-[2px] bg-brand-primary/40 pointer-events-none" style={{ left: `${d * 20 + 9}px` }}></div>
                                  // );
                               }
                            }
@@ -23753,7 +23766,7 @@ const SpreadsheetRow = React.memo(
                             reqId: req.id,
                           });
                         }}
-                        className="inline-block bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 text-[10px] px-1.5 py-0.5 rounded border border-brand-primary/20 cursor-pointer transition-colors"
+                        className="inline-block bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 type-caption px-1.5 py-0.5 rounded border border-brand-primary/20 cursor-pointer transition-colors"
                       >
                         표 보기
                       </button>
@@ -23764,7 +23777,7 @@ const SpreadsheetRow = React.memo(
                           e.stopPropagation();
                           handleTranslateSingleTable?.(req);
                         }}
-                        className="bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 text-[10px] px-1.5 py-0.5 rounded border border-indigo-500/25 cursor-pointer transition-colors inline-flex items-center gap-0.5 disabled:opacity-50"
+                        className="bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/25 cursor-pointer transition-colors inline-flex items-center gap-0.5 disabled:opacity-50"
                       >
                         {translatingTableId === req.id ? (
                           <RefreshCw className="w-2.5 h-2.5 animate-spin" />
@@ -23779,25 +23792,25 @@ const SpreadsheetRow = React.memo(
                           e.stopPropagation();
                           setFlattenModalItem?.(req);
                         }}
-                        className="bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 text-[10px] px-1.5 py-0.5 rounded border border-sky-500/25 cursor-pointer transition-colors inline-flex items-center gap-0.5"
+                        className="bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/25 cursor-pointer transition-colors inline-flex items-center gap-0.5"
                       >
                         <Layers className="w-2.5 h-2.5" />
                         단문화 변환
                       </button>
                     </span>
                   )}
-                  {(col.id === 'title' || col.id === 'english' || col.id === 'korean' || col.id === 'description') && req.contentType === 'image' && <button onClick={(e) => { e.stopPropagation(); setPreviewItem({ type: 'image', data: req.assetPath, title: req.title }); }} className="inline-block bg-brand-secondary/10 text-brand-secondary hover:bg-brand-secondary/20 text-[10px] px-1.5 py-0.5 rounded border border-brand-secondary/20 mr-1.5 mb-0.5 align-middle cursor-pointer transition-colors z-10 relative shrink-0">그림 보기</button>}
+                  {(col.id === 'title' || col.id === 'english' || col.id === 'korean' || col.id === 'description') && req.contentType === 'image' && <button onClick={(e) => { e.stopPropagation(); setPreviewItem({ type: 'image', data: req.assetPath, title: req.title }); }} className="inline-block bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/20 mr-1.5 mb-0.5 align-middle cursor-pointer transition-colors z-10 relative shrink-0">그림 보기</button>}
                   <span
                     style={{
                       color: isCellDimmed
-                        ? "#64748b"
+                        ? "var(--fg-muted)"
                         : adaptTextColorForTheme(
                             req.textColor || col.textColor,
                             isLightModeActive,
                           ),
                       textDecoration: req.isUnderline || col.isUnderline ? "underline" : undefined,
                     }}
-                    className={`${isCellDimmed ? "text-slate-500 dark:text-slate-500 !font-normal opacity-75 [&_*]:!text-slate-500" : hierarchyLinkedCols?.includes('title') && (!req.indent?.['title'] || req.indent?.['title'] === 0) ? "font-bold text-inherit" : "text-inherit font-normal"} relative z-10 block w-full ${truncateClass} ${
+                    className={`${isCellDimmed ? "text-[var(--fg-muted)] !font-normal opacity-75 [&_*]:!text-[var(--fg-muted)]" : hierarchyLinkedCols?.includes('title') && (!req.indent?.['title'] || req.indent?.['title'] === 0) ? "font-bold text-inherit" : "text-inherit font-normal"} relative z-10 block w-full ${truncateClass} ${
                       col.alignment === "right" || (!col.alignment && col.type === "number")
                         ? "text-right tabular-nums"
                         : col.alignment === "center"
@@ -23816,7 +23829,7 @@ const SpreadsheetRow = React.memo(
                           <div className="w-full flex flex-col py-0.5 gap-0.5 text-xs select-text">
                             {isFirstChildOfTable && (
                               <div
-                                className="grid gap-2 px-2 py-1 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded text-[11px] border border-brand-outline/60 shadow-xs mb-0.5"
+                                className="grid gap-2 px-2 py-1 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded type-caption border border-brand-outline/60 shadow-xs mb-0.5"
                                 style={{
                                   gridTemplateColumns: (req.tableRowMeta.colWidthRatios || [30, 50, 20]).map(r => `${r}fr`).join(' ')
                                 }}
@@ -23833,7 +23846,7 @@ const SpreadsheetRow = React.memo(
                               }}
                             >
                               {req.tableRowMeta.cells.map((cellText, cIdx) => (
-                                <div key={cIdx} className="break-words leading-relaxed text-brand-on-surface text-[12px]">
+                                <div key={cIdx} className="break-words leading-relaxed text-brand-on-surface type-grid-cell">
                                   {cellText || '-'}
                                 </div>
                               ))}
@@ -23889,7 +23902,7 @@ const SpreadsheetRow = React.memo(
                           }
                           displayTitleText = isTitleFormula ? (
                             <span className="inline-flex items-center gap-1" title={`적용 수식: ${rawTitleOrig}`}>
-                              <span className="px-1 py-0.2 rounded text-[9px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">fx</span>
+                              <span className="px-1 py-0.2 rounded type-caption font-mono font-bold bg-accent/15 text-accent border border-accent/30">fx</span>
                               <span>{formattedText}</span>
                             </span>
                           ) : formattedText;
@@ -23918,9 +23931,9 @@ const SpreadsheetRow = React.memo(
           // 3. Priority Column
           if (col.id === "priority") {
             const badgeColors = {
-              HIGH: "bg-red-500/15 text-red-600 border border-red-500/20 font-semibold",
-              MEDIUM: "bg-emerald-500/15 text-emerald-600 border border-emerald-500/20 font-semibold",
-              LOW: "bg-slate-500/15 text-slate-500 border border-slate-500/20 font-semibold",
+              HIGH: "bg-danger/15 text-danger border border-danger/20 font-semibold",
+              MEDIUM: "bg-success/15 text-success border border-success/20 font-semibold",
+              LOW: "bg-[var(--surface-subtle)] text-[var(--fg-muted)] border border-[var(--border-default)] font-semibold",
             };
             const labels = { HIGH: "높음", MEDIUM: "중간", LOW: "낮음" };
 
@@ -23963,19 +23976,19 @@ const SpreadsheetRow = React.memo(
                       setShowPriorityDropdownId(req.id);
                     }
                   }}
-                  className="font-semibold text-[11px] px-2 py-0.5 rounded cursor-pointer transition-transform hover:scale-105 inline-flex items-center gap-1"
+                  className="font-semibold type-caption px-2 py-0.5 rounded cursor-pointer transition-transform hover:scale-105 inline-flex items-center gap-1"
                 >
                   <span
                     style={{
                       color: isCellDimmed
-                        ? "#64748b"
+                        ? "var(--fg-muted)"
                         : req.priority === "HIGH"
-                          ? "#dc2626"
+                          ? "var(--status-danger-fg)"
                           : req.priority === "LOW"
-                            ? "#64748b"
-                            : "#059669"
+                            ? "var(--fg-muted)"
+                            : "var(--status-success-fg)"
                     }}
-                    className={`px-2 py-0.5 rounded ${isCellDimmed ? "bg-slate-500/10 text-slate-500 border border-slate-600/30 font-normal" : (badgeColors[req.priority] || badgeColors.MEDIUM)}`}
+                    className={`px-2 py-0.5 rounded ${isCellDimmed ? "bg-[var(--surface-subtle)] text-[var(--fg-muted)] border border-[var(--border-default)] font-normal" : (badgeColors[req.priority] || badgeColors.MEDIUM)}`}
                   >
                     {labels[req.priority] || "중간"}
                   </span>
@@ -23986,6 +23999,7 @@ const SpreadsheetRow = React.memo(
                 {isPriorityOpen &&
                   createPortal(
                     <div
+                      data-ui-v2="spreadsheet-portal"
                       ref={priorityRef}
                       style={{
                         position: "fixed",
@@ -24072,14 +24086,14 @@ const SpreadsheetRow = React.memo(
                   className={`flex ${isSingleLineView ? "flex-row items-center gap-1 overflow-hidden h-[1.8rem]" : "flex-col items-center gap-1.5 min-h-[40px]"} p-1.5 rounded transition-colors w-full cursor-pointer hover:bg-brand-surface-high/30`}
                 >
                   {currentAssignees.length === 0 ? (
-                    <div className="text-[11px] text-brand-outline-variant italic">
+                    <div className="type-caption text-brand-outline-variant italic">
                       담당자 없음
                     </div>
                   ) : (
                     currentAssignees.map((a, idx) => (
                       <div
                         key={a.id || idx}
-                        className={`inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 text-[11px] whitespace-nowrap ${isCellDimmed ? "text-slate-500 font-normal opacity-60" : `font-semibold text-brand-on-surface-variant ${isDone ? "opacity-70" : ""}`}`}
+                        className={`inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 type-caption whitespace-nowrap ${isCellDimmed ? "text-[var(--fg-muted)] font-normal opacity-60" : `font-semibold text-brand-on-surface-variant ${isDone ? "opacity-70" : ""}`}`}
                         title={a.name}
                       >
                         <span
@@ -24098,6 +24112,7 @@ const SpreadsheetRow = React.memo(
                 {isAssigneeOpen &&
                   createPortal(
                     <div
+                      data-ui-v2="spreadsheet-portal"
                       ref={assigneeRef}
                       onClick={(e) => e.stopPropagation()}
                       onMouseDown={(e) => e.stopPropagation()}
@@ -24108,7 +24123,7 @@ const SpreadsheetRow = React.memo(
                       }}
                       className="w-52 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-xl p-3 z-[99999] animate-fade-slide-up text-xs font-semibold"
                     >
-                      <p className="text-[11px] text-brand-outline mb-2 pb-1 border-b border-brand-outline-variant select-none">
+                      <p className="type-caption text-brand-outline mb-2 pb-1 border-b border-brand-outline-variant select-none">
                         {(() => {
                           const shouldBulkUpdate = selectedIds && selectedIds.length > 0 && (selectedIds.includes(req.id) || isSelectionMode);
                           return shouldBulkUpdate ? `담당자 일괄 배정 (${selectedIds.length}개 선택)` : `담당자 배정 (${currentAssignees.length}명)`;
@@ -24243,12 +24258,12 @@ const SpreadsheetRow = React.memo(
                   setActiveCellEditor({ rowId: req.id, field: "dueDate" })
                 }}
                 onClick={(e) => { if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return; /* selection handled by tr onClickCapture */ }}
-                className={`px-2 py-1 border-r border-brand-outline-variant duration-300 text-[13px] ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : isCellDimmed ? "text-slate-500 opacity-65 hover:bg-brand-surface-high/10 cursor-pointer" : "text-brand-on-surface-variant hover:bg-brand-surface-high/10 cursor-pointer"} align-top relative ${shadowClass}`}
+                className={`px-2 py-1 border-r border-brand-outline-variant duration-300 type-grid-cell ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : isCellDimmed ? "text-[var(--fg-muted)] opacity-65 hover:bg-brand-surface-high/10 cursor-pointer" : "text-brand-on-surface-variant hover:bg-brand-surface-high/10 cursor-pointer"} align-top relative ${shadowClass}`}
                 title={isLockedByOther ? `${lockedByName} 님이 편집 중` : undefined}
               >
                 {isLockedByOther && (
                   <div
-                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                     title={`${lockedByName} 님이 편집 중`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -24293,9 +24308,9 @@ const SpreadsheetRow = React.memo(
           // 6. Status Badge Column
           if (col.id === "status") {
             const statusColors: any = {
-              TODO: "border border-slate-600/50 text-brand-on-surface bg-slate-800/40 font-semibold",
-              IN_PROGRESS: "border border-emerald-500/40 text-emerald-400 bg-emerald-500/10 font-semibold",
-              DONE: "border border-zinc-700/60 text-zinc-500 dark:text-zinc-500 bg-zinc-800/40 font-semibold opacity-75",
+              TODO: "border border-[var(--border-default)] text-brand-on-surface bg-[var(--surface-subtle)] font-semibold",
+              IN_PROGRESS: "border border-success/40 text-success bg-success/10 font-semibold",
+              DONE: "border border-[var(--border-default)] text-[var(--fg-muted)] bg-[var(--surface-subtle)] font-semibold opacity-75",
             };
             const labels: any = {
               TODO: "대기중",
@@ -24353,20 +24368,14 @@ const SpreadsheetRow = React.memo(
                   <span
                     style={{
                       color: isCellDimmed
-                        ? "#64748b"
+                        ? "var(--fg-muted)"
                         : normalizedStatus === "DONE"
-                          ? isLightModeActive
-                            ? "#64748b"
-                            : "rgba(113, 113, 122, 0.85)"
+                          ? "var(--fg-muted)"
                           : normalizedStatus === "IN_PROGRESS"
-                            ? isLightModeActive
-                              ? "#047857"
-                              : "#10b981"
-                            : isLightModeActive
-                              ? "#0f172a"
-                              : "#ffffff"
+                            ? "var(--status-success-fg)"
+                            : "var(--fg-primary)"
                     }}
-                    className={`inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-medium leading-none ${isCellDimmed ? "border border-slate-700/50 text-slate-500 bg-slate-800/30 opacity-65" : (statusColors[normalizedStatus] || statusColors.TODO)}`}
+                    className={`inline-flex items-center justify-center px-2 py-0.5 rounded type-caption font-medium leading-none ${isCellDimmed ? "border border-[var(--border-default)] text-[var(--fg-muted)] bg-[var(--surface-subtle)] opacity-65" : (statusColors[normalizedStatus] || statusColors.TODO)}`}
                   >
                     {labels[normalizedStatus] || "대기중"}
                   </span>
@@ -24376,6 +24385,7 @@ const SpreadsheetRow = React.memo(
                 {isStatusOpen &&
                   createPortal(
                     <div
+                      data-ui-v2="spreadsheet-portal"
                       ref={statusRef}
                       style={{
                         position: "fixed",
@@ -24584,8 +24594,8 @@ const SpreadsheetRow = React.memo(
                   <div
                     className={`w-4 h-4 mx-auto inline-flex items-center justify-center rounded border transition-colors ${
                       isLockedByQuotePriority
-                        ? "border-amber-500/60 bg-amber-500/15 cursor-not-allowed opacity-70"
-                        : "border-gray-500 bg-transparent cursor-pointer hover:border-brand-primary"
+                        ? "border-warning/60 bg-warning/15 cursor-not-allowed opacity-70"
+                        : "border-[var(--border-strong)] bg-transparent cursor-pointer hover:border-brand-primary"
                     }`}
                     onClick={() => {
                       if (isLockedByQuotePriority) {
@@ -24601,7 +24611,7 @@ const SpreadsheetRow = React.memo(
                   >
                     {isChecked && (
                       <Check
-                        className={`w-3 h-3 ${isLockedByQuotePriority ? "text-amber-400" : "text-brand-on-surface"}`}
+                        className={`w-3 h-3 ${isLockedByQuotePriority ? "text-warning" : "text-brand-on-surface"}`}
                         strokeWidth={4}
                       />
                     )}
@@ -24671,7 +24681,7 @@ const SpreadsheetRow = React.memo(
                 <td
                   key={col.id}
                   style={cellStyle}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
                 >
                   {result}
                 </td>
@@ -24717,7 +24727,7 @@ const SpreadsheetRow = React.memo(
                 <td
                   key={col.id}
                   style={cellStyle}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
                 >
                   <div
                     className={`flex items-center gap-1.5 justify-end ${truncateClass}`}
@@ -24770,7 +24780,7 @@ const SpreadsheetRow = React.memo(
                 <td
                   key={col.id}
                   style={cellStyle}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
                 >
                   <div
                     className={`flex items-center gap-1.5 justify-end ${truncateClass}`}
@@ -24784,7 +24794,7 @@ const SpreadsheetRow = React.memo(
             if (col.type === "wbs") {
               const result = String(resolveColumnValue(req, col.id, columns, tabDataMap, tabs, exchangeRates));
               return (
-                <td key={col.id} style={cellStyle} className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}>
+                <td key={col.id} style={cellStyle} className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}>
                   <div className={`${isCellDimmed ? "font-normal" : "font-medium"} min-h-[1.2rem] ${truncateClass}`}>{result || <span className="opacity-0">-</span>}</div>
                 </td>
               );
@@ -24835,14 +24845,14 @@ const SpreadsheetRow = React.memo(
                       className={`flex ${isSingleLineView ? "flex-row items-center gap-1 overflow-hidden h-[1.8rem]" : "flex-col items-center gap-1.5 min-h-[40px]"} p-1.5 rounded w-full`}
                     >
                       {selectedValues.length === 0 ? (
-                        <div className="text-[11px] text-brand-outline-variant italic">
+                        <div className="type-caption text-brand-outline-variant italic">
                           선택 없음
                         </div>
                       ) : (
                         selectedValues.map((val, idx) => (
                           <div
                             key={idx}
-                            className="inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 text-[11px] font-semibold whitespace-nowrap text-brand-on-surface-variant"
+                            className="inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 type-caption font-semibold whitespace-nowrap text-brand-on-surface-variant"
                             title={val}
                           >
                             <span className={isSingleLineView ? "truncate max-w-[60px]" : ""}>
@@ -24872,7 +24882,7 @@ const SpreadsheetRow = React.memo(
                     title={`[셀 연동: ${sourceCol.label}] 단방향 읽기 전용`}
                     className={`px-2 py-1 border-r border-brand-outline-variant text-center align-middle ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} ${shadowClass}`}
                   >
-                    <div className="w-4 h-4 mx-auto inline-flex items-center justify-center rounded border border-gray-500/70 bg-transparent opacity-80">
+                    <div className="w-4 h-4 mx-auto inline-flex items-center justify-center rounded border border-[var(--border-strong)] bg-transparent opacity-80">
                       {isChecked && (
                         <Check
                           className="w-3 h-3 text-brand-on-surface"
@@ -24932,7 +24942,7 @@ const SpreadsheetRow = React.memo(
                   key={col.id}
                   style={cellStyle}
                   title={sourceCol ? `[셀 연동: ${sourceCol.label}] 단방향 읽기 전용` : "셀 연동"}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
                 >
                   <div
                     className={`${isCellDimmed ? "font-normal" : "font-medium"} min-h-[1.2rem] flex items-center ${
@@ -24972,7 +24982,7 @@ if (
                 <td
                   key={col.id}
                   style={cellStyle}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} relative ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "text-brand-primary font-bold"} ${shadowClass}`}
                 >
                   <div
                     className={`${isCellDimmed ? "font-normal" : "font-medium"} min-h-[1.2rem] ${truncateClass}`}
@@ -25061,11 +25071,11 @@ if (
                       if (handled) return;
                     }
                   }}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} duration-300 transition-colors relative ${shadowClass} ${isCellDimmed ? "text-slate-500 dark:text-slate-500 font-normal" : isDone ? "text-brand-primary/60 font-bold" : "text-brand-primary font-bold"} ${
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top ${isFrozenCol ? "bg-brand-surface-lowest" : "bg-brand-surface-lowest/50"} duration-300 transition-colors relative ${shadowClass} ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : isDone ? "text-brand-primary/60 font-bold" : "text-brand-primary font-bold"} ${
                     activeLocks?.[`${activeTabId}:FORMULA_${col.id}:${col.id}`]?.userId && activeLocks?.[`${activeTabId}:FORMULA_${col.id}:${col.id}`]?.userId !== currentUser?.id
-                      ? "cursor-not-allowed bg-brand-error/10"
-                      : "cursor-text hover:bg-brand-surface-high/20"
-                  }`}
+ ? "cursor-not-allowed bg-brand-error/10"
+ : "cursor-text hover:bg-brand-surface-high/20"
+ }`}
                 >
                   {isFormulaEditing ? (
                     <textarea
@@ -25135,7 +25145,7 @@ if (
                 >
                   {isLockedByOther && (
                     <div
-                      className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                      className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                       title={`${lockedByName} 님이 편집 중`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -25170,7 +25180,7 @@ if (
                     className={`flex ${isSingleLineView ? "flex-row overflow-hidden whitespace-nowrap h-[1.8rem] items-center" : "flex-wrap"} gap-1 ${isEditing ? "opacity-0" : ""}`}
                   >
                     {relIds.length === 0 && (
-                      <span className="opacity-35 italic font-light">-</span>
+                      <span className="opacity-35 italic font-normal">-</span>
                     )}
                     {relIds.map((rid) => {
                       const linkedReq = reqById.get(rid);
@@ -25178,7 +25188,7 @@ if (
                         return (
                           <span
                             key={rid}
-                            className="text-brand-error text-[10px] border border-brand-error/20 bg-brand-error/10 px-1 rounded"
+                            className="text-brand-error type-caption border border-brand-error/20 bg-brand-error/10 px-1 rounded"
                           >
                             {rid} 없음
                           </span>
@@ -25186,7 +25196,7 @@ if (
                       return (
                         <span
                           key={rid}
-                          className="text-[10px] font-medium bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/30 px-1 py-0.5 rounded flex items-center gap-1 leading-none shadow-sm"
+                          className="type-caption font-medium bg-brand-tertiary/10 text-brand-tertiary border border-brand-tertiary/30 px-1 py-0.5 rounded flex items-center gap-1 leading-none shadow-sm"
                         >
                           🔗 {linkedReq.title.slice(0, 10)}
                         </span>
@@ -25233,7 +25243,7 @@ if (
                 <td
                   key={col.id}
                   style={cellStyle}
-                  className={`px-2 py-1 border-r border-brand-outline-variant align-top text-[13px] font-bold bg-brand-surface-lowest/50 ${shadowClass} ${isDone ? "text-inherit opacity-60" : "text-brand-on-surface-variant"}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant align-top type-grid-cell font-bold bg-brand-surface-lowest/50 ${shadowClass} ${isDone ? "text-inherit opacity-60" : "text-brand-on-surface-variant"}`}
                 >
                   {resultStr}
                 </td>
@@ -25253,7 +25263,7 @@ if (
                     onChange={(e) =>
                       updateRequirementField(req.id, col.id, e.target.value)
                     }
-                    className="w-full h-full min-h-[1.2rem] bg-transparent border border-transparent hover:border-brand-primary text-inherit text-[13px] text-center font-medium rounded px-0 py-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-primary appearance-none transition-colors"
+                    className="w-full h-full min-h-[1.2rem] bg-transparent border border-transparent hover:border-brand-primary text-inherit type-grid-cell text-center font-medium rounded px-0 py-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-primary appearance-none transition-colors"
                   >
                     <option value="">- 상태 선택 -</option>
                     <optgroup label="할 일 (TODO)">
@@ -25347,14 +25357,14 @@ if (
                     className={`flex ${isSingleLineView ? "flex-row items-center gap-1 overflow-hidden h-[1.8rem]" : "flex-col items-center gap-1.5 min-h-[40px]"} cursor-pointer hover:bg-brand-surface-high/30 p-1.5 rounded transition-colors w-full`}
                   >
                     {selectedValues.length === 0 ? (
-                      <div className="text-[11px] text-brand-outline-variant italic">
+                      <div className="type-caption text-brand-outline-variant italic">
                         선택 없음
                       </div>
                     ) : (
                       selectedValues.map((val, idx) => (
                         <div
                           key={idx}
-                          className="inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 text-[11px] font-semibold whitespace-nowrap text-brand-on-surface-variant"
+                          className="inline-flex items-center px-2 py-0.5 border border-brand-outline-variant rounded bg-brand-surface/40 type-caption font-semibold whitespace-nowrap text-brand-on-surface-variant"
                           title={val}
                         >
                           <span
@@ -25372,6 +25382,7 @@ if (
                   {isSelectOpen &&
                     createPortal(
                       <div
+                        data-ui-v2="spreadsheet-portal"
                         ref={selectDropdownRef}
                         onClick={(e) => e.stopPropagation()}
                         onMouseDown={(e) => e.stopPropagation()}
@@ -25383,13 +25394,13 @@ if (
                         className="w-56 bg-brand-surface-high border border-brand-outline-variant rounded-xl shadow-2xl p-3 z-[99999] animate-fade-slide-up text-xs font-semibold"
                       >
                         <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-brand-outline-variant">
-                          <p className="text-[11px] text-brand-on-surface font-bold">
+                          <p className="type-caption text-brand-on-surface font-bold">
                             {col.label} 선택 ({selectedValues.length})
                           </p>
                           <button
                             type="button"
                             onClick={() => setShowSelectDropdown(null)}
-                            className="text-[10px] text-brand-on-surface-variant hover:text-brand-on-surface px-1.5 py-0.5 rounded hover:bg-brand-surface cursor-pointer"
+                            className="type-caption text-brand-on-surface-variant hover:text-brand-on-surface px-1.5 py-0.5 rounded hover:bg-brand-surface cursor-pointer"
                           >
                             닫기
                           </button>
@@ -25475,7 +25486,7 @@ if (
                             );
                           })}
                           <button
-                            className="w-full text-left p-1.5 text-brand-primary hover:bg-brand-surface rounded transition-colors text-[11px]"
+                            className="w-full text-left p-1.5 text-brand-primary hover:bg-brand-surface rounded transition-colors type-caption"
                             onClick={() => {
                               const newOption =
                                 prompt("새 항목의 이름을 입력하세요:");
@@ -25529,12 +25540,12 @@ if (
                   setActiveCellEditor({ rowId: req.id, field: col.id })
                 }}
                 onClick={(e) => { if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return; /* selection handled by tr onClickCapture */ }}
-                  className={`px-2 py-1 border-r border-brand-outline-variant duration-300 text-[13px] ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : isCellDimmed ? "text-slate-500 hover:bg-brand-surface-high/10 cursor-pointer" : "text-brand-on-surface-variant hover:bg-brand-surface-high/10 cursor-pointer"} align-top relative ${shadowClass}`}
+                  className={`px-2 py-1 border-r border-brand-outline-variant duration-300 type-grid-cell ${isLockedByOther ? "cursor-not-allowed bg-brand-surface-high/30" : isCellDimmed ? "text-[var(--fg-muted)] hover:bg-brand-surface-high/10 cursor-pointer" : "text-brand-on-surface-variant hover:bg-brand-surface-high/10 cursor-pointer"} align-top relative ${shadowClass}`}
                   title={isLockedByOther ? `${lockedByName} 님이 편집 중` : undefined}
                 >
                   {isLockedByOther && (
                     <div
-                      className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                      className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                       title={`${lockedByName} 님이 편집 중`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -25721,7 +25732,7 @@ if (
               >
                 {isLockedByOther && (
                   <div
-                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded text-[9px] font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
+                    className={`absolute top-1 right-1 bg-brand-error/10 border border-brand-error/20 text-brand-error px-1.5 py-0.5 rounded type-caption font-bold flex items-center gap-1 shadow-sm animate-fade-slide-up ${isLockBlinking ? 'animate-pulse' : ''}`}
                     title={`${lockedByName} 님이 편집 중`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full bg-brand-error ${isLockBlinking ? 'animate-ping' : 'animate-pulse'}`}></span>
@@ -25733,7 +25744,7 @@ if (
                    const lockKey = `${activeTabId}:${req.id}:${col.id}_auto_translate`;
                    if (translatingCells.has(cellKey) || (activeLocks && activeLocks[lockKey])) {
                      return (
-                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-1.5 py-0.5 rounded text-[10px] font-medium shadow-sm animate-fade-slide-up z-10" title="번역 중...">
+                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-1.5 py-0.5 rounded type-caption font-medium shadow-sm animate-fade-slide-up z-10" title="번역 중...">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         <span>번역 진행 중...</span>
                       </div>
@@ -25742,7 +25753,7 @@ if (
                    const queueIdx = pendingTranslations.findIndex(t => t.reqId === req.id && t.targetColId === col.id);
                    if (queueIdx !== -1) {
                      return (
-                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant px-1.5 py-0.5 rounded text-[10px] font-medium shadow-sm animate-fade-slide-up z-10" title="대기 중">
+                      <div className="absolute top-1 right-1 flex items-center gap-1.5 bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant px-1.5 py-0.5 rounded type-caption font-medium shadow-sm animate-fade-slide-up z-10" title="대기 중">
                         <span>[대기 ${queueIdx + 1}번째]</span>
                       </div>
                      );
@@ -25804,7 +25815,7 @@ if (
                       }
                       if (e.key === "Escape") setActiveCellEditor(null);
                     }}
-                    className={`absolute -inset-[1px] z-20 w-[calc(100%+2px)] min-h-[calc(100%+2px)] h-auto overflow-y-hidden bg-brand-surface-lowest border-2 border-brand-primary font-sans text-xs px-[15px] py-[7px] text-brand-on-surface focus:outline-none shadow-md resize-y font-medium whitespace-pre-wrap ${inputType === "number" ? "text-right" : ""}`}
+                    className={`absolute -inset-[1px] z-20 w-[calc(100%+2px)] min-h-[calc(100%+2px)] h-auto overflow-y-hidden bg-brand-surface-lowest border-2 border-brand-primary font-sans text-xs px-[15px] py-[7px] text-brand-on-surface focus:outline-none shadow-md resize-y font-medium whitespace-pre-wrap ${inputType === "number" ? "text-right tabular-nums" : ""}`}
                   />
                 )}
                 <div
@@ -25833,7 +25844,7 @@ if (
                             reqId: req.id,
                           });
                         }}
-                        className="inline-block bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 text-[10px] px-1.5 py-0.5 rounded border border-brand-primary/20 cursor-pointer transition-colors"
+                        className="inline-block bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 type-caption px-1.5 py-0.5 rounded border border-brand-primary/20 cursor-pointer transition-colors"
                       >
                         표 보기
                       </button>
@@ -25844,7 +25855,7 @@ if (
                           e.stopPropagation();
                           handleTranslateSingleTable?.(req);
                         }}
-                        className="bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 text-[10px] px-1.5 py-0.5 rounded border border-indigo-500/25 cursor-pointer transition-colors inline-flex items-center gap-0.5 disabled:opacity-50"
+                        className="bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/25 cursor-pointer transition-colors inline-flex items-center gap-0.5 disabled:opacity-50"
                       >
                         {translatingTableId === req.id ? (
                           <RefreshCw className="w-2.5 h-2.5 animate-spin" />
@@ -25859,14 +25870,14 @@ if (
                           e.stopPropagation();
                           setFlattenModalItem?.(req);
                         }}
-                        className="bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 text-[10px] px-1.5 py-0.5 rounded border border-sky-500/25 cursor-pointer transition-colors inline-flex items-center gap-0.5"
+                        className="bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/25 cursor-pointer transition-colors inline-flex items-center gap-0.5"
                       >
                         <Layers className="w-2.5 h-2.5" />
                         단문화 변환
                       </button>
                     </span>
                   )}
-                  {(col.id === 'title' || col.id === 'english' || col.id === 'korean' || col.id === 'description') && req.contentType === 'image' && <button onClick={(e) => { e.stopPropagation(); setPreviewItem({ type: 'image', data: req.assetPath, title: req.title }); }} className="inline-block bg-brand-secondary/10 text-brand-secondary hover:bg-brand-secondary/20 text-[10px] px-1.5 py-0.5 rounded border border-brand-secondary/20 mr-1.5 mb-0.5 align-middle cursor-pointer transition-colors z-10 relative shrink-0">그림 보기</button>}
+                  {(col.id === 'title' || col.id === 'english' || col.id === 'korean' || col.id === 'description') && req.contentType === 'image' && <button onClick={(e) => { e.stopPropagation(); setPreviewItem({ type: 'image', data: req.assetPath, title: req.title }); }} className="inline-block bg-accent/10 text-accent hover:bg-accent/20 type-caption px-1.5 py-0.5 rounded border border-accent/20 mr-1.5 mb-0.5 align-middle cursor-pointer transition-colors z-10 relative shrink-0">그림 보기</button>}
                   {hierarchyLinkedCols?.includes(col.id) && (
                      (() => {
                         const currentIndent = req.indent?.[col.id] || 0;
@@ -25904,7 +25915,7 @@ if (
                            } else {
                               if (continues) {
                                  // lines.push(
-                                 //    <div key={`I-${d}`} className="absolute top-0 bottom-0 w-[2px] bg-brand-primary/40 pointer-events-none" style={{ left: `${d * 20 + 9}px` }}></div>
+                                 // <div key={`I-${d}`} className="absolute top-0 bottom-0 w-[2px] bg-brand-primary/40 pointer-events-none" style={{ left: `${d * 20 + 9}px` }}></div>
                                  // );
                               }
                            }
@@ -25930,14 +25941,14 @@ if (
                   <span
                     style={{
                       color: isCellDimmed
-                        ? "#64748b"
+                        ? "var(--fg-muted)"
                         : adaptTextColorForTheme(
                             req.textColor || col.textColor,
                             isLightModeActive,
                           ),
                       textDecoration: req.isUnderline || col.isUnderline ? "underline" : undefined,
                     }}
-                    className={`${isCellDimmed ? "text-slate-500 dark:text-slate-500 !font-normal opacity-65 [&_*]:!text-slate-500" : hierarchyLinkedCols?.includes(col.id) && (!req.indent?.[col.id] || req.indent?.[col.id] === 0) ? "font-bold text-inherit" : "text-inherit font-normal"} relative z-10 block w-full ${truncateClass} ${
+                    className={`${isCellDimmed ? "text-[var(--fg-muted)] !font-normal opacity-65 [&_*]:!text-[var(--fg-muted)]" : hierarchyLinkedCols?.includes(col.id) && (!req.indent?.[col.id] || req.indent?.[col.id] === 0) ? "font-bold text-inherit" : "text-inherit font-normal"} relative z-10 block w-full ${truncateClass} ${
                     col.alignment === "right" || (!col.alignment && (col.type === "number" || col.type === "currency_usd" || col.type === "inflation_pv" || col.type === "inflation_pv_bulk" || col.type === "partial_quote_sum" || col.id === "amount_diff" || col.id.startsWith("ratio_") || col.id.startsWith("amount_")))
                       ? "text-right tabular-nums"
                       : col.alignment === "center"
@@ -25955,7 +25966,7 @@ if (
                           <div className="w-full flex flex-col py-0.5 gap-0.5 text-xs select-text">
                             {isFirstChildOfTable && (
                               <div
-                                className="grid gap-2 px-2 py-1 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded text-[11px] border border-brand-outline/60 shadow-xs mb-0.5"
+                                className="grid gap-2 px-2 py-1 bg-brand-surface-highest/80 text-brand-on-surface-variant font-bold rounded type-caption border border-brand-outline/60 shadow-xs mb-0.5"
                                 style={{
                                   gridTemplateColumns: (req.tableRowMeta.colWidthRatios || [30, 50, 20]).map(r => `${r}fr`).join(' ')
                                 }}
@@ -25972,7 +25983,7 @@ if (
                               }}
                             >
                               {(req.tableRowMeta.rawCells || req.tableRowMeta.cells).map((cellText, cIdx) => (
-                                <div key={cIdx} className="break-words leading-relaxed text-brand-on-surface text-[12px]">
+                                <div key={cIdx} className="break-words leading-relaxed text-brand-on-surface type-grid-cell">
                                   {cellText || '-'}
                                 </div>
                               ))}
@@ -25984,7 +25995,7 @@ if (
                       (() => {
                         const strVal = String(cellVal ?? "").trim();
                         if (!strVal || strVal === "-") {
-                          return <span className="text-zinc-500 tabular-nums font-normal">-</span>;
+                          return <span className="text-[var(--fg-muted)] tabular-nums font-normal">-</span>;
                         }
                         const numMatch = strVal.replace(/[^\d.-]/g, "");
                         const num = numMatch !== "" ? Number(numMatch) : NaN;
@@ -25993,21 +26004,21 @@ if (
                         const pctNum = !isNaN(num) ? `${Math.abs(num).toFixed(1)}%` : (strVal.endsWith("%") ? strVal.replace(/[▲▼\s]/g, "") : `${strVal}%`);
                         if (isUp) {
                           return (
-                            <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-slate-500 opacity-60" : "text-rose-400"}`}>
-                              <span className="text-[11px] font-bold">▲</span>
+                            <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-danger"}`}>
+                              <span className="type-caption font-bold">▲</span>
                               <span>{pctNum}</span>
                             </span>
                           );
                         }
                         if (isDown) {
                           return (
-                            <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-slate-500 opacity-60" : "text-blue-400"}`}>
-                              <span className="text-[11px] font-bold">▼</span>
+                            <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-accent"}`}>
+                              <span className="type-caption font-bold">▼</span>
                               <span>{pctNum}</span>
                             </span>
                           );
                         }
-                        return <span className="text-zinc-400 tabular-nums font-medium">0.0%</span>;
+                        return <span className="text-[var(--fg-muted)] tabular-nums font-medium">0.0%</span>;
                       })()
                     ) : col.id === "amount_diff" || col.type === "diff_amount" || col.id.endsWith("_diff") ? (
                       (() => {
@@ -26034,23 +26045,23 @@ if (
                           const formattedNum = Math.abs(num).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp });
                           if (num > 0) {
                             return (
-                              <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-slate-500 opacity-60" : "text-rose-400"}`}>
-                                <span className="text-[11px] font-bold">▲</span>
+                              <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-danger"}`}>
+                                <span className="type-caption font-bold">▲</span>
                                 {curSym}{formattedNum}
                               </span>
                             );
                           } else if (num < 0) {
                             return (
-                              <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-slate-500 opacity-60" : "text-blue-400"}`}>
-                                <span className="text-[11px] font-bold">▼</span>
+                              <span className={`inline-flex items-center justify-end gap-1 font-semibold tabular-nums ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-accent"}`}>
+                                <span className="type-caption font-bold">▼</span>
                                 {curSym}{formattedNum}
                               </span>
                             );
                           } else {
-                            return <span className="text-zinc-500 tabular-nums font-normal">-</span>;
+                            return <span className="text-[var(--fg-muted)] tabular-nums font-normal">-</span>;
                           }
                         }
-                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-zinc-500 tabular-nums font-normal">-</span>);
+                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-[var(--fg-muted)] tabular-nums font-normal">-</span>);
                       })()
                     ) : (col.id.startsWith("ratio_") || col.id === "ratio") ? (
                       (() => {
@@ -26073,7 +26084,7 @@ if (
                         }
 
                         const textStyleClass = isCellDimmed
-                          ? "text-slate-500 opacity-60 dark:text-slate-500 font-normal"
+                          ? "text-[var(--fg-muted)] opacity-60 font-normal"
                           : "text-brand-on-surface font-semibold";
 
                         return <span className={`tabular-nums ${textStyleClass}`}>{ratioText}</span>;
@@ -26088,7 +26099,7 @@ if (
                           const dp = col.decimalPlaces !== undefined ? col.decimalPlaces : 0;
                           
                           const textStyleClass = isCellDimmed
-                            ? "text-slate-500 opacity-60 dark:text-slate-500 font-normal"
+                            ? "text-[var(--fg-muted)] opacity-60 font-normal"
                             : "text-brand-on-surface font-semibold";
 
                           let formattedAmtStr = "";
@@ -26103,20 +26114,20 @@ if (
                           if (hasCustomCellFormula) {
                             return (
                               <span className={`inline-flex items-center justify-end gap-1 tabular-nums ${textStyleClass}`} title={`적용 수식: ${String(rawCustomCellOrig).trim()}`}>
-                                <span className="px-1 py-0.2 rounded text-[9px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 shrink-0">fx</span>
+                                <span className="px-1 py-0.2 rounded type-caption font-mono font-bold bg-accent/15 text-accent border border-accent/30 shrink-0">fx</span>
                                 <span>{formattedAmtStr}</span>
                               </span>
                             );
                           }
                           return <span className={`tabular-nums ${textStyleClass}`}>{formattedAmtStr}</span>;
                         }
-                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-zinc-500 tabular-nums font-normal">-</span>);
+                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-[var(--fg-muted)] tabular-nums font-normal">-</span>);
                       })()
                     ) : (col.id === "spec_ratio_name" || col.type === "spec_ratio_name") ? (
                       (() => {
                         const valStr = String(cellVal || "").trim();
                         if (!valStr || valStr === "미적용") {
-                          return <span className="text-zinc-500 font-normal text-xs">{valStr || "-"}</span>;
+                          return <span className="text-[var(--fg-muted)] font-normal text-xs">{valStr || "-"}</span>;
                         }
                         const parts = valStr.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
                         let line1 = "";
@@ -26134,12 +26145,12 @@ if (
                           }
                         }
                         return (
-                          <div className={`w-full flex flex-col justify-center leading-tight py-0.5 text-xs ${isCellDimmed ? "text-slate-500 opacity-60" : "text-brand-on-surface"}`}>
-                            <span className="truncate text-xs text-zinc-400 font-normal block" title={line1}>
+                          <div className={`w-full flex flex-col justify-center leading-tight py-0.5 text-xs ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-brand-on-surface"}`}>
+                            <span className="truncate text-xs text-[var(--fg-muted)] font-normal block" title={line1}>
                               {line1}
                             </span>
                             {line2 && (
-                              <span className={`truncate text-xs block ${isCellDimmed ? "text-slate-500 font-normal" : "font-semibold text-brand-on-surface"}`} title={line2}>
+                              <span className={`truncate text-xs block ${isCellDimmed ? "text-[var(--fg-muted)] font-normal" : "font-semibold text-brand-on-surface"}`} title={line2}>
                                 {line2}
                               </span>
                             )}
@@ -26151,12 +26162,12 @@ if (
                         const valNum = Number(String(cellVal ?? "").replace(/[^\d.-]/g, ""));
                         if (cellVal !== undefined && cellVal !== null && cellVal !== "" && !isNaN(valNum)) {
                           return (
-                            <span className={`tabular-nums font-normal text-xs ${isCellDimmed ? "text-slate-500 opacity-60" : "text-brand-on-surface"}`}>
+                            <span className={`tabular-nums font-normal text-xs ${isCellDimmed ? "text-[var(--fg-muted)] opacity-60" : "text-brand-on-surface"}`}>
                               {valNum.toFixed(2)}
                             </span>
                           );
                         }
-                        return <span className="text-zinc-500 font-normal text-xs">-</span>;
+                        return <span className="text-[var(--fg-muted)] font-normal text-xs">-</span>;
                       })()
                     ) : (req.isRatioMode && req.ratioBaseProjectId && col.id !== "title" && col.id !== "checkbox" && col.id !== "index") ? (
                       (() => {
@@ -26171,12 +26182,12 @@ if (
                           const ratioVal = (numCell / numBase).toFixed(2);
                           const ratioNum = parseFloat(ratioVal);
                           return (
-                            <span className="font-extrabold font-mono text-xs text-amber-400 bg-amber-500/15 border border-amber-500/40 px-2 py-0.5 rounded shadow-xs" title={`원래 값: ${numCell} (기준 ${baseColId}: ${numBase})`}>
+                            <span className="font-bold font-mono text-xs text-warning bg-warning/15 border border-warning/40 px-2 py-0.5 rounded shadow-xs" title={`원래 값: ${numCell} (기준 ${baseColId}: ${numBase})`}>
                               {ratioNum}
                             </span>
                           );
                         }
-                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-zinc-500 tabular-nums font-normal">-</span>);
+                        return typeof cellVal === "object" ? "" : (cellVal || <span className="text-[var(--fg-muted)] tabular-nums font-normal">-</span>);
                       })()
                     ) : inputType === "number" &&
                     cellVal !== undefined && cellVal !== null && cellVal !== ""
@@ -26203,7 +26214,7 @@ if (
                             if (hasCustomCellFormula) {
                               return (
                                 <span className="inline-flex items-center justify-end gap-1" title={`적용 수식: ${String(rawCustomCellOrig).trim()}`}>
-                                  <span className="px-1 py-0.2 rounded text-[9px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 shrink-0">fx</span>
+                                  <span className="px-1 py-0.2 rounded type-caption font-mono font-bold bg-accent/15 text-accent border border-accent/30 shrink-0">fx</span>
                                   <span>{displayNumStr}</span>
                                 </span>
                               );
@@ -26223,6 +26234,7 @@ if (
                     col.type === "spec_ratio_val") &&
                   createPortal(
                     <div
+                      data-ui-v2="spreadsheet-portal"
                       ref={specRatioRef}
                       style={{
                         position: "fixed",
@@ -26236,15 +26248,15 @@ if (
                       <div className="px-3 py-2 border-b border-brand-outline-variant/50 bg-brand-surface-high/60 flex items-center justify-between">
                         <div>
                           <div className="font-bold text-brand-on-surface flex items-center gap-1.5">
-                            <Percent className="w-3.5 h-3.5 text-indigo-400" />
+                            <Percent className="w-3.5 h-3.5 text-accent" />
                             <span>호선기본정보 제원비 선택</span>
                           </div>
-                          <p className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                          <p className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                             기준: {ratioOptions[0]?.baseTitle || "2번 프로젝트"}
                           </p>
                         </div>
                         {selectedIds && selectedIds.length > 1 && (
-                          <span className="px-1.5 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 rounded border border-indigo-500/30">
+                          <span className="px-1.5 py-0.5 type-caption font-bold bg-accent/20 text-accent rounded border border-accent/30">
                             {selectedIds.length}개 행 일괄
                           </span>
                         )}
@@ -26257,23 +26269,23 @@ if (
                             key={opt.spec.id}
                             type="button"
                             onClick={() => handleSelectRatioOption(opt)}
-                            className="w-full px-3 py-2 text-left hover:bg-indigo-500/10 transition-colors flex items-center justify-between group cursor-pointer"
+                            className="w-full px-3 py-2 text-left hover:bg-accent/10 transition-colors flex items-center justify-between group cursor-pointer"
                           >
                             <div className="min-w-0 pr-2">
-                              <div className="font-bold text-xs text-brand-on-surface group-hover:text-indigo-400 flex items-center gap-1.5">
+                              <div className="font-bold text-xs text-brand-on-surface group-hover:text-accent flex items-center gap-1.5">
                                 <span>{opt.spec.label}</span>
                                 {opt.spec.description && (
-                                  <span className="text-[10px] text-brand-on-surface-variant font-normal">
+                                  <span className="type-caption text-brand-on-surface-variant font-normal">
                                     ({opt.spec.description})
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                              <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                                 {opt.baseTitle} 대비
                               </div>
                             </div>
                             <div className="shrink-0 text-right">
-                              <span className="inline-block px-2 py-0.5 rounded font-mono font-bold text-xs bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                              <span className="inline-block px-2 py-0.5 rounded font-mono font-bold text-xs bg-accent/15 text-accent border border-accent/30">
                                 ×{opt.ratioStr}
                               </span>
                             </div>
@@ -26286,15 +26298,15 @@ if (
                         <button
                           type="button"
                           onClick={handleClearRatio}
-                          className="w-full px-2.5 py-1.5 text-left text-[11px] text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high rounded flex items-center justify-between transition-colors cursor-pointer"
+                          className="w-full px-2.5 py-1.5 text-left type-caption text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high rounded flex items-center justify-between transition-colors cursor-pointer"
                         >
                           <span>미적용 (1.00배)</span>
-                          <span className="text-[10px] font-mono text-zinc-500">1.00</span>
+                          <span className="type-caption font-mono text-[var(--fg-muted)]">1.00</span>
                         </button>
                         <button
                           type="button"
                           onClick={handleOpenFullModal}
-                          className="w-full px-2.5 py-1.5 text-left text-[11px] text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 rounded flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+                          className="w-full px-2.5 py-1.5 text-left type-caption text-accent hover:text-accent hover:bg-accent/10 rounded flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
                         >
                           <Settings2 className="w-3 h-3" />
                           <span>직접 입력 및 상세 설정...</span>

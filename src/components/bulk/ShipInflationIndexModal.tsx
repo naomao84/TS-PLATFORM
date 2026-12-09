@@ -4,8 +4,8 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { X, Plus, Trash2, Check, Clipboard, AlertCircle } from "lucide-react";
+import { ConfirmDialog } from "../../shared/ui";
 
 const TrendingUp = (props: React.SVGProps<SVGSVGElement> & { className?: string }) => (
   <svg
@@ -107,37 +107,18 @@ export default function ShipInflationIndexModal({
     onClose();
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[100000] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-slide-up">
-      <div
-        className="bg-brand-surface border-2 border-brand-outline-variant rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="px-6 py-3.5 border-b border-brand-outline-variant flex items-center justify-between bg-brand-surface-high">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brand-on-surface flex items-center gap-2">
-                <span>호선별 연간 물가지수 (기준: 100)</span>
-                <span className="text-[11px] font-normal px-2 py-0.5 rounded bg-brand-primary/15 text-brand-primary border border-brand-primary/30">
-                  물가상승 현가화 연동
-                </span>
-              </h2>
-              <p className="text-xs text-brand-on-surface-variant">
-                분야/호선별 연간 인플레이션 상승률(INF/년 %)을 관리하며, 행을 클릭하여 벌크재 지표로 즉시 적용할 수 있습니다.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-highest transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+  return (
+    <ConfirmDialog
+      isOpen={isOpen}
+      title="호선별 연간 물가지수 (기준: 100)"
+      description="분야/호선별 연간 인플레이션 상승률(INF/년 %)을 관리하며, 행을 클릭하여 벌크재 지표로 즉시 적용할 수 있습니다."
+      size="lg"
+      confirmLabel="물가지수 목록 저장"
+      cancelLabel="닫기"
+      onConfirm={handleSave}
+      onCancel={onClose}
+    >
+      <div className="flex flex-col gap-3">
 
         {/* Notice & Paste info */}
         <div className="px-6 py-2 bg-brand-surface-lowest border-b border-brand-outline-variant/60 flex items-center justify-between text-xs text-brand-on-surface-variant">
@@ -146,7 +127,7 @@ export default function ShipInflationIndexModal({
             <span>엑셀에서 <strong>[기준호선, INF/년, 호선명, 비고]</strong> 열을 복사(Ctrl+C)하여 표 안에서 붙여넣기(Ctrl+V)할 수 있습니다.</span>
           </div>
           {pasteInfo && (
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+            <span className="text-success font-semibold flex items-center gap-1">
               <Check className="w-3.5 h-3.5" />
               {pasteInfo}
             </span>
@@ -201,9 +182,9 @@ export default function ShipInflationIndexModal({
                         next[idx].rate = parseFloat(e.target.value) || 0;
                         setList(next);
                       }}
-                      className="w-full px-2 py-1 bg-brand-surface-lowest border border-brand-outline rounded text-amber-400 font-mono font-bold text-center focus:border-brand-primary outline-none"
+                      className="w-full px-2 py-1 bg-brand-surface-lowest border border-brand-outline rounded text-warning font-mono tabular-nums font-bold text-center focus:border-brand-primary outline-none"
                     />
-                    <span className="absolute right-2 top-1 text-[11px] text-brand-on-surface-variant">%</span>
+                    <span className="absolute right-2 top-1 text-xs text-brand-on-surface-variant">%</span>
                   </div>
                   <input
                     type="text"
@@ -236,7 +217,7 @@ export default function ShipInflationIndexModal({
                           onSaveRates(list);
                           onClose();
                         }}
-                        className="px-2 py-1 bg-brand-primary/20 hover:bg-brand-primary/30 text-brand-primary border border-brand-primary/30 rounded text-[11px] font-bold transition-colors cursor-pointer"
+                        className="px-2 py-1 bg-brand-primary/20 hover:bg-brand-primary/30 text-brand-primary border border-brand-primary/30 rounded text-xs font-bold transition-colors cursor-pointer"
                         title="이 물가상승률을 벌크재 지표로 바로 적용"
                       >
                         적용
@@ -245,7 +226,7 @@ export default function ShipInflationIndexModal({
                     <button
                       type="button"
                       onClick={() => handleDeleteRow(idx)}
-                      className="p-1 text-brand-on-surface-variant hover:text-rose-400 hover:bg-rose-500/10 rounded transition-colors cursor-pointer"
+                      className="p-1 text-brand-on-surface-variant hover:text-danger hover:bg-danger-soft rounded transition-colors cursor-pointer"
                       title="삭제"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -264,31 +245,14 @@ export default function ShipInflationIndexModal({
                 <Plus className="w-3.5 h-3.5 text-brand-primary" />
                 항목 추가
               </button>
-              <span className="text-[11px] text-brand-on-surface-variant">
+              <span className="text-xs text-brand-on-surface-variant">
                 총 {list.length}개의 호선별 물가지수 등록됨
               </span>
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 py-3 border-t border-brand-outline-variant bg-brand-surface-high flex items-center justify-end gap-2.5">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-brand-surface border border-brand-outline text-xs font-medium text-brand-on-surface hover:bg-brand-surface-highest transition-colors cursor-pointer"
-          >
-            닫기
-          </button>
-          <button
-            onClick={handleSave}
-            className="px-5 py-2 rounded-lg bg-brand-primary hover:bg-brand-primary/90 text-xs font-bold text-brand-on-primary flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
-          >
-            <Check className="w-4 h-4" />
-            물가지수 목록 저장
-          </button>
-        </div>
       </div>
-    </div>,
-    document.body
+    </ConfirmDialog>
   );
 }

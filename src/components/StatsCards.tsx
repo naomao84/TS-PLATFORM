@@ -1,304 +1,304 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Activity, AlertTriangle, Users, CheckCircle, BarChart2, PieChart, X, GripVertical, Plus, Trash2 } from 'lucide-react';
-import { Requirement, Column, CardItem } from '../types';
-import type { Dispatch, SetStateAction } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import {
+  FileText,
+  CheckCircle2,
+  AlertTriangle,
+  GripVertical,
+  LayoutGrid,
+  Trash2,
+  Users,
+  PieChart,
+} from 'lucide-react';
+import { Requirement, Column, CardItem } from '../types';
+import { Badge, Card } from '../shared/ui';
 
 export interface DashboardFilterCommand {
-  type: 'clear_all' | 'status_not_done' | 'assignee' | 'priority_high' | 'priority_medium' | 'priority_low' | 'custom_column';
-  value?: string; // assignee name for 'assignee' type or value for 'custom_column'
-  columnId?: string; // for 'custom_column' type
+  type:
+    | 'clear_all'
+    | 'status_not_done'
+    | 'assignee'
+    | 'priority_high'
+    | 'priority_medium'
+    | 'priority_low'
+    | 'custom_column';
+  value?: string;
+  columnId?: string;
 }
 
-interface StatsCardsProps {
+export interface StatsCardsProps {
   requirements: Requirement[];
   columns: Column[];
-  openComingSoonModal: (featureName: string) => void;
-  onDashboardFilter?: (filter: DashboardFilterCommand | null) => void;
+  openComingSoonModal?: (featureName: string) => void;
+  onDashboardFilter?: (filter: DashboardFilterCommand) => void;
   configs?: CardItem[];
   onConfigsChange?: (configs: CardItem[]) => void;
 }
 
-function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDashboardFilter, configs, onConfigsChange }: StatsCardsProps) {
-  // Load saved card configs from localStorage
-  const defaultCards: CardItem[] = [
-    { id: 'card_assignees', config: 'assignees', columns: 4 },
-    { id: 'card_status', config: 'status' },
-    { id: 'card_compliance', config: 'compliance' },
-    { id: 'card_design_impact', config: 'design_impact' },
-  ];
+const DEFAULT_CARDS: CardItem[] = [
+  { id: 'card_assignees', config: 'assignees', columns: 4 },
+  { id: 'card_status', config: 'status' },
+  { id: 'card_compliance', config: 'compliance' },
+  { id: 'card_design_impact', config: 'design_impact' },
+];
 
-  const [cards, setCards] = useState<CardItem[]>(() => {
-    if (configs && configs.length > 0) return configs;
-    return defaultCards;
-  });
+function StatsCardsComponent({
+  requirements,
+  columns,
+  onDashboardFilter,
+  configs,
+  onConfigsChange,
+}: StatsCardsProps) {
+  const [cards, setCards] = useState<CardItem[]>(() =>
+    configs && configs.length > 0 ? configs : DEFAULT_CARDS
+  );
 
-  // Sync from props if they change externally
   useEffect(() => {
     if (configs && configs.length > 0) {
       setCards(configs);
     }
   }, [configs]);
 
-  const updateCards = (updater: React.SetStateAction<CardItem[]>, skipGlobalSync = false) => {
-    setCards(prev => {
+  const updateCards = (
+    updater: CardItem[] | ((prev: CardItem[]) => CardItem[]),
+    skipPropagate = false
+  ) => {
+    setCards((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater;
-      if (onConfigsChange && !skipGlobalSync) {
+      if (onConfigsChange && !skipPropagate) {
         onConfigsChange(next);
       }
       return next;
     });
   };
 
-  // Context Menus
-  const [cardOptionsMenu, setCardOptionsMenu] = useState<{ visible: boolean, x: number, y: number, cardId: string | null }>({
-    visible: false, x: 0, y: 0, cardId: null
-  });
-  const [addCardMenu, setAddCardMenu] = useState<{ visible: boolean, x: number, y: number }>({
-    visible: false, x: 0, y: 0
-  });
+  const [cardContextMenu, setCardContextMenu] = useState<{
+    visible: boolean;
+    x: number;
+    y: number;
+    cardId: string | null;
+  }>({ visible: false, x: 0, y: 0, cardId: null });
+
+  const [boardContextMenu, setBoardContextMenu] = useState<{
+    visible: boolean;
+    x: number;
+    y: number;
+  }>({ visible: false, x: 0, y: 0 });
 
   const [editingTitleId, setEditingTitleId] = useState<string | null>(null);
-  const [editTitleValue, setEditTitleValue] = useState("");
+  const [tempTitle, setTempTitle] = useState('');
 
-  const cardOptionsRef = useRef<HTMLDivElement>(null);
-  const addCardRef = useRef<HTMLDivElement>(null);
+  const cardMenuRef = useRef<HTMLDivElement>(null);
+  const boardMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (cardOptionsRef.current && !cardOptionsRef.current.contains(e.target as Node)) {
-        setCardOptionsMenu(prev => ({ ...prev, visible: false }));
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (cardMenuRef.current && !cardMenuRef.current.contains(e.target as Node)) {
+        setCardContextMenu((prev) => ({ ...prev, visible: false }));
       }
-      if (addCardRef.current && !addCardRef.current.contains(e.target as Node)) {
-        setAddCardMenu(prev => ({ ...prev, visible: false }));
+      if (boardMenuRef.current && !boardMenuRef.current.contains(e.target as Node)) {
+        setBoardContextMenu((prev) => ({ ...prev, visible: false }));
       }
     };
-    if (cardOptionsMenu.visible || addCardMenu.visible) {
-      document.addEventListener('mousedown', handleClickOutside);
+    if (cardContextMenu.visible || boardContextMenu.visible) {
+      document.addEventListener('mousedown', handleOutsideClick);
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [cardOptionsMenu.visible, addCardMenu.visible]);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [cardContextMenu.visible, boardContextMenu.visible]);
 
-  // Drag & Drop State
-  const [draggedCardId, setDraggedCardId] = useState<string | null>(null);
-  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
 
-  const handleDragStart = (e: React.DragEvent, cardId: string) => {
-    setDraggedCardId(cardId);
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, id: string) => {
+    setDraggedId(id);
     e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', cardId);
-    const el = e.currentTarget as HTMLElement;
-    setTimeout(() => el.style.opacity = '0.4', 0);
+    e.dataTransfer.setData('text/plain', id);
+    const target = e.currentTarget;
+    setTimeout(() => {
+      target.style.opacity = '0.4';
+    }, 0);
   };
 
-  const handleDragEnd = (e: React.DragEvent) => {
-    (e.currentTarget as HTMLElement).style.opacity = '1';
-    setDraggedCardId(null);
-    setDragOverCardId(null);
+  const handleDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+    e.currentTarget.style.opacity = '1';
+    setDraggedId(null);
+    setDragOverId(null);
   };
 
-  const handleDragOver = (e: React.DragEvent, cardId: string) => {
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>, id: string) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
-    if (draggedCardId && cardId !== draggedCardId) {
-      setDragOverCardId(cardId);
+    if (draggedId && id !== draggedId) {
+      setDragOverId(id);
     }
   };
 
-  const handleDrop = (e: React.DragEvent, targetCardId: string) => {
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>, targetId: string) => {
     e.preventDefault();
-    if (!draggedCardId || draggedCardId === targetCardId) return;
-    
-    updateCards(prev => {
-      const dragIdx = prev.findIndex(c => c.id === draggedCardId);
-      const dropIdx = prev.findIndex(c => c.id === targetCardId);
-      if (dragIdx === -1 || dropIdx === -1) return prev;
-      
+    if (!draggedId || draggedId === targetId) return;
+    updateCards((prev) => {
+      const fromIdx = prev.findIndex((c) => c.id === draggedId);
+      const toIdx = prev.findIndex((c) => c.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return prev;
       const next = [...prev];
-      const [removed] = next.splice(dragIdx, 1);
-      next.splice(dropIdx, 0, removed);
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
       return next;
     });
-    
-    setDraggedCardId(null);
-    setDragOverCardId(null);
+    setDraggedId(null);
+    setDragOverId(null);
   };
 
-  const handleContextMenu = (e: React.MouseEvent, cardId: string) => {
+  const handleCardContextMenu = (e: React.MouseEvent, cardId: string) => {
     e.preventDefault();
     e.stopPropagation();
-    // Use raw client coordinates for maximum reliability.
-    // Shift menu upwards or leftwards if clicked near the bottom/right edges.
-    const screenW = document.documentElement.clientWidth || window.innerWidth;
-    const screenH = document.documentElement.clientHeight || window.innerHeight;
-    const x = e.clientX > screenW - 220 ? screenW - 220 : e.clientX;
-    const y = e.clientY > screenH - 300 ? screenH - 300 : e.clientY;
-    
-    setCardOptionsMenu({ visible: true, x, y, cardId });
-    setAddCardMenu(prev => ({ ...prev, visible: false }));
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = document.documentElement.clientHeight || window.innerHeight;
+    const x = e.clientX > vw - 220 ? vw - 220 : e.clientX;
+    const y = e.clientY > vh - 300 ? vh - 300 : e.clientY;
+    setCardContextMenu({ visible: true, x, y, cardId });
+    setBoardContextMenu((prev) => ({ ...prev, visible: false }));
   };
 
   const handleMatchRowHeight = () => {
-    if (!cardOptionsMenu.cardId) return;
-    const container = document.getElementById('statistics-dashboard');
-    const currentEl = document.getElementById(cardOptionsMenu.cardId);
-    if (!container || !currentEl) return;
-
-    const rowOffset = currentEl.offsetTop;
-    const targetHeight = currentEl.offsetHeight;
-    const children = Array.from(container.children) as HTMLElement[];
-    const idsInRow: string[] = [];
-
-    children.forEach(child => {
-      if (child.id && Math.abs(child.offsetTop - rowOffset) < 20) {
-        idsInRow.push(child.id);
+    if (!cardContextMenu.cardId) return;
+    const board = document.getElementById('statistics-dashboard');
+    const targetEl = document.getElementById(cardContextMenu.cardId);
+    if (!board || !targetEl) return;
+    const topPos = targetEl.offsetTop;
+    const heightVal = targetEl.offsetHeight;
+    const rowIds: string[] = [];
+    Array.from(board.children).forEach((child) => {
+      const el = child as HTMLElement;
+      if (el.id && Math.abs(el.offsetTop - topPos) < 20) {
+        rowIds.push(el.id);
       }
     });
-
-    updateCards(prev => prev.map(c => idsInRow.includes(c.id) ? { ...c, height: targetHeight } : c));
-    setCardOptionsMenu(prev => ({ ...prev, visible: false }));
+    updateCards((prev) =>
+      prev.map((c) => (rowIds.includes(c.id) ? { ...c, height: heightVal } : c))
+    );
+    setCardContextMenu((prev) => ({ ...prev, visible: false }));
   };
 
-  const handleAddCardButton = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const screenW = document.documentElement.clientWidth || window.innerWidth;
-    const screenH = document.documentElement.clientHeight || window.innerHeight;
-    const x = e.clientX > screenW - 260 ? screenW - 260 : e.clientX;
-    const y = e.clientY > screenH - 420 ? screenH - 420 : e.clientY;
-
-    setAddCardMenu({ visible: true, x, y });
-    setCardOptionsMenu(prev => ({ ...prev, visible: false }));
-  };
-
-  const handleAddCard = (colId: string) => {
+  const handleAddCard = (configKey: string) => {
     const newCard: CardItem = {
-      id: `card_${colId}_${Date.now()}`,
-      config: colId,
-      width: 320 // default width
+      id: `card_${configKey}_${Date.now()}`,
+      config: configKey,
+      width: 320,
     };
-    updateCards(prev => [...prev, newCard]);
-    setAddCardMenu(prev => ({ ...prev, visible: false }));
+    updateCards((prev) => [...prev, newCard]);
+    setBoardContextMenu((prev) => ({ ...prev, visible: false }));
   };
 
   const handleDeleteCard = () => {
-    if (cardOptionsMenu.cardId) {
-      updateCards(prev => prev.filter(c => c.id !== cardOptionsMenu.cardId));
+    if (cardContextMenu.cardId) {
+      updateCards((prev) => prev.filter((c) => c.id !== cardContextMenu.cardId));
     }
-    setCardOptionsMenu(prev => ({ ...prev, visible: false }));
+    setCardContextMenu((prev) => ({ ...prev, visible: false }));
   };
 
-  const handleUpdateCard = (updates: Partial<CardItem>) => {
-    if (cardOptionsMenu.cardId) {
-      updateCards(prev => prev.map(c => 
-        c.id === cardOptionsMenu.cardId ? { ...c, ...updates } : c
-      ));
-    }
+  const handleUpdateActiveCard = (patch: Partial<CardItem>) => {
+    if (!cardContextMenu.cardId) return;
+    updateCards((prev) =>
+      prev.map((c) => (c.id === cardContextMenu.cardId ? { ...c, ...patch } : c))
+    );
   };
 
-  // Computed stats
   const totalCount = requirements.length;
-  const isReqDone = (req: Requirement) => {
-    const s = req.status as string || 'TODO';
-    return s === 'DONE' || s === '검토완료';
+  const isDone = (r: Requirement) => {
+    const s = r.status || 'TODO';
+    return s === 'DONE' || (s as string) === '검토완료';
   };
-  const doneCount = requirements.filter(isReqDone).length;
-  const progressPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-  const highRiskCount = requirements.filter(r => r.priority === 'HIGH').length;
-  const medRiskCount = requirements.filter(r => r.priority === 'MEDIUM').length;
-  const lowRiskCount = requirements.filter(r => r.priority === 'LOW').length;
+  const doneCount = requirements.filter(isDone).length;
+  const progressPercent = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+  const highCount = requirements.filter((r) => r.priority === 'HIGH').length;
+  const mediumCount = requirements.filter((r) => r.priority === 'MEDIUM').length;
+  const lowCount = requirements.filter((r) => r.priority === 'LOW').length;
 
-  // Assignee stats
-  const assigneeStats = React.useMemo(() => {
-    const stats: Record<string, { total: number, done: number }> = {};
-    requirements.forEach(req => {
-      req.assignees?.forEach(a => {
-        if (!stats[a.name]) stats[a.name] = { total: 0, done: 0 };
-        stats[a.name].total++;
-        if (isReqDone(req)) stats[a.name].done++;
+  const assigneeStats = useMemo(() => {
+    const map: Record<string, { total: number; done: number }> = {};
+    requirements.forEach((r) => {
+      r.assignees?.forEach((a) => {
+        if (!map[a.name]) map[a.name] = { total: 0, done: 0 };
+        map[a.name].total++;
+        if (isDone(r)) map[a.name].done++;
       });
     });
-    // Sort by incomplete tasks (total - done) descending
-    return Object.entries(stats).sort((a, b) => {
-      const incompleteA = a[1].total - a[1].done;
-      const incompleteB = b[1].total - b[1].done;
-      return incompleteB - incompleteA;
+    return Object.entries(map).sort((a, b) => {
+      const remA = a[1].total - a[1].done;
+      const remB = b[1].total - b[1].done;
+      return remB - remA;
     });
   }, [requirements]);
 
-  // Aggregatable columns (for custom cards)
-  const aggregatableColumns = columns.filter(c =>
-    !['id', 'title', 'custom_kr', 'custom_en'].includes(c.id)
+  const aggregatableColumns = columns.filter(
+    (c) => !['id', 'title', 'custom_kr', 'custom_en'].includes(c.id)
   );
 
-  // Render individual card content
-  const renderCardContent = (card: CardItem) => {
-    const { config, maxRows } = card;
-    const isFirstRow = ['total', 'progress', 'high_risk'].includes(config);
+  const renderEditableTitle = (card: CardItem, defaultLabel: string, isCompactHeader: boolean) => {
+    const isEditing = editingTitleId === card.id;
+    if (isEditing) {
+      return (
+        <input
+          autoFocus
+          value={tempTitle}
+          onChange={(e) => setTempTitle(e.target.value)}
+          onBlur={() => {
+            updateCards((prev) =>
+              prev.map((c) => (c.id === card.id ? { ...c, customTitle: tempTitle } : c))
+            );
+            setEditingTitleId(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur();
+          }}
+          className="bg-[var(--sys-surface-subtle)] border border-[var(--sys-accent)] rounded-[4px] px-1.5 py-0.5 text-xs font-semibold text-[var(--sys-fg-primary)] outline-none w-full min-w-[60px]"
+        />
+      );
+    }
 
-    const renderTitle = (defaultTitle: string) => {
-      const isEditing = editingTitleId === card.id;
-      if (isFirstRow) {
-        return isEditing ? (
-          <input 
-            autoFocus
-            value={editTitleValue}
-            onChange={e => setEditTitleValue(e.target.value)}
-            onBlur={() => { handleUpdateCard({ customTitle: editTitleValue }); setEditingTitleId(null); }}
-            onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }}
-            className="bg-brand-surface border border-brand-primary/50 rounded px-1.5 py-0.5 text-[12px] font-semibold text-slate-200 outline-none w-full min-w-[50px]"
-          />
-        ) : (
-          <h3 
-            className="text-[13px] font-semibold text-slate-400 tracking-wide truncate cursor-text hover:text-slate-300 px-1 -ml-1 rounded transition-colors"
-            onClick={(e) => { e.stopPropagation(); setEditingTitleId(card.id); setEditTitleValue(card.customTitle || defaultTitle); }}
-            title="클릭하여 제목 변경"
-          >
-            {card.customTitle || defaultTitle}
-          </h3>
-        );
-      } else {
-        return isEditing ? (
-          <input 
-            autoFocus
-            value={editTitleValue}
-            onChange={e => setEditTitleValue(e.target.value)}
-            onBlur={() => { handleUpdateCard({ customTitle: editTitleValue }); setEditingTitleId(null); }}
-            onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }}
-            className="font-bold text-base text-brand-on-surface bg-transparent outline-none border-none hover:bg-brand-surface-high rounded px-1 -ml-1 w-full max-w-[300px]"
-          />
-        ) : (
-          <h3 
-            className="font-bold text-base text-brand-on-surface truncate cursor-text hover:bg-brand-surface-high px-1 -ml-1 rounded transition-colors inline-block"
-            onClick={(e) => { e.stopPropagation(); setEditingTitleId(card.id); setEditTitleValue(card.customTitle || defaultTitle); }}
-            title="클릭하여 제목 변경"
-          >
-            {card.customTitle || defaultTitle}
-          </h3>
-        );
-      }
-    };
+    return (
+      <h3
+        onClick={(e) => {
+          e.stopPropagation();
+          setEditingTitleId(card.id);
+          setTempTitle(card.customTitle || defaultLabel);
+        }}
+        title="클릭하여 제목 변경"
+        className={
+          isCompactHeader
+            ? 'type-caption text-[var(--sys-fg-secondary)] truncate cursor-text hover:text-[var(--sys-fg-primary)] px-1 -ml-1 rounded-[4px] transition-colors'
+            : 'type-section-title text-[var(--sys-fg-primary)] truncate cursor-text hover:bg-[var(--sys-surface-subtle)] px-1 -ml-1 rounded-[4px] transition-colors inline-block'
+        }
+      >
+        {card.customTitle || defaultLabel}
+      </h3>
+    );
+  };
+
+  const renderCardBody = (card: CardItem) => {
+    const { config, maxRows } = card;
+    const isFixedKpi = ['total', 'progress', 'high_risk'].includes(config);
 
     if (config === 'total') {
       return (
-        <div 
+        <div
           className="flex flex-col h-full justify-between cursor-pointer group/clickable"
           onClick={() => onDashboardFilter?.({ type: 'clear_all' })}
           title="클릭하면 모든 필터가 초기화됩니다"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center shrink-0">
-              <Activity className="w-4 h-4 text-blue-400" />
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <FileText className="w-4 h-4 text-[var(--sys-accent)] shrink-0" />
+              {renderEditableTitle(card, '전체 요구조건', isFixedKpi)}
             </div>
-            {renderTitle('전체 요구조건')}
+            <Badge tone="accent">TOTAL</Badge>
           </div>
-          <div className="flex items-end mt-auto">
-            <span className="text-[32px] font-black tracking-tight leading-none text-slate-200">{totalCount}</span>
+          <div className="flex items-baseline justify-between pt-2 border-t border-[var(--sys-border-default)] mt-auto">
+            <span className="text-xs text-[var(--sys-fg-muted)]">등록된 전체 안건</span>
+            <span className="num-cell text-3xl font-bold tracking-tight leading-none text-[var(--sys-fg-primary)]">
+              {totalCount.toLocaleString()}
+            </span>
           </div>
         </div>
       );
@@ -306,80 +306,170 @@ function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDas
 
     if (config === 'progress') {
       return (
-        <div 
+        <div
           className="flex flex-col h-full justify-between cursor-pointer group/clickable"
           onClick={() => onDashboardFilter?.({ type: 'status_not_done' })}
           title="클릭하면 진행중인 항목만 필터링됩니다"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center shrink-0">
-              <CheckCircle className="w-4 h-4 text-brand-success" />
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <CheckCircle2 className="w-4 h-4 text-[var(--status-success-fg)] shrink-0" />
+              {renderEditableTitle(card, '검토 진행률', isFixedKpi)}
             </div>
-            {renderTitle('검토 진행률')}
+            <Badge tone="success" withDot>
+              진행률
+            </Badge>
           </div>
-          <div className="flex items-end gap-3 mt-auto">
-            <span className="text-[32px] font-black tracking-tight text-brand-success leading-none">{progressPct}%</span>
-            <span className="text-[11px] text-brand-on-surface-variant font-medium mb-[4px] tracking-wide">{doneCount} / {totalCount} 완료</span>
+          <div className="flex items-baseline justify-between gap-3 pt-2 border-t border-[var(--sys-border-default)] mt-auto">
+            <span className="num-cell text-xs text-[var(--sys-fg-secondary)] font-medium">
+              {doneCount.toLocaleString()} / {totalCount.toLocaleString()} 완료
+            </span>
+            <span className="num-cell text-3xl font-bold tracking-tight text-[var(--status-success-fg)] leading-none">
+              {progressPercent}%
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    if (config === 'high_risk') {
+      return (
+        <div className="flex flex-col h-full justify-between">
+          <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertTriangle className="w-4 h-4 text-[var(--status-danger-fg)] shrink-0" />
+              {renderEditableTitle(card, '위험건수', isFixedKpi)}
+            </div>
+            <Badge tone={highCount > 0 ? 'danger' : 'neutral'} withDot={highCount > 0}>
+              우선순위
+            </Badge>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-[var(--sys-border-default)] mt-auto w-full">
+            <button
+              type="button"
+              onClick={() => onDashboardFilter?.({ type: 'priority_high' })}
+              title="클릭하면 높음 항목만 필터링됩니다"
+              className="flex flex-col items-center py-1 rounded-[4px] hover:bg-[var(--sys-surface-subtle)] transition-colors cursor-pointer"
+            >
+              <span className="text-xs text-[var(--sys-fg-muted)]">높음</span>
+              <span
+                className={`num-cell text-lg font-bold leading-tight ${
+                  highCount > 0 ? 'text-[var(--status-danger-fg)]' : 'text-[var(--sys-fg-muted)]'
+                }`}
+              >
+                {highCount.toLocaleString()}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onDashboardFilter?.({ type: 'priority_medium' })}
+              title="클릭하면 중간 항목만 필터링됩니다"
+              className="flex flex-col items-center py-1 rounded-[4px] border-x border-[var(--sys-border-default)] hover:bg-[var(--sys-surface-subtle)] transition-colors cursor-pointer"
+            >
+              <span className="text-xs text-[var(--sys-fg-muted)]">중간</span>
+              <span
+                className={`num-cell text-lg font-bold leading-tight ${
+                  mediumCount > 0 ? 'text-[var(--status-warning-fg)]' : 'text-[var(--sys-fg-muted)]'
+                }`}
+              >
+                {mediumCount.toLocaleString()}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onDashboardFilter?.({ type: 'priority_low' })}
+              title="클릭하면 낮음 항목만 필터링됩니다"
+              className="flex flex-col items-center py-1 rounded-[4px] hover:bg-[var(--sys-surface-subtle)] transition-colors cursor-pointer"
+            >
+              <span className="text-xs text-[var(--sys-fg-muted)]">낮음</span>
+              <span className="num-cell text-lg font-bold leading-tight text-[var(--sys-fg-secondary)]">
+                {lowCount.toLocaleString()}
+              </span>
+            </button>
           </div>
         </div>
       );
     }
 
     if (config === 'assignees') {
-      const displayStats = maxRows ? assigneeStats.slice(0, maxRows) : assigneeStats;
+      const visibleAssignees = maxRows ? assigneeStats.slice(0, maxRows) : assigneeStats;
+      const colCount = card.columns || 1;
       return (
         <div className="flex flex-col h-full">
-          <div className="flex items-center mb-3 justify-between cursor-grab active:cursor-grabbing">
-            <div className="flex items-center flex-1">
-              <div className="text-brand-on-surface-variant flex items-center justify-center mr-1">
-                <GripVertical size={16} />
-              </div>
-              <div className="flex items-center flex-1 min-w-0">
-                {renderTitle('담당자별 현황')}
-                <span className="text-[10px] text-brand-on-surface-variant font-normal ml-2 whitespace-nowrap">미완료 건수 기준</span>
+          <div className="flex items-center mb-2.5 justify-between cursor-grab active:cursor-grabbing">
+            <div className="flex items-center flex-1 min-w-0">
+              <GripVertical className="w-4 h-4 text-[var(--sys-fg-muted)] mr-1 shrink-0" />
+              <div className="flex items-center flex-1 min-w-0 gap-2">
+                {renderEditableTitle(card, '담당자별 현황', false)}
+                <Badge tone="neutral">미완료 건수 기준</Badge>
               </div>
             </div>
           </div>
-          <div className="flex-1 overflow-auto bg-brand-surface-high border border-brand-outline-variant rounded-lg flex flex-col p-2 custom-scrollbar">
-            {displayStats.length === 0 ? (
-              <p className="text-[11px] text-slate-600 italic">배정된 항목이 없습니다</p>
+
+          <div className="flex-1 overflow-auto bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-[4px] flex flex-col p-2 custom-scrollbar">
+            {visibleAssignees.length === 0 ? (
+              <p className="text-xs text-[var(--sys-fg-muted)] italic p-2">
+                배정된 항목이 없습니다
+              </p>
             ) : (
-              <div className="flex flex-row gap-4 flex-wrap overflow-visible items-stretch h-full">
-                {Array.from({ length: card.columns || 1 }).map((_, chunkIndex) => {
-                  const numCols = card.columns || 1;
-                  const chunkSize = Math.ceil(displayStats.length / numCols);
-                  const chunk = displayStats.slice(chunkIndex * chunkSize, (chunkIndex + 1) * chunkSize);
-                  if (chunk.length === 0) return null;
-                  
+              <div className="flex flex-row gap-3 flex-wrap overflow-visible items-stretch h-full">
+                {Array.from({ length: colCount }).map((_, colIdx) => {
+                  const perCol = Math.ceil(visibleAssignees.length / colCount);
+                  const slice = visibleAssignees.slice(colIdx * perCol, (colIdx + 1) * perCol);
+                  if (slice.length === 0) return null;
                   return (
-                    <div key={chunkIndex} className="flex-1 min-w-[150px] flex flex-col bg-brand-surface border border-brand-outline-variant/40 rounded overflow-hidden text-sm h-full">
-                      <table className="w-full text-left text-sm">
-                        <thead className="bg-brand-surface-highest sticky top-0 z-10 shadow-sm h-8">
+                    <div
+                      key={colIdx}
+                      className="flex-1 min-w-[150px] flex flex-col bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] rounded-[4px] overflow-hidden text-xs h-full"
+                    >
+                      <table className="w-full text-left border-collapse">
+                        <thead className="bg-[var(--sys-surface-subtle)] sticky top-0 z-10 h-7">
                           <tr>
-                            <th className="px-2 py-1 border-b border-brand-outline-variant/40 text-center text-brand-on-surface-variant font-semibold h-8">담당자</th>
-                            <th className="px-2 py-1 border-b border-brand-outline-variant/40 text-right text-brand-on-surface-variant font-semibold w-[120px] h-8">진척 (완료/전체)</th>
+                            <th className="px-2 py-1 border-b border-[var(--sys-border-default)] text-center type-caption text-[var(--sys-fg-secondary)]">
+                              담당자
+                            </th>
+                            <th className="px-2 py-1 border-b border-[var(--sys-border-default)] text-right type-caption text-[var(--sys-fg-secondary)] w-[115px]">
+                              진척 (완료/전체)
+                            </th>
                           </tr>
                         </thead>
                         <tbody>
-                          {chunk.map(([name, { total, done }], i) => {
-                            const isComplete = total === done;
+                          {slice.map(([name, { total, done }], rIdx) => {
+                            const allDone = total === done;
                             const pct = total > 0 ? Math.round((done / total) * 100) : 0;
                             return (
-                              <tr 
-                                key={i} 
-                                className="border-b border-brand-outline-variant/40 hover:bg-brand-surface-high cursor-pointer transition-colors group/assignee"
-                                onClick={() => onDashboardFilter?.({ type: 'assignee', value: name })}
+                              <tr
+                                key={rIdx}
+                                onClick={() =>
+                                  onDashboardFilter?.({ type: 'assignee', value: name })
+                                }
                                 title="클릭하면 해당 담당자로 필터링됩니다"
+                                className="border-b border-[var(--sys-border-default)] hover:bg-[var(--sys-surface-subtle)] cursor-pointer transition-colors group/assignee"
                               >
-                                <td className={`px-2 py-1 truncate max-w-[100px] text-center align-middle font-medium transition-colors ${isComplete ? 'text-brand-on-surface-variant' : 'text-brand-on-surface group-hover/assignee:text-brand-primary'}`}>
+                                <td
+                                  className={`px-2 py-1 truncate max-w-[100px] text-center align-middle font-medium transition-colors ${
+                                    allDone
+                                      ? 'text-[var(--sys-fg-muted)]'
+                                      : 'text-[var(--sys-fg-primary)] group-hover/assignee:text-[var(--sys-accent)]'
+                                  }`}
+                                >
                                   {name}
                                 </td>
-                                <td className="px-2 py-1 align-middle text-right text-brand-on-surface-variant">
+                                <td className="px-2 py-1 align-middle text-right text-[var(--sys-fg-secondary)] num-cell">
                                   <div className="flex items-center justify-end gap-2 shrink-0">
                                     <span className="inline-block min-w-[44px] whitespace-nowrap text-right">
-                                      <span className={isComplete ? "text-brand-on-surface-variant" : "text-brand-primary/90 font-medium"}>{done}</span> / {total}
+                                      <span
+                                        className={
+                                          allDone
+                                            ? 'text-[var(--sys-fg-muted)]'
+                                            : 'text-[var(--sys-accent)] font-semibold'
+                                        }
+                                      >
+                                        {done}
+                                      </span>{' '}
+                                      / {total}
                                     </span>
-                                    <span className="inline-block min-w-[36px] text-right">
+                                    <span className="inline-block min-w-[34px] text-right font-medium">
                                       {pct}%
                                     </span>
                                   </div>
@@ -399,60 +489,24 @@ function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDas
       );
     }
 
-    if (config === 'high_risk') {
+    // Custom column aggregation card
+    const targetCol = aggregatableColumns.find((c) => c.id === config);
+    if (!targetCol) {
       return (
-        <div className="flex flex-col h-full justify-between">
-          <div className="flex items-center gap-2 mb-2 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-4 h-4 text-rose-400" />
-            </div>
-            {renderTitle('위험건수')}
-          </div>
-          <div className="flex items-end gap-2 mt-auto w-full">
-            <div 
-              className="flex flex-1 items-end justify-center cursor-pointer hover:bg-white/5 rounded transition-colors group/clickable"
-              onClick={() => onDashboardFilter?.({ type: 'priority_high' })}
-              title="클릭하면 높음 항목만 필터링됩니다"
-            >
-              <span className={`text-[24px] font-black tracking-tight leading-none mb-[2px] ${highRiskCount > 0 ? 'text-rose-400' : 'text-slate-600'}`}>높음 {highRiskCount}</span>
-            </div>
-            <div 
-              className="flex flex-1 items-end justify-center cursor-pointer hover:bg-white/5 rounded transition-colors group/clickable"
-              onClick={() => onDashboardFilter?.({ type: 'priority_medium' })}
-              title="클릭하면 중간 항목만 필터링됩니다"
-            >
-              <span className={`text-[24px] font-black tracking-tight leading-none mb-[2px] ${medRiskCount > 0 ? 'text-amber-400' : 'text-slate-600'}`}>중간 {medRiskCount}</span>
-            </div>
-            <div 
-              className="flex flex-1 items-end justify-center cursor-pointer hover:bg-white/5 rounded transition-colors group/clickable"
-              onClick={() => onDashboardFilter?.({ type: 'priority_low' })}
-              title="클릭하면 낮음 항목만 필터링됩니다"
-            >
-              <span className={`text-[24px] font-black tracking-tight leading-none mb-[2px] ${lowRiskCount > 0 ? 'text-slate-400' : 'text-slate-600'}`}>낮음 {lowRiskCount}</span>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    // Dynamic column-based aggregation card
-    const col = aggregatableColumns.find(c => c.id === config);
-    if (!col) {
-      return (
-        <div className="flex flex-col h-full justify-center items-center text-slate-500 text-[11px]">
-          <BarChart2 className="w-4 h-4 mb-1" />
+        <div className="flex flex-col h-full justify-center items-center text-[var(--sys-fg-muted)] text-xs">
+          <LayoutGrid className="w-4 h-4 mb-1" />
           <span>데이터 없음</span>
         </div>
       );
     }
 
-    const translateLabel = (cId: string, val: string) => {
-      if (cId === 'status') {
+    const formatValueLabel = (colId: string, val: string) => {
+      if (colId === 'status') {
         if (val === 'TODO') return '대기중';
         if (val === 'IN_PROGRESS') return '검토중';
         if (val === 'DONE') return '검토완료';
       }
-      if (cId === 'priority') {
+      if (colId === 'priority') {
         if (val === 'HIGH') return '높음';
         if (val === 'MEDIUM') return '중간';
         if (val === 'LOW') return '낮음';
@@ -460,117 +514,154 @@ function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDas
       return val;
     };
 
-    const isReqDone = (req: any) => {
-      const s = req.status as string || 'TODO';
-      return s === 'DONE' || s === '검토완료';
-    };
-
-    const counts: Record<string, { total: number, done: number }> = {};
-    requirements.forEach(req => {
-      let val: string | undefined = undefined;
-      if (col.id === 'priority') val = req.priority || 'MEDIUM';
-      else if (col.id === 'status') {
-        const s = req.status as string || 'TODO';
-        val = (s === 'TODO' || s === '대기중') ? 'TODO' : 
-              (s === 'IN_PROGRESS' || s === '검토중') ? 'IN_PROGRESS' :
-              (s === 'DONE' || s === '검토완료') ? 'DONE' : 'TODO';
-      }
-      else if (col.id === 'assignees') {
-        req.assignees?.forEach(a => { 
-          if (!counts[a.name]) counts[a.name] = { total: 0, done: 0 };
-          counts[a.name].total++;
-          if (isReqDone(req)) counts[a.name].done++;
+    const countsMap: Record<string, { total: number; done: number }> = {};
+    requirements.forEach((req) => {
+      let val: string | undefined;
+      if (targetCol.id === 'priority') {
+        val = req.priority || 'MEDIUM';
+      } else if (targetCol.id === 'status') {
+        const s = req.status || 'TODO';
+        val =
+          s === 'TODO' || (s as string) === '대기중'
+            ? 'TODO'
+            : s === 'IN_PROGRESS' || (s as string) === '검토중'
+              ? 'IN_PROGRESS'
+              : s === 'DONE' || (s as string) === '검토완료'
+                ? 'DONE'
+                : 'TODO';
+      } else if (targetCol.id === 'assignees') {
+        req.assignees?.forEach((a) => {
+          if (!countsMap[a.name]) countsMap[a.name] = { total: 0, done: 0 };
+          countsMap[a.name].total++;
+          if (isDone(req)) countsMap[a.name].done++;
         });
         return;
-      } else if (col.isCustom) {
-        const rawVal = req.customColumns?.[col.id];
-        if (rawVal) {
-          const splitVals = String(rawVal).split(/[\s,/]+/).map(s => s.trim()).filter(Boolean);
-          splitVals.forEach(v => {
-            const translatedVal = translateLabel(col.id, v);
-            if (!counts[translatedVal]) counts[translatedVal] = { total: 0, done: 0 };
-            counts[translatedVal].total++;
-            if (isReqDone(req)) counts[translatedVal].done++;
-          });
+      } else if (targetCol.isCustom) {
+        const raw = req.customColumns?.[targetCol.id];
+        if (raw) {
+          String(raw)
+            .split(/[\s,/]+/)
+            .map((token) => token.trim())
+            .filter(Boolean)
+            .forEach((token) => {
+              const label = formatValueLabel(targetCol.id, token);
+              if (!countsMap[label]) countsMap[label] = { total: 0, done: 0 };
+              countsMap[label].total++;
+              if (isDone(req)) countsMap[label].done++;
+            });
         }
         return;
+      } else {
+        val = (req as any)[targetCol.id];
       }
-      else val = (req as any)[col.id] as string;
 
       if (val) {
-        val = translateLabel(col.id, val);
-        if (!counts[val]) counts[val] = { total: 0, done: 0 };
-        counts[val].total++;
-        if (isReqDone(req)) counts[val].done++;
+        const label = formatValueLabel(targetCol.id, val);
+        if (!countsMap[label]) countsMap[label] = { total: 0, done: 0 };
+        countsMap[label].total++;
+        if (isDone(req)) countsMap[label].done++;
       }
     });
 
-    const allEntries = Object.entries(counts).sort((a, b) => b[1].total - a[1].total);
-    const displayEntries = maxRows ? allEntries.slice(0, maxRows) : allEntries;
-    const totalColCount = allEntries.reduce((sum, item) => sum + item[1].total, 0);
+    const sortedEntries = Object.entries(countsMap).sort(
+      (a, b) => b[1].total - a[1].total
+    );
+    const visibleEntries = maxRows ? sortedEntries.slice(0, maxRows) : sortedEntries;
+    const sumTotal = sortedEntries.reduce((acc, [, v]) => acc + v.total, 0);
+    const colCount = card.columns || 1;
 
     return (
       <div className="flex flex-col h-full">
-        <div className="flex items-center mb-3 justify-between cursor-grab active:cursor-grabbing">
-          <div className="flex items-center flex-1">
-            <div className="text-brand-on-surface-variant flex items-center justify-center mr-1">
-              <GripVertical size={16} />
-            </div>
-            <div className="flex items-center flex-1 min-w-0">
-              {renderTitle(col.label)}
-              <span className="text-[10px] text-brand-on-surface-variant font-normal ml-2 whitespace-nowrap">총 {totalColCount}건</span>
+        <div className="flex items-center mb-2.5 justify-between cursor-grab active:cursor-grabbing">
+          <div className="flex items-center flex-1 min-w-0">
+            <GripVertical className="w-4 h-4 text-[var(--sys-fg-muted)] mr-1 shrink-0" />
+            <div className="flex items-center flex-1 min-w-0 gap-2">
+              {renderEditableTitle(card, targetCol.label, false)}
+              <Badge tone="neutral">총 {sumTotal.toLocaleString()}건</Badge>
             </div>
           </div>
         </div>
-        <div className="flex-1 overflow-auto bg-brand-surface-high border border-brand-outline-variant rounded-lg flex flex-col p-2 custom-scrollbar">
-          {displayEntries.length === 0 ? (
-            <p className="text-[11px] text-slate-600 italic">데이터가 없습니다</p>
+
+        <div className="flex-1 overflow-auto bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] rounded-[4px] flex flex-col p-2 custom-scrollbar">
+          {visibleEntries.length === 0 ? (
+            <p className="text-xs text-[var(--sys-fg-muted)] italic p-2">
+              데이터가 없습니다
+            </p>
           ) : (
-            <div className="flex flex-row gap-4 flex-wrap overflow-visible items-stretch h-full">
-              {Array.from({ length: card.columns || 1 }).map((_, chunkIndex) => {
-                const numCols = card.columns || 1;
-                const chunkSize = Math.ceil(displayEntries.length / numCols);
-                const chunk = displayEntries.slice(chunkIndex * chunkSize, (chunkIndex + 1) * chunkSize);
-                if (chunk.length === 0) return null;
-                
+            <div className="flex flex-row gap-3 flex-wrap overflow-visible items-stretch h-full">
+              {Array.from({ length: colCount }).map((_, colIdx) => {
+                const perCol = Math.ceil(visibleEntries.length / colCount);
+                const slice = visibleEntries.slice(colIdx * perCol, (colIdx + 1) * perCol);
+                if (slice.length === 0) return null;
                 return (
-                  <div key={chunkIndex} className="flex-1 min-w-[150px] flex flex-col bg-brand-surface border border-brand-outline-variant/40 rounded overflow-hidden text-sm h-full">
-                    <table className="w-full text-left text-sm">
-                      <thead className="bg-brand-surface-highest sticky top-0 z-10 shadow-sm h-8">
+                  <div
+                    key={colIdx}
+                    className="flex-1 min-w-[150px] flex flex-col bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] rounded-[4px] overflow-hidden text-xs h-full"
+                  >
+                    <table className="w-full text-left border-collapse">
+                      <thead className="bg-[var(--sys-surface-subtle)] sticky top-0 z-10 h-7">
                         <tr>
-                          <th className="px-2 py-1 border-b border-brand-outline-variant/40 text-center text-brand-on-surface-variant font-semibold h-8">항목</th>
-                          <th className="px-2 py-1 border-b border-brand-outline-variant/40 text-right text-brand-on-surface-variant font-semibold w-[120px] h-8">건수</th>
+                          <th className="px-2 py-1 border-b border-[var(--sys-border-default)] text-center type-caption text-[var(--sys-fg-secondary)]">
+                            항목
+                          </th>
+                          <th className="px-2 py-1 border-b border-[var(--sys-border-default)] text-right type-caption text-[var(--sys-fg-secondary)] w-[115px]">
+                            건수
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
-                        {chunk.map(([label, stats], i) => {
-                          const count = stats.total;
-                          const done = stats.done;
-                          const isComplete = count > 0 && count === done;
-                          const pct = count > 0 ? Math.round((done / count) * 100) : 0;
-                          const translatedLabel = translateLabel(col.id, label);
+                        {slice.map(([itemKey, itemStats], rIdx) => {
+                          const total = itemStats.total;
+                          const done = itemStats.done;
+                          const allDone = total > 0 && total === done;
+                          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                          const label = formatValueLabel(targetCol.id, itemKey);
+
                           return (
-                            <tr 
-                              key={i} 
-                              className="border-b border-brand-outline-variant/40 hover:bg-brand-surface-high cursor-pointer transition-colors group/item"
-                              onClick={() => onDashboardFilter?.({ type: 'custom_column', columnId: col.id, value: label })}
-                              title={`클릭하면 '${translatedLabel || '(비어있음)'}' 항목으로 필터링됩니다`}
+                            <tr
+                              key={rIdx}
+                              onClick={() =>
+                                onDashboardFilter?.({
+                                  type: 'custom_column',
+                                  columnId: targetCol.id,
+                                  value: itemKey,
+                                })
+                              }
+                              title={`클릭하면 '${label || '(비어있음)'}' 항목으로 필터링됩니다`}
+                              className="border-b border-[var(--sys-border-default)] hover:bg-[var(--sys-surface-subtle)] cursor-pointer transition-colors group/item"
                             >
-                              <td className={`px-2 py-1 truncate max-w-[120px] text-center align-middle font-medium transition-colors ${isComplete ? 'text-brand-on-surface-variant' : 'text-brand-on-surface group-hover/item:text-brand-primary'}`}>
-                                {translatedLabel || '(비어있음)'}
+                              <td
+                                className={`px-2 py-1 truncate max-w-[120px] text-center align-middle font-medium transition-colors ${
+                                  allDone
+                                    ? 'text-[var(--sys-fg-muted)]'
+                                    : 'text-[var(--sys-fg-primary)] group-hover/item:text-[var(--sys-accent)]'
+                                }`}
+                              >
+                                {label || '(비어있음)'}
                               </td>
-                              <td className="px-2 py-1 align-middle text-right text-brand-on-surface-variant">
-                                {card.linkWithStatus && col.id !== 'status' ? (
+                              <td className="px-2 py-1 align-middle text-right text-[var(--sys-fg-secondary)] num-cell">
+                                {card.linkWithStatus && targetCol.id !== 'status' ? (
                                   <div className="flex items-center justify-end gap-2 shrink-0">
                                     <span className="inline-block min-w-[40px] whitespace-nowrap text-right">
-                                      <span className={isComplete ? "text-brand-on-surface-variant" : "text-brand-primary/90 font-medium"}>{done}</span> / {count}
+                                      <span
+                                        className={
+                                          allDone
+                                            ? 'text-[var(--sys-fg-muted)]'
+                                            : 'text-[var(--sys-accent)] font-semibold'
+                                        }
+                                      >
+                                        {done}
+                                      </span>{' '}
+                                      / {total}
                                     </span>
-                                    <span className="inline-block min-w-[36px] text-right">
+                                    <span className="inline-block min-w-[34px] text-right font-medium">
                                       {pct}%
                                     </span>
                                   </div>
                                 ) : (
-                                  <span className="font-medium text-brand-primary/90 shrink-0 ml-2">{count}</span>
+                                  <span className="font-semibold text-[var(--sys-accent)] shrink-0 ml-2">
+                                    {total.toLocaleString()}
+                                  </span>
                                 )}
                               </td>
                             </tr>
@@ -588,40 +679,51 @@ function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDas
     );
   };
 
+  const activeMenuCard = cards.find((c) => c.id === cardContextMenu.cardId);
 
   return (
-    <>
-      {/* 1st Row: Fixed Top Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-5 shadow-sm overflow-hidden select-none">
-          {renderCardContent({ id: 'fixed_total', config: 'total' })}
-        </div>
-        <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-5 shadow-sm overflow-hidden select-none">
-          {renderCardContent({ id: 'fixed_progress', config: 'progress' })}
-        </div>
-        <div className="bg-brand-surface border border-brand-outline-variant rounded-xl p-5 shadow-sm overflow-hidden select-none">
-          {renderCardContent({ id: 'fixed_high_risk', config: 'high_risk' })}
-        </div>
+    <div data-ui-v2="stats-cards">
+      {/* Top 3 Fixed KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+        <Card
+          padding="comfortable"
+          className="border-t-2 border-t-[var(--sys-accent)] select-none"
+        >
+          {renderCardBody({ id: 'fixed_total', config: 'total' })}
+        </Card>
+        <Card
+          padding="comfortable"
+          className="border-t-2 border-t-[var(--status-success-fg)] select-none"
+        >
+          {renderCardBody({ id: 'fixed_progress', config: 'progress' })}
+        </Card>
+        <Card
+          padding="comfortable"
+          className="border-t-2 border-t-[var(--status-danger-fg)] select-none"
+        >
+          {renderCardBody({ id: 'fixed_high_risk', config: 'high_risk' })}
+        </Card>
       </div>
 
-      {/* 2nd Row: Expandable Cards Area */}
+      {/* Customizable Aggregation Cards Board */}
       <div
         id="statistics-dashboard"
-        className="flex flex-wrap gap-4 mb-6 min-h-[120px] rounded-xl border border-transparent hover:border-white/5 transition-colors"
+        className="flex flex-wrap gap-3 mb-5 min-h-[120px] rounded-[6px] border border-transparent hover:border-[var(--sys-border-default)] transition-colors"
         onContextMenu={(e) => {
           if (e.target === e.currentTarget) {
             e.preventDefault();
-            const screenW = document.documentElement.clientWidth || window.innerWidth;
-            const screenH = document.documentElement.clientHeight || window.innerHeight;
-            const x = e.clientX > screenW - 220 ? screenW - 220 : e.clientX;
-            const y = e.clientY > screenH - 300 ? screenH - 300 : e.clientY;
-            setAddCardMenu({ visible: true, x, y });
-            setCardOptionsMenu({ visible: false, x: 0, y: 0, cardId: null });
+            const vw = document.documentElement.clientWidth || window.innerWidth;
+            const vh = document.documentElement.clientHeight || window.innerHeight;
+            const x = e.clientX > vw - 220 ? vw - 220 : e.clientX;
+            const y = e.clientY > vh - 300 ? vh - 300 : e.clientY;
+            setBoardContextMenu({ visible: true, x, y });
+            setCardContextMenu({ visible: false, x: 0, y: 0, cardId: null });
           }
         }}
       >
-        {cards.filter(c => !['total', 'progress', 'high_risk'].includes(c.config)).map((card) => {
-          return (
+        {cards
+          .filter((c) => !['total', 'progress', 'high_risk'].includes(c.config))
+          .map((card) => (
             <div
               key={card.id}
               id={card.id}
@@ -630,170 +732,211 @@ function StatsCardsComponent({ requirements, columns, openComingSoonModal, onDas
               onDragEnd={handleDragEnd}
               onDragOver={(e) => handleDragOver(e, card.id)}
               onDrop={(e) => handleDrop(e, card.id)}
-              onContextMenu={(e) => handleContextMenu(e, card.id)}
+              onContextMenu={(e) => handleCardContextMenu(e, card.id)}
               onMouseUp={(e) => {
-                // Check if card size changed significantly from resizing
-                const el = e.currentTarget as HTMLDivElement;
-                const currentW = card.width || 320;
-                const currentH = card.height || el.offsetHeight;
-                
-                if (Math.abs(currentW - el.offsetWidth) > 2 || Math.abs(currentH - el.offsetHeight) > 2) {
-                  updateCards(prev => prev.map(c => 
-                    c.id === card.id 
-                      ? { ...c, width: el.offsetWidth, height: el.offsetHeight } 
-                      : c
-                  ));
+                const el = e.currentTarget;
+                const w = card.width || 320;
+                const h = card.height || el.offsetHeight;
+                if (
+                  Math.abs(w - el.offsetWidth) > 2 ||
+                  Math.abs(h - el.offsetHeight) > 2
+                ) {
+                  updateCards((prev) =>
+                    prev.map((c) =>
+                      c.id === card.id
+                        ? { ...c, width: el.offsetWidth, height: el.offsetHeight }
+                        : c
+                    )
+                  );
                 }
               }}
               style={{ width: card.width || 320, height: card.height || 'auto' }}
-              className={`
-                group relative bg-brand-surface border border-brand-outline-variant rounded-xl p-5 shadow-sm 
-                transition-all duration-300 ease-out overflow-hidden select-none
-                flex-none [resize:both]
-                ${dragOverCardId === card.id ? 'border-brand-primary/60 scale-[1.02]' : ''}
-                ${draggedCardId === card.id ? 'opacity-40' : ''}
-              `}
               title="크기를 조절하려면 우측 하단을 드래그하세요. 옵션은 우클릭, 이동은 드래그하세요."
+              className={`group relative bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] rounded-[6px] p-4 transition-all duration-150 overflow-hidden select-none flex-none [resize:both] ${
+                dragOverId === card.id
+                  ? 'border-[var(--sys-accent)] ring-1 ring-[var(--sys-accent)]'
+                  : ''
+              } ${draggedId === card.id ? 'opacity-40' : ''}`}
             >
               <div className="relative z-10 h-full pointer-events-none">
                 <div className="pointer-events-auto h-full">
-                  {renderCardContent(card)}
+                  {renderCardBody(card)}
                 </div>
               </div>
               <div className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize bg-transparent z-20 pointer-events-none" />
             </div>
-          );
-        })}
+          ))}
       </div>
 
-      {/* Card Options Context Menu */}
-      {cardOptionsMenu.visible && cardOptionsMenu.cardId && createPortal(
-        <div
-          ref={cardOptionsRef}
-          className="fixed z-[9999] bg-brand-surface-high border border-white/10 rounded-xl shadow-2xl py-2 min-w-[200px] text-[12px] font-sans overflow-hidden animate-fade-slide-up"
-          style={{ top: cardOptionsMenu.y, left: cardOptionsMenu.x }}
-        >
-          <div className="px-3 py-1.5 text-slate-400 font-bold text-[10px] uppercase tracking-wider border-b border-white/5 mb-1">
-            카드 속성
-          </div>
-
-          <div className="px-4 py-1.5 text-slate-500 text-[10px] mt-1 pt-2">위젯 종류 변경</div>
-          <div className="px-3 mb-2 pb-2 border-b border-white/5">
-            <select 
-              value={cards.find(c => c.id === cardOptionsMenu.cardId)?.config || ''}
-              onChange={(e) => handleUpdateCard({ config: e.target.value })}
-              className="w-full bg-brand-bg text-slate-200 text-xs px-2 py-1.5 rounded border border-white/10 focus:outline-none focus:border-brand-primary"
-            >
-              <option value="assignees">담당자별 현황</option>
-              <optgroup label="컬럼 기준 집계">
-                {aggregatableColumns.map(col => <option key={col.id} value={col.id}>{col.label}</option>)}
-              </optgroup>
-            </select>
-          </div>
-
-          {(cards.find(c => c.id === cardOptionsMenu.cardId)?.config !== 'total' && 
-            cards.find(c => c.id === cardOptionsMenu.cardId)?.config !== 'progress' && 
-            cards.find(c => c.id === cardOptionsMenu.cardId)?.config !== 'high_risk') ? (
-            <>
-              <div className="px-4 py-1.5 text-slate-500 text-[10px] mt-1 pt-2">표시 행 개수</div>
-              <div className="flex flex-wrap gap-1 px-3 mb-2">
-                {[3, 5, 10, undefined].map((r, i) => {
-                  const currentCard = cards.find(c => c.id === cardOptionsMenu.cardId);
-                  const isActive = currentCard?.maxRows === r;
-                  return (
-                    <button 
-                      key={i}
-                      onClick={() => handleUpdateCard({ maxRows: r })}
-                      className={`flex-1 min-w-[35px] py-1 rounded text-[10px] font-bold transition-colors ${isActive ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30' : 'bg-white/5 text-slate-400 hover:bg-white/10 border border-transparent'}`}
-                    >
-                      {r ? `${r}개` : '전체'}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="px-4 py-1.5 text-slate-500 text-[10px] mt-1 pt-2 border-t border-white/5">단 구성 (컬럼)</div>
-              <div className="flex flex-wrap gap-1 px-3 mb-2">
-                {[1, 2, 3, 4, 5, 6].map((colNum, i) => {
-                  const currentCard = cards.find(c => c.id === cardOptionsMenu.cardId);
-                  const isActive = (currentCard?.columns || 1) === colNum;
-                  return (
-                    <button 
-                      key={i}
-                      onClick={() => handleUpdateCard({ columns: colNum })}
-                      className={`flex-1 min-w-[40px] py-1 rounded text-[10px] font-bold transition-colors ${isActive ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30' : 'bg-white/5 text-slate-400 hover:bg-white/10 border border-transparent'}`}
-                    >
-                      {colNum}단
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="px-4 py-1.5 text-slate-500 text-[10px] mt-1 pt-2 border-t border-white/5">데이터 집계 방식</div>
-              <label className="flex items-center gap-2 px-4 py-1.5 hover:bg-white/5 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={!!cards.find(c => c.id === cardOptionsMenu.cardId)?.linkWithStatus}
-                  onChange={(e) => handleUpdateCard({ linkWithStatus: e.target.checked })}
-                  className="rounded border-white/20 bg-brand-bg checked:bg-brand-primary cursor-pointer"
-                />
-                <span className="text-slate-300 text-[11px]">상태(진행률) 연계 표시</span>
-              </label>
-            </>
-          ) : null}
-
-          <div className="border-t border-white/5 my-1" />
-          <button
-            onClick={handleMatchRowHeight}
-            className="w-full text-left px-4 py-2 hover:bg-white/5 text-slate-200 transition-colors flex items-center gap-2"
+      {/* Card Properties Context Menu */}
+      {cardContextMenu.visible &&
+        cardContextMenu.cardId &&
+        createPortal(
+          <div
+            ref={cardMenuRef}
+            data-ui-v2="stats-context-menu"
+            style={{ top: cardContextMenu.y, left: cardContextMenu.x }}
+            className="fixed z-[9999] bg-[var(--sys-surface-default)] border border-[var(--sys-border-strong)] rounded-[6px] py-2 min-w-[210px] text-xs font-sans overflow-hidden"
           >
-            <BarChart2 className="w-3.5 h-3.5 text-slate-400" />
-            현재 위젯으로 행 높이 맞추기
-          </button>
-          <button
-            onClick={handleDeleteCard}
-            className="w-full text-left px-4 py-2 hover:bg-rose-500/10 text-rose-400 transition-colors flex items-center gap-2"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            이 카드 삭제
-          </button>
-        </div>, document.body
-      )}
-
-      {/* Add Card Context Menu */}
-      {addCardMenu.visible && createPortal(
-        <div
-          ref={addCardRef}
-          className="fixed z-[9999] bg-brand-surface-high border border-white/10 rounded-xl shadow-2xl py-2 min-w-[240px] text-[12px] font-sans overflow-hidden animate-fade-slide-up"
-          style={{ top: addCardMenu.y, left: addCardMenu.x }}
-        >
-          <div className="px-3 py-1.5 text-slate-400 font-bold text-[10px] uppercase tracking-wider border-b border-white/5 mb-1">
-            기본 지표 추가
-          </div>
-          <button onClick={() => handleAddCard('assignees')} className="w-full text-left px-4 py-2 hover:bg-white/5 text-slate-200 transition-colors flex items-center gap-2">
-            <Users className="w-3.5 h-3.5 text-violet-400" /> 담당자별 현황
-          </button>
-
-          <div className="px-3 py-1.5 text-slate-400 font-bold text-[10px] uppercase tracking-wider border-b border-t border-white/5 my-1 mt-2 pt-2">
-            컬럼 기준 집계 추가
-          </div>
-          <div className="max-h-[200px] overflow-y-auto custom-scrollbar">
-            {aggregatableColumns.map(col => (
-              <button
-                key={col.id}
-                onClick={() => handleAddCard(col.id)}
-                className="w-full text-left px-4 py-2 hover:bg-white/5 text-slate-200 flex items-center gap-2 transition-colors"
+            <div className="px-3 py-1.5 text-[var(--sys-fg-secondary)] font-bold text-xs uppercase tracking-wider border-b border-[var(--sys-border-default)] mb-1">
+              카드 속성
+            </div>
+            <div className="px-3 py-1 text-[var(--sys-fg-muted)] text-xs">
+              위젯 종류 변경
+            </div>
+            <div className="px-3 mb-2 pb-2 border-b border-[var(--sys-border-default)]">
+              <select
+                value={activeMenuCard?.config || ''}
+                onChange={(e) => handleUpdateActiveCard({ config: e.target.value })}
+                className="w-full bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-primary)] text-xs px-2 py-1.5 rounded-[4px] border border-[var(--sys-border-default)] focus:outline-none focus:border-[var(--sys-accent)]"
               >
-                <PieChart className="w-3 h-3 text-cyan-400" /> {col.label}
-              </button>
-            ))}
-            {aggregatableColumns.length === 0 && (
-              <div className="px-4 py-2 text-slate-500 text-center text-xs">집계 가능한 열이 없습니다.</div>
-            )}
-          </div>
-        </div>, document.body
-      )}
+                <option value="assignees">담당자별 현황</option>
+                <optgroup label="컬럼 기준 집계">
+                  {aggregatableColumns.map((col) => (
+                    <option key={col.id} value={col.id}>
+                      {col.label}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
 
-    </>
+            {activeMenuCard &&
+              !['total', 'progress', 'high_risk'].includes(activeMenuCard.config) && (
+                <>
+                  <div className="px-3 py-1 text-[var(--sys-fg-muted)] text-xs">
+                    표시 행 개수
+                  </div>
+                  <div className="flex flex-wrap gap-1 px-3 mb-2">
+                    {([3, 5, 10, undefined] as const).map((rowLimit, idx) => {
+                      const isSelected = activeMenuCard.maxRows === rowLimit;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => handleUpdateActiveCard({ maxRows: rowLimit })}
+                          className={`flex-1 min-w-[36px] py-1 rounded-[4px] text-xs font-semibold transition-colors border ${
+                            isSelected
+                              ? 'bg-[var(--sys-accent-soft)] text-[var(--sys-accent)] border-[var(--sys-accent)]'
+                              : 'bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-secondary)] border-[var(--sys-border-default)] hover:text-[var(--sys-fg-primary)]'
+                          }`}
+                        >
+                          {rowLimit ? `${rowLimit}개` : '전체'}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="px-3 py-1 text-[var(--sys-fg-muted)] text-xs border-t border-[var(--sys-border-default)] pt-2">
+                    단 구성 (컬럼)
+                  </div>
+                  <div className="flex flex-wrap gap-1 px-3 mb-2">
+                    {[1, 2, 3, 4, 5, 6].map((colNum) => {
+                      const isSelected = (activeMenuCard.columns || 1) === colNum;
+                      return (
+                        <button
+                          key={colNum}
+                          type="button"
+                          onClick={() => handleUpdateActiveCard({ columns: colNum })}
+                          className={`flex-1 min-w-[38px] py-1 rounded-[4px] text-xs font-semibold transition-colors border ${
+                            isSelected
+                              ? 'bg-[var(--sys-accent-soft)] text-[var(--sys-accent)] border-[var(--sys-accent)]'
+                              : 'bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-secondary)] border-[var(--sys-border-default)] hover:text-[var(--sys-fg-primary)]'
+                          }`}
+                        >
+                          {colNum}단
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="px-3 py-1 text-[var(--sys-fg-muted)] text-xs border-t border-[var(--sys-border-default)] pt-2">
+                    데이터 집계 방식
+                  </div>
+                  <label className="flex items-center gap-2 px-3 py-1.5 hover:bg-[var(--sys-surface-subtle)] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(activeMenuCard.linkWithStatus)}
+                      onChange={(e) =>
+                        handleUpdateActiveCard({ linkWithStatus: e.target.checked })
+                      }
+                      className="rounded border-[var(--sys-border-strong)] accent-[var(--sys-accent)] cursor-pointer"
+                    />
+                    <span className="text-[var(--sys-fg-primary)] text-xs">
+                      상태(진행률) 연계 표시
+                    </span>
+                  </label>
+                </>
+              )}
+
+            <div className="border-t border-[var(--sys-border-default)] my-1" />
+            <button
+              type="button"
+              onClick={handleMatchRowHeight}
+              className="w-full text-left px-3 py-1.5 hover:bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-primary)] transition-colors flex items-center gap-2"
+            >
+              <LayoutGrid className="w-3.5 h-3.5 text-[var(--sys-fg-secondary)]" />
+              <span>현재 위젯으로 행 높이 맞추기</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDeleteCard}
+              className="w-full text-left px-3 py-1.5 hover:bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] transition-colors flex items-center gap-2"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>이 카드 삭제</span>
+            </button>
+          </div>,
+          document.body
+        )}
+
+      {/* Board Add-Widget Context Menu */}
+      {boardContextMenu.visible &&
+        createPortal(
+          <div
+            ref={boardMenuRef}
+            data-ui-v2="stats-board-menu"
+            style={{ top: boardContextMenu.y, left: boardContextMenu.x }}
+            className="fixed z-[9999] bg-[var(--sys-surface-default)] border border-[var(--sys-border-strong)] rounded-[6px] py-2 min-w-[230px] text-xs font-sans overflow-hidden"
+          >
+            <div className="px-3 py-1.5 text-[var(--sys-fg-secondary)] font-bold text-xs uppercase tracking-wider border-b border-[var(--sys-border-default)] mb-1">
+              기본 지표 추가
+            </div>
+            <button
+              type="button"
+              onClick={() => handleAddCard('assignees')}
+              className="w-full text-left px-3 py-1.5 hover:bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-primary)] transition-colors flex items-center gap-2"
+            >
+              <Users className="w-3.5 h-3.5 text-[var(--sys-accent)]" />
+              <span>담당자별 현황</span>
+            </button>
+            <div className="px-3 py-1.5 text-[var(--sys-fg-secondary)] font-bold text-xs uppercase tracking-wider border-y border-[var(--sys-border-default)] my-1 pt-2">
+              컬럼 기준 집계 추가
+            </div>
+            <div className="max-h-[200px] overflow-y-auto custom-scrollbar">
+              {aggregatableColumns.map((col) => (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => handleAddCard(col.id)}
+                  className="w-full text-left px-3 py-1.5 hover:bg-[var(--sys-surface-subtle)] text-[var(--sys-fg-primary)] flex items-center gap-2 transition-colors"
+                >
+                  <PieChart className="w-3 h-3 text-[var(--sys-accent)]" />
+                  <span>{col.label}</span>
+                </button>
+              ))}
+              {aggregatableColumns.length === 0 && (
+                <div className="px-3 py-2 text-[var(--sys-fg-muted)] text-center text-xs">
+                  집계 가능한 열이 없습니다.
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
+    </div>
   );
 }
 
-export default React.memo(StatsCardsComponent);
+const StatsCards = React.memo(StatsCardsComponent);
+export default StatsCards;

@@ -342,10 +342,13 @@ export default function GADashboard({
 
   if (loading || !store) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-brand-surface text-brand-on-surface">
+      <div
+        data-ui-v2="ga-dashboard-loading"
+        className="flex-1 flex items-center justify-center bg-[var(--surface-canvas)] text-[var(--fg-primary)]"
+      >
         <div className="flex flex-col items-center gap-3">
-          <RefreshCw className="w-8 h-8 animate-spin text-brand-primary" />
-          <p className="text-sm font-semibold">호선일반배치(G/A) 도면 및 마크업 데이터를 불러오는 중입니다...</p>
+          <RefreshCw className="w-8 h-8 animate-spin text-[var(--accent)]" />
+          <p className="type-control font-semibold">호선일반배치(G/A) 도면 및 마크업 데이터를 불러오는 중입니다...</p>
         </div>
       </div>
     );
@@ -494,7 +497,10 @@ export default function GADashboard({
     : 0;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-brand-surface text-brand-on-surface">
+    <div
+      data-ui-v2="ga-dashboard"
+      className="flex-1 flex flex-col min-h-0 bg-[var(--surface-canvas)] text-[var(--fg-primary)]"
+    >
       {/* LAYOUT Management Modal */}
       {showLayoutModal && (
         <GALayoutModal
@@ -510,28 +516,28 @@ export default function GADashboard({
       {/* 실수로 도면을 삭제하는 것을 방지하는 전용 확인 팝업 모달 */}
       {targetDeleteSheet && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 z-50 bg-[rgba(15,23,42,0.75)] backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
           onClick={() => setDeleteConfirmSheetId(null)}
         >
           <div
-            className="w-full max-w-md bg-slate-900 border border-rose-500/50 rounded-2xl shadow-2xl p-6 text-slate-100"
+            className="w-full max-w-md bg-[var(--surface-default)] border border-[var(--status-danger-border)] rounded-2xl shadow-2xl p-6 text-[var(--fg-primary)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 shrink-0">
+              <div className="p-2.5 rounded-xl bg-[var(--status-danger-soft-bg)] border border-[var(--status-danger-border)] text-[var(--status-danger-fg)] shrink-0">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-base font-bold text-white">도면 시트 삭제 확인</h3>
-                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-                  선택하신 <strong className="text-rose-300 font-bold">[{targetDeleteSheetLabel}]</strong> 도면을 정말 삭제하시겠습니까?
+                <h3 className="type-section-title font-bold text-[var(--fg-primary)]">도면 시트 삭제 확인</h3>
+                <p className="mt-1.5 type-caption text-[var(--fg-secondary)] leading-relaxed">
+                  선택하신 <strong className="text-[var(--status-danger-fg)] font-bold">[{targetDeleteSheetLabel}]</strong> 도면을 정말 삭제하시겠습니까?
                 </p>
-                <div className="mt-3 p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+                <div className="mt-3 p-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-default)] type-caption text-[var(--fg-muted)] space-y-1">
                   <div>
-                    • 도면 이름: <span className="text-slate-200 font-semibold">{targetDeleteSheetLabel}</span>
+                    • 도면 이름: <span className="text-[var(--fg-primary)] font-semibold">{targetDeleteSheetLabel}</span>
                   </div>
                   <div>
-                    • 포함된 마크업/검토노트: <span className="text-rose-300 font-semibold">{targetDeleteAnnoCount}건</span> (도면 삭제 시 함께 삭제됨)
+                    • 포함된 마크업/검토노트: <span className="text-[var(--status-danger-fg)] font-semibold tabular-nums">{targetDeleteAnnoCount}건</span> (도면 삭제 시 함께 삭제됨)
                   </div>
                 </div>
               </div>
@@ -541,14 +547,14 @@ export default function GADashboard({
               <button
                 type="button"
                 onClick={() => setDeleteConfirmSheetId(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-secondary)] type-caption font-semibold transition-colors cursor-pointer"
               >
                 취소 (유지)
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDeleteSheet}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-900/40 transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[var(--status-danger-fg)] hover:opacity-90 text-[var(--fg-primary)] type-caption font-bold shadow-lg transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>도면 영구 삭제</span>
@@ -558,16 +564,16 @@ export default function GADashboard({
         </div>
       )}
 
-      {/* Top Status & Summary Bar - Clean & Soft Gradient Layout */}
-      <div className="px-4 py-2 border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-slate-850/80 to-slate-900/90 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+      {/* Top Status & Summary Bar */}
+      <div className="px-4 py-2 border-b border-[var(--border-default)] bg-[var(--surface-default)] flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <div className="p-1 rounded-md bg-slate-800 border border-slate-700/60 text-slate-300">
-              <Compass className="w-4 h-4 text-indigo-400" />
+            <div className="p-1 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--fg-secondary)]">
+              <Compass className="w-4 h-4 text-[var(--accent)]" />
             </div>
             <div className="flex items-center gap-2">
-              <h2 className="text-xs font-bold text-slate-200">호선일반배치 (G/A)</h2>
-              {saving && <span className="text-[10px] text-amber-400/90 animate-pulse font-medium">저장 중...</span>}
+              <h2 className="type-caption font-bold text-[var(--fg-primary)]">호선일반배치 (G/A)</h2>
+              {saving && <span className="type-caption text-[var(--status-warning-fg)] animate-pulse font-medium">저장 중...</span>}
             </div>
           </div>
 
@@ -575,29 +581,29 @@ export default function GADashboard({
           <div className="relative">
             <button
               onClick={() => setShowLayoutMenu(!showLayoutMenu)}
-              className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-800/90 hover:bg-slate-750 border border-slate-700/80 text-slate-100 font-semibold text-xs transition-all shadow-xs cursor-pointer"
+              className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-primary)] font-semibold type-caption transition-all shadow-xs cursor-pointer"
               title="분야별 LAYOUT 선택 (선장, 선체, 기관, 전기 등 담당 분야만 조회)"
             >
               <span
                 className="w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: currentLayout.color || '#3b82f6' }}
+                style={{ backgroundColor: currentLayout.color || 'var(--accent)' }}
               />
               <span className="truncate max-w-[160px]">{currentLayout.name}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[var(--fg-muted)]" />
             </button>
 
             {showLayoutMenu && (
-              <div className="absolute left-0 top-full mt-1.5 w-64 bg-slate-900 border border-slate-750 shadow-2xl rounded-2xl p-2 z-50 animate-fade-slide-up">
-                <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-800 mb-1">
-                  <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1">
-                    <Layers className="w-3.5 h-3.5 text-indigo-400" /> 분야별 LAYOUT 선택
+              <div className="absolute left-0 top-full mt-1.5 w-64 bg-[var(--surface-default)] border border-[var(--border-default)] shadow-2xl rounded-2xl p-2 z-50 animate-fade-slide-up">
+                <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-[var(--border-default)] mb-1">
+                  <span className="type-caption font-bold text-[var(--fg-secondary)] uppercase tracking-wider flex items-center gap-1">
+                    <Layers className="w-3.5 h-3.5 text-[var(--accent)]" /> 분야별 LAYOUT 선택
                   </span>
                   <button
                     onClick={() => {
                       setShowLayoutMenu(false);
                       setShowLayoutModal(true);
                     }}
-                    className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                    className="p-1 rounded text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
                     title="LAYOUT 추가/편집/삭제 관리"
                   >
                     <Settings className="w-3.5 h-3.5" />
@@ -614,20 +620,20 @@ export default function GADashboard({
                       <button
                         key={l.id}
                         onClick={() => handleSelectLayout(l.id)}
-                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs text-left transition-all cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl type-caption text-left transition-all cursor-pointer ${
                           isSel
-                            ? 'bg-indigo-600/30 text-white font-bold border border-indigo-500/50'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-bold border border-accent/40'
+                            : 'text-[var(--fg-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--fg-primary)]'
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate pr-2">
                           <span
                             className="w-2 h-2 rounded-full shrink-0"
-                            style={{ backgroundColor: l.color || '#3b82f6' }}
+                            style={{ backgroundColor: l.color || 'var(--accent)' }}
                           />
                           <span className="truncate">{l.name}</span>
                         </div>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                        <span className="type-caption px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] text-[var(--fg-muted)] font-mono tabular-nums">
                           {count}건
                         </span>
                       </button>
@@ -635,13 +641,13 @@ export default function GADashboard({
                   })}
                 </div>
 
-                <div className="mt-1.5 pt-1.5 border-t border-slate-800 flex items-center justify-between px-1">
+                <div className="mt-1.5 pt-1.5 border-t border-[var(--border-default)] flex items-center justify-between px-1">
                   <button
                     onClick={() => {
                       setShowLayoutMenu(false);
                       setShowLayoutModal(true);
                     }}
-                    className="w-full flex items-center justify-center gap-1 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[var(--accent-soft)] hover:bg-accent/25 text-[var(--accent)] border border-accent/30 type-caption font-semibold transition-all cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>LAYOUT 추가 / 관리</span>
@@ -652,14 +658,14 @@ export default function GADashboard({
           </div>
 
           {/* (3) 2개 도면 분할 비교 컨트롤러 (단일 / 상·하 비교 / 좌·우 비교) */}
-          <div className="flex items-center gap-1 bg-slate-850/90 p-0.5 rounded-xl border border-slate-750/80 text-xs">
+          <div className="flex items-center gap-1 bg-[var(--surface-subtle)] p-0.5 rounded-xl border border-[var(--border-default)] type-caption">
             <button
               onClick={() => handleChangeCompareMode('single')}
               title="단일 도면 전체화면 보기"
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 compareMode === 'single'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-[var(--accent)] text-[var(--fg-primary)] shadow-xs'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
               }`}
             >
               <Square className="w-3 h-3" />
@@ -670,8 +676,8 @@ export default function GADashboard({
               title="2개의 도면을 상/하로 분리하여 한눈에 비교합니다"
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 compareMode === 'split-vertical'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-[var(--accent)] text-[var(--fg-primary)] shadow-xs'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
               }`}
             >
               <Rows2 className="w-3.5 h-3.5" />
@@ -682,8 +688,8 @@ export default function GADashboard({
               title="2개의 도면을 좌/우로 분리하여 한눈에 비교합니다"
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 compareMode === 'split-horizontal'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-[var(--accent)] text-[var(--fg-primary)] shadow-xs'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
               }`}
             >
               <Columns2 className="w-3.5 h-3.5" />
@@ -693,7 +699,7 @@ export default function GADashboard({
 
           {/* 비교 모드 활성화 시 추가 제어 옵션 (ALIGN 비율 유지 줌/이동 연동, 도면 위치 스왑, 50:50 비율 초기화) */}
           {compareMode !== 'single' && (
-            <div className="flex items-center gap-1.5 bg-indigo-950/40 px-2 py-0.5 rounded-xl border border-indigo-500/30 text-xs">
+            <div className="flex items-center gap-1.5 bg-[var(--accent-soft)] px-2 py-0.5 rounded-xl border border-accent/30 type-caption">
               <button
                 onClick={() => {
                   // 연동 버튼을 켜거나 끌 때 기존 syncedViewport 잔여 델타를 비워 현재 ALIGN된 각 도면의 축척/위치가 절대 초기화되지 않도록 보장
@@ -703,14 +709,14 @@ export default function GADashboard({
                 title="개별 이동 상태에서 두 도면의 축척과 위치(ALIGN)를 맞춘 뒤 켜면, 맞춘 비율을 그대로 유지한 채 함께 확대/이동됩니다"
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                   syncCompareViewport
-                    ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40 shadow-xs'
-                    : 'text-slate-300 hover:text-white bg-slate-800/70 border border-slate-700/70'
+                    ? 'bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] border border-[var(--status-success-border)] shadow-xs'
+                    : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] bg-[var(--surface-default)] border border-[var(--border-default)]'
                 }`}
               >
                 {syncCompareViewport ? (
-                  <Link2 className="w-3.5 h-3.5 text-cyan-400" />
+                  <Link2 className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
                 ) : (
-                  <Link2Off className="w-3.5 h-3.5 text-amber-400" />
+                  <Link2Off className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
                 )}
                 <span>{syncCompareViewport ? '줌/이동 연동 ON (ALIGN 비율 유지)' : '개별 이동 (ALIGN 축척 조절)'}</span>
               </button>
@@ -718,9 +724,9 @@ export default function GADashboard({
               <button
                 onClick={handleSwapCompareSheets}
                 title="기준 도면과 비교 도면의 위치를 맞바꿉니다"
-                className="flex items-center gap-1 px-2 py-1 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-500/20 font-semibold transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1 rounded-lg text-[var(--accent)] hover:bg-[var(--surface-default)] font-semibold transition-colors cursor-pointer"
               >
-                <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-400" />
+                <ArrowLeftRight className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>위치 교대</span>
               </button>
 
@@ -728,7 +734,7 @@ export default function GADashboard({
                 <button
                   onClick={() => setSplitRatio(50)}
                   title="분할 화면 비율을 50:50으로 초기화"
-                  className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] cursor-pointer"
+                  className="px-1.5 py-0.5 rounded bg-[var(--surface-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] border border-[var(--border-default)] font-mono type-caption tabular-nums cursor-pointer"
                 >
                   50:50
                 </button>
@@ -738,45 +744,45 @@ export default function GADashboard({
         </div>
 
         {/* Status Counters & Right-side Actions (도면 추가 / 검토의견 / 맨 오른쪽 도면 삭제) */}
-        <div className="flex items-center gap-2 text-xs">
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-850/80 border border-slate-750/70 text-slate-300 text-[11px]">
-            <span className="font-semibold text-slate-200">{totalNotes.length}</span>
-            <span className="text-slate-400">노트</span>
-            <span className="text-slate-650">|</span>
-            <span className="flex items-center gap-1 text-slate-300" title="미결">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-400/80"></span> {openNotes}
+        <div className="flex items-center gap-2 type-caption">
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--fg-secondary)] type-caption tabular-nums">
+            <span className="font-semibold text-[var(--fg-primary)]">{totalNotes.length}</span>
+            <span className="text-[var(--fg-muted)]">노트</span>
+            <span className="text-[var(--border-default)]">|</span>
+            <span className="flex items-center gap-1 text-[var(--fg-secondary)]" title="미결">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-danger-fg)]"></span> {openNotes}
             </span>
-            <span className="flex items-center gap-1 text-slate-300" title="진행">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80"></span> {inProgressNotes}
+            <span className="flex items-center gap-1 text-[var(--fg-secondary)]" title="진행">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-warning-fg)]"></span> {inProgressNotes}
             </span>
-            <span className="flex items-center gap-1 text-slate-300" title="완료">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80"></span> {resolvedNotes}
+            <span className="flex items-center gap-1 text-[var(--fg-secondary)]" title="완료">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-success-fg)]"></span> {resolvedNotes}
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-850/80 border border-slate-750/70 text-slate-300 text-[11px]">
-            <span className="font-semibold text-slate-200">{totalShapes}</span>
-            <span className="text-slate-400">마크업</span>
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-default)] text-[var(--fg-secondary)] type-caption tabular-nums">
+            <span className="font-semibold text-[var(--fg-primary)]">{totalShapes}</span>
+            <span className="text-[var(--fg-muted)]">마크업</span>
           </div>
 
           <button
             onClick={handleAddSheet}
             title="새 프로젝트 도면 시트를 추가합니다"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-750 border border-slate-700/60 text-slate-300 hover:text-white font-medium text-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] font-medium type-caption transition-colors cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-indigo-400" />
+            <Plus className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>도면 추가</span>
           </button>
 
           <button
             onClick={() => setShowSidePanel(!showSidePanel)}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border type-caption font-medium transition-all cursor-pointer ${
               showSidePanel
-                ? 'bg-gradient-to-r from-slate-750 to-slate-700 text-white border-slate-600/70 shadow-xs'
-                : 'bg-slate-800/70 border-slate-750 text-slate-400 hover:text-slate-200 hover:bg-slate-750'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-accent/40 shadow-xs'
+                : 'bg-[var(--surface-subtle)] border-[var(--border-default)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)]'
             }`}
           >
-            <FileText className="w-3.5 h-3.5 text-indigo-300" />
+            <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>검토의견</span>
           </button>
 
@@ -786,9 +792,9 @@ export default function GADashboard({
               type="button"
               onClick={() => handleRequestDeleteSheet(activeSheet.id)}
               title={`현재 선택된 [${formatGASheetTitle(activeSheet, store.sheets.findIndex((s) => s.id === activeSheet.id))}] 도면을 삭제합니다 (확인 팝업 표시)`}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 hover:text-white font-semibold text-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--status-danger-soft-bg)] hover:bg-danger/25 border border-[var(--status-danger-border)] text-[var(--status-danger-fg)] font-semibold type-caption transition-colors cursor-pointer"
             >
-              <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+              <Trash2 className="w-3.5 h-3.5 text-[var(--status-danger-fg)]" />
               <span>도면 삭제</span>
             </button>
           )}
@@ -799,14 +805,14 @@ export default function GADashboard({
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
         {/* Focus Banner (검토 의견 위치 이동 시 해제 버튼 제공) */}
         {focusedAnnoId && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 bg-slate-900/95 border border-brand-primary text-white text-xs px-4 py-2 rounded-full shadow-2xl backdrop-blur-md animate-fade-slide-up">
-            <LocateFixed className="w-4 h-4 text-brand-primary animate-pulse shrink-0" />
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 bg-[var(--surface-default)] border border-[var(--accent)] text-[var(--fg-primary)] type-caption px-4 py-2 rounded-full shadow-2xl backdrop-blur-md animate-fade-slide-up">
+            <LocateFixed className="w-4 h-4 text-[var(--accent)] animate-pulse shrink-0" />
             <span className="font-semibold">
               검토 노트 위치로 이동되었습니다.
             </span>
             <button
               onClick={() => setFocusedAnnoId(null)}
-              className="ml-2 px-2.5 py-1 rounded-full bg-brand-primary hover:bg-brand-primary-high text-white font-bold cursor-pointer text-[11px] transition-all shadow-xs"
+              className="ml-2 px-2.5 py-1 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] font-bold cursor-pointer type-caption transition-all shadow-xs"
             >
               포커스 해제 (ESC)
             </button>
@@ -871,14 +877,14 @@ export default function GADashboard({
                   isDraggingSplitRef.current = true;
                 }}
                 title="드래그하여 비교 화면 분할 비율을 조절합니다"
-                className={`shrink-0 bg-slate-800 hover:bg-indigo-500 transition-colors flex items-center justify-center z-30 ${
+                className={`shrink-0 bg-[var(--surface-subtle)] hover:bg-[var(--accent)] transition-colors flex items-center justify-center z-30 ${
                   compareMode === 'split-horizontal'
-                    ? 'w-1.5 cursor-col-resize border-x border-slate-700'
-                    : 'h-1.5 cursor-row-resize border-y border-slate-700'
+                    ? 'w-1.5 cursor-col-resize border-x border-[var(--border-default)]'
+                    : 'h-1.5 cursor-row-resize border-y border-[var(--border-default)]'
                 }`}
               >
                 <div
-                  className={`rounded-full bg-slate-400 ${
+                  className={`rounded-full bg-[var(--fg-muted)] ${
                     compareMode === 'split-horizontal' ? 'w-0.5 h-8' : 'h-0.5 w-8'
                   }`}
                 />
@@ -922,39 +928,39 @@ export default function GADashboard({
 
         {/* Right Collapsible Review Notes Panel */}
         {showSidePanel && (
-          <div className="w-80 border-l border-brand-outline bg-brand-surface-high flex flex-col shrink-0 z-20 shadow-xl animate-fade-slide-up">
+          <div className="w-80 border-l border-[var(--border-default)] bg-[var(--surface-default)] flex flex-col shrink-0 z-20 shadow-xl animate-fade-slide-up">
             {/* Panel Header */}
-            <div className="p-4 border-b border-brand-outline flex items-center justify-between">
+            <div className="p-4 border-b border-[var(--border-default)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-brand-primary" />
-                <h3 className="font-bold text-sm text-brand-on-surface">도면 검토 의견 목록</h3>
+                <FileText className="w-4 h-4 text-[var(--accent)]" />
+                <h3 className="font-bold type-control text-[var(--fg-primary)]">도면 검토 의견 목록</h3>
               </div>
-              <span className="text-xs text-brand-on-surface-variant font-mono">{filteredNotes.length}건</span>
+              <span className="type-caption text-[var(--fg-muted)] font-mono tabular-nums">{filteredNotes.length}건</span>
             </div>
 
             {/* Filter & Search Bar */}
-            <div className="p-3 border-b border-brand-outline flex flex-col gap-2 bg-brand-surface">
+            <div className="p-3 border-b border-[var(--border-default)] flex flex-col gap-2 bg-[var(--surface-subtle)]">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-brand-on-surface-variant" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-[var(--fg-muted)]" />
                 <input
                   type="text"
                   placeholder="제목, 내용, 작성자 검색..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-brand-surface-high border border-brand-outline rounded-lg pl-8 pr-3 py-1.5 text-xs text-brand-on-surface focus:outline-hidden focus:border-brand-primary"
+                  className="w-full bg-[var(--surface-default)] border border-[var(--border-default)] rounded-lg pl-8 pr-3 py-1.5 type-caption text-[var(--fg-primary)] focus:outline-hidden focus:border-[var(--accent)]"
                 />
               </div>
 
               {/* Status Filter Pills */}
-              <div className="flex items-center gap-1 text-[11px]">
+              <div className="flex items-center gap-1 type-caption">
                 {(['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED'] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
                     className={`flex-1 py-1 rounded font-semibold transition-colors cursor-pointer ${
                       statusFilter === st
-                        ? 'bg-brand-primary text-white'
-                        : 'text-brand-on-surface-variant hover:text-brand-on-surface bg-brand-surface-high'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)]'
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] bg-[var(--surface-default)]'
                     }`}
                   >
                     {st === 'ALL' ? '전체' : st === 'OPEN' ? '미결' : st === 'IN_PROGRESS' ? '진행' : '완료'}
@@ -966,7 +972,7 @@ export default function GADashboard({
             {/* Notes List */}
             <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
               {filteredNotes.length === 0 ? (
-                <div className="py-12 text-center text-xs text-brand-on-surface-variant leading-relaxed">
+                <div className="py-12 text-center type-caption text-[var(--fg-muted)] leading-relaxed">
                   검토 노트가 없습니다.
                   <br />
                   도면에서 우클릭하거나 상단 도구 모음의 [노트] 도구를 선택하여 새 검토 의견을 등록하세요.
@@ -981,21 +987,21 @@ export default function GADashboard({
                     <div
                       key={note.id}
                       onClick={() => setFocusedAnnoId(focusedAnnoId === note.id ? null : note.id)}
-                      className={`p-3 rounded-xl border transition-all flex flex-col gap-2 text-xs shadow-xs cursor-pointer ${
+                      className={`p-3 rounded-xl border transition-all flex flex-col gap-2 type-caption shadow-xs cursor-pointer ${
                         isFocused
-                          ? 'border-brand-primary bg-brand-primary/10 ring-1 ring-brand-primary'
-                          : 'border-brand-outline bg-brand-surface hover:border-brand-primary/60 hover:bg-brand-surface-high'
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]'
+                          : 'border-[var(--border-default)] bg-[var(--surface-subtle)] hover:border-accent/50 hover:bg-[var(--surface-default)]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded type-caption font-bold border ${
                               note.noteData?.status === 'RESOLVED'
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                ? 'bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] border-[var(--status-success-border)]'
                                 : note.noteData?.status === 'IN_PROGRESS'
-                                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                                : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                ? 'bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] border-[var(--status-warning-border)]'
+                                : 'bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] border-[var(--status-danger-border)]'
                             }`}
                           >
                             {note.noteData?.status === 'RESOLVED'
@@ -1005,14 +1011,14 @@ export default function GADashboard({
                               : '조치 필요'}
                           </span>
                           {compareMode !== 'single' && noteSheetLabel && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 text-[10px] font-semibold">
+                            <span className="px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] type-caption font-semibold">
                               {noteSheetLabel}
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-1.5 text-brand-on-surface-variant">
-                          <LocateFixed className="w-3 h-3 text-brand-primary" />
-                          <span className="text-[10px] font-mono">
+                        <div className="flex items-center gap-1.5 text-[var(--fg-muted)]">
+                          <LocateFixed className="w-3 h-3 text-[var(--accent)]" />
+                          <span className="type-caption font-mono tabular-nums">
                             {note.noteData?.createdAt
                               ? new Date(note.noteData.createdAt).toLocaleDateString('ko-KR')
                               : ''}
@@ -1020,16 +1026,16 @@ export default function GADashboard({
                         </div>
                       </div>
 
-                      <h4 className="font-bold text-brand-on-surface text-sm line-clamp-1">
+                      <h4 className="font-bold text-[var(--fg-primary)] type-control line-clamp-1">
                         {note.noteData?.title || '(제목 없음)'}
                       </h4>
-                      <p className="text-brand-on-surface-variant line-clamp-2 leading-relaxed">
+                      <p className="text-[var(--fg-secondary)] line-clamp-2 leading-relaxed">
                         {note.noteData?.content || '(상세 내용 없음)'}
                       </p>
 
-                      <div className="pt-2 border-t border-brand-outline/60 flex items-center justify-between text-[11px] text-brand-on-surface-variant">
+                      <div className="pt-2 border-t border-[var(--border-default)] flex items-center justify-between type-caption text-[var(--fg-muted)]">
                         <span>
-                          작성자: <strong className="text-brand-on-surface">{note.noteData?.author.name}</strong> (
+                          작성자: <strong className="text-[var(--fg-primary)]">{note.noteData?.author.name}</strong> (
                           {note.noteData?.author.department})
                         </span>
                         <button
@@ -1040,7 +1046,7 @@ export default function GADashboard({
                               if (focusedAnnoId === note.id) setFocusedAnnoId(null);
                             }
                           }}
-                          className="text-rose-400 hover:text-rose-300 cursor-pointer p-1"
+                          className="text-[var(--status-danger-fg)] hover:opacity-80 cursor-pointer p-1"
                           title="노트 삭제"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

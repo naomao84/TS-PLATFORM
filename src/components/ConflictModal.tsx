@@ -1,107 +1,205 @@
-import React, { useState } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import React, { useState } from "react";
+import { AlertTriangle, Check } from "lucide-react";
+import { ConfirmDialog, Badge, Button } from "../shared/ui";
+
+export interface ConflictItem {
+  id?: string;
+  tabName?: string;
+  tabId?: string;
+  reqId: string;
+  reqTitle?: string;
+  field?: string;
+  fieldLabel: string;
+  mine?: any;
+  theirs?: any;
+  localVal?: any;
+  serverVal?: any;
+  rawMine?: any;
+  rawTheirs?: any;
+}
 
 interface ConflictModalProps {
-  conflicts?: any[];
-  onResolve: (strategy: 'mine' | 'theirs' | 'merge', choices?: Record<number, 'local' | 'server'>) => void;
+  isOpen?: boolean;
+  conflicts?: ConflictItem[];
+  onResolve: (
+    strategy: "mine" | "theirs" | "merge",
+    choices?: Record<number, "local" | "server">
+  ) => void;
   onCancel: () => void;
 }
 
-export default function ConflictModal({ conflicts = [], onResolve, onCancel }: ConflictModalProps) {
-  // 1. 사용자 선택 상태 저장 (인덱스 -> 'local' | 'server')
-  const [resolutions, setResolutions] = useState<Record<number, 'local' | 'server'>>({});
+/**
+ * Tier 2 (ConfirmDialog 래핑):
+ * 다중 사용자 오프라인 동시 편집 충돌 해결 모달 (Optimistic Lock VERSION_CONFLICT 대응)
+ * 헤더·본문·푸터([취소(secondary)] [핵심동작(primary)] 최우측 1개) 순서를 통일하고,
+ * 모든 필드(커스텀 컬럼 포함) 병합 선택 로직을 100% 보존합니다.
+ */
+export default function ConflictModal({
+  isOpen = true,
+  conflicts = [],
+  onResolve,
+  onCancel,
+}: ConflictModalProps) {
+  const [selections, setSelections] = useState<
+    Record<number, "local" | "server">
+  >({});
 
-  const submitResolution = () => {
-    onResolve('merge', resolutions);
+  if (!isOpen) return null;
+
+  const handleSelect = (idx: number, choice: "local" | "server") => {
+    setSelections((prev) => ({ ...prev, [idx]: choice }));
   };
 
-  // 모든 충돌 항목에 대한 선택이 완료되었는지 체크하는 플래그
-  const allResolved = conflicts.length > 0 && Object.keys(resolutions).length === conflicts.length;
+  const handleSelectAll = (choice: "local" | "server") => {
+    const next: Record<number, "local" | "server"> = {};
+    conflicts.forEach((_, idx) => {
+      next[idx] = choice;
+    });
+    setSelections(next);
+  };
+
+  const allSelected =
+    conflicts.length === 0 ||
+    conflicts.every((_, idx) => Boolean(selections[idx]));
+
+  const handleConfirm = () => {
+    if (conflicts.length === 0) {
+      onResolve("mine");
+      return;
+    }
+    if (allSelected) {
+      onResolve("merge", selections);
+    }
+  };
+
+  const formatVal = (val: any) => {
+    if (val === undefined || val === null || val === "") return "(비어있음)";
+    if (typeof val === "object") return JSON.stringify(val, null, 2);
+    return String(val);
+  };
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl max-w-4xl w-full p-6 animate-fade-slide-up flex flex-col max-h-[90vh]">
-        <div className="flex items-center gap-3 text-brand-error mb-4 shrink-0">
-          <AlertTriangle className="w-6 h-6" />
-          <h2 className="text-xl font-bold text-brand-on-surface">데이터 충돌 해결</h2>
+    <ConfirmDialog
+      isOpen={isOpen}
+      size="lg"
+      tone="primary"
+      title={
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-[var(--status-warning-fg)] shrink-0" />
+          <span>데이터 동시 편집 충돌 감지 (Optimistic Lock)</span>
+          <Badge tone="warning">{conflicts.length}건</Badge>
         </div>
-        
-        <p className="text-sm text-brand-on-surface-variant mb-6 leading-relaxed shrink-0">
-          다른 작업자와 동일한 항목을 동시에 수정했습니다. 자동으로 병합할 수 없는 각 항목마다 반영할 데이터를 선택해주세요.
-        </p>
-
-        {/* 3. 충돌 내역 리스트 렌더링 : 사용자가 양쪽 값을 비교하고 선택 */}
-        <div className="flex-1 overflow-y-auto flex flex-col gap-4 mb-6 pr-2">
-          {conflicts.map((conflict, idx) => {
-            const isLocalSelected = resolutions[idx] === 'local';
-            const isServerSelected = resolutions[idx] === 'server';
-
-            return (
-              <div key={idx} className="bg-brand-surface-low border border-brand-outline-variant rounded-lg p-4">
-                <div className="mb-3 border-b border-brand-outline-variant/50 pb-2 text-brand-on-surface text-sm">
-                  <span className="font-bold text-brand-primary">항목 ID: {conflict.reqId}</span> 의 
-                  <span className="text-brand-tertiary ml-1 font-bold">[{conflict.field}]</span> 속성이 겹칩니다.
+      }
+      description="공유 폴더에서 다른 사용자가 동시에 같은 항목을 수정했습니다. 반영할 데이터 버전을 항목별로 선택해 주세요."
+      cancelLabel="취소"
+      confirmLabel="선택 항목 병합 및 적용하기"
+      confirmDisabled={!allSelected}
+      footerLeft={
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="type-caption text-[var(--sys-fg-secondary)]">
+            선택됨:{" "}
+            <strong className="type-mono text-[var(--sys-fg-primary)]">
+              {Object.keys(selections).length} / {conflicts.length}
+            </strong>
+          </span>
+          {conflicts.length > 0 && (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => handleSelectAll("local")}
+              >
+                전체 내 수정본 선택
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => handleSelectAll("server")}
+              >
+                전체 서버 최신본 선택
+              </Button>
+            </>
+          )}
+        </div>
+      }
+      onCancel={onCancel}
+      onConfirm={handleConfirm}
+    >
+      <div className="space-y-3">
+        {conflicts.map((c, idx) => {
+          const localDisplay = c.mine !== undefined ? c.mine : c.localVal;
+          const serverDisplay = c.theirs !== undefined ? c.theirs : c.serverVal;
+          return (
+            <div
+              key={c.id || `${c.reqId}_${c.fieldLabel}_${idx}`}
+              className="rounded-lg border border-[var(--sys-border-default)] bg-[var(--sys-surface-subtle)] p-3.5 space-y-2.5"
+            >
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--sys-border-default)] pb-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  {c.tabName && <Badge tone="neutral">{c.tabName}</Badge>}
+                  <Badge tone="accent">{c.reqId}</Badge>
+                  {c.reqTitle && (
+                    <span className="font-semibold text-[var(--sys-fg-primary)] truncate">
+                      {c.reqTitle}
+                    </span>
+                  )}
                 </div>
-                
-                <div className="flex flex-col sm:flex-row gap-4">
-                  {/* 나의 로컬 수정본 */}
-                  <div 
-                    onClick={() => setResolutions(prev => ({ ...prev, [idx]: 'local' }))}
-                    className={`flex-1 p-3 rounded-lg border transition-all cursor-pointer ${isLocalSelected ? 'border-brand-primary bg-brand-primary/10 shadow-sm' : 'border-brand-outline-variant hover:border-brand-primary/50 bg-brand-surface'}`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className={`text-xs font-bold ${isLocalSelected ? 'text-brand-primary' : 'text-brand-on-surface-variant'}`}>
-                        나의 로컬 수정본 (덮어쓰기)
-                      </div>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${isLocalSelected ? 'border-brand-primary bg-brand-primary' : 'border-brand-outline-variant'}`}>
-                        {isLocalSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                      </div>
-                    </div>
-                    <pre className="text-sm text-brand-on-surface whitespace-pre-wrap font-mono break-all bg-brand-surface-low p-2 rounded">
-                      {JSON.stringify(conflict.mine, null, 2).replace(/^"|"$/g, '')}
-                    </pre>
-                  </div>
+                <Badge tone="neutral">충돌 항목: {c.fieldLabel}</Badge>
+              </div>
 
-                  {/* 공유 폴더 최신본 */}
-                  <div 
-                    onClick={() => setResolutions(prev => ({ ...prev, [idx]: 'server' }))}
-                    className={`flex-1 p-3 rounded-lg border transition-all cursor-pointer ${isServerSelected ? 'border-brand-success bg-brand-success/10 shadow-sm' : 'border-brand-outline-variant hover:border-brand-success/50 bg-brand-surface'}`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className={`text-xs font-bold ${isServerSelected ? 'text-brand-success' : 'text-brand-on-surface-variant'}`}>
-                        공유 폴더 최신본 (타인 데이터 유지)
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {/* Local Option */}
+                <div
+                  onClick={() => handleSelect(idx, "local")}
+                  className={`p-3 rounded-md border cursor-pointer transition-all relative ${
+                    selections[idx] === "local"
+                      ? "bg-[var(--sys-accent-soft)] border-[var(--sys-accent)]"
+                      : "bg-[var(--sys-surface-default)] border-[var(--sys-border-default)] hover:border-[var(--sys-border-strong)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="type-label text-[var(--sys-accent)]">
+                      나의 로컬 수정본 (덮어쓰기)
+                    </span>
+                    {selections[idx] === "local" && (
+                      <div className="w-4 h-4 rounded-full bg-[var(--sys-accent)] text-[var(--sys-fg-on-accent)] flex items-center justify-center">
+                        <Check className="w-3 h-3" />
                       </div>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${isServerSelected ? 'border-brand-success bg-brand-success' : 'border-brand-outline-variant'}`}>
-                        {isServerSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                      </div>
-                    </div>
-                    <pre className="text-sm text-brand-on-surface whitespace-pre-wrap font-mono break-all bg-brand-surface-low p-2 rounded">
-                      {JSON.stringify(conflict.theirs, null, 2).replace(/^"|"$/g, '')}
-                    </pre>
+                    )}
                   </div>
+                  <pre className="type-mono text-xs text-[var(--sys-fg-primary)] whitespace-pre-wrap break-words font-sans bg-[var(--sys-surface-subtle)] p-2 rounded border border-[var(--sys-border-default)] max-h-36 overflow-y-auto">
+                    {formatVal(localDisplay)}
+                  </pre>
+                </div>
+
+                {/* Server Option */}
+                <div
+                  onClick={() => handleSelect(idx, "server")}
+                  className={`p-3 rounded-md border cursor-pointer transition-all relative ${
+                    selections[idx] === "server"
+                      ? "bg-[var(--status-success-soft-bg)] border-[var(--status-success-fg)]"
+                      : "bg-[var(--sys-surface-default)] border-[var(--sys-border-default)] hover:border-[var(--sys-border-strong)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="type-label text-[var(--status-success-fg)]">
+                      공유 폴더 최신본 (타인 데이터 유지)
+                    </span>
+                    {selections[idx] === "server" && (
+                      <div className="w-4 h-4 rounded-full bg-[var(--status-success-fg)] text-[var(--fg-primary)] flex items-center justify-center">
+                        <Check className="w-3 h-3" />
+                      </div>
+                    )}
+                  </div>
+                  <pre className="type-mono text-xs text-[var(--sys-fg-primary)] whitespace-pre-wrap break-words font-sans bg-[var(--sys-surface-subtle)] p-2 rounded border border-[var(--sys-border-default)] max-h-36 overflow-y-auto">
+                    {formatVal(serverDisplay)}
+                  </pre>
                 </div>
               </div>
-            );
-          })}
-        </div>
-
-        {/* 4. 최종 결정 버튼 : 모든 항목 선택 전까지 비활성화 */}
-        <div className="shrink-0 flex justify-end gap-3 border-t border-brand-outline-variant pt-4 mt-auto">
-          <button 
-            onClick={onCancel} 
-            className="px-4 py-2.5 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg font-medium text-sm transition-colors"
-          >
-            취소 (저장 보류)
-          </button>
-          <button 
-            onClick={submitResolution}
-            disabled={!allResolved}
-            className={`px-6 py-2.5 rounded-lg font-bold text-sm transition-all flex items-center gap-2 ${allResolved ? 'bg-brand-primary text-brand-on-primary hover:opacity-90 active:scale-[0.98]' : 'bg-brand-surface-highest text-brand-on-surface-variant cursor-not-allowed border border-brand-outline-variant'}`}
-          >
-            선택 항목 병합 및 적용하기
-          </button>
-        </div>
+            </div>
+          );
+        })}
       </div>
-    </div>
+    </ConfirmDialog>
   );
 }

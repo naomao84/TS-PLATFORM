@@ -1,105 +1,131 @@
-import React, { useEffect, useState } from "react";
-import { Lock, Unlock, X, ShieldAlert, RefreshCw } from "lucide-react";
+import React from "react";
+import { Lock, Unlock, ShieldAlert } from "lucide-react";
+import { ConfirmDialog, Badge } from "../shared/ui";
 
-interface LockManagerModalProps {
-  onClose: () => void;
-  activeLocks: Record<string, any>;
-  onForceUnlock: (itemId: string, userId: string) => void;
+interface LockInfo {
+  user_id?: string;
+  userId?: string;
+  user_name?: string;
+  userName?: string;
+  timestamp?: number;
 }
 
+interface LockManagerModalProps {
+  isOpen?: boolean;
+  onClose: () => void;
+  activeLocks: Record<string, LockInfo>;
+  onForceUnlock: (itemId: string, userId: string) => void | Promise<void>;
+  onForceUnlockAll?: () => void;
+}
+
+/**
+ * Tier 2 (ConfirmDialog 래핑, 400px):
+ * 잠금 상태 관리 및 강제 해제 모달
+ * 헤더·본문·푸터([취소(secondary)] [핵심동작(danger)] 최우측 1개) 버튼 순서를 강제 통일합니다.
+ */
 export default function LockManagerModal({
+  isOpen = true,
   onClose,
   activeLocks,
   onForceUnlock,
+  onForceUnlockAll,
 }: LockManagerModalProps) {
-  const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+  if (!isOpen) return null;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setNow(Math.floor(Date.now() / 1000));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const lockEntries = Object.entries(activeLocks || {});
 
-  const locks = Object.entries(activeLocks).map(([itemId, lock]) => ({
-    itemId,
-    ...lock,
-  }));
+  const handleUnlockAll = async () => {
+    if (onForceUnlockAll) {
+      onForceUnlockAll();
+      return;
+    }
+    for (const [itemId, info] of lockEntries) {
+      await onForceUnlock(itemId, info.userId || info.user_id || "");
+    }
+  };
 
   return (
-    <div className="fixed inset-0 bg-brand-surface-lowest/70 backdrop-blur-md flex items-center justify-center z-50 animate-fade-slide-up">
-      <div className="bg-brand-surface border border-brand-outline-variant/80 rounded-2xl w-full max-w-2xl shadow-2xl relative flex flex-col max-h-[80vh]">
-        <div className="p-4 border-b border-brand-outline-variant flex items-center justify-between sticky top-0 bg-brand-surface z-10 rounded-t-2xl">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-brand-error/10 border border-brand-error/20 flex items-center justify-center">
-              <ShieldAlert className="w-4 h-4 text-brand-error" />
-            </div>
-            <h3 className="text-sm font-bold text-brand-on-surface">잠금 관리자 (Lock Manager)</h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-brand-surface-high text-brand-on-surface-variant transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+    <ConfirmDialog
+      isOpen={isOpen}
+      size="sm"
+      tone="danger"
+      title={
+        <div className="flex items-center gap-2">
+          <Lock className="w-4 h-4 text-[var(--status-warning-fg)] shrink-0" />
+          <span>셀 잠금 상태 관리</span>
+          <Badge tone={lockEntries.length > 0 ? "warning" : "neutral"}>
+            {lockEntries.length}건
+          </Badge>
+        </div>
+      }
+      cancelLabel="취소"
+      confirmLabel="전체 잠금 강제 해제"
+      confirmDisabled={lockEntries.length === 0}
+      onCancel={onClose}
+      onConfirm={handleUnlockAll}
+    >
+      <div className="space-y-3">
+        <div
+          style={{
+            backgroundColor: "var(--status-warning-soft-bg)",
+            borderColor: "var(--status-warning-border)",
+            color: "var(--status-warning-fg)",
+          }}
+          className="p-2.5 rounded-md border flex items-start gap-2 type-caption leading-relaxed"
+        >
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+          <p>
+            비정상 종료 등으로 인해 셀 잠금이 해제되지 않고 남아있는 경우, 아래 목록에서 개별 또는 전체 잠금을 강제로 해제할 수 있습니다.
+          </p>
         </div>
 
-        <div className="p-4 overflow-y-auto flex-1">
-          {locks.length === 0 ? (
-            <div className="text-center py-10 text-brand-on-surface-variant">
-              <Lock className="w-8 h-8 mx-auto mb-3 opacity-30" />
-              <p className="text-sm font-medium">현재 활성화된 잠금이 없습니다.</p>
+        <div className="max-h-[260px] overflow-y-auto space-y-1.5">
+          {lockEntries.length === 0 ? (
+            <div className="text-center py-6 type-caption text-[var(--sys-fg-muted)]">
+              현재 잠겨있는 항목(셀)이 없습니다.
             </div>
           ) : (
-            <div className="space-y-3">
-              {locks.map((lock) => {
-                const acquiredAt = lock.acquiredAt || 0;
-                const ttl = lock.ttlSeconds || 15;
-                const expiresAt = acquiredAt + ttl;
-                const remaining = Math.max(0, expiresAt - now);
-                const isBlinking = remaining > 0 && remaining <= 5; // Blink if 5s or less remaining
-
-                return (
-                  <div
-                    key={lock.itemId}
-                    className="flex items-center justify-between p-3 border border-brand-outline-variant rounded-xl bg-brand-surface-lowest"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-full bg-brand-surface-high border border-brand-outline flex items-center justify-center ${isBlinking ? 'animate-pulse border-brand-error' : ''}`}>
-                        <Lock className={`w-4 h-4 ${isBlinking ? 'text-brand-error' : 'text-brand-on-surface-variant'}`} />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <p className="text-xs font-bold text-brand-on-surface">
-                            {lock.userName} <span className="text-brand-on-surface-variant font-normal">({lock.userId})</span>
-                          </p>
-                        </div>
-                        <p className="text-[10px] text-brand-primary mt-1 font-mono">
-                          아이템 ID: {lock.itemId}
-                        </p>
-                      </div>
+            lockEntries.map(([itemId, info]) => {
+              const rawTs = info.timestamp || 0;
+              const date = new Date(rawTs > 1e12 ? rawTs : rawTs * 1000);
+              const timeStr = rawTs ? date.toLocaleTimeString() : "-";
+              const displayUser = info.userName || info.user_name || "사용자";
+              const targetUserId = info.userId || info.user_id || "";
+              return (
+                <div
+                  key={itemId}
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)]"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="type-mono font-semibold text-xs text-[var(--sys-accent)] truncate">
+                        {itemId}
+                      </span>
+                      <Badge tone="neutral">{displayUser}</Badge>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="text-right">
-                        <p className="text-[10px] text-brand-on-surface-variant">잔여 시간</p>
-                        <p className={`text-xs font-bold ${isBlinking ? 'text-brand-error' : 'text-brand-on-surface'}`}>
-                          {remaining}초
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => onForceUnlock(lock.itemId, lock.userId)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-error/10 text-brand-error hover:bg-brand-error/20 border border-brand-error/30 rounded-lg text-xs font-semibold transition-colors"
-                      >
-                        <Unlock className="w-3.5 h-3.5" /> 강제 해제
-                      </button>
+                    <div className="type-caption text-[var(--sys-fg-muted)] mt-0.5">
+                      잠금 시작: {timeStr}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                  <button
+                    type="button"
+                    onClick={() => onForceUnlock(itemId, targetUserId)}
+                    style={{
+                      backgroundColor: "var(--status-danger-soft-bg)",
+                      color: "var(--status-danger-fg)",
+                      borderColor: "var(--status-danger-border)",
+                    }}
+                    className="h-[26px] px-2.5 rounded border text-xs font-semibold flex items-center gap-1 hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
+                  >
+                    <Unlock className="w-3 h-3" />
+                    <span>해제</span>
+                  </button>
+                </div>
+              );
+            })
           )}
         </div>
       </div>
-    </div>
+    </ConfirmDialog>
   );
 }

@@ -26,6 +26,7 @@ import {
   FolderOpen,
 } from "lucide-react";
 import { Column, Requirement, Assignee } from "../types";
+import { FullWorkspaceOverlay, Button, Badge } from "../shared/ui";
 import {
   SheetSnapshotData,
   OpenExcelWorkbookInfo,
@@ -797,71 +798,92 @@ export default function ExcelSmartSyncModal({
   const activeSimCellKey = `${simSelectedRowIdx}_${simSelectedColIdx}`;
   const activeSimCellStyle = activeSimSheet?.cellStyles?.[activeSimCellKey] || {};
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9995] bg-black/75 flex items-center justify-center p-2 md:p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl w-[96vw] max-w-[1880px] max-h-[94vh] flex flex-col overflow-hidden text-brand-on-surface animate-fade-slide-up">
-        {/* 1. Header */}
-        <div className="px-6 py-4 bg-brand-surface-low border-b border-brand-outline-variant flex items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-              <FileSpreadsheet className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-lg font-bold tracking-tight text-brand-on-surface truncate">
-                  DRM 엑셀 COM 메모리 직접 추출 및 3-Way 스마트 병합
-                </h2>
-                <span className="text-sm text-brand-on-surface-variant font-mono font-semibold">
-                  · {tabLabel} ({sheetTargets.length}개 시트)
-                </span>
-              </div>
-              <p className="text-[13px] text-brand-on-surface-variant truncate mt-0.5">
-                앱 내부 기준 그룹([1] 추출 원본 + [2] 앱 최신값)과 [3] 열려 있는 MS Excel 수정값을 대조하여 변경점·오류를 정밀 검출하고 병합합니다.
-              </p>
-            </div>
+  return (
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <div className="flex items-center gap-2.5 min-w-0">
+          <FileSpreadsheet className="w-4 h-4 text-[var(--status-success-fg)] shrink-0" />
+          <span className="truncate">
+            DRM 엑셀 COM 메모리 직접 추출 및 3-Way 스마트 병합
+          </span>
+          <Badge tone="accent">
+            {tabLabel} ({sheetTargets.length}개 시트)
+          </Badge>
+        </div>
+      }
+      headerActions={
+        <div className="flex items-center p-0.5 bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] rounded-md text-xs">
+          <button
+            type="button"
+            onClick={() => setViewMode("diff")}
+            className={`px-3 py-1 rounded font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+              viewMode === "diff"
+                ? "bg-[var(--sys-accent)] text-[var(--sys-fg-on-accent)]"
+                : "text-[var(--sys-fg-secondary)] hover:text-[var(--sys-fg-primary)]"
+            }`}
+          >
+            3-Way 변경점 비교 및 병합
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("simulator")}
+            className={`px-3 py-1 rounded font-semibold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+              viewMode === "simulator"
+                ? "bg-[var(--status-success-fg)] text-[var(--fg-primary)]"
+                : "text-[var(--sys-fg-secondary)] hover:text-[var(--sys-fg-primary)]"
+            }`}
+            title="PC에 열려 있는 엑셀 COM 메모리의 값·배경색·행 추가/삭제를 직접 편집하며 테스트합니다"
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            <span>열린 엑셀(COM) 메모리 시뮬레이터</span>
+          </button>
+        </div>
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-4">
+          <div className="type-caption text-[var(--sys-fg-secondary)] flex items-center gap-2 truncate">
+            <ShieldCheck className="w-4 h-4 text-[var(--status-success-fg)] shrink-0" />
+            <span className="truncate">
+              다중 사용자 & 수식 보호 가드 작동 중: 엑셀 미수정 셀과 앱 수식 적용열은 안전하게 보호됩니다.
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Mode Switch: 3-Way Diff View vs Open Excel COM Memory Simulator */}
-            <div className="flex items-center p-1 bg-brand-surface border border-brand-outline-variant rounded-lg text-[13px]">
-              <button
-                type="button"
-                onClick={() => setViewMode("diff")}
-                className={`px-3.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  viewMode === "diff"
-                    ? "bg-brand-primary text-brand-on-primary shadow-2xs"
-                    : "text-brand-on-surface-variant hover:text-brand-on-surface"
-                }`}
-              >
-                3-Way 변경점 비교 및 병합
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("simulator")}
-                className={`px-3.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
-                  viewMode === "simulator"
-                    ? "bg-emerald-600 text-white shadow-2xs"
-                    : "text-brand-on-surface-variant hover:text-brand-on-surface"
-                }`}
-                title="PC에 열려 있는 엑셀 COM 메모리의 값·배경색·행 추가/삭제를 직접 편집하며 테스트합니다"
-              >
-                <Cpu className="w-4 h-4" />
-                <span>열린 엑셀(COM) 메모리 시뮬레이터</span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-2 rounded-lg text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-high transition-colors cursor-pointer"
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => handleSetAllSelection(false)}
             >
-              <X className="w-5 h-5" />
-            </button>
+              전체 미선택
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => handleSetAllSelection(true)}
+            >
+              전체 선택
+            </Button>
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={summaryStats.selectedActionCount === 0}
+              leftIcon={<Check className="w-3.5 h-3.5" />}
+              onClick={handleFinalApplyMerge}
+            >
+              선택 항목 앱에 병합 반영 ({summaryStats.selectedActionCount}건)
+            </Button>
           </div>
         </div>
-
+      }
+    >
+      <div className="flex flex-col min-h-full text-[var(--sys-fg-primary)]">
         {/* 2. Open Excel Workbook Connection Bar */}
-        <div className="px-6 py-3 bg-brand-surface border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3 shrink-0 text-[13px]">
+        <div className="px-6 py-3 bg-brand-surface border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3 shrink-0 text-sm">
           <div className="flex items-center gap-2.5 flex-1 min-w-[340px] flex-wrap">
             <span className="font-bold text-brand-on-surface-variant whitespace-nowrap">
               실행 중인 MS Excel 워크북 (COM):
@@ -874,7 +896,7 @@ export default function ExcelSmartSyncModal({
                 const info = openWorkbooks.find((w) => w.name === name);
                 runThreeWayAnalysis(name, undefined, info?.fullName, info?.isSimulatedMemory);
               }}
-              className="bg-brand-surface-low border border-brand-outline-variant rounded-lg px-3.5 py-1.5 text-[13px] font-semibold text-brand-on-surface focus:outline-none focus:border-brand-primary min-w-[320px] cursor-pointer"
+              className="bg-brand-surface-low border border-brand-outline-variant rounded-lg px-3.5 py-1.5 text-sm font-semibold text-brand-on-surface focus:outline-none focus:border-brand-primary min-w-[320px] cursor-pointer"
             >
               {openWorkbooks.map((wb) => (
                 <option key={wb.name} value={wb.name}>
@@ -900,10 +922,10 @@ export default function ExcelSmartSyncModal({
               type="button"
               onClick={handleBrowseLocalExcelFile}
               disabled={isLoadingWorkbooks}
-              className="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 rounded-lg bg-accent-soft hover:bg-accent-soft border border-accent/35 text-accent font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
               title="엑셀에서 저장(Ctrl+S)한 .xlsx 파일을 직접 선택하여 수정사항을 즉시 불러옵니다"
             >
-              <FolderOpen className="w-4 h-4 text-sky-400" />
+              <FolderOpen className="w-4 h-4 text-accent" />
               <span>수정된 엑셀 파일 직접 선택 (.xlsx)</span>
             </button>
             <input
@@ -941,33 +963,33 @@ export default function ExcelSmartSyncModal({
           const isSim = Boolean(selectedWb?.isSimulatedMemory);
 
           return (
-            <div className="px-6 py-2.5 bg-brand-surface-low border-b border-brand-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-[13px]">
+            <div className="px-6 py-2.5 bg-brand-surface-low border-b border-brand-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-sm">
               <div className="flex items-center gap-2.5 flex-1">
                 {isSim ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-xs shrink-0">
-                    <Cpu className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-warning-soft border border-warning/30 text-warning font-bold text-xs shrink-0">
+                    <Cpu className="w-3.5 h-3.5 text-warning" />
                     <span>가상 시뮬레이터 모드</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-xs shrink-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-success-soft border border-success/30 text-success font-bold text-xs shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                     <span>실제 MS Excel 실시간 메모리 연동</span>
                   </span>
                 )}
-                <div className="text-brand-on-surface-variant text-[13px] leading-relaxed">
+                <div className="text-brand-on-surface-variant text-sm leading-relaxed">
                   {isSim ? (
                     <span>
-                      <strong className="text-brand-on-surface font-semibold">[시뮬레이터 동작 중]</strong> 실제 MS Excel에서 수정한 내용을 반영하려면 엑셀 파일을 열어둔 상태에서 상단 <strong className="text-brand-primary">[열린 엑셀 재스캔]</strong> 버튼을 누르고 <strong className="text-emerald-400">🟢 [실제 열린 엑셀]</strong>을 선택하세요.
+                      <strong className="text-brand-on-surface font-semibold">[시뮬레이터 동작 중]</strong> 실제 MS Excel에서 수정한 내용을 반영하려면 엑셀 파일을 열어둔 상태에서 상단 <strong className="text-brand-primary">[열린 엑셀 재스캔]</strong> 버튼을 누르고 <strong className="text-success">🟢 [실제 열린 엑셀]</strong>을 선택하세요.
                     </span>
                   ) : (
                     <span>
-                      <strong className="text-brand-on-surface font-semibold">[실제 엑셀 연결 완료]</strong> MS Excel 메모리(RAM)에서 직접 복호화된 데이터를 추출하여 <strong className="text-sky-300">앱 내부 기준 그룹([1] 원본 + [2] 최신값)</strong>과 <strong className="text-emerald-300">[3] 엑셀 수정값</strong>을 대조합니다.
+                      <strong className="text-brand-on-surface font-semibold">[실제 엑셀 연결 완료]</strong> MS Excel 메모리(RAM)에서 직접 복호화된 데이터를 추출하여 <strong className="text-accent">앱 내부 기준 그룹([1] 원본 + [2] 최신값)</strong>과 <strong className="text-success">[3] 엑셀 수정값</strong>을 대조합니다.
                     </span>
                   )}
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 text-xs text-brand-on-surface-variant">
-                <span className="bg-brand-surface px-2.5 py-1 rounded border border-brand-outline-variant font-mono font-medium">
+                <span className="bg-brand-surface px-2.5 py-1 rounded border border-brand-outline-variant font-mono tabular-nums font-medium">
                   DRM 우회 방식: Windows pywin32 COM
                 </span>
               </div>
@@ -989,7 +1011,7 @@ export default function ExcelSmartSyncModal({
                 </span>
               </div>
             </div>
-            <span className="px-2.5 py-1 rounded-md bg-brand-surface text-brand-primary font-mono text-xs font-bold border border-brand-primary/30 shrink-0">
+            <span className="px-2.5 py-1 rounded-md bg-brand-surface text-brand-primary font-mono tabular-nums text-xs font-bold border border-brand-primary/30 shrink-0">
               엑셀 분석 진행 중...
             </span>
           </div>
@@ -999,9 +1021,9 @@ export default function ExcelSmartSyncModal({
         {viewMode === "simulator" && activeSimSheet ? (
           /* ================= SIMULATOR VIEW: Edit Open Excel Memory Directly ================= */
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-brand-surface-low">
-            <div className="px-6 py-3 bg-emerald-950/20 border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3 text-[13px]">
+            <div className="px-6 py-3 bg-success-soft border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3 text-sm">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-emerald-400">
+                <span className="font-bold text-success">
                   [MS Excel COM 메모리 직접 편집 시뮬레이터]
                 </span>
                 <span className="text-brand-on-surface-variant">
@@ -1014,7 +1036,7 @@ export default function ExcelSmartSyncModal({
                   <select
                     value={simSheetIdx}
                     onChange={(e) => setSimSheetIdx(Number(e.target.value))}
-                    className="bg-brand-surface border border-brand-outline-variant rounded-lg px-3 py-1.5 text-[13px] font-semibold text-brand-on-surface cursor-pointer"
+                    className="bg-brand-surface border border-brand-outline-variant rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-on-surface cursor-pointer"
                   >
                     {extractedWorkbook.sheets.map((s, idx) => (
                       <option key={s.sheetName} value={idx}>
@@ -1026,7 +1048,7 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={handleSimAddRow}
-                  className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-success hover:bg-success text-accent-on font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>엑셀에 신규 행 추가</span>
@@ -1035,8 +1057,8 @@ export default function ExcelSmartSyncModal({
             </div>
 
             {/* Formatting Toolbar for Selected Cell in Open Excel */}
-            <div className="px-6 py-2.5 bg-brand-surface border-b border-brand-outline-variant flex flex-wrap items-center gap-4 text-[13px] shrink-0">
-              <span className="font-mono text-xs text-brand-on-surface-variant font-semibold">
+            <div className="px-6 py-2.5 bg-brand-surface border-b border-brand-outline-variant flex flex-wrap items-center gap-4 text-sm shrink-0">
+              <span className="font-mono tabular-nums text-xs text-brand-on-surface-variant font-semibold">
                 선택된 엑셀 셀: 행 {simSelectedRowIdx + 1}, 열 {simSelectedColIdx + 1}
               </span>
 
@@ -1078,7 +1100,7 @@ export default function ExcelSmartSyncModal({
                   }
                   className={`px-2.5 py-1 rounded border text-xs font-bold cursor-pointer line-through ${
                     activeSimCellStyle.strike
-                      ? "bg-brand-primary text-white border-brand-primary"
+                      ? "bg-brand-primary text-accent-on border-brand-primary"
                       : "bg-brand-surface-low border-brand-outline-variant text-brand-on-surface"
                   }`}
                   title="취소선 서식을 토글합니다 (굵기/bold는 서식 차이 비교에서 제외됨)"
@@ -1110,10 +1132,10 @@ export default function ExcelSmartSyncModal({
             {/* Editable Excel Grid Preview */}
             <div className="flex-1 overflow-auto p-4">
               <div className="border border-brand-outline-variant rounded-lg overflow-hidden bg-brand-surface">
-                <table className="w-full border-collapse text-[13px]">
+                <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr className="bg-brand-surface-high border-b border-brand-outline-variant text-brand-on-surface-variant">
-                      <th className="py-2.5 px-2.5 w-14 text-center border-r border-brand-outline-variant font-mono">
+                      <th className="py-2.5 px-2.5 w-14 text-center border-r border-brand-outline-variant font-mono tabular-nums">
                         행
                       </th>
                       {(activeSimSheet.rows[simHeaderRowIdx] || activeSimSheet.rows[0] || []).map(
@@ -1172,7 +1194,7 @@ export default function ExcelSmartSyncModal({
                                   onChange={(e) =>
                                     handleSimUpdateCell(actualRowIdx, cIdx, e.target.value)
                                   }
-                                  className="w-full px-3 py-2 bg-transparent focus:outline-none text-[13px] font-mono tabular-nums"
+                                  className="w-full px-3 py-2 bg-transparent focus:outline-none text-sm font-mono tabular-nums"
                                   style={{
                                     color: st.bgColor
                                       ? st.textColor || "#0f172a"
@@ -1188,7 +1210,7 @@ export default function ExcelSmartSyncModal({
                             <button
                               type="button"
                               onClick={() => handleSimDeleteRow(actualRowIdx)}
-                              className="p-1.5 rounded hover:bg-rose-500/20 text-brand-on-surface-variant hover:text-rose-400 transition-colors cursor-pointer"
+                              className="p-1.5 rounded hover:bg-danger-soft text-brand-on-surface-variant hover:text-danger transition-colors cursor-pointer"
                               title="엑셀에서 이 행 삭제"
                             >
                               <Trash2 className="w-4 h-4 mx-auto" />
@@ -1211,14 +1233,14 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("ALL")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "ALL"
                       ? "bg-brand-surface-high text-brand-on-surface border-brand-primary"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
                   <span>전체 감지 항목</span>
-                  <span className="font-mono tabular-nums font-extrabold text-brand-primary">
+                  <span className="font-mono tabular-nums font-bold text-brand-primary">
                     {summaryStats.cleanUpdates +
                       summaryStats.conflicts +
                       summaryStats.formatUpdates +
@@ -1231,14 +1253,14 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("CLEAN_UPDATE")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "CLEAN_UPDATE"
-                      ? "bg-indigo-500/20 text-indigo-300 border-indigo-500"
+                      ? "bg-accent-soft text-accent border-accent/35"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
                   <span>엑셀 단독 수정 (자동반영)</span>
-                  <span className="font-mono tabular-nums font-extrabold text-indigo-400">
+                  <span className="font-mono tabular-nums font-bold text-accent">
                     {summaryStats.cleanUpdates}
                   </span>
                 </button>
@@ -1246,15 +1268,15 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("CONFLICT")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "CONFLICT"
-                      ? "bg-rose-500/20 text-rose-300 border-rose-500"
+                      ? "bg-danger-soft text-danger border-danger/35"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
-                  <AlertTriangle className="w-4 h-4 text-rose-400" />
+                  <AlertTriangle className="w-4 h-4 text-danger" />
                   <span>다중 사용자 충돌</span>
-                  <span className="font-mono tabular-nums font-extrabold text-rose-400">
+                  <span className="font-mono tabular-nums font-bold text-danger">
                     {summaryStats.conflicts}
                   </span>
                 </button>
@@ -1262,15 +1284,15 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("FORMAT_UPDATE")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "FORMAT_UPDATE"
-                      ? "bg-purple-500/20 text-purple-300 border-purple-500"
+                      ? "bg-chart-6/20 text-chart-6 border-chart-6/35"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
-                  <Paintbrush className="w-4 h-4 text-purple-400" />
+                  <Paintbrush className="w-4 h-4 text-chart-6" />
                   <span>셀 서식(배경·글자) 변경</span>
-                  <span className="font-mono tabular-nums font-extrabold text-purple-400">
+                  <span className="font-mono tabular-nums font-bold text-chart-6">
                     {summaryStats.formatUpdates}
                   </span>
                 </button>
@@ -1278,15 +1300,15 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("ADDED_ROW")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "ADDED_ROW"
-                      ? "bg-emerald-500/20 text-emerald-300 border-emerald-500"
+                      ? "bg-success-soft text-success border-success/35"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
-                  <Plus className="w-4 h-4 text-emerald-400" />
+                  <Plus className="w-4 h-4 text-success" />
                   <span>신규 추가 행</span>
-                  <span className="font-mono tabular-nums font-extrabold text-emerald-400">
+                  <span className="font-mono tabular-nums font-bold text-success">
                     {summaryStats.addedRows}
                   </span>
                 </button>
@@ -1294,15 +1316,15 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("DELETED_ROW")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "DELETED_ROW"
-                      ? "bg-amber-500/20 text-amber-300 border-amber-500"
+                      ? "bg-warning-soft text-warning border-warning/35"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                 >
-                  <Trash2 className="w-4 h-4 text-amber-400" />
+                  <Trash2 className="w-4 h-4 text-warning" />
                   <span>삭제 감지 행</span>
-                  <span className="font-mono tabular-nums font-extrabold text-amber-400">
+                  <span className="font-mono tabular-nums font-bold text-warning">
                     {summaryStats.deletedRows}
                   </span>
                 </button>
@@ -1310,16 +1332,16 @@ export default function ExcelSmartSyncModal({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter("APP_PROTECTED")}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 border ${
                     categoryFilter === "APP_PROTECTED"
-                      ? "bg-slate-500/20 text-slate-200 border-slate-400"
+                      ? "bg-[var(--surface-subtle)] text-[var(--fg-primary)] border-[var(--border-strong)]"
                       : "bg-brand-surface text-brand-on-surface-variant border-brand-outline-variant hover:text-brand-on-surface"
                   }`}
                   title="엑셀에서는 수정하지 않았으나 앱에서 다른 사용자가 수정한 최신 셀들입니다 (자동으로 앱 최신값이 보존됩니다)"
                 >
-                  <ShieldCheck className="w-4 h-4 text-sky-400" />
+                  <ShieldCheck className="w-4 h-4 text-accent" />
                   <span>타 사용자 수정 보호됨</span>
-                  <span className="font-mono tabular-nums font-extrabold text-sky-400">
+                  <span className="font-mono tabular-nums font-bold text-accent">
                     {summaryStats.appProtected}
                   </span>
                 </button>
@@ -1333,14 +1355,14 @@ export default function ExcelSmartSyncModal({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="ID, 항목명, 변경값 검색..."
-                  className="w-full pl-9 pr-3 py-1.5 bg-brand-surface border border-brand-outline-variant rounded-lg text-[13px] text-brand-on-surface focus:outline-none focus:border-brand-primary"
+                  className="w-full pl-9 pr-3 py-1.5 bg-brand-surface border border-brand-outline-variant rounded-lg text-sm text-brand-on-surface focus:outline-none focus:border-brand-primary"
                 />
               </div>
             </div>
 
             {/* 3-2. Multi-Sheet Sub-Tab Filter (Visible when bulk_analysis has 15 sheets) */}
             {sheetTargets.length > 1 && (
-              <div className="px-6 py-2.5 bg-brand-surface border-b border-brand-outline-variant flex items-center gap-1.5 overflow-x-auto shrink-0 text-[13px]">
+              <div className="px-6 py-2.5 bg-brand-surface border-b border-brand-outline-variant flex items-center gap-1.5 overflow-x-auto shrink-0 text-sm">
                 <span className="text-brand-on-surface-variant font-bold mr-1 whitespace-nowrap">
                   시트 필터:
                 </span>
@@ -1371,13 +1393,13 @@ export default function ExcelSmartSyncModal({
                         activeSubTabId === st.subTabId
                           ? "bg-brand-surface-high text-brand-on-surface border-brand-primary font-bold"
                           : changeCnt > 0
-                            ? "bg-indigo-500/15 text-indigo-200 border-indigo-500/40"
+                            ? "bg-accent-soft text-accent border-accent/40"
                             : "bg-brand-surface-low text-brand-on-surface-variant border-transparent hover:text-brand-on-surface"
                       }`}
                     >
                       <span>{st.sheetName}</span>
                       {changeCnt > 0 && (
-                        <span className="font-mono tabular-nums text-xs font-extrabold text-indigo-400">
+                        <span className="font-mono tabular-nums text-xs font-bold text-accent">
                           ({changeCnt})
                         </span>
                       )}
@@ -1389,12 +1411,12 @@ export default function ExcelSmartSyncModal({
 
             {/* 3-3. Conflict Batch Action Banner (shown if conflicts > 0) */}
             {summaryStats.conflicts > 0 && (
-              <div className="px-6 py-2.5 bg-rose-950/30 border-b border-rose-500/30 flex flex-wrap items-center justify-between gap-2 text-[13px] shrink-0">
-                <div className="flex items-center gap-2 text-rose-200">
-                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <div className="px-6 py-2.5 bg-danger-soft border-b border-danger/30 flex flex-wrap items-center justify-between gap-2 text-sm shrink-0">
+                <div className="flex items-center gap-2 text-danger">
+                  <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
                   <span>
                     앱 내부 사용자와 외부 엑셀 작업자가 동일한 셀을 서로 다르게 수정한{" "}
-                    <strong className="font-mono tabular-nums text-rose-400">
+                    <strong className="font-mono tabular-nums text-danger">
                       {summaryStats.conflicts}건
                     </strong>
                     의 동시 수정 충돌이 감지되었습니다.
@@ -1404,7 +1426,7 @@ export default function ExcelSmartSyncModal({
                   <button
                     type="button"
                     onClick={() => handleBatchResolveConflicts("excel")}
-                    className="px-3 py-1.5 rounded bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-bold cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded bg-danger-soft hover:bg-danger-soft border border-danger/40 text-danger font-bold cursor-pointer transition-colors"
                   >
                     충돌 항목 모두 엑셀 수정값으로 선택
                   </button>
@@ -1435,14 +1457,14 @@ export default function ExcelSmartSyncModal({
                 filteredDiffList.additions.length === 0 &&
                 filteredDiffList.deletions.length === 0 ? (
                 <div className="py-16 text-center bg-brand-surface-low border border-brand-outline-variant rounded-xl p-8">
-                  <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3 opacity-85" />
+                  <CheckCircle2 className="w-12 h-12 text-success mx-auto mb-3 opacity-85" />
                   <h3 className="text-base font-bold text-brand-on-surface mb-1.5">
                     현재 조건에서 감지된 불일치·변경사항이 없습니다
                   </h3>
                   <p className="text-sm text-brand-on-surface-variant max-w-xl mx-auto leading-relaxed">
                     앱 내부 기준 그룹([1] 추출 원본 + [2] 앱 최신값)과 [3] 열려 있는 엑셀 파일의 데이터가 완벽하게 일치합니다.
                     엑셀에서 값을 수정하거나 상단의{" "}
-                    <strong className="text-emerald-400">[열린 엑셀(COM) 메모리 시뮬레이터]</strong>{" "}
+                    <strong className="text-success">[열린 엑셀(COM) 메모리 시뮬레이터]</strong>{" "}
                     버튼을 눌러 변경 검출을 테스트해 보세요.
                   </p>
                 </div>
@@ -1453,10 +1475,10 @@ export default function ExcelSmartSyncModal({
                     <div className="border border-brand-outline-variant rounded-xl overflow-hidden bg-brand-surface shadow-sm">
                       <div className="px-5 py-3.5 bg-brand-surface-low border-b border-brand-outline-variant flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 flex-wrap">
-                          <span className="text-[15px] font-bold text-brand-on-surface">
+                          <span className="text-lg font-bold text-brand-on-surface">
                             셀 값 및 서식 3-Way 비교 내역 ({filteredDiffList.cells.length}건)
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">
+                          <span className="px-2.5 py-0.5 rounded-md bg-accent-soft border border-accent/30 text-accent text-xs font-semibold">
                             앱 내부 기준 그룹 ([1] 원본 + [2] 최신값) vs [3] 추출된 엑셀 비교·오류 검출
                           </span>
                         </div>
@@ -1464,7 +1486,7 @@ export default function ExcelSmartSyncModal({
                           <button
                             type="button"
                             onClick={() => handleSetAllSelection(false)}
-                            className="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                            className="px-3 py-1.5 rounded-lg bg-danger-soft hover:bg-danger-soft border border-danger/40 text-danger text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                             title="분석된 비교 내역의 체크박스를 한 번에 모두 해제(미선택)합니다"
                           >
                             전체 미선택 (선택 해제)
@@ -1481,7 +1503,7 @@ export default function ExcelSmartSyncModal({
                       </div>
 
                       <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-[13.5px]">
+                        <table className="w-full text-left border-collapse text-base">
                           <thead>
                             <tr className="bg-brand-surface-low border-b border-brand-outline-variant text-brand-on-surface-variant font-bold">
                               <th className="py-3 px-3.5 w-16 text-center">
@@ -1505,30 +1527,30 @@ export default function ExcelSmartSyncModal({
                               </th>
                               <th className="py-3 px-3.5 w-36">변경 구분</th>
                               <th className="py-3 px-3.5 w-56">항목 및 대상 컬럼</th>
-                              <th className="py-3 px-4 min-w-[300px] bg-sky-950/15 border-l border-r border-sky-500/20">
+                              <th className="py-3 px-4 min-w-[300px] bg-accent-soft border-l border-r border-accent/20">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-1.5 text-sky-300 font-bold text-[13.5px]">
+                                  <span className="inline-flex items-center gap-1.5 text-accent font-bold text-base">
                                     <span>🛡️</span>
                                     <span>앱 내부 기준 그룹 ([1] 추출 원본 + [2] 앱 최신값)</span>
                                   </span>
-                                  <span className="text-[11.5px] font-normal text-sky-200/80">
+                                  <span className="text-sm font-normal text-accent">
                                     앱 기준 데이터
                                   </span>
                                 </div>
                               </th>
-                              <th className="py-3 px-4 min-w-[240px] bg-emerald-950/15 border-r border-emerald-500/20">
+                              <th className="py-3 px-4 min-w-[240px] bg-success-soft border-r border-success/20">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold text-[13.5px]">
+                                  <span className="inline-flex items-center gap-1.5 text-success font-bold text-base">
                                     <span>📗</span>
                                     <span>[3] 추출된 엑셀값 (비교·검출 대상)</span>
                                   </span>
-                                  <span className="text-[11.5px] font-normal text-emerald-300/80">
+                                  <span className="text-sm font-normal text-success">
                                     Excel COM 추출
                                   </span>
                                 </div>
                               </th>
                               <th className="py-3 px-3.5 w-52">
-                                <span className="inline-flex items-center gap-1.5 text-indigo-300 font-bold text-[13.5px]">
+                                <span className="inline-flex items-center gap-1.5 text-accent font-bold text-base">
                                   <span>🎯</span>
                                   <span>최종 병합 판정</span>
                                 </span>
@@ -1555,7 +1577,7 @@ export default function ExcelSmartSyncModal({
                                   key={item.id}
                                   className={`transition-colors ${
                                     isConflict
-                                      ? "bg-rose-950/15 hover:bg-rose-950/25"
+                                      ? "bg-danger-soft hover:bg-danger-soft"
                                       : isAppProtected
                                         ? "opacity-80 bg-brand-surface-low/40"
                                         : "hover:bg-brand-surface-high/30"
@@ -1575,30 +1597,30 @@ export default function ExcelSmartSyncModal({
 
                                   <td className="py-3.5 px-3.5 align-top">
                                     {item.category === "CLEAN_UPDATE" && (
-                                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold text-xs">
+                                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-accent-soft border border-accent/30 text-accent font-bold text-xs">
                                         엑셀 단독 수정
                                       </span>
                                     )}
                                     {item.category === "CONFLICT" && (
-                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-bold text-xs">
+                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-danger-soft border border-danger/35 text-danger font-bold text-xs">
                                         <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                                         동시 수정 충돌
                                       </span>
                                     )}
                                     {item.category === "FORMAT_UPDATE" && (
-                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-500/35 text-purple-300 font-bold text-xs">
+                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-chart-6/15 border border-chart-6/35 text-chart-6 font-bold text-xs">
                                         <Paintbrush className="w-3.5 h-3.5 shrink-0" />
                                         셀 서식 변경
                                       </span>
                                     )}
                                     {item.category === "APP_PROTECTED" && (
-                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 font-bold text-xs">
+                                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-accent-soft border border-accent/35 text-accent font-bold text-xs">
                                         <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                                         앱 수정본 보호
                                       </span>
                                     )}
                                     {item.isFormulaColumn && (
-                                      <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold text-[11px]">
+                                      <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-warning-soft border border-warning/35 text-warning font-bold text-xs">
                                         <Lock className="w-3 h-3 shrink-0" />
                                         <span>앱 수식 적용열 (수식 보호)</span>
                                       </div>
@@ -1609,7 +1631,7 @@ export default function ExcelSmartSyncModal({
                                       </div>
                                     )}
                                     {item.isLockedByOtherUser && (
-                                      <div className="mt-1.5 text-xs text-amber-400 flex items-center gap-1 font-bold">
+                                      <div className="mt-1.5 text-xs text-warning flex items-center gap-1 font-bold">
                                         <Lock className="w-3.5 h-3.5" />
                                         <span>{item.lockedByUserName || "타 사용자"} 편집중</span>
                                       </div>
@@ -1617,8 +1639,8 @@ export default function ExcelSmartSyncModal({
                                   </td>
 
                                   <td className="py-3.5 px-3.5 align-top">
-                                    <div className="text-[13.5px] font-bold text-brand-on-surface break-words leading-snug">
-                                      <span className="font-mono font-extrabold text-brand-primary">
+                                    <div className="text-base font-bold text-brand-on-surface break-words leading-snug">
+                                      <span className="font-mono tabular-nums font-bold text-brand-primary">
                                         {item.rowId}
                                       </span>
                                       {showRowTitle && (
@@ -1636,18 +1658,18 @@ export default function ExcelSmartSyncModal({
                                   </td>
 
                                   {/* Unified App Baseline Group: [1] Base + [2] Current App */}
-                                  <td className="py-3.5 px-4 align-top bg-sky-950/10 border-l border-r border-sky-500/15">
+                                  <td className="py-3.5 px-4 align-top bg-accent-soft border-l border-r border-accent/15">
                                     {isBaseEqualApp ? (
-                                      <div className="rounded-lg border border-sky-500/25 bg-brand-surface-low/90 p-2.5">
+                                      <div className="rounded-lg border border-accent/25 bg-brand-surface-low/90 p-2.5">
                                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                                          <span className="text-[11.5px] font-bold text-sky-300 flex items-center gap-1.5">
-                                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 font-mono">
+                                          <span className="text-sm font-bold text-accent flex items-center gap-1.5">
+                                            <span className="px-1.5 py-0.5 rounded bg-accent-soft border border-accent/30 font-mono tabular-nums">
                                               [1] 원본 = [2] 최신값
                                             </span>
                                             <span>앱 기준값 (변경 없음)</span>
                                           </span>
                                         </div>
-                                        <div className="font-mono tabular-nums text-[14px] font-semibold text-brand-on-surface break-all">
+                                        <div className="font-mono tabular-nums text-base font-semibold text-brand-on-surface break-all">
                                           {item.appValue ? (
                                             item.appValue
                                           ) : (
@@ -1656,24 +1678,24 @@ export default function ExcelSmartSyncModal({
                                         </div>
                                       </div>
                                     ) : (
-                                      <div className="rounded-lg border border-amber-500/40 bg-amber-950/15 p-2.5 space-y-2">
+                                      <div className="rounded-lg border border-warning/40 bg-warning-soft p-2.5 space-y-2">
                                         <div className="flex items-center justify-between gap-2 text-xs">
-                                          <span className="font-semibold text-slate-300">
+                                          <span className="font-semibold text-[var(--fg-secondary)]">
                                             [1] 추출 당시 원본:
                                           </span>
-                                          <span className="font-mono tabular-nums text-slate-300 break-all">
+                                          <span className="font-mono tabular-nums text-[var(--fg-secondary)] break-all">
                                             {item.baseValue || "(빈 값)"}
                                           </span>
                                         </div>
-                                        <div className="pt-1.5 border-t border-amber-500/25">
-                                          <div className="text-[11.5px] font-bold text-sky-300 mb-0.5">
+                                        <div className="pt-1.5 border-t border-warning/25">
+                                          <div className="text-sm font-bold text-accent mb-0.5">
                                             [2] 현재 앱 최신값 (앱 내 수정됨):
                                           </div>
                                           <div
-                                            className={`font-mono tabular-nums text-[14px] font-bold break-all ${
+                                            className={`font-mono tabular-nums text-base font-bold break-all ${
                                               isConflict && item.conflictChoice === "app"
-                                                ? "text-emerald-300"
-                                                : "text-sky-200"
+                                                ? "text-success"
+                                                : "text-accent"
                                             }`}
                                           >
                                             {item.appValue || "(빈 값)"}
@@ -1684,11 +1706,11 @@ export default function ExcelSmartSyncModal({
                                   </td>
 
                                   {/* 3. Excel COM Extracted Value & Style Preview */}
-                                  <td className="py-3.5 px-4 align-top bg-emerald-950/10 border-r border-emerald-500/15">
+                                  <td className="py-3.5 px-4 align-top bg-success-soft border-r border-success/15">
                                     <div
                                       className={`p-2.5 rounded-lg border ${
                                         item.selected && item.conflictChoice !== "app"
-                                          ? "border-emerald-500/60 bg-emerald-500/10"
+                                          ? "border-success/60 bg-success-soft"
                                           : "border-brand-outline-variant/70 bg-brand-surface-low/60"
                                       }`}
                                       style={{
@@ -1704,7 +1726,7 @@ export default function ExcelSmartSyncModal({
                                     >
                                       <div className="flex items-center justify-between gap-2 mb-1">
                                         <span
-                                          className="text-[11.5px] font-bold"
+                                          className="text-sm font-bold"
                                           style={{
                                             color: item.excelStyle?.bgColor
                                               ? "#0f172a"
@@ -1714,7 +1736,7 @@ export default function ExcelSmartSyncModal({
                                           [3] 추출된 엑셀값
                                         </span>
                                       </div>
-                                      <div className="font-mono tabular-nums text-[14px] font-bold break-all">
+                                      <div className="font-mono tabular-nums text-base font-bold break-all">
                                         {item.excelValue ? (
                                           item.excelValue
                                         ) : (
@@ -1727,7 +1749,7 @@ export default function ExcelSmartSyncModal({
                                         {item.excelStyle.bgColor && (
                                           <span className="inline-flex items-center gap-1">
                                             <span
-                                              className="w-3 h-3 rounded-xs border border-black/20"
+                                              className="w-3 h-3 rounded-xs border border-[var(--border-default)]"
                                               style={{ backgroundColor: item.excelStyle.bgColor }}
                                             />
                                             배경 {item.excelStyle.bgColor}
@@ -1757,7 +1779,7 @@ export default function ExcelSmartSyncModal({
                                             }
                                             className={`flex-1 px-2.5 py-1.5 rounded text-xs font-bold border cursor-pointer transition-colors ${
                                               item.conflictChoice === "excel"
-                                                ? "bg-indigo-600 text-white border-indigo-500"
+                                                ? "bg-accent text-accent-on border-accent/35"
                                                 : "bg-brand-surface-low text-brand-on-surface-variant border-brand-outline-variant"
                                             }`}
                                           >
@@ -1774,7 +1796,7 @@ export default function ExcelSmartSyncModal({
                                             }
                                             className={`flex-1 px-2.5 py-1.5 rounded text-xs font-bold border cursor-pointer transition-colors ${
                                               item.conflictChoice === "app"
-                                                ? "bg-emerald-600 text-white border-emerald-500"
+                                                ? "bg-success text-accent-on border-success/35"
                                                 : "bg-brand-surface-low text-brand-on-surface-variant border-brand-outline-variant"
                                             }`}
                                           >
@@ -1801,7 +1823,7 @@ export default function ExcelSmartSyncModal({
                                         />
                                       </div>
                                     ) : isAppProtected ? (
-                                      <span className="text-xs font-semibold text-sky-400">
+                                      <span className="text-xs font-semibold text-accent">
                                         앱 최신값 자동 유지 (무손실)
                                       </span>
                                     ) : (
@@ -1809,9 +1831,9 @@ export default function ExcelSmartSyncModal({
                                         <span
                                           className={`text-xs font-bold ${
                                             item.selected
-                                              ? "text-emerald-400"
+                                              ? "text-success"
                                               : item.isFormulaColumn
-                                                ? "text-amber-300"
+                                                ? "text-warning"
                                                 : "text-brand-on-surface-variant"
                                           }`}
                                         >
@@ -1835,8 +1857,8 @@ export default function ExcelSmartSyncModal({
 
                   {/* B. Newly Added Rows in Excel */}
                   {filteredDiffList.additions.length > 0 && (
-                    <div className="border border-emerald-500/30 rounded-xl overflow-hidden bg-brand-surface">
-                      <div className="px-5 py-3 bg-emerald-950/20 border-b border-emerald-500/30 flex items-center justify-between text-sm font-bold text-emerald-300">
+                    <div className="border border-success/30 rounded-xl overflow-hidden bg-brand-surface">
+                      <div className="px-5 py-3 bg-success-soft border-b border-success/30 flex items-center justify-between text-sm font-bold text-success">
                         <span>엑셀에서 새로 추가된 신규 행 ({filteredDiffList.additions.length}건)</span>
                         <span className="text-xs font-normal text-brand-on-surface-variant">
                           체크된 행은 앱 스프레드시트 하단에 신규 항목으로 등록됩니다.
@@ -1846,18 +1868,18 @@ export default function ExcelSmartSyncModal({
                         {filteredDiffList.additions.map((add) => (
                           <div
                             key={add.id}
-                            className="px-5 py-3 flex items-center justify-between gap-4 text-[13.5px] hover:bg-brand-surface-high/30"
+                            className="px-5 py-3 flex items-center justify-between gap-4 text-base hover:bg-brand-surface-high/30"
                           >
                             <div className="flex items-center gap-3">
                               <input
                                 type="checkbox"
                                 checked={add.selected}
                                 onChange={() => handleToggleAddedRow(add.subTabId, add.id)}
-                                className="w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+                                className="w-4 h-4 rounded accent-success cursor-pointer"
                               />
                               <div>
                                 <div className="flex items-center gap-2.5">
-                                  <span className="font-mono font-bold text-emerald-400">
+                                  <span className="font-mono tabular-nums font-bold text-success">
                                     {add.newRequirement.id}
                                   </span>
                                   <span className="font-semibold text-brand-on-surface">
@@ -1869,7 +1891,7 @@ export default function ExcelSmartSyncModal({
                                 </div>
                               </div>
                             </div>
-                            <span className="text-xs text-emerald-400 font-bold">
+                            <span className="text-xs text-success font-bold">
                               {add.selected ? "신규 추가 예정" : "추가 제외"}
                             </span>
                           </div>
@@ -1880,8 +1902,8 @@ export default function ExcelSmartSyncModal({
 
                   {/* C. Deleted Rows in Excel (with Multi-User Safety Guard) */}
                   {filteredDiffList.deletions.length > 0 && (
-                    <div className="border border-amber-500/30 rounded-xl overflow-hidden bg-brand-surface">
-                      <div className="px-5 py-3 bg-amber-950/20 border-b border-amber-500/30 flex items-center justify-between text-sm font-bold text-amber-300">
+                    <div className="border border-warning/30 rounded-xl overflow-hidden bg-brand-surface">
+                      <div className="px-5 py-3 bg-warning-soft border-b border-warning/30 flex items-center justify-between text-sm font-bold text-warning">
                         <span>엑셀에서 삭제 감지된 행 ({filteredDiffList.deletions.length}건)</span>
                         <span className="text-xs font-normal text-brand-on-surface-variant">
                           앱에서 타 사용자가 수정한 이력이 있는 행은 안전을 위해 기본적으로 삭제 체크가 해제되어 있습니다.
@@ -1891,18 +1913,18 @@ export default function ExcelSmartSyncModal({
                         {filteredDiffList.deletions.map((del) => (
                           <div
                             key={del.id}
-                            className="px-5 py-3 flex items-center justify-between gap-4 text-[13.5px] hover:bg-brand-surface-high/30"
+                            className="px-5 py-3 flex items-center justify-between gap-4 text-base hover:bg-brand-surface-high/30"
                           >
                             <div className="flex items-center gap-3">
                               <input
                                 type="checkbox"
                                 checked={del.selected}
                                 onChange={() => handleToggleDeletedRow(del.subTabId, del.id)}
-                                className="w-4 h-4 rounded accent-amber-500 cursor-pointer"
+                                className="w-4 h-4 rounded accent-warning cursor-pointer"
                               />
                               <div>
                                 <div className="flex items-center gap-2.5">
-                                  <span className="font-mono font-bold text-amber-400">
+                                  <span className="font-mono tabular-nums font-bold text-warning">
                                     {del.rowId}
                                   </span>
                                   {del.rowTitle && del.rowTitle !== del.rowId && (
@@ -1915,7 +1937,7 @@ export default function ExcelSmartSyncModal({
                                   </span>
                                 </div>
                                 {del.modifiedInAppSinceBase && (
-                                  <div className="text-xs text-rose-400 font-semibold mt-1 flex items-center gap-1">
+                                  <div className="text-xs text-danger font-semibold mt-1 flex items-center gap-1">
                                     <AlertTriangle className="w-4 h-4" />
                                     <span>
                                       주의: 엑셀 추출 이후 앱에서 다른 사용자가 [{del.modifiedFieldsInApp.join(", ")}] 열을 수정했습니다 (삭제 보류 권장)
@@ -1926,7 +1948,7 @@ export default function ExcelSmartSyncModal({
                             </div>
                             <span
                               className={`text-xs font-bold ${
-                                del.selected ? "text-rose-400" : "text-brand-on-surface-variant"
+                                del.selected ? "text-danger" : "text-brand-on-surface-variant"
                               }`}
                             >
                               {del.selected ? "앱에서 삭제 반영" : "삭제 안 함 (앱에 보존)"}
@@ -1941,59 +1963,7 @@ export default function ExcelSmartSyncModal({
             </div>
           </div>
         )}
-
-        {/* 4. Footer Action Bar */}
-        <div className="px-6 py-4 bg-brand-surface-low border-t border-brand-outline-variant flex flex-wrap items-center justify-between gap-4 shrink-0">
-          <div className="text-[13px] text-brand-on-surface-variant flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>
-              다중 사용자 & 수식 보호 가드 작동 중: 엑셀 미수정 셀과 앱 수식 적용열은 안전하게 보호됩니다.
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <button
-              type="button"
-              onClick={() => handleSetAllSelection(false)}
-              className="px-3.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-[13px] font-bold text-rose-200 transition-colors cursor-pointer"
-              title="선택된 모든 항목을 일괄 해제(전체 미선택)합니다"
-            >
-              전체 미선택
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSetAllSelection(true)}
-              className="px-3.5 py-2 rounded-lg bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-[13px] font-semibold text-brand-on-surface transition-colors cursor-pointer"
-              title="반영 가능한 항목을 일괄 전체 선택합니다"
-            >
-              전체 선택
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-brand-surface hover:bg-brand-surface-high border border-brand-outline-variant text-[13px] font-semibold text-brand-on-surface transition-colors cursor-pointer"
-            >
-              닫기
-            </button>
-            <button
-              type="button"
-              onClick={handleFinalApplyMerge}
-              disabled={summaryStats.selectedActionCount === 0}
-              className={`px-5 py-2 rounded-lg text-[13px] font-bold flex items-center gap-2 transition-all cursor-pointer ${
-                summaryStats.selectedActionCount > 0
-                  ? "bg-brand-primary hover:opacity-95 text-brand-on-primary shadow-md"
-                  : "bg-brand-surface-highest text-brand-on-surface-variant cursor-not-allowed border border-brand-outline-variant"
-              }`}
-            >
-              <Check className="w-4 h-4" />
-              <span>
-                선택 항목 앱에 병합 반영 ({summaryStats.selectedActionCount}건)
-              </span>
-            </button>
-          </div>
-        </div>
       </div>
-    </div>,
-    document.body
+    </FullWorkspaceOverlay>
   );
 }

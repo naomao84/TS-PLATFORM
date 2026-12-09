@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import DraggableModal from './DraggableModal';
+import { FullWorkspaceOverlay, Button } from '../shared/ui';
 import { Column, Requirement, KeywordExtractionProgress } from '../types';
 import {
   Sparkles,
@@ -222,14 +222,69 @@ export default function KeywordExtractionModal({
   });
 
   return (
-    <DraggableModal
+    <FullWorkspaceOverlay
       isOpen={isOpen}
       onClose={onClose}
       title="AI 핵심 키워드 도출"
-      icon={<Sparkles className="w-4 h-4 text-brand-primary" />}
-      className="w-[620px] max-w-[94vw] max-h-[80vh] flex flex-col shadow-2xl rounded-xl overflow-hidden border border-brand-outline-variant bg-brand-surface"
-      contentClassName="p-0 flex-1 flex flex-col overflow-hidden min-h-0"
+      badge={
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--surface-subtle)] border border-[var(--border-default)] text-xs font-semibold text-[var(--fg-secondary)]">
+          <Sparkles className="w-3.5 h-3.5 text-accent" />
+          기준: {sourceCol?.label || sourceColId}
+        </span>
+      }
+      noBodyScroll
+      footer={
+        <div className="flex items-center justify-between gap-2 w-full">
+          <div>
+            {sourceCol?.keywordConfig && (
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                onClick={() => {
+                  onRemoveConfig(sourceColId);
+                  onClose();
+                }}
+                disabled={isExtracting}
+              >
+                <Trash2 className="w-3 h-3" /> 해제
+              </Button>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+              닫기
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={handleSaveOnly}
+              disabled={isExtracting || !targetColId}
+            >
+              <Save className="w-3 h-3" /> 설정 저장
+            </Button>
+            {isExtracting ? (
+              <Button type="button" variant="danger" size="sm" onClick={onCancelExtraction}>
+                <StopCircle className="w-3.5 h-3.5" /> 분석 중단
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={handleStartExtraction}
+                disabled={!targetColId}
+                title="작업을 시작하고 모달을 닫아 백그라운드에서 실행합니다"
+              >
+                <Sparkles className="w-3.5 h-3.5" /> 키워드 일괄 도출 시작
+              </Button>
+            )}
+          </div>
+        </div>
+      }
     >
+      <div className="flex flex-col h-full min-h-0 bg-[var(--surface-canvas)]">
       {/* Top Tab Strip - Compact */}
       <div className="flex items-center justify-between px-4 pt-2 border-b border-brand-outline-variant bg-brand-surface-low shrink-0">
         <div className="flex items-center gap-1">
@@ -258,21 +313,21 @@ export default function KeywordExtractionModal({
             <Activity className="w-3.5 h-3.5" />
             <span>작업현황</span>
             {isExtracting ? (
-              <span className="flex items-center gap-1 ml-1 px-1.5 py-0.2 rounded-full bg-brand-primary text-white text-[10px] font-mono animate-pulse">
+              <span className="flex items-center gap-1 ml-1 px-1.5 py-0.2 rounded-full bg-brand-primary text-accent-on text-xs font-mono tabular-nums animate-pulse">
                 <RefreshCw className="w-2.5 h-2.5 animate-spin" />
                 {extractionProgress.activeCount}건 ({extractionProgress.percentage}%)
               </span>
             ) : extractionProgress.total > 0 ? (
-              <span className="ml-1 px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono">
+              <span className="ml-1 px-1.5 py-0.2 rounded-full bg-success-soft text-success text-xs font-mono tabular-nums">
                 {extractionProgress.doneCount}/{extractionProgress.total}
               </span>
             ) : null}
           </button>
         </div>
 
-        <div className="text-[11px] text-brand-on-surface-variant flex items-center gap-1 pb-1">
-          <span className="text-[10px]">기준:</span>
-          <span className="px-1.5 py-0.5 bg-brand-surface-high border border-brand-outline-variant rounded text-[11px] font-semibold text-brand-on-surface truncate max-w-[130px]">
+        <div className="text-xs text-brand-on-surface-variant flex items-center gap-1 pb-1">
+          <span className="text-xs">기준:</span>
+          <span className="px-1.5 py-0.5 bg-brand-surface-high border border-brand-outline-variant rounded text-xs font-semibold text-brand-on-surface truncate max-w-[130px]">
             {sourceCol?.label || sourceColId}
           </span>
         </div>
@@ -290,23 +345,23 @@ export default function KeywordExtractionModal({
             {/* Source & Target Columns */}
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-semibold text-brand-on-surface">분석 원본 열</label>
+                <label className="text-xs font-semibold text-brand-on-surface">분석 원본 열</label>
                 <div className="px-2.5 py-1.5 border border-brand-outline rounded-lg bg-brand-surface-low text-xs font-medium text-brand-on-surface flex items-center justify-between">
                   <span className="font-semibold truncate">{sourceCol?.label || sourceColId}</span>
-                  <span className="text-[10px] text-brand-on-surface-variant font-mono">({sourceColId})</span>
+                  <span className="text-xs text-brand-on-surface-variant font-mono tabular-nums">({sourceColId})</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold text-brand-on-surface">
+                  <label className="text-xs font-semibold text-brand-on-surface">
                     결과 대상 열
                   </label>
                   {onAddNewColumn && !showNewColInput && (
                     <button
                       type="button"
                       onClick={() => setShowNewColInput(true)}
-                      className="text-[10px] text-brand-primary hover:underline flex items-center gap-0.5 cursor-pointer font-medium"
+                      className="text-xs text-brand-primary hover:underline flex items-center gap-0.5 cursor-pointer font-medium"
                     >
                       <Plus className="w-3 h-3" /> 새 열
                     </button>
@@ -326,7 +381,7 @@ export default function KeywordExtractionModal({
                     <button
                       type="button"
                       onClick={handleCreateNewColumn}
-                      className="px-2 py-1.5 bg-brand-primary text-white rounded-lg text-xs font-medium hover:bg-brand-primary/90"
+                      className="px-2 py-1.5 bg-brand-primary text-accent-on rounded-lg text-xs font-medium hover:bg-brand-primary/90"
                     >
                       생성
                     </button>
@@ -377,7 +432,7 @@ export default function KeywordExtractionModal({
                   >
                     <Minus className="w-3 h-3" />
                   </button>
-                  <span className="font-mono text-xs font-bold text-brand-primary px-1.5 min-w-[2.2rem] text-center">
+                  <span className="font-mono tabular-nums text-xs font-bold text-brand-primary px-1.5 min-w-[2.2rem] text-center">
                     {concurrency}개
                   </span>
                   <button
@@ -399,9 +454,9 @@ export default function KeywordExtractionModal({
                     type="button"
                     onClick={() => setConcurrency(num)}
                     disabled={isExtracting}
-                    className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors cursor-pointer ${
+                    className={`px-2 py-0.5 rounded text-xs font-mono tabular-nums transition-colors cursor-pointer ${
                       concurrency === num
-                        ? 'bg-brand-primary text-white font-bold'
+                        ? 'bg-brand-primary text-accent-on font-bold'
                         : 'bg-brand-surface-high text-brand-on-surface-variant hover:text-brand-on-surface border border-brand-outline-variant'
                     }`}
                   >
@@ -409,7 +464,7 @@ export default function KeywordExtractionModal({
                   </button>
                 ))}
               </div>
-              <p className="text-[10px] text-brand-on-surface-variant leading-tight">
+              <p className="text-xs text-brand-on-surface-variant leading-tight">
                 최대 {concurrency}개 작업을 동시 진행하며, 완료되는 즉시 다음 행을 순차적으로 투입합니다.
               </p>
             </div>
@@ -425,7 +480,7 @@ export default function KeywordExtractionModal({
                       : 'border-brand-outline-variant bg-brand-surface-high text-brand-on-surface-variant hover:bg-brand-surface-highest'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-semibold text-[11px]">
+                  <div className="flex items-center gap-1.5 font-semibold text-xs">
                     <input
                       type="radio"
                       name="scope"
@@ -437,8 +492,8 @@ export default function KeywordExtractionModal({
                     />
                     <span>비어 있는 행</span>
                   </div>
-                  <div className="text-[10px] mt-1 pl-4 text-brand-on-surface-variant">
-                    <strong className="text-brand-primary font-mono">{emptyTargetRows.length}개</strong> (권장)
+                  <div className="text-xs mt-1 pl-4 text-brand-on-surface-variant">
+                    <strong className="text-brand-primary font-mono tabular-nums">{emptyTargetRows.length}개</strong> (권장)
                   </div>
                 </label>
 
@@ -449,7 +504,7 @@ export default function KeywordExtractionModal({
                       : 'border-brand-outline-variant bg-brand-surface-high text-brand-on-surface-variant hover:bg-brand-surface-highest'
                   } ${selectedIds.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
-                  <div className="flex items-center gap-1.5 font-semibold text-[11px]">
+                  <div className="flex items-center gap-1.5 font-semibold text-xs">
                     <input
                       type="radio"
                       name="scope"
@@ -461,8 +516,8 @@ export default function KeywordExtractionModal({
                     />
                     <span>선택된 행만</span>
                   </div>
-                  <div className="text-[10px] mt-1 pl-4 text-brand-on-surface-variant">
-                    <strong className="text-brand-primary font-mono">{selectedTargetRows.length}개</strong>
+                  <div className="text-xs mt-1 pl-4 text-brand-on-surface-variant">
+                    <strong className="text-brand-primary font-mono tabular-nums">{selectedTargetRows.length}개</strong>
                   </div>
                 </label>
 
@@ -473,7 +528,7 @@ export default function KeywordExtractionModal({
                       : 'border-brand-outline-variant bg-brand-surface-high text-brand-on-surface-variant hover:bg-brand-surface-highest'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-semibold text-[11px]">
+                  <div className="flex items-center gap-1.5 font-semibold text-xs">
                     <input
                       type="radio"
                       name="scope"
@@ -485,8 +540,8 @@ export default function KeywordExtractionModal({
                     />
                     <span>전체 행</span>
                   </div>
-                  <div className="text-[10px] mt-1 pl-4 text-brand-on-surface-variant">
-                    <strong className="text-brand-primary font-mono">{validSourceRows.length}개</strong>
+                  <div className="text-xs mt-1 pl-4 text-brand-on-surface-variant">
+                    <strong className="text-brand-primary font-mono tabular-nums">{validSourceRows.length}개</strong>
                   </div>
                 </label>
               </div>
@@ -507,7 +562,7 @@ export default function KeywordExtractionModal({
                 <button
                   type="button"
                   onClick={() => setPrompt(DEFAULT_KEYWORD_EXTRACTION_PROMPT)}
-                  className="text-[10px] text-brand-on-surface-variant hover:text-brand-primary flex items-center gap-1 cursor-pointer font-medium"
+                  className="text-xs text-brand-on-surface-variant hover:text-brand-primary flex items-center gap-1 cursor-pointer font-medium"
                 >
                   <RefreshCw className="w-2.5 h-2.5" /> 기본값
                 </button>
@@ -515,7 +570,7 @@ export default function KeywordExtractionModal({
 
               {isPromptExpanded && (
                 <textarea
-                  className="w-full mt-1.5 px-3 py-2 border border-brand-outline rounded-lg bg-brand-surface-low text-[11px] font-mono text-brand-on-surface focus:outline-none focus:ring-1 focus:ring-brand-primary h-36 resize-y leading-relaxed"
+                  className="w-full mt-1.5 px-3 py-2 border border-brand-outline rounded-lg bg-brand-surface-low text-xs font-mono tabular-nums text-brand-on-surface focus:outline-none focus:ring-1 focus:ring-brand-primary h-36 resize-y leading-relaxed"
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   disabled={isExtracting}
@@ -529,53 +584,53 @@ export default function KeywordExtractionModal({
             {/* KPI Cards - Compact 3x2 Grid */}
             <div className="grid grid-cols-3 gap-2">
               <div className="p-2.5 rounded-lg bg-brand-surface-high border border-brand-outline-variant flex flex-col">
-                <span className="text-[10px] text-brand-on-surface-variant">총 분석 대상</span>
-                <span className="text-base font-mono font-bold text-brand-on-surface">
+                <span className="text-xs text-brand-on-surface-variant">총 분석 대상</span>
+                <span className="text-base font-mono tabular-nums font-bold text-brand-on-surface">
                   {extractionProgress.total}건
                 </span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-brand-primary/10 border border-brand-primary/30 flex flex-col">
-                <span className="text-[10px] text-brand-primary flex items-center gap-1 font-medium">
+                <span className="text-xs text-brand-primary flex items-center gap-1 font-medium">
                   <RefreshCw className={`w-2.5 h-2.5 ${isExtracting ? 'animate-spin' : ''}`} /> 진행 중
                 </span>
-                <span className="text-base font-mono font-bold text-brand-primary">
+                <span className="text-base font-mono tabular-nums font-bold text-brand-primary">
                   {extractionProgress.activeCount}건
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex flex-col">
-                <span className="text-[10px] text-emerald-400 flex items-center gap-1 font-medium">
+              <div className="p-2.5 rounded-lg bg-success-soft border border-success/30 flex flex-col">
+                <span className="text-xs text-success flex items-center gap-1 font-medium">
                   <CheckCircle2 className="w-2.5 h-2.5" /> 완료
                 </span>
-                <span className="text-base font-mono font-bold text-emerald-400">
+                <span className="text-base font-mono tabular-nums font-bold text-success">
                   {extractionProgress.doneCount}건
                 </span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-brand-surface-high border border-brand-outline-variant flex flex-col">
-                <span className="text-[10px] text-amber-400 flex items-center gap-1">
+                <span className="text-xs text-warning flex items-center gap-1">
                   <Hourglass className="w-2.5 h-2.5" /> 대기 중
                 </span>
-                <span className="text-base font-mono font-bold text-amber-300">
+                <span className="text-base font-mono tabular-nums font-bold text-warning">
                   {extractionProgress.pendingCount}건
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 flex flex-col">
-                <span className="text-[10px] text-red-400 flex items-center gap-1">
+              <div className="p-2.5 rounded-lg bg-danger-soft border border-danger/30 flex flex-col">
+                <span className="text-xs text-danger flex items-center gap-1">
                   <AlertCircle className="w-2.5 h-2.5" /> 실패
                 </span>
-                <span className="text-base font-mono font-bold text-red-400">
+                <span className="text-base font-mono tabular-nums font-bold text-danger">
                   {extractionProgress.errorCount}건
                 </span>
               </div>
 
               <div className="p-2.5 rounded-lg bg-brand-surface-high border border-brand-outline-variant flex flex-col">
-                <span className="text-[10px] text-brand-on-surface-variant flex items-center gap-1">
+                <span className="text-xs text-brand-on-surface-variant flex items-center gap-1">
                   <Clock className="w-2.5 h-2.5" /> 소요 시간
                 </span>
-                <span className="text-base font-mono font-bold text-brand-on-surface">
+                <span className="text-base font-mono tabular-nums font-bold text-brand-on-surface">
                   {formatSeconds(extractionProgress.elapsedSeconds)}
                 </span>
               </div>
@@ -584,7 +639,7 @@ export default function KeywordExtractionModal({
             {/* Overall Progress Bar */}
             <div className="flex flex-col gap-1.5 p-3 rounded-lg bg-brand-surface border border-brand-outline-variant">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-brand-on-surface text-[11px] flex items-center gap-1.5">
+                <span className="font-semibold text-brand-on-surface text-xs flex items-center gap-1.5">
                   {isExtracting ? (
                     <>
                       <RefreshCw className="w-3 h-3 animate-spin text-brand-primary" />
@@ -592,15 +647,15 @@ export default function KeywordExtractionModal({
                     </>
                   ) : extractionProgress.doneCount === extractionProgress.total && extractionProgress.total > 0 ? (
                     <>
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                      <CheckCircle2 className="w-3 h-3 text-success" />
                       전체 작업 완료
                     </>
                   ) : (
                     '작업 상태 요약'
                   )}
                 </span>
-                <div className="flex items-center gap-2 font-mono text-xs">
-                  <span className="text-brand-on-surface-variant text-[11px]">
+                <div className="flex items-center gap-2 font-mono tabular-nums text-xs">
+                  <span className="text-brand-on-surface-variant text-xs">
                     {extractionProgress.current} / {extractionProgress.total}건
                   </span>
                   <span className="font-bold text-brand-primary">
@@ -623,7 +678,7 @@ export default function KeywordExtractionModal({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer transition-colors ${
+                  className={`px-2 py-0.5 rounded text-xs font-medium cursor-pointer transition-colors ${
                     statusFilter === 'all'
                       ? 'bg-brand-on-surface text-brand-surface'
                       : 'bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant'
@@ -634,9 +689,9 @@ export default function KeywordExtractionModal({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('processing')}
-                  className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer transition-colors ${
+                  className={`px-2 py-0.5 rounded text-xs font-medium cursor-pointer transition-colors ${
                     statusFilter === 'processing'
-                      ? 'bg-brand-primary text-white'
+                      ? 'bg-brand-primary text-accent-on'
                       : 'bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant'
                   }`}
                 >
@@ -645,9 +700,9 @@ export default function KeywordExtractionModal({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('done')}
-                  className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer transition-colors ${
+                  className={`px-2 py-0.5 rounded text-xs font-medium cursor-pointer transition-colors ${
                     statusFilter === 'done'
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-success-soft text-success border border-success/35 font-bold'
                       : 'bg-brand-surface-high text-brand-on-surface-variant border border-brand-outline-variant'
                   }`}
                 >
@@ -657,10 +712,10 @@ export default function KeywordExtractionModal({
                   <button
                     type="button"
                     onClick={() => setStatusFilter('error')}
-                    className={`px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer transition-colors ${
+                    className={`px-2 py-0.5 rounded text-xs font-medium cursor-pointer transition-colors ${
                       statusFilter === 'error'
-                        ? 'bg-red-600 text-white'
-                        : 'bg-brand-surface-high text-red-400 border border-red-500/30'
+                        ? 'bg-danger text-accent-on'
+                        : 'bg-brand-surface-high text-danger border border-danger/30'
                     }`}
                   >
                     실패 ({extractionProgress.errorCount})
@@ -675,7 +730,7 @@ export default function KeywordExtractionModal({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="내용/ID 검색..."
-                  className="w-full pl-7 pr-2 py-1 bg-brand-surface-high border border-brand-outline-variant rounded text-[11px] text-brand-on-surface focus:outline-none"
+                  className="w-full pl-7 pr-2 py-1 bg-brand-surface-high border border-brand-outline-variant rounded text-xs text-brand-on-surface focus:outline-none"
                 />
               </div>
             </div>
@@ -685,7 +740,7 @@ export default function KeywordExtractionModal({
               {filteredItems.length === 0 ? (
                 <div className="p-8 text-center flex flex-col items-center justify-center gap-2 text-brand-on-surface-variant">
                   <Activity className="w-6 h-6 opacity-40 text-brand-primary" />
-                  <div className="text-[11px]">
+                  <div className="text-xs">
                     {extractionProgress.total === 0
                       ? '작업을 시작하면 실시간 작업 현황이 여기에 표시됩니다.'
                       : '해당 조건의 요구조건이 없습니다.'}
@@ -700,30 +755,30 @@ export default function KeywordExtractionModal({
                         item.status === 'processing'
                           ? 'bg-brand-primary/10'
                           : item.status === 'error'
-                          ? 'bg-red-500/5'
+                          ? 'bg-danger-soft'
                           : 'hover:bg-brand-surface-high/50'
                       }`}
                     >
                       <div className="flex items-start gap-2 min-w-0 flex-1">
-                        <span className="font-mono text-[10px] text-brand-on-surface-variant w-5 pt-0.5 shrink-0 text-right">
+                        <span className="font-mono tabular-nums text-xs text-brand-on-surface-variant w-5 pt-0.5 shrink-0 text-right">
                           #{idx + 1}
                         </span>
                         <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-brand-surface-highest text-brand-on-surface font-semibold shrink-0">
+                            <span className="font-mono tabular-nums text-xs px-1 py-0.2 rounded bg-brand-surface-highest text-brand-on-surface font-semibold shrink-0">
                               {item.id}
                             </span>
-                            <span className="font-medium text-brand-on-surface truncate text-[11px]" title={item.title}>
+                            <span className="font-medium text-brand-on-surface truncate text-xs" title={item.title}>
                               {item.title}
                             </span>
                           </div>
                           {item.status === 'done' && item.result && (
-                            <div className="mt-0.5 p-1.5 rounded bg-brand-surface border border-brand-outline-variant/70 text-[10px] font-mono text-brand-on-surface whitespace-pre-line leading-tight">
+                            <div className="mt-0.5 p-1.5 rounded bg-brand-surface border border-brand-outline-variant/70 text-xs font-mono tabular-nums text-brand-on-surface whitespace-pre-line leading-tight">
                               {item.result}
                             </div>
                           )}
                           {item.status === 'error' && item.error && (
-                            <div className="mt-0.5 p-1 rounded bg-red-500/10 text-[10px] text-red-400">
+                            <div className="mt-0.5 p-1 rounded bg-danger-soft text-xs text-danger">
                               오류: {item.error}
                             </div>
                           )}
@@ -732,27 +787,27 @@ export default function KeywordExtractionModal({
 
                       <div className="flex flex-col items-end gap-0.5 shrink-0 pt-0.5">
                         {item.status === 'pending' && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] bg-brand-surface-highest text-brand-on-surface-variant">
-                            <Hourglass className="w-2.5 h-2.5 text-amber-400" /> 대기
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-xs bg-brand-surface-highest text-brand-on-surface-variant">
+                            <Hourglass className="w-2.5 h-2.5 text-warning" /> 대기
                           </span>
                         )}
                         {item.status === 'processing' && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-bold bg-brand-primary text-white animate-pulse">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-xs font-bold bg-brand-primary text-accent-on animate-pulse">
                             <RefreshCw className="w-2.5 h-2.5 animate-spin" /> 분석 중
                           </span>
                         )}
                         {item.status === 'done' && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-500/20 text-emerald-300">
-                            <Check className="w-2.5 h-2.5 text-emerald-400" /> 완료
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-xs font-medium bg-success-soft text-success">
+                            <Check className="w-2.5 h-2.5 text-success" /> 완료
                           </span>
                         )}
                         {item.status === 'error' && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-medium bg-red-500/20 text-red-300">
-                            <AlertCircle className="w-2.5 h-2.5 text-red-400" /> 실패
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-xs font-medium bg-danger-soft text-danger">
+                            <AlertCircle className="w-2.5 h-2.5 text-danger" /> 실패
                           </span>
                         )}
                         {item.durationMs !== undefined && item.durationMs > 0 && (
-                          <span className="text-[9px] font-mono text-brand-on-surface-variant">
+                          <span className="text-xs font-mono tabular-nums text-brand-on-surface-variant">
                             {(item.durationMs / 1000).toFixed(1)}s
                           </span>
                         )}
@@ -766,63 +821,7 @@ export default function KeywordExtractionModal({
         )}
       </div>
 
-      {/* Footer - Compact */}
-      <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-t border-brand-outline-variant bg-brand-surface-low shrink-0">
-        <div>
-          {sourceCol?.keywordConfig && (
-            <button
-              type="button"
-              onClick={() => {
-                onRemoveConfig(sourceColId);
-                onClose();
-              }}
-              disabled={isExtracting}
-              className="px-2.5 py-1.5 rounded-lg text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-red-800/60 text-[11px] font-medium flex items-center gap-1 cursor-pointer disabled:opacity-40"
-            >
-              <Trash2 className="w-3 h-3" /> 해제
-            </button>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-brand-on-surface-variant hover:bg-brand-surface-high border border-brand-outline-variant text-xs font-medium cursor-pointer"
-          >
-            닫기
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSaveOnly}
-            disabled={isExtracting || !targetColId}
-            className="px-3 py-1.5 rounded-lg bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface border border-brand-outline-variant text-xs font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
-          >
-            <Save className="w-3 h-3" /> 설정 저장
-          </button>
-
-          {isExtracting ? (
-            <button
-              type="button"
-              onClick={onCancelExtraction}
-              className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-1 shadow-sm cursor-pointer"
-            >
-              <StopCircle className="w-3.5 h-3.5" /> 분석 중단
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleStartExtraction}
-              disabled={!targetColId}
-              className="px-3.5 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary/90 text-white font-bold text-xs flex items-center gap-1 shadow-sm cursor-pointer disabled:opacity-50"
-              title="작업을 시작하고 모달을 닫아 백그라운드에서 실행합니다"
-            >
-              <Sparkles className="w-3.5 h-3.5" /> 키워드 일괄 도출 시작
-            </button>
-          )}
-        </div>
       </div>
-    </DraggableModal>
+    </FullWorkspaceOverlay>
   );
 }

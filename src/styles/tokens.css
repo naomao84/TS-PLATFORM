@@ -1,0 +1,474 @@
+/* ============================================================================
+ * Step 1: Unified Design Token System (W3C DTCG 3-Tier + OKLCH + color-mix)
+ * Target: Offline Tauri + React Enterprise Requirements & Ship Cost Platform
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 0. Offline Pretendard Variable Font Registration (WebView2 Standard WOFF2)
+ *    Expected static asset placement: /public/fonts/PretendardVariable.woff2
+ * ---------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("Pretendard Variable"),
+    local("Pretendard"),
+    url("/fonts/PretendardVariable.woff2") format("woff2");
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Tier 1: Primitive Tokens (W3C DTCG Base OKLCH Scale)
+ * ---------------------------------------------------------------------------- */
+:root {
+  /* Cool Neutral / Navy-Slate Primitives (OKLCH) */
+  --primitive-neutral-0: oklch(1 0 0);                    /* #ffffff */
+  --primitive-neutral-50: oklch(0.984 0.003 247.86);      /* #f8fafc */
+  --primitive-neutral-100: oklch(0.968 0.007 247.9);      /* #f1f5f9 */
+  --primitive-neutral-200: oklch(0.929 0.013 255.51);     /* #e2e8f0 */
+  --primitive-neutral-300: oklch(0.869 0.022 252.89);     /* #cbd5e1 */
+  --primitive-neutral-400: oklch(0.704 0.04 256.79);      /* #94a3b8 */
+  --primitive-neutral-450: oklch(0.67 0.035 256.8);       /* #8d9cb1 (Dark mode WCAG AA ≥ 5.0:1 muted fg) */
+  --primitive-neutral-500: oklch(0.554 0.046 257.42);     /* #64748b */
+  --primitive-neutral-600: oklch(0.446 0.043 257.28);     /* #475569 */
+  --primitive-neutral-700: oklch(0.372 0.044 257.29);     /* #334155 */
+  --primitive-neutral-800: oklch(0.279 0.041 260.03);     /* #1e293b */
+  --primitive-neutral-900: oklch(0.208 0.042 265.75);     /* #0f172a */
+  --primitive-neutral-925: oklch(0.162 0.035 264.5);      /* #090d16 */
+  --primitive-neutral-950: oklch(0.129 0.042 264.7);      /* #020617 */
+
+  /* Single Brand Accent Primitives (Indigo-Blue OKLCH) */
+  --primitive-accent-light: oklch(0.488 0.217 264.38);    /* #4338ca (Light mode high contrast) */
+  --primitive-accent-dark: oklch(0.585 0.204 277.12);     /* #6366f1 (Dark mode luminous indigo) */
+
+  /* Semantic Status Primitives (OKLCH) */
+  --primitive-success-light: oklch(0.508 0.118 165.61);   /* #047857 */
+  --primitive-success-dark: oklch(0.696 0.17 162.48);     /* #10b981 */
+  --primitive-warning-light: oklch(0.555 0.163 48.99);    /* #b45309 */
+  --primitive-warning-dark: oklch(0.769 0.188 70.08);     /* #f59e0b */
+  --primitive-danger-light: oklch(0.514 0.205 16.93);     /* #be123c */
+  --primitive-danger-dark: oklch(0.645 0.215 16.44);      /* #f43f5e */
+
+  /* Internal Typography Font Stacks (Referenced unidirectionally by @theme inline) */
+  --sys-font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  --sys-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 6-Step Standard Typography Scale Tokens */
+  --type-page-title-size: 18px;
+  --type-page-title-weight: 700;
+  --type-page-title-lh: 1.35;
+
+  --type-section-title-size: 15px;
+  --type-section-title-weight: 700;
+  --type-section-title-lh: 1.4;
+
+  --type-body-size: 14px;
+  --type-body-weight: 400;
+  --type-body-lh: 1.5;
+
+  --type-grid-cell-size: 12.5px;
+  --type-grid-cell-weight: 400;
+  --type-grid-cell-lh: 1.44;
+
+  --type-control-size: 12.5px;
+  --type-control-weight: 500;
+  --type-control-lh: 1.4;
+
+  --type-caption-size: 11px;
+  --type-caption-weight: 500;
+  --type-caption-lh: 1.4;
+
+  /* Dynamic Runtime Layout & Zoom Variables (Default Fallbacks) */
+  --header-zoom: 1;
+  --sheet-zoom: 1;
+  --spc-font-delta: 0px;
+  --row-bg: var(--surface-default);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Tier 2: Semantic Theme Tokens — Default Light Workbench (:root)
+ * ---------------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"],
+:root.light-theme {
+  /* Surface 3-Tier */
+  --surface-canvas: var(--primitive-neutral-100);         /* #f1f5f9 */
+  --surface-default: var(--primitive-neutral-0);          /* #ffffff */
+  --surface: var(--surface-default);
+  --surface-subtle: var(--primitive-neutral-50);          /* #f8fafc */
+
+  /* Foreground 3-Tier */
+  --fg-primary: var(--primitive-neutral-900);             /* #0f172a */
+  --fg-secondary: var(--primitive-neutral-700);           /* #334155 */
+  --fg-muted: var(--primitive-neutral-500);               /* #64748b */
+
+  /* Border 2-Tier */
+  --border-default: var(--primitive-neutral-200);         /* #e2e8f0 */
+  --border-strong: var(--primitive-neutral-300);          /* #cbd5e1 */
+
+  /* Single Accent + color-mix(in oklch, ...) derivatives */
+  --accent: var(--primitive-accent-light);
+  --accent-on: var(--primitive-neutral-0);
+  --accent-hover: color-mix(in oklch, var(--accent) 86%, black);
+  --accent-soft: color-mix(in oklch, var(--accent) 13%, var(--surface-default));
+
+  /* Status 3-Tier + Info Soft (fg + color-mix soft-bg + border) */
+  --status-info-fg: var(--accent);
+  --status-info-soft-bg: var(--accent-soft);
+  --status-info-border: color-mix(in oklch, var(--accent) 32%, var(--border-default));
+
+  --status-success-fg: var(--primitive-success-light);
+  --status-success-soft-bg: color-mix(in oklch, var(--status-success-fg) 14%, var(--surface-default));
+  --status-success-border: color-mix(in oklch, var(--status-success-fg) 32%, var(--border-default));
+
+  --status-warning-fg: var(--primitive-warning-light);
+  --status-warning-soft-bg: color-mix(in oklch, var(--status-warning-fg) 15%, var(--surface-default));
+  --status-warning-border: color-mix(in oklch, var(--status-warning-fg) 35%, var(--border-default));
+
+  --status-danger-fg: var(--primitive-danger-light);
+  --status-danger-soft-bg: color-mix(in oklch, var(--status-danger-fg) 14%, var(--surface-default));
+  --status-danger-border: color-mix(in oklch, var(--status-danger-fg) 32%, var(--border-default));
+
+  /* Chart Isolated Palette (Colorblind-Safe Okabe-Ito Tuned 6 Colors in OKLCH) */
+  --chart-1: oklch(0.51 0.19 262);   /* Deep Blue / Indigo */
+  --chart-2: oklch(0.58 0.13 175);   /* Bluish Green / Teal */
+  --chart-3: oklch(0.66 0.16 65);    /* Amber / Orange */
+  --chart-4: oklch(0.62 0.14 230);   /* Sky Blue / Cyan */
+  --chart-5: oklch(0.57 0.19 25);    /* Vermilion / Coral */
+  --chart-6: oklch(0.54 0.17 315);   /* Reddish Purple / Plum */
+
+  /* Internal Bridge Tokens for Legacy --color-brand-* and direct var(--sys-*) primitives (No self-cycle) */
+  --sys-surface-canvas: var(--surface-canvas);
+  --sys-surface-default: var(--surface-default);
+  --sys-surface-subtle: var(--surface-subtle);
+  --sys-surface-raised: var(--primitive-neutral-100);
+  --sys-fg-primary: var(--fg-primary);
+  --sys-fg-secondary: var(--fg-secondary);
+  --sys-fg-muted: var(--fg-muted);
+  --sys-fg-on-accent: var(--accent-on);
+  --sys-border-default: var(--border-default);
+  --sys-border-strong: var(--border-strong);
+  --sys-accent: var(--accent);
+  --sys-accent-on: var(--accent-on);
+  --sys-accent-hover: var(--accent-hover);
+  --sys-accent-soft: var(--accent-soft);
+  --sys-success-fg: var(--status-success-fg);
+  --sys-success-soft: var(--status-success-soft-bg);
+  --sys-warning-fg: var(--status-warning-fg);
+  --sys-warning-soft: var(--status-warning-soft-bg);
+  --sys-danger-fg: var(--status-danger-fg);
+  --sys-danger-soft: var(--status-danger-soft-bg);
+  --elevation-2: -8px 0 24px -4px rgba(15, 23, 42, 0.16);
+
+  --sys-brand-bg: var(--surface-canvas);
+  --sys-brand-surface: var(--surface-default);
+  --sys-brand-surface-lowest: var(--surface-default);
+  --sys-brand-surface-low: var(--surface-subtle);
+  --sys-brand-surface-high: var(--primitive-neutral-200);
+  --sys-brand-surface-highest: var(--border-strong);
+  --sys-brand-outline: var(--border-strong);
+  --sys-brand-outline-variant: var(--primitive-neutral-400);
+  --sys-brand-on-surface: var(--fg-primary);
+  --sys-brand-on-surface-variant: var(--fg-secondary);
+  --sys-brand-primary: var(--accent);
+  --sys-brand-on-primary: var(--accent-on);
+  --sys-brand-primary-container: var(--accent-soft);
+  --sys-brand-success: var(--status-success-fg);
+  --sys-brand-success-container: var(--status-success-soft-bg);
+  --sys-brand-warning: var(--status-warning-fg);
+  --sys-brand-warning-container: var(--status-warning-soft-bg);
+  --sys-brand-error: var(--status-danger-fg);
+  --sys-brand-error-container: var(--status-danger-soft-bg);
+  --sys-brand-on-error-container: color-mix(in oklch, var(--status-danger-fg) 80%, black);
+  --sys-brand-tertiary: var(--chart-6);
+  --sys-brand-tertiary-container: color-mix(in oklch, var(--chart-6) 15%, var(--surface-default));
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Tier 2: Semantic Theme Tokens — Dark Workbench
+ *    Selector: :root[data-theme="dark"]:not(.light-theme) prevents conflict with .light-theme
+ *    Deep Navy-Slate (#020617 / #090d16 / #0f172a tone alignment)
+ * ---------------------------------------------------------------------------- */
+:root[data-theme="dark"]:not(.light-theme) {
+  /* Surface 3-Tier */
+  --surface-canvas: var(--primitive-neutral-950);         /* #020617 */
+  --surface-default: var(--primitive-neutral-900);        /* #0f172a */
+  --surface: var(--surface-default);
+  --surface-subtle: var(--primitive-neutral-925);         /* #090d16 */
+
+  /* Foreground 3-Tier (WCAG 2.2 AA verified: --fg-muted ≥ 5.0:1 on #0f172a) */
+  --fg-primary: var(--primitive-neutral-200);             /* #e2e8f0 */
+  --fg-secondary: var(--primitive-neutral-400);           /* #94a3b8 */
+  --fg-muted: var(--primitive-neutral-450);               /* oklch(0.67 0.035 256.8) -> 5.38:1 on #0f172a */
+
+  /* Border 2-Tier */
+  --border-default: var(--primitive-neutral-800);         /* #1e293b */
+  --border-strong: var(--primitive-neutral-700);          /* #334155 */
+
+  /* Single Accent + color-mix(in oklch, ...) derivatives */
+  --accent: var(--primitive-accent-dark);
+  --accent-on: var(--primitive-neutral-0);
+  --accent-hover: color-mix(in oklch, var(--accent) 88%, white);
+  --accent-soft: color-mix(in oklch, var(--accent) 22%, var(--surface-default));
+
+  /* Status 3-Tier + Info Soft (fg + color-mix soft-bg + border) */
+  --status-info-fg: var(--accent);
+  --status-info-soft-bg: var(--accent-soft);
+  --status-info-border: color-mix(in oklch, var(--accent) 40%, var(--border-default));
+
+  --status-success-fg: var(--primitive-success-dark);
+  --status-success-soft-bg: color-mix(in oklch, var(--status-success-fg) 20%, var(--surface-default));
+  --status-success-border: color-mix(in oklch, var(--status-success-fg) 40%, var(--border-default));
+
+  --status-warning-fg: var(--primitive-warning-dark);
+  --status-warning-soft-bg: color-mix(in oklch, var(--status-warning-fg) 20%, var(--surface-default));
+  --status-warning-border: color-mix(in oklch, var(--status-warning-fg) 40%, var(--border-default));
+
+  --status-danger-fg: var(--primitive-danger-dark);
+  --status-danger-soft-bg: color-mix(in oklch, var(--status-danger-fg) 20%, var(--surface-default));
+  --status-danger-border: color-mix(in oklch, var(--status-danger-fg) 40%, var(--border-default));
+
+  /* Chart Isolated Palette (Colorblind-Safe 6 Colors tuned for dark surfaces) */
+  --chart-1: oklch(0.67 0.18 265);   /* Luminous Indigo-Blue */
+  --chart-2: oklch(0.74 0.15 168);   /* Mint / Bluish Green */
+  --chart-3: oklch(0.78 0.16 72);    /* Warm Amber */
+  --chart-4: oklch(0.75 0.14 225);   /* Bright Sky Cyan */
+  --chart-5: oklch(0.68 0.19 22);    /* Coral / Rose */
+  --chart-6: oklch(0.71 0.17 310);   /* Orchid / Violet */
+
+  /* Internal Bridge Tokens for Legacy --color-brand-* and direct var(--sys-*) primitives (No self-cycle) */
+  --sys-surface-canvas: var(--surface-canvas);
+  --sys-surface-default: var(--surface-default);
+  --sys-surface-subtle: var(--surface-subtle);
+  --sys-surface-raised: var(--border-default);
+  --sys-fg-primary: var(--fg-primary);
+  --sys-fg-secondary: var(--fg-secondary);
+  --sys-fg-muted: var(--fg-muted);
+  --sys-fg-on-accent: var(--accent-on);
+  --sys-border-default: var(--border-default);
+  --sys-border-strong: var(--border-strong);
+  --sys-accent: var(--accent);
+  --sys-accent-on: var(--accent-on);
+  --sys-accent-hover: var(--accent-hover);
+  --sys-accent-soft: var(--accent-soft);
+  --sys-success-fg: var(--status-success-fg);
+  --sys-success-soft: var(--status-success-soft-bg);
+  --sys-warning-fg: var(--status-warning-fg);
+  --sys-warning-soft: var(--status-warning-soft-bg);
+  --sys-danger-fg: var(--status-danger-fg);
+  --sys-danger-soft: var(--status-danger-soft-bg);
+  --elevation-2: -8px 0 28px -4px rgba(2, 6, 23, 0.55);
+
+  --sys-brand-bg: var(--surface-canvas);
+  --sys-brand-surface: var(--surface-default);
+  --sys-brand-surface-lowest: var(--surface-canvas);
+  --sys-brand-surface-low: var(--surface-subtle);
+  --sys-brand-surface-high: var(--border-default);
+  --sys-brand-surface-highest: var(--border-strong);
+  --sys-brand-outline: var(--border-default);
+  --sys-brand-outline-variant: var(--border-strong);
+  --sys-brand-on-surface: var(--fg-primary);
+  --sys-brand-on-surface-variant: var(--fg-secondary);
+  --sys-brand-primary: var(--accent);
+  --sys-brand-on-primary: var(--accent-on);
+  --sys-brand-primary-container: color-mix(in oklch, var(--accent) 82%, black);
+  --sys-brand-success: var(--status-success-fg);
+  --sys-brand-success-container: var(--status-success-soft-bg);
+  --sys-brand-warning: var(--status-warning-fg);
+  --sys-brand-warning-container: var(--status-warning-soft-bg);
+  --sys-brand-error: var(--status-danger-fg);
+  --sys-brand-error-container: var(--status-danger-soft-bg);
+  --sys-brand-on-error-container: color-mix(in oklch, var(--status-danger-fg) 30%, white);
+  --sys-brand-tertiary: var(--chart-6);
+  --sys-brand-tertiary-container: color-mix(in oklch, var(--chart-6) 28%, var(--surface-default));
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Tier 3: Component Density Tokens ([data-density="compact" | "comfortable"])
+ * ---------------------------------------------------------------------------- */
+:root,
+[data-density="compact"] {
+  --density-row-height: 30px;
+  --density-row-h: 30px;
+  --density-header-height: 34px;
+  --density-cell-px: 8px;
+  --density-cell-py: 4px;
+  --density-control-height: 32px;
+  --density-control-h: 32px;
+  --density-control-px: 10px;
+  --density-panel-gap: 10px;
+  --density-card-padding: 12px;
+}
+
+[data-density="comfortable"] {
+  --density-row-height: 38px;
+  --density-row-h: 38px;
+  --density-header-height: 42px;
+  --density-cell-px: 12px;
+  --density-cell-py: 7px;
+  --density-control-height: 36px;
+  --density-control-h: 36px;
+  --density-control-px: 14px;
+  --density-panel-gap: 16px;
+  --density-card-padding: 16px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Tailwind CSS v4 @theme inline Configuration (Unidirectional mapping, 0 cycles)
+ * ---------------------------------------------------------------------------- */
+@theme inline {
+  /* [STEP 5 ACTIVE] Tailwind 기본 원색/무채색 팔레트 원천 잠금 */
+  --color-*: initial;
+
+  /* Standard CSS Keyword Color Utilities */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Semantic Surface Tokens */
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-default);
+  --color-subtle: var(--surface-subtle);
+
+  /* Semantic Foreground Tokens */
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+
+  /* Semantic Border Tokens */
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  /* Single Accent Tokens */
+  --color-accent: var(--accent);
+  --color-accent-on: var(--accent-on);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  /* Semantic Status Tokens */
+  --color-success: var(--status-success-fg);
+  --color-success-soft: var(--status-success-soft-bg);
+  --color-warning: var(--status-warning-fg);
+  --color-warning-soft: var(--status-warning-soft-bg);
+  --color-danger: var(--status-danger-fg);
+  --color-danger-soft: var(--status-danger-soft-bg);
+
+  /* Chart Isolated Palette Tokens */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  /* @deprecated Legacy --color-brand-* Bridge Tokens (신규 코드 사용 금지 — 정식 시맨틱 토큰 canvas, surface, subtle, fg-primary, border-default, accent, success, warning, danger 사용) */
+  --color-brand-primary: var(--sys-brand-primary);
+  --color-brand-on-primary: var(--sys-brand-on-primary);
+  --color-brand-bg: var(--sys-brand-bg);
+  --color-brand-surface: var(--sys-brand-surface);
+  --color-brand-surface-low: var(--sys-brand-surface-low);
+  --color-brand-surface-high: var(--sys-brand-surface-high);
+  --color-brand-surface-highest: var(--sys-brand-surface-highest);
+  --color-brand-surface-lowest: var(--sys-brand-surface-lowest);
+  --color-brand-outline: var(--sys-brand-outline);
+  --color-brand-outline-variant: var(--sys-brand-outline-variant);
+  --color-brand-on-surface: var(--sys-brand-on-surface);
+  --color-brand-on-surface-variant: var(--sys-brand-on-surface-variant);
+  --color-brand-success: var(--sys-brand-success);
+  --color-brand-success-container: var(--sys-brand-success-container);
+  --color-brand-warning: var(--sys-brand-warning);
+  --color-brand-warning-container: var(--sys-brand-warning-container);
+  --color-brand-error: var(--sys-brand-error);
+  --color-brand-error-container: var(--sys-brand-error-container);
+  --color-brand-primary-container: var(--sys-brand-primary-container);
+  --color-brand-on-error-container: var(--sys-brand-on-error-container);
+  --color-brand-tertiary: var(--sys-brand-tertiary);
+  --color-brand-tertiary-container: var(--sys-brand-tertiary-container);
+
+  /* Font Families (Unidirectional from --sys-font-*) */
+  --font-sans: var(--sys-font-sans);
+  --font-mono: var(--sys-font-mono);
+
+  /* 6-Tier Typography Tokens in Tailwind @theme */
+  --text-page-title: 18px;
+  --text-page-title--line-height: 1.35;
+  --text-section-title: 15px;
+  --text-section-title--line-height: 1.4;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-grid-cell: 12.5px;
+  --text-grid-cell--line-height: 1.44;
+  --text-control: 12.5px;
+  --text-control--line-height: 1.4;
+  --text-caption: 11px;
+  --text-caption--line-height: 1.4;
+
+  /* Standard Tailwind text scale (Fixed px to prevent html 13px rem compression) */
+  --text-xs: 11px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 12.5px;
+  --text-sm--line-height: 1.44;
+  --text-base: 14px;
+  --text-base--line-height: 1.5;
+  --text-lg: 15px;
+  --text-lg--line-height: 1.4;
+  --text-xl: 18px;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 26px;
+  --text-3xl--line-height: 1.25;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. 6-Tier Typography Utility Classes & Tabular Numeric Cell Discipline
+ * ---------------------------------------------------------------------------- */
+.type-page-title {
+  font-size: var(--type-page-title-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-page-title-lh);
+  letter-spacing: -0.015em;
+  color: var(--fg-primary);
+}
+
+.type-section-title {
+  font-size: var(--type-section-title-size);
+  font-weight: var(--type-section-title-weight);
+  line-height: var(--type-section-title-lh);
+  letter-spacing: -0.012em;
+  color: var(--fg-primary);
+}
+
+.type-body {
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-lh);
+  color: var(--fg-primary);
+}
+
+.type-grid-cell {
+  font-size: var(--type-grid-cell-size);
+  font-weight: var(--type-grid-cell-weight);
+  line-height: var(--type-grid-cell-lh);
+}
+
+.type-control {
+  font-size: var(--type-control-size);
+  font-weight: var(--type-control-weight);
+  line-height: var(--type-control-lh);
+}
+
+.type-caption {
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-lh);
+  color: var(--fg-secondary);
+}
+
+.num-cell {
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+  text-align: right;
+}

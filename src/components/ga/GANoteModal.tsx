@@ -3,24 +3,65 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { X, Check, Trash2, User, Clock, Building, Tag, AlertCircle, ShieldAlert, Layers } from 'lucide-react';
-import { GAAnnotation, GALayout, DEFAULT_GA_LAYOUTS } from './gaTypes';
+import React, { useState } from "react";
+import {
+  Check,
+  Tag,
+  MapPin,
+  Layers,
+  User,
+  Trash2,
+} from "lucide-react";
+import { GAAnnotation, GALayout, DEFAULT_GA_LAYOUTS } from "./gaTypes";
+import { SideDrawer, Button, Input, Select, Badge } from "../../shared/ui";
 
-interface GANoteModalProps {
+export interface GANoteModalProps {
   annotation: GAAnnotation;
   layouts?: GALayout[];
   activeLayoutId?: string;
-  currentUser: {
-    id: string;
-    name: string;
-    department?: string;
-  };
-  onSave: (updated: GAAnnotation) => void;
-  onDelete: (id: string) => void;
+  currentUser: { id: string; name: string; department?: string };
+  onSave: (savedNote: GAAnnotation) => void;
+  onDelete?: (id: string) => void;
   onClose: () => void;
 }
 
+const CATEGORIES = ["선장", "선체", "기관", "전기", "선주/선급", "기타"];
+
+const STATUS_OPTIONS: {
+  value: "OPEN" | "IN_PROGRESS" | "RESOLVED";
+  label: string;
+  color: string;
+}[] = [
+  { value: "OPEN", label: "검토 대기 (OPEN)", color: "#ef4444" },
+  { value: "IN_PROGRESS", label: "조치 진행중", color: "#f59e0b" },
+  { value: "RESOLVED", label: "조치 완료", color: "#10b981" },
+];
+
+const PRIORITY_OPTIONS: {
+  value: "HIGH" | "MEDIUM" | "LOW";
+  label: string;
+}[] = [
+  { value: "HIGH", label: "높음 (HIGH)" },
+  { value: "MEDIUM", label: "보통 (MEDIUM)" },
+  { value: "LOW", label: "낮음 (LOW)" },
+];
+
+const PRESET_COLORS = [
+  "#ef4444",
+  "#f97316",
+  "#f59e0b",
+  "#10b981",
+  "#06b6d4",
+  "#3b82f6",
+  "#8b5cf6",
+  "#ec4899",
+];
+
+/**
+ * Tier 3 (SideDrawer 전환, Non-Modal 옵션 지원):
+ * 배경 GA 도면을 보면서 마커 속성·좌표·노트를 편집할 수 있도록
+ * modal={false} SideDrawer로 전환합니다.
+ */
 export default function GANoteModal({
   annotation,
   layouts = DEFAULT_GA_LAYOUTS,
@@ -30,249 +71,302 @@ export default function GANoteModal({
   onDelete,
   onClose,
 }: GANoteModalProps) {
-  const isNew = !annotation.noteData?.title;
-
-  const [title, setTitle] = useState(annotation.noteData?.title || '');
-  const [content, setContent] = useState(annotation.noteData?.content || '');
-  const [status, setStatus] = useState<'OPEN' | 'IN_PROGRESS' | 'RESOLVED'>(
-    annotation.noteData?.status || 'OPEN'
+  const existingNote = annotation.noteData;
+  const [title, setTitle] = useState(
+    existingNote?.title || annotation.textLabel || ""
   );
-  const [priority, setPriority] = useState<'HIGH' | 'MEDIUM' | 'LOW'>(
-    annotation.noteData?.priority || 'MEDIUM'
+  const [content, setContent] = useState(existingNote?.content || "");
+  const [status, setStatus] = useState<"OPEN" | "IN_PROGRESS" | "RESOLVED">(
+    existingNote?.status || "OPEN"
   );
-  const [layoutId, setLayoutId] = useState<string>(
-    annotation.layoutId || activeLayoutId || 'layout-hull'
+  const [priority, setPriority] = useState<"HIGH" | "MEDIUM" | "LOW">(
+    existingNote?.priority || "MEDIUM"
   );
   const [category, setCategory] = useState<string>(
-    annotation.category || '선체'
+    annotation.category || currentUser.department || "선장"
+  );
+  const [layoutId, setLayoutId] = useState<string>(
+    annotation.layoutId ||
+      (activeLayoutId && activeLayoutId !== "all"
+        ? activeLayoutId
+        : "layout-outfitting")
+  );
+  const [strokeColor, setStrokeColor] = useState<string>(
+    annotation.style?.strokeColor || "#f59e0b"
+  );
+  const [authorName, setAuthorName] = useState<string>(
+    existingNote?.author?.name || currentUser.name || "설계담당자"
+  );
+  const [authorDept, setAuthorDept] = useState<string>(
+    existingNote?.author?.department || currentUser.department || "선장설계"
   );
 
-  const author = annotation.noteData?.author || {
-    id: currentUser.id || 'user-unknown',
-    name: currentUser.name || '검토자',
-    department: currentUser.department || '설계팀',
-  };
-
-  const createdAt = annotation.noteData?.createdAt || new Date().toISOString();
-
-  const handleSave = () => {
-    if (!title.trim()) {
-      alert('검토 제목을 입력해주세요.');
-      return;
-    }
-
-    const selectedLayout = layouts.find((l) => l.id === layoutId);
+  const handleSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const cleanTitle = title.trim() || "도면 검토 마커";
+    const now = new Date().toISOString();
 
     const updated: GAAnnotation = {
       ...annotation,
       layoutId,
-      category: category || selectedLayout?.name.split(' ')[0] || '일반',
+      category,
+      textLabel: cleanTitle,
+      style: {
+        ...annotation.style,
+        strokeColor,
+      },
       noteData: {
-        title: title.trim(),
+        title: cleanTitle,
         content: content.trim(),
         status,
         priority,
-        author,
-        createdAt,
-        updatedAt: new Date().toISOString(),
+        author: existingNote?.author || {
+          id: currentUser.id,
+          name: authorName.trim() || currentUser.name,
+          department: authorDept.trim() || currentUser.department || "설계",
+        },
+        createdAt: existingNote?.createdAt || now,
+        updatedAt: now,
         lastEditedBy: {
-          id: currentUser.id || 'user-editor',
-          name: currentUser.name || '수정자',
-          department: currentUser.department || '설계팀',
+          id: currentUser.id,
+          name: authorName.trim() || currentUser.name,
+          department: authorDept.trim() || currentUser.department || "설계",
         },
       },
     };
-
     onSave(updated);
-    onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-xl shadow-2xl w-full max-w-lg flex flex-col overflow-hidden text-brand-on-surface animate-fade-slide-up">
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-brand-outline bg-brand-surface-high">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`w-3 h-3 rounded-full ${
-                status === 'RESOLVED'
-                  ? 'bg-emerald-500'
-                  : status === 'IN_PROGRESS'
-                  ? 'bg-amber-500'
-                  : 'bg-rose-500'
-              }`}
-            />
-            <h3 className="font-bold text-base text-brand-on-surface">
-              {isNew ? '새 도면 검토 노트 작성' : '도면 검토 노트 상세'}
-            </h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <SideDrawer
+      isOpen={true}
+      onClose={onClose}
+      modal={false}
+      width={460}
+      title={
+        <div className="flex items-center gap-2">
+          <span
+            className="w-3.5 h-3.5 rounded-full shrink-0"
+            style={{ backgroundColor: strokeColor }}
+          />
+          <span>GA 도면 마커 및 기술 노트 편집</span>
         </div>
-
-        {/* User Stamp Imprint (불변 각인) */}
-        <div className="px-5 py-3 bg-brand-surface-low border-b border-brand-outline text-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 font-semibold text-brand-primary">
-                <User className="w-3.5 h-3.5" />
-                {author.name}
-              </span>
-              <span className="flex items-center gap-1 text-brand-on-surface-variant">
-                <Building className="w-3.5 h-3.5" />
-                {author.department}
-              </span>
-            </div>
-            <span className="flex items-center gap-1 text-brand-on-surface-variant font-mono text-[11px]">
-              <Clock className="w-3.5 h-3.5" />
-              {new Date(createdAt).toLocaleString('ko-KR')}
-            </span>
-          </div>
-
-          <div className="mt-2 flex items-center justify-between text-[11px] text-brand-on-surface-variant bg-brand-surface/60 px-2.5 py-1 rounded border border-brand-outline/50">
-            <span>자유 협업 정책: 타 사용자도 검토 내용 수정 및 완료 처리가 가능합니다.</span>
-            {annotation.noteData?.lastEditedBy && (
-              <span className="text-amber-400">
-                최종 수정: {annotation.noteData.lastEditedBy.name}
-              </span>
+      }
+      footer={
+        <div className="w-full flex items-center justify-between gap-2">
+          <div>
+            {onDelete && (
+              <Button
+                variant="danger"
+                size="sm"
+                leftIcon={<Trash2 className="w-3.5 h-3.5" />}
+                onClick={() => onDelete(annotation.id)}
+              >
+                삭제
+              </Button>
             )}
           </div>
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" size="sm" onClick={onClose}>
+              취소
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<Check className="w-3.5 h-3.5" />}
+              onClick={() => handleSubmit()}
+            >
+              변경사항 저장
+            </Button>
+          </div>
+        </div>
+      }
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Coordinate Info Badge */}
+        <div className="p-2.5 rounded-md bg-[var(--sys-surface-subtle)] border border-[var(--sys-border-default)] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 type-mono text-xs text-[var(--sys-fg-secondary)]">
+            <MapPin className="w-3.5 h-3.5 text-[var(--sys-accent)] shrink-0" />
+            <span>
+              절대좌표 X:{" "}
+              <strong className="text-[var(--sys-fg-primary)]">
+                {Math.round(annotation.worldCoord?.x || 0).toLocaleString()}
+              </strong>
+            </span>
+            <span>·</span>
+            <span>
+              Y:{" "}
+              <strong className="text-[var(--sys-fg-primary)]">
+                {Math.round(annotation.worldCoord?.y || 0).toLocaleString()}
+              </strong>
+            </span>
+          </div>
+          <Badge tone="neutral">{annotation.type.toUpperCase()}</Badge>
         </div>
 
-        {/* Body Fields */}
-        <div className="p-5 flex flex-col gap-4 text-xs">
-          {/* Status & Priority */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-brand-on-surface-variant font-semibold mb-1">
-                진행 상태
-              </label>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as any)}
-                className="w-full bg-brand-surface-high border border-brand-outline rounded-lg px-3 py-2 text-brand-on-surface font-semibold focus:outline-hidden focus:border-brand-primary cursor-pointer"
-              >
-                <option value="OPEN">🔴 조치 필요 (OPEN)</option>
-                <option value="IN_PROGRESS">🟡 검토/수정 중 (IN_PROGRESS)</option>
-                <option value="RESOLVED">🟢 조치 완료 (RESOLVED)</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-brand-on-surface-variant font-semibold mb-1">
-                중요도
-              </label>
-              <select
-                value={priority}
-                onChange={(e) => setPriority(e.target.value as any)}
-                className="w-full bg-brand-surface-high border border-brand-outline rounded-lg px-3 py-2 text-brand-on-surface font-semibold focus:outline-hidden focus:border-brand-primary cursor-pointer"
-              >
-                <option value="HIGH">🚨 상 (HIGH)</option>
-                <option value="MEDIUM">⚖️ 중 (MEDIUM)</option>
-                <option value="LOW">💡 하 (LOW)</option>
-              </select>
-            </div>
+        {/* Title */}
+        <div className="space-y-1.5">
+          <label className="type-label text-[var(--sys-fg-secondary)] block">
+            마커 / 노트 제목 *
+          </label>
+          <Input
+            type="text"
+            required
+            autoFocus
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="예: 주기관(M/E) 정비 공간 간섭 검토"
+          />
+        </div>
+
+        {/* Layout & Category */}
+        <div className="grid grid-cols-1 gap-3">
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] flex items-center gap-1">
+              <Layers className="w-3.5 h-3.5 text-[var(--sys-fg-muted)]" />
+              <span>소속 레이아웃 (LAYOUT)</span>
+            </label>
+            <Select
+              value={layoutId}
+              onChange={(e) => setLayoutId(e.target.value)}
+            >
+              {layouts
+                .filter((l) => l.id !== "all")
+                .map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.name}
+                  </option>
+                ))}
+            </Select>
           </div>
 
-          {/* 소속 분야 / LAYOUT 선택 */}
-          <div>
-            <label className="block text-brand-on-surface-variant font-semibold mb-1 flex items-center justify-between">
-              <span className="flex items-center gap-1">
-                <Layers className="w-3.5 h-3.5 text-brand-primary" />
-                소속 분야 (LAYOUT)
-              </span>
-              <span className="text-[11px] text-brand-on-surface-variant">
-                분야별 담당자만 조망하도록 지정
-              </span>
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              담당 분야 분류
             </label>
-            <select
-              value={layoutId}
-              onChange={(e) => {
-                const lid = e.target.value;
-                setLayoutId(lid);
-                const l = layouts.find((item) => item.id === lid);
-                if (l) {
-                  setCategory(l.name.split(' ')[0] || '일반');
-                }
-              }}
-              className="w-full bg-brand-surface-high border border-brand-outline rounded-lg px-3 py-2 text-brand-on-surface font-semibold focus:outline-hidden focus:border-brand-primary cursor-pointer"
+            <div className="grid grid-cols-3 gap-1.5">
+              {CATEGORIES.map((cat) => (
+                <button
+                  type="button"
+                  key={cat}
+                  onClick={() => setCategory(cat)}
+                  className={`px-2 py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer ${
+                    category === cat
+                      ? "bg-[var(--sys-accent-soft)] border-[var(--sys-accent)] text-[var(--sys-accent)] font-bold"
+                      : "bg-[var(--sys-surface-subtle)] border-[var(--sys-border-default)] text-[var(--sys-fg-secondary)] hover:text-[var(--sys-fg-primary)]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Status & Priority */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] flex items-center gap-1">
+              <Tag className="w-3.5 h-3.5 text-[var(--sys-fg-muted)]" />
+              <span>진행 상태</span>
+            </label>
+            <Select
+              value={status}
+              onChange={(e) =>
+                setStatus(
+                  e.target.value as "OPEN" | "IN_PROGRESS" | "RESOLVED"
+                )
+              }
             >
-              {layouts.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.name}
+              {STATUS_OPTIONS.map((st) => (
+                <option key={st.value} value={st.value}>
+                  {st.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
-          {/* Title */}
-          <div>
-            <label className="block text-brand-on-surface-variant font-semibold mb-1">
-              검토 제목
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              중요도 (Priority)
             </label>
-            <input
+            <Select
+              value={priority}
+              onChange={(e) =>
+                setPriority(e.target.value as "HIGH" | "MEDIUM" | "LOW")
+              }
+            >
+              {PRIORITY_OPTIONS.map((p) => (
+                <option key={p.value} value={p.value}>
+                  {p.label}
+                </option>
+              ))}
+            </Select>
+          </div>
+        </div>
+
+        {/* Author & Department */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] flex items-center gap-1">
+              <User className="w-3.5 h-3.5 text-[var(--sys-fg-muted)]" />
+              <span>작성자</span>
+            </label>
+            <Input
               type="text"
-              placeholder="예: No.3 카고탱크 매니폴드 간섭 재검토 요청"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-brand-surface-high border border-brand-outline rounded-lg px-3 py-2 text-brand-on-surface text-sm focus:outline-hidden focus:border-brand-primary"
+              value={authorName}
+              onChange={(e) => setAuthorName(e.target.value)}
             />
           </div>
 
-          {/* Content */}
-          <div>
-            <label className="block text-brand-on-surface-variant font-semibold mb-1">
-              상세 검토 내용 및 지시사항
+          <div className="space-y-1.5">
+            <label className="type-label text-[var(--sys-fg-secondary)] block">
+              소속 부서
             </label>
-            <textarea
-              rows={5}
-              placeholder="도면의 특정 위치에 대한 설계 변경 요청, 배관 간섭 문제, 선급 룰 확인 사항 등을 상세히 기재하세요."
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="w-full bg-brand-surface-high border border-brand-outline rounded-lg p-3 text-brand-on-surface text-xs focus:outline-hidden focus:border-brand-primary resize-none"
+            <Input
+              type="text"
+              value={authorDept}
+              onChange={(e) => setAuthorDept(e.target.value)}
             />
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-between px-5 py-4 border-t border-brand-outline bg-brand-surface-high">
-          {!isNew ? (
-            <button
-              onClick={() => {
-                if (confirm('이 검토 노트를 삭제하시겠습니까?')) {
-                  onDelete(annotation.id);
-                  onClose();
-                }
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <Trash2 className="w-4 h-4" />
-              삭제
-            </button>
-          ) : (
-            <div />
-          )}
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-brand-outline text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface text-xs font-semibold cursor-pointer"
-            >
-              취소
-            </button>
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-primary text-white hover:bg-brand-primary-container text-xs font-semibold shadow-md transition-colors cursor-pointer"
-            >
-              <Check className="w-4 h-4" />
-              {isNew ? '노트 생성' : '변경사항 저장'}
-            </button>
+        {/* Color Picker */}
+        <div className="space-y-1.5">
+          <label className="type-label text-[var(--sys-fg-secondary)] block">
+            마커 강조 색상
+          </label>
+          <div className="flex items-center gap-2 flex-wrap">
+            {PRESET_COLORS.map((c) => (
+              <button
+                type="button"
+                key={c}
+                onClick={() => setStrokeColor(c)}
+                className={`w-6 h-6 rounded-full transition-transform cursor-pointer ${
+                  strokeColor === c
+                    ? "scale-110 ring-2 ring-[var(--sys-fg-primary)] ring-offset-2 ring-offset-[var(--sys-surface-default)]"
+                    : "opacity-75 hover:opacity-100"
+                }`}
+                style={{ backgroundColor: c }}
+              />
+            ))}
           </div>
         </div>
-      </div>
-    </div>
+
+        {/* Content */}
+        <div className="space-y-1.5">
+          <label className="type-label text-[var(--sys-fg-secondary)] block">
+            상세 특기사항 / 기술 검토 메모
+          </label>
+          <textarea
+            rows={4}
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            placeholder="도면 해당 위치의 설계 주의사항, 장비 배치 요건, 간섭 사항 등을 상세히 기록하세요..."
+            className="w-full px-3 py-2 rounded-md bg-[var(--sys-surface-default)] border border-[var(--sys-border-default)] text-sm text-[var(--sys-fg-primary)] focus:border-[var(--sys-accent)] focus:outline-none leading-relaxed resize-none"
+          />
+        </div>
+      </form>
+    </SideDrawer>
   );
 }

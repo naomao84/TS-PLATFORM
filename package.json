@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "ui:audit": "node scripts/audit-design-tokens.mjs",
     "tauri": "tauri",
     "tauri:dev": "tauri dev -vv",
     "tauri:build": "tauri build",

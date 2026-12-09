@@ -98,13 +98,13 @@ export const TAB_CATEGORY_META: Record<
   TabCategoryKey,
   { label: string; badgeColor: string; order: number }
 > = {
-  GLOBAL: { label: "공통 / 전역 인프라", badgeColor: "bg-slate-500/15 text-slate-300 border-slate-500/30", order: 0 },
-  SHIP_INFO: { label: "호선기본정보", badgeColor: "bg-sky-500/15 text-sky-300 border-sky-500/30", order: 1 },
-  SPREADSHEET: { label: "주요항목 및 비교 (시트)", badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30", order: 2 },
-  SHIP_PRICE: { label: "선가 비교 분석", badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", order: 3 },
-  BULK_ANALYSIS: { label: "벌크(대량) 분석", badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30", order: 4 },
-  GA_DRAWING: { label: "호선 일반배치 (G/A)", badgeColor: "bg-purple-500/15 text-purple-300 border-purple-500/30", order: 5 },
-  POCKET_PLAN: { label: "POCKET PLAN", badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30", order: 6 },
+  GLOBAL: { label: "공통 / 전역 인프라", badgeColor: "bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)]", order: 0 },
+  SHIP_INFO: { label: "호선기본정보", badgeColor: "bg-accent-soft text-accent border-accent/35", order: 1 },
+  SPREADSHEET: { label: "주요항목 및 비교 (시트)", badgeColor: "bg-chart-1/15 text-chart-1 border-chart-1/35", order: 2 },
+  SHIP_PRICE: { label: "선가 비교 분석", badgeColor: "bg-success-soft text-success border-success/35", order: 3 },
+  BULK_ANALYSIS: { label: "벌크(대량) 분석", badgeColor: "bg-warning-soft text-warning border-warning/35", order: 4 },
+  GA_DRAWING: { label: "호선 일반배치 (G/A)", badgeColor: "bg-chart-6/15 text-chart-6 border-chart-6/35", order: 5 },
+  POCKET_PLAN: { label: "POCKET PLAN", badgeColor: "bg-chart-3/15 text-chart-3 border-chart-3/35", order: 6 },
 };
 
 export const DATA_GOVERNANCE_CATALOG: DataGovernanceCatalogItem[] = [

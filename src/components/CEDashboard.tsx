@@ -89,14 +89,12 @@ interface CEDashboardProps {
 }
 
 const COLORS = [
-  "#2563eb",
-  "#16a34a",
-  "#d97706",
-  "#dc2626",
-  "#9333ea",
-  "#0891b2",
-  "#4f46e5",
-  "#be123c",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--chart-6)",
 ];
 
 function formatNumber(num: number) {
@@ -113,7 +111,7 @@ export function renderTwoLineHeader(fullText: string, fallbackSubtext?: string) 
     return (
       <div className="flex flex-col items-center justify-center text-center leading-tight py-0.5 select-none">
         <span className="font-bold text-xs">{parts[0]}</span>
-        <span className="text-[10px] text-brand-on-surface-variant font-medium tracking-tight truncate max-w-full">
+        <span className="type-caption text-brand-on-surface-variant font-medium tracking-tight truncate max-w-full">
           {parts.slice(1).join(" ")}
         </span>
       </div>
@@ -129,7 +127,7 @@ export function renderTwoLineHeader(fullText: string, fallbackSubtext?: string) 
       <div className="flex flex-col items-center justify-center text-center leading-tight py-0.5 select-none">
         <span className="font-bold text-xs">{mainTitle}</span>
         {subTitle && (
-          <span className="text-[10px] text-brand-on-surface-variant font-medium tracking-tight truncate max-w-full">
+          <span className="type-caption text-brand-on-surface-variant font-medium tracking-tight truncate max-w-full">
             {subTitle}
           </span>
         )}
@@ -143,7 +141,7 @@ export function renderTwoLineHeader(fullText: string, fallbackSubtext?: string) 
     return (
       <div className="flex flex-col items-center justify-center text-center leading-tight py-0.5 select-none">
         <span className="font-bold text-xs">{parenMatch[1].trim()}</span>
-        <span className="text-[10px] text-brand-on-surface-variant font-medium tracking-tight">
+        <span className="type-caption text-brand-on-surface-variant font-medium tracking-tight">
           ({parenMatch[2].trim()})
         </span>
       </div>
@@ -154,7 +152,7 @@ export function renderTwoLineHeader(fullText: string, fallbackSubtext?: string) 
     return (
       <div className="flex flex-col items-center justify-center text-center leading-tight py-0.5 select-none">
         <span className="font-bold text-xs">{fullText}</span>
-        <span className="text-[10px] text-brand-on-surface-variant font-medium tracking-tight">
+        <span className="type-caption text-brand-on-surface-variant font-medium tracking-tight">
           {fallbackSubtext}
         </span>
       </div>
@@ -1192,7 +1190,10 @@ export default function CEDashboard({
   };
 
   return (
-    <div className="flex flex-col gap-4 w-full mb-6 animate-in fade-in slide-in-from-bottom-2 text-sm relative">
+    <div
+      data-ui-v2="ce-dashboard"
+      className="flex flex-col gap-4 w-full mb-6 animate-in fade-in slide-in-from-bottom-2 text-sm relative bg-[var(--surface-canvas)] text-[var(--fg-primary)]"
+    >
       {/* Top Bar */}
       <div className="flex flex-wrap justify-between items-center w-full gap-2 bg-brand-surface p-2.5 rounded-xl border border-brand-outline-variant/60 shadow-xs">
         <div className="flex items-center gap-3">
@@ -1241,7 +1242,7 @@ export default function CEDashboard({
             className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest text-brand-on-surface border border-brand-outline-variant rounded-lg text-xs font-semibold transition-colors cursor-pointer shadow-xs"
             title="대시보드 화면 인쇄 및 PDF 저장"
           >
-            <Download className="w-3.5 h-3.5 text-blue-400" />
+            <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>인쇄 / PDF</span>
           </button>
         </div>
@@ -1253,7 +1254,7 @@ export default function CEDashboard({
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-brand-on-surface-variant flex items-center gap-1.5">
               <span>견적금액 및 차이 요약 KPI</span>
-              <span className="text-[11px] text-zinc-500 font-normal">({kpiCards.length}개 카드 - 우클릭하여 열 선택)</span>
+              <span className="type-caption text-[var(--fg-muted)] font-normal">({kpiCards.length}개 카드 - 우클릭하여 열 선택)</span>
             </span>
 
             <div className="flex items-center gap-1.5">
@@ -1308,12 +1309,12 @@ export default function CEDashboard({
                   ...(card.borderColor
                     ? { borderColor: card.borderColor, borderWidth: "2px" }
                     : card.isMainShipHighlight
-                      ? { borderColor: "#38bdf8", borderWidth: "2px", boxShadow: "0 0 14px rgba(56,189,248,0.18)" }
+                      ? { borderColor: "var(--accent)", borderWidth: "2px" }
                       : {}),
                   ...(card.bgColor
                     ? { backgroundColor: adaptBgColorForTheme(card.bgColor, isLightMode) || card.bgColor }
                     : card.isMainShipHighlight
-                      ? { backgroundColor: "rgba(14, 165, 233, 0.12)" }
+                      ? { backgroundColor: "var(--accent-soft)" }
                       : {}),
                 };
 
@@ -1331,12 +1332,12 @@ export default function CEDashboard({
                       });
                     }}
                     title="우클릭: 가져올 제목열, 테두리/배경색 및 본함 강조 설정"
-                    className={`bg-brand-surface border rounded-xl px-4 py-3 shadow-lg relative group flex flex-col justify-between transition-all hover:border-brand-primary/50 min-h-[92px] cursor-context-menu ${
+                    className={`bg-[var(--surface-default)] border rounded-xl px-4 py-3 shadow-sm relative group flex flex-col justify-between transition-all hover:border-brand-primary/50 min-h-[92px] cursor-context-menu ${
                       isIncrease
-                        ? "border-rose-500/50 bg-rose-500/5 shadow-rose-950/20"
+                        ? "border-[var(--status-danger-border)] bg-[var(--status-danger-soft-bg)]"
                         : isDecrease
-                        ? "border-blue-500/50 bg-blue-500/5 shadow-blue-950/20"
-                        : "border-white/5"
+                        ? "border-[var(--status-info-border)] bg-[var(--status-info-soft-bg)]"
+                        : "border-[var(--border-default)]"
                     }`}
                   >
                     {/* Card Title Header with inline editing */}
@@ -1371,7 +1372,7 @@ export default function CEDashboard({
                           }}
                           title="더블클릭 또는 연필 클릭: 카드 제목 수정"
                         >
-                          <span className="text-[12px] font-bold text-slate-200 truncate group-hover/title:text-brand-primary transition-colors">
+                          <span className="type-grid-cell font-bold text-[var(--fg-primary)] truncate group-hover/title:text-brand-primary transition-colors">
                             {card.customTitle || card.label || "견적금액 차이"}
                           </span>
                           <button
@@ -1381,7 +1382,7 @@ export default function CEDashboard({
                               setEditingKpiCardId(card.id);
                               setEditingKpiCardTitle(card.customTitle || card.label || "견적금액 차이");
                             }}
-                            className="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-brand-primary transition-opacity p-0.5"
+                            className="opacity-0 group-hover:opacity-100 text-[var(--fg-muted)] hover:text-brand-primary transition-opacity p-0.5"
                             title="제목 편집"
                           >
                             <Edit3 size={11} />
@@ -1392,7 +1393,7 @@ export default function CEDashboard({
                       <button
                         type="button"
                         onClick={() => handleDeleteKpiCard(card.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-rose-400 transition-opacity rounded cursor-pointer"
+                        className="opacity-0 group-hover:opacity-100 p-1 text-[var(--fg-muted)] hover:text-[var(--status-danger-fg)] transition-opacity rounded cursor-pointer"
                         title="이 KPI 카드 삭제"
                       >
                         <Trash2 size={13} />
@@ -1403,10 +1404,10 @@ export default function CEDashboard({
                       <div className="flex items-center gap-1.5 min-w-0 flex-1 flex-wrap">
                         <div
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            isIncrease ? "bg-rose-400" : isDecrease ? "bg-blue-400" : "bg-zinc-400"
+                            isIncrease ? "bg-[var(--status-danger-fg)]" : isDecrease ? "bg-[var(--status-info-fg)]" : "bg-[var(--fg-muted)]"
                           }`}
                         />
-                        <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-300">
+                        <div className="flex items-center gap-1 type-caption font-semibold text-[var(--fg-secondary)]">
                           <select
                             value={compCol}
                             onChange={(e) => handleUpdateKpiCard(card.id, { compareColId: e.target.value })}
@@ -1419,7 +1420,7 @@ export default function CEDashboard({
                               </option>
                             ))}
                           </select>
-                          <span className="text-zinc-500 font-bold">-</span>
+                          <span className="text-[var(--fg-muted)] font-bold">-</span>
                           <select
                             value={baseCol}
                             onChange={(e) => handleUpdateKpiCard(card.id, { baseColId: e.target.value })}
@@ -1438,8 +1439,8 @@ export default function CEDashboard({
 
                     <div className="flex items-baseline justify-between mt-2 gap-2">
                       <div
-                        className={`text-[19px] font-black tracking-tight truncate ${
-                          isIncrease ? "text-rose-400" : isDecrease ? "text-blue-400" : "text-zinc-400"
+                        className={`type-page-title font-bold tabular-nums tracking-tight truncate ${
+                          isIncrease ? "text-[var(--status-danger-fg)]" : isDecrease ? "text-[var(--status-info-fg)]" : "text-[var(--fg-muted)]"
                         }`}
                       >
                         {isIncrease ? `▲ ${displayDiff}` : isDecrease ? `▼ ${displayDiff}` : displayDiff}
@@ -1447,15 +1448,15 @@ export default function CEDashboard({
 
                       <div className="shrink-0">
                         {isIncrease ? (
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded type-caption font-bold tabular-nums bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] border border-[var(--status-danger-border)]">
                             +{diffPercent.toFixed(1)}% (증가)
                           </span>
                         ) : isDecrease ? (
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-black bg-blue-500/20 text-blue-400 border border-blue-500/40">
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded type-caption font-bold tabular-nums bg-[var(--status-info-soft-bg)] text-[var(--status-info-fg)] border border-[var(--status-info-border)]">
                             {diffPercent.toFixed(1)}% (감소)
                           </span>
                         ) : (
-                          <span className="text-[11px] font-bold text-zinc-400">0.0%</span>
+                          <span className="type-caption font-bold tabular-nums text-[var(--fg-muted)]">0.0%</span>
                         )}
                       </div>
                     </div>
@@ -1474,12 +1475,12 @@ export default function CEDashboard({
                 ...(card.borderColor
                   ? { borderColor: card.borderColor, borderWidth: "2px" }
                   : card.isMainShipHighlight
-                    ? { borderColor: "#38bdf8", borderWidth: "2px", boxShadow: "0 0 14px rgba(56,189,248,0.18)" }
+                    ? { borderColor: "var(--accent)", borderWidth: "2px" }
                     : {}),
                 ...(card.bgColor
                   ? { backgroundColor: adaptBgColorForTheme(card.bgColor, isLightMode) || card.bgColor }
                   : card.isMainShipHighlight
-                    ? { backgroundColor: "rgba(14, 165, 233, 0.12)" }
+                    ? { backgroundColor: "var(--accent-soft)" }
                     : {}),
               };
 
@@ -1497,7 +1498,7 @@ export default function CEDashboard({
                     });
                   }}
                   title="우클릭: 가져올 제목열, 테두리/배경색 및 본함 강조 설정"
-                  className="bg-brand-surface border border-white/5 rounded-xl px-4 py-3 shadow-lg relative group flex flex-col justify-between transition-all hover:border-brand-primary/50 min-h-[92px] cursor-context-menu"
+                  className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl px-4 py-3 shadow-sm relative group flex flex-col justify-between transition-all hover:border-brand-primary/50 min-h-[92px] cursor-context-menu"
                 >
                   <div className="flex items-center justify-between min-w-0">
                     {editingKpiCardId === card.id ? (
@@ -1534,15 +1535,15 @@ export default function CEDashboard({
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{
                             backgroundColor:
-                              card.borderColor || (card.isMainShipHighlight ? "#38bdf8" : undefined),
+                              card.borderColor || (card.isMainShipHighlight ? "var(--accent)" : undefined),
                           }}
                         />
                         {card.isMainShipHighlight && (
-                          <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[10px] font-extrabold shrink-0">
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--status-info-border)] type-caption font-bold shrink-0">
                             본함
                           </span>
                         )}
-                        <span className="text-[13px] font-bold text-slate-200 truncate group-hover/title:text-brand-primary transition-colors">
+                        <span className="type-grid-cell font-bold text-[var(--fg-primary)] truncate group-hover/title:text-brand-primary transition-colors">
                           {card.customTitle || colData?.label || card.label || colId}
                         </span>
                         <button
@@ -1552,7 +1553,7 @@ export default function CEDashboard({
                             setEditingKpiCardId(card.id);
                             setEditingKpiCardTitle(card.customTitle || colData?.label || card.label || colId);
                           }}
-                          className="opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-brand-primary transition-opacity p-0.5"
+                          className="opacity-0 group-hover:opacity-100 text-[var(--fg-muted)] hover:text-brand-primary transition-opacity p-0.5"
                           title="제목 편집"
                         >
                           <Edit3 size={11} />
@@ -1563,7 +1564,7 @@ export default function CEDashboard({
                     <button
                       type="button"
                       onClick={() => handleDeleteKpiCard(card.id)}
-                      className="opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-rose-400 transition-opacity rounded cursor-pointer"
+                      className="opacity-0 group-hover:opacity-100 p-1 text-[var(--fg-muted)] hover:text-[var(--status-danger-fg)] transition-opacity rounded cursor-pointer"
                       title="이 KPI 카드 삭제"
                     >
                       <Trash2 size={13} />
@@ -1571,8 +1572,8 @@ export default function CEDashboard({
                   </div>
 
                   <div className="flex items-baseline justify-between mt-2 gap-2">
-                    <div className="text-[20px] font-black tracking-tight truncate text-slate-100">{displayVal}</div>
-                    <span className="text-[10px] text-zinc-500 font-medium">총계</span>
+                    <div className="type-page-title font-bold tabular-nums tracking-tight truncate text-[var(--fg-primary)]">{displayVal}</div>
+                    <span className="type-caption text-[var(--fg-muted)] font-medium">총계</span>
                   </div>
                 </div>
               );
@@ -1757,12 +1758,12 @@ export default function CEDashboard({
                       title="클릭하여 위젯 제목 수정"
                     />
                     {!isTableCategory && chartUnit > 1 && (
-                      <span className="text-[11px] text-brand-primary font-bold ml-1.5 whitespace-nowrap">
+                      <span className="type-caption text-brand-primary font-bold ml-1.5 whitespace-nowrap">
                         {chartUnitLabel}
                       </span>
                     )}
                     {chartType === "topAmountTable" && (
-                      <span className="text-[11px] bg-amber-500/20 text-amber-400 font-bold px-2 py-0.5 rounded-md border border-amber-500/30 ml-2 shrink-0">
+                      <span className="type-caption bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] font-bold px-2 py-0.5 rounded-md border border-[var(--status-warning-border)] ml-2 shrink-0">
                         상위금액 분석
                       </span>
                     )}
@@ -1776,7 +1777,7 @@ export default function CEDashboard({
                         e.stopPropagation();
                         copyPanelToExcel(index);
                       }}
-                      className="flex items-center gap-1 px-2 py-1 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs"
+                      className="flex items-center gap-1 px-2 py-1 bg-[var(--status-success-soft-bg)] hover:opacity-90 border border-[var(--status-success-border)] text-[var(--status-success-fg)] rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs"
                       title="이 위젯 전체 내용 엑셀 복사 (증액분 사유 포함)"
                     >
                       <Copy size={13} />
@@ -1813,7 +1814,7 @@ export default function CEDashboard({
                           type="button"
                           onClick={() => updateConfig(index, { showReasons: !panelShowReasons })}
                           className={`flex items-center gap-1 px-2 py-1 rounded text-xs cursor-pointer transition-colors ${
-                            panelShowReasons ? "bg-amber-500/20 text-amber-400 border border-amber-500/30" : "bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface"
+                            panelShowReasons ? "bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)]" : "bg-brand-surface-highest text-brand-on-surface-variant hover:text-brand-on-surface"
                           }`}
                           title={panelShowReasons ? "사유 숨기기" : "사유 보기"}
                         >
@@ -1837,7 +1838,7 @@ export default function CEDashboard({
                 {chartType === "topAmountTable" && (
                   <div className="mb-2 p-2 bg-brand-surface border border-brand-outline-variant/60 rounded-xl flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
+                      <span className="text-xs font-bold text-[var(--status-warning-fg)] flex items-center gap-1">
                         <Sparkles size={13} />
                         <span>필터 기준:</span>
                       </span>
@@ -1869,7 +1870,7 @@ export default function CEDashboard({
                             }
                             className={`px-2 py-0.5 text-xs font-mono rounded-lg border transition-all cursor-pointer ${
                               isCur
-                                ? "bg-amber-500/20 border-amber-500 text-amber-400 font-bold shadow-xs"
+                                ? "bg-[var(--status-warning-soft-bg)] border-[var(--status-warning-fg)] text-[var(--status-warning-fg)] font-bold shadow-xs"
                                 : "border-brand-outline-variant text-brand-on-surface-variant hover:bg-brand-surface-high hover:text-brand-on-surface"
                             }`}
                           >
@@ -1882,7 +1883,7 @@ export default function CEDashboard({
                     <div className="flex items-center gap-2 flex-wrap">
                       {/* 기준 견적금액 열 선택 드롭다운 */}
                       <div className="flex items-center gap-1 bg-brand-surface-high/60 px-2 py-1 rounded-lg border border-brand-outline-variant/60">
-                        <span className="text-[11px] font-bold text-brand-on-surface-variant whitespace-nowrap">기준 금액열:</span>
+                        <span className="type-caption font-bold text-brand-on-surface-variant whitespace-nowrap">기준 금액열:</span>
                         <select
                           value={pConfig.sumColId || baseColId}
                           onChange={(e) => updateConfig(index, { sumColId: e.target.value })}
@@ -2130,7 +2131,7 @@ export default function CEDashboard({
                                                         const nextDirs = { ...(pConfig.topAmountDiffDirections || {}), [extraColId]: nextDir };
                                                         updateConfig(index, { topAmountDiffDirections: nextDirs });
                                                       }}
-                                                      className="px-1.5 py-0.5 text-[10px] font-extrabold rounded border bg-brand-surface border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white transition-all cursor-pointer shadow-xs shrink-0"
+                                                      className="px-1.5 py-0.5 type-caption font-bold rounded border bg-brand-surface border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-accent-on transition-all cursor-pointer shadow-xs shrink-0"
                                                       title={`차이 계산 방향 (클릭하여 전환)\n현재: ${
                                                         (pConfig.topAmountDiffDirections?.[extraColId] || "A_TO_B") === "A_TO_B"
                                                           ? "A → B (추가열 - 기준열)"
@@ -2161,7 +2162,7 @@ export default function CEDashboard({
                                                     const newOrder = orderedColKeys.filter((k) => k !== colKey && k !== `extra_${relatedDiffCol}`);
                                                     updateConfig(index, { topAmountSelectedCols: newCols, topAmountColumnOrder: newOrder });
                                                   }}
-                                                  className="text-brand-on-surface-variant/40 hover:text-rose-400 p-0.5 rounded cursor-pointer shrink-0"
+                                                  className="text-brand-on-surface-variant/40 hover:text-[var(--status-danger-fg)] p-0.5 rounded cursor-pointer shrink-0"
                                                   title="이 열 삭제"
                                                 >
                                                   <X size={11} />
@@ -2172,7 +2173,7 @@ export default function CEDashboard({
 
                                           {/* 짙은 남색 리사이즈 핸들 */}
                                           <div
-                                            className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                            className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                             title="드래그하여 열 너비 조절"
                                             onMouseDown={(e) => {
                                               e.preventDefault();
@@ -2197,8 +2198,8 @@ export default function CEDashboard({
                                             <div
                                               className={`transition-all rounded-full ${
                                                 resizingCol?.id === colKey && resizingCol.panelIndex === index
-                                                  ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                                  : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                                  ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                                  : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                               }`}
                                             />
                                           </div>
@@ -2252,7 +2253,7 @@ export default function CEDashboard({
                                               title={`클릭 시 스프레드시트에서 [${row.name}] 필터링`}
                                             >
                                               <div className="flex items-center justify-center gap-1">
-                                                <span className="truncate group-hover/cell:text-amber-400 group-hover/cell:underline transition-all font-bold">
+                                                <span className="truncate group-hover/cell:text-[var(--status-warning-fg)] transition-all font-bold">
                                                   {row.name}
                                                 </span>
                                               </div>
@@ -2264,7 +2265,7 @@ export default function CEDashboard({
                                           return (
                                             <td
                                               key="td-sum"
-                                              className="px-2 py-1 border-r border-brand-outline-variant/40 text-right text-brand-primary/90 font-medium align-middle"
+                                              className="px-2 py-1 border-r border-brand-outline-variant/40 num-cell text-brand-primary/90 font-medium align-middle"
                                               style={{
                                                 width: colWidthVal,
                                                 minWidth: colWidthVal,
@@ -2281,7 +2282,7 @@ export default function CEDashboard({
                                           return (
                                             <td
                                               key="td-pct"
-                                              className="px-2 py-1 border-r border-brand-outline-variant/40 text-right text-brand-on-surface-variant align-middle"
+                                              className="px-2 py-1 border-r border-brand-outline-variant/40 num-cell text-brand-on-surface-variant align-middle"
                                               style={{
                                                 width: colWidthVal,
                                                 minWidth: colWidthVal,
@@ -2314,8 +2315,8 @@ export default function CEDashboard({
                                           return (
                                             <td
                                               key={`td-${colKey}`}
-                                              className={`px-2 py-1 border-r border-brand-outline-variant/40 text-xs text-right font-bold align-middle truncate ${
-                                                isInc ? "text-rose-400" : isDec ? "text-blue-400" : "text-zinc-400"
+                                              className={`px-2 py-1 border-r border-brand-outline-variant/40 text-xs num-cell font-bold align-middle truncate ${
+                                                isInc ? "text-[var(--status-danger-fg)]" : isDec ? "text-[var(--accent)]" : "text-[var(--fg-muted)]"
                                               }`}
                                               style={{
                                                 width: colWidthVal,
@@ -2352,7 +2353,7 @@ export default function CEDashboard({
                                             key={`td-${colKey}`}
                                             className={`px-2 py-1 border-r border-brand-outline-variant/40 text-xs align-middle truncate ${
                                               isNumeric
-                                                ? "text-right text-brand-primary/90 font-medium"
+                                                ? "num-cell text-brand-primary/90 font-medium"
                                                 : "text-center text-brand-on-surface-variant"
                                             }`}
                                             style={{
@@ -2405,7 +2406,7 @@ export default function CEDashboard({
                                         return (
                                           <td
                                             key="tf-sum"
-                                            className="px-2 py-1 border-r border-brand-outline-variant/40 text-right text-brand-primary bg-brand-surface-lowest font-bold"
+                                            className="px-2 py-1 border-r border-brand-outline-variant/40 num-cell text-brand-primary bg-brand-surface-lowest font-bold"
                                             style={{
                                               width: colWidthVal,
                                               minWidth: colWidthVal,
@@ -2422,7 +2423,7 @@ export default function CEDashboard({
                                         return (
                                           <td
                                             key="tf-pct"
-                                            className="px-2 py-1 border-r border-brand-outline-variant/40 text-right text-brand-primary bg-brand-surface-lowest"
+                                            className="px-2 py-1 border-r border-brand-outline-variant/40 num-cell text-brand-primary bg-brand-surface-lowest"
                                             style={{
                                               width: colWidthVal,
                                               minWidth: colWidthVal,
@@ -2456,8 +2457,8 @@ export default function CEDashboard({
                                         return (
                                           <td
                                             key={`tf-${colKey}`}
-                                            className={`px-2 py-1 border-r border-brand-outline-variant/40 text-right bg-brand-surface-lowest text-xs font-bold ${
-                                              isInc ? "text-rose-400" : isDec ? "text-blue-400" : "text-zinc-400"
+                                            className={`px-2 py-1 border-r border-brand-outline-variant/40 num-cell bg-brand-surface-lowest text-xs font-bold ${
+                                              isInc ? "text-[var(--status-danger-fg)]" : isDec ? "text-[var(--accent)]" : "text-[var(--fg-muted)]"
                                             }`}
                                             style={{
                                               width: colWidthVal,
@@ -2493,7 +2494,7 @@ export default function CEDashboard({
                                         <td
                                           key={`tf-${colKey}`}
                                           className={`px-2 py-1 border-r border-brand-outline-variant/40 bg-brand-surface-lowest text-xs ${
-                                            hasNumeric ? "text-right font-bold text-brand-primary" : ""
+                                            hasNumeric ? "num-cell font-bold text-brand-primary" : ""
                                           }`}
                                           style={{
                                             width: colWidthVal,
@@ -2573,7 +2574,7 @@ export default function CEDashboard({
                                       renderTwoLineHeader(itemHeaderLabel)
                                     )}
                                     <div
-                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                       title="드래그하여 열 너비 조절"
                                       onMouseDown={(e) => {
                                         e.preventDefault();
@@ -2598,8 +2599,8 @@ export default function CEDashboard({
                                       <div
                                         className={`transition-all rounded-full ${
                                           resizingCol?.id === "item" && resizingCol.panelIndex === index
-                                            ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                            : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                            ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                            : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                         }`}
                                       />
                                     </div>
@@ -2617,7 +2618,7 @@ export default function CEDashboard({
                                     >
                                       {renderTwoLineHeader("구성 분야", "(합산 내역)")}
                                       <div
-                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                         title="드래그하여 열 너비 조절"
                                         onMouseDown={(e) => {
                                           e.preventDefault();
@@ -2642,8 +2643,8 @@ export default function CEDashboard({
                                         <div
                                           className={`transition-all rounded-full ${
                                             resizingCol?.id === "sourceDesc" && resizingCol.panelIndex === index
-                                              ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                              : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                              ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                              : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                           }`}
                                         />
                                       </div>
@@ -2662,7 +2663,7 @@ export default function CEDashboard({
                                     >
                                       {renderTwoLineHeader("내용", "(SWBS)")}
                                       <div
-                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                         title="드래그하여 열 너비 조절"
                                         onMouseDown={(e) => {
                                           e.preventDefault();
@@ -2687,8 +2688,8 @@ export default function CEDashboard({
                                         <div
                                           className={`transition-all rounded-full ${
                                             resizingCol?.id === "wbsDesc" && resizingCol.panelIndex === index
-                                              ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                              : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                              ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                              : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                           }`}
                                         />
                                       </div>
@@ -2722,7 +2723,7 @@ export default function CEDashboard({
                                       renderTwoLineHeader(baseColLabel, `(${bulkCurSym.trim()})`)
                                     )}
                                     <div
-                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                       title="드래그하여 열 너비 조절"
                                       onMouseDown={(e) => {
                                         e.preventDefault();
@@ -2747,8 +2748,8 @@ export default function CEDashboard({
                                       <div
                                         className={`transition-all rounded-full ${
                                           resizingCol?.id === "sum" && resizingCol.panelIndex === index
-                                            ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                            : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                            ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                            : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                         }`}
                                       />
                                     </div>
@@ -2783,7 +2784,7 @@ export default function CEDashboard({
                                           renderTwoLineHeader(compColLabel, `(${bulkCurSym.trim()})`)
                                         )}
                                         <div
-                                          className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                          className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                           title="드래그하여 열 너비 조절"
                                           onMouseDown={(e) => {
                                             e.preventDefault();
@@ -2808,8 +2809,8 @@ export default function CEDashboard({
                                           <div
                                             className={`transition-all rounded-full ${
                                               resizingCol?.id === "compSum" && resizingCol.panelIndex === index
-                                                ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                                : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                                ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                                : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                             }`}
                                           />
                                         </div>
@@ -2840,7 +2841,7 @@ export default function CEDashboard({
                                           renderTwoLineHeader(diffHeaderLabel, "(비교 - 기준)")
                                         )}
                                         <div
-                                          className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                          className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                           title="드래그하여 열 너비 조절"
                                           onMouseDown={(e) => {
                                             e.preventDefault();
@@ -2865,8 +2866,8 @@ export default function CEDashboard({
                                           <div
                                             className={`transition-all rounded-full ${
                                               resizingCol?.id === "diff" && resizingCol.panelIndex === index
-                                                ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                                : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                                ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                                : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                             }`}
                                           />
                                         </div>
@@ -2901,7 +2902,7 @@ export default function CEDashboard({
                                       renderTwoLineHeader(percentageHeaderLabel, "(%)")
                                     )}
                                     <div
-                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                      className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                       title="드래그하여 열 너비 조절"
                                       onMouseDown={(e) => {
                                         e.preventDefault();
@@ -2926,8 +2927,8 @@ export default function CEDashboard({
                                       <div
                                         className={`transition-all rounded-full ${
                                           resizingCol?.id === "percentage" && resizingCol.panelIndex === index
-                                            ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                            : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                            ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                            : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                         }`}
                                       />
                                     </div>
@@ -2945,7 +2946,7 @@ export default function CEDashboard({
                                     >
                                       {renderTwoLineHeader("증액분 사유")}
                                       <div
-                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-slate-700/50 group/resizer z-20"
+                                        className="absolute right-0 top-0 bottom-0 w-3 flex items-center justify-center cursor-col-resize hover:bg-[var(--surface-subtle)] group/resizer z-20"
                                         title="드래그하여 열 너비 조절"
                                         onMouseDown={(e) => {
                                           e.preventDefault();
@@ -2970,8 +2971,8 @@ export default function CEDashboard({
                                         <div
                                           className={`transition-all rounded-full ${
                                             resizingCol?.id === "reason" && resizingCol.panelIndex === index
-                                              ? "bg-[#0f172a] h-full w-[4px] shadow-[0_0_6px_rgba(15,23,42,0.9)] border-l border-r border-slate-400"
-                                              : "h-4 w-[2px] bg-slate-500/60 group-hover/resizer:bg-slate-300 group-hover/resizer:h-full group-hover/resizer:w-[3px]"
+                                              ? "bg-[var(--accent)] h-full w-[4px] border-l border-r border-[var(--border-strong)]"
+                                              : "h-4 w-[2px] bg-[var(--border-strong)] group-hover/resizer:bg-[var(--accent)] group-hover/resizer:h-full group-hover/resizer:w-[3px]"
                                           }`}
                                         />
                                       </div>
@@ -2984,7 +2985,7 @@ export default function CEDashboard({
                                   // 차이 계산: 두번째 비교대상 기준 (compValue - value)
                                   const rowDiff = (row.compValue || 0) - (row.value || 0);
                                   const rowDiffColor =
-                                    rowDiff > 0 ? "text-rose-400 font-bold" : rowDiff < 0 ? "text-blue-400 font-bold" : "text-brand-on-surface-variant";
+                                    rowDiff > 0 ? "text-[var(--status-danger-fg)] font-bold" : rowDiff < 0 ? "text-[var(--accent)] font-bold" : "text-brand-on-surface-variant";
 
                                   const currentPanelReasons = configs[index]?.reasons || (index === 0 ? mainConfig.reasons : {}) || {};
                                   const rowReasonText = currentPanelReasons[row.name] || "";
@@ -3010,7 +3011,7 @@ export default function CEDashboard({
                                       }
                                       className={`border-b border-brand-outline-variant/40 hover:bg-brand-surface-high transition-colors ${
                                         isRowFiltered
-                                          ? "bg-sky-500/15 ring-1 ring-inset ring-sky-400/50"
+                                          ? "bg-[var(--accent-soft)] ring-1 ring-inset ring-[var(--accent)]"
                                           : "bg-brand-surface"
                                       }`}
                                     >
@@ -3062,8 +3063,8 @@ export default function CEDashboard({
                                         <div className="flex items-center justify-center gap-1">
                                           <GripVertical size={13} className="text-brand-on-surface-variant/40 flex-shrink-0 cursor-grab" />
                                           <span
-                                            className={`truncate group-hover/cell:text-brand-primary group-hover/cell:underline transition-all ${
-                                              isRowFiltered ? "text-sky-300 underline font-extrabold" : ""
+                                            className={`truncate group-hover/cell:text-brand-primary transition-all ${
+                                              isRowFiltered ? "text-[var(--accent)] font-bold" : ""
                                             }`}
                                           >
                                             {row.name}
@@ -3082,7 +3083,7 @@ export default function CEDashboard({
                                           }}
                                           title={row.sourceDesc}
                                         >
-                                          <span className="px-1.5 py-0.5 rounded bg-brand-surface-high border border-brand-outline-variant/40 text-[11px] font-medium">
+                                          <span className="px-1.5 py-0.5 rounded bg-brand-surface-high border border-brand-outline-variant/40 type-caption font-medium">
                                             {row.sourceDesc || "지정 안됨"}
                                           </span>
                                         </td>
@@ -3103,7 +3104,7 @@ export default function CEDashboard({
                                       )}
 
                                       <td
-                                        className="px-2 py-1 text-right text-brand-primary/90 font-medium align-middle"
+                                        className="px-2 py-1 num-cell text-brand-primary/90 font-medium align-middle"
                                         style={{
                                           width: getColWidth(index, "sum", isCompActive ? "115px" : "135px"),
                                           minWidth: getColWidth(index, "sum", isCompActive ? "115px" : "135px"),
@@ -3117,7 +3118,7 @@ export default function CEDashboard({
                                       {isCompActive && (
                                         <>
                                           <td
-                                            className="px-2 py-1 text-right text-brand-primary/90 font-medium align-middle"
+                                            className="px-2 py-1 num-cell text-brand-primary/90 font-medium align-middle"
                                             style={{
                                               width: getColWidth(index, "compSum", "115px"),
                                               minWidth: getColWidth(index, "compSum", "115px"),
@@ -3128,7 +3129,7 @@ export default function CEDashboard({
                                             {`${bulkCurSym}${formatNumber(row.compValue || 0)}`}
                                           </td>
                                           <td
-                                            className={`px-2 py-1 text-right align-middle ${rowDiffColor}`}
+                                            className={`px-2 py-1 num-cell align-middle ${rowDiffColor}`}
                                             style={{
                                               width: getColWidth(index, "diff", "110px"),
                                               minWidth: getColWidth(index, "diff", "110px"),
@@ -3144,7 +3145,7 @@ export default function CEDashboard({
                                       )}
 
                                       <td
-                                        className="px-2 py-1 text-right text-brand-on-surface-variant align-middle"
+                                        className="px-2 py-1 num-cell text-brand-on-surface-variant align-middle"
                                         style={{
                                           width: getColWidth(index, "percentage", "70px"),
                                           minWidth: getColWidth(index, "percentage", "70px"),
@@ -3221,7 +3222,7 @@ export default function CEDashboard({
                                     />
                                   )}
                                   <td
-                                    className="px-2 py-1 text-right text-brand-primary bg-brand-surface-lowest"
+                                    className="px-2 py-1 num-cell text-brand-primary bg-brand-surface-lowest"
                                     style={{
                                       width: getColWidth(index, "sum", isCompActive ? "115px" : "135px"),
                                       minWidth: getColWidth(index, "sum", isCompActive ? "115px" : "135px"),
@@ -3235,7 +3236,7 @@ export default function CEDashboard({
                                   {isCompActive && (
                                     <>
                                       <td
-                                        className="px-2 py-1 text-right text-brand-primary bg-brand-surface-lowest"
+                                        className="px-2 py-1 num-cell text-brand-primary bg-brand-surface-lowest"
                                         style={{
                                           width: getColWidth(index, "compSum", "115px"),
                                           minWidth: getColWidth(index, "compSum", "115px"),
@@ -3247,10 +3248,10 @@ export default function CEDashboard({
                                       {(() => {
                                         const cDiff = (tableChunks.length > 1 && !isLastChunk ? chunkCompSum - chunkSum : (totalCompSum || 0) - (totalSum || 0));
                                         const cDiffColor =
-                                          cDiff > 0 ? "text-rose-400 font-bold" : cDiff < 0 ? "text-blue-400 font-bold" : "text-brand-primary";
+                                          cDiff > 0 ? "text-[var(--status-danger-fg)] font-bold" : cDiff < 0 ? "text-[var(--accent)] font-bold" : "text-brand-primary";
                                         return (
                                           <td
-                                            className={`px-2 py-1 text-right bg-brand-surface-lowest ${cDiffColor}`}
+                                            className={`px-2 py-1 num-cell bg-brand-surface-lowest ${cDiffColor}`}
                                             style={{
                                               width: getColWidth(index, "diff", "110px"),
                                               minWidth: getColWidth(index, "diff", "110px"),
@@ -3266,7 +3267,7 @@ export default function CEDashboard({
                                     </>
                                   )}
                                   <td
-                                    className="px-2 py-1 text-right text-brand-primary bg-brand-surface-lowest"
+                                    className="px-2 py-1 num-cell text-brand-primary bg-brand-surface-lowest"
                                     style={{
                                       width: getColWidth(index, "percentage", "70px"),
                                       minWidth: getColWidth(index, "percentage", "70px"),
@@ -3298,19 +3299,19 @@ export default function CEDashboard({
                       <ResponsiveContainer width="100%" height="100%">
                         {chartType === "bar" ? (
                           <BarChart data={scaledChartData} margin={{ top: 12, right: 12, left: 0, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#94a3b8" }} angle={-25} textAnchor="end" height={36} stroke="#334155" interval={0} />
-                            <YAxis tick={{ fontSize: 11, fill: "#94a3b8" }} tickFormatter={(val) => formatNumber(val)} stroke="#334155" />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-default)" />
+                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} angle={-25} textAnchor="end" height={36} stroke="var(--border-strong)" interval={0} />
+                            <YAxis tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} tickFormatter={(val) => formatNumber(val)} stroke="var(--border-strong)" />
                             <Tooltip
                               formatter={(value: number) => `${formatNumber(value)} ${chartUnit > 1 ? chartUnitLabel : ""}`}
-                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#f8fafc" }}
+                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "var(--surface-default)", borderColor: "var(--border-default)", color: "var(--fg-primary)" }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "2px" }} />
                             <Bar
                               dataKey="value"
                               name={`${baseColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`}
                               radius={[4, 4, 0, 0]}
-                              fill="#6366f1"
+                              fill="var(--chart-1)"
                               className="cursor-pointer"
                               onClick={(data: any) => {
                                 const rowName = data?.name || data?.payload?.name;
@@ -3332,23 +3333,23 @@ export default function CEDashboard({
                                 );
                               }}
                             />
-                            {isCompActive && <Bar dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} radius={[4, 4, 0, 0]} fill="#38bdf8" />}
+                            {isCompActive && <Bar dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} radius={[4, 4, 0, 0]} fill="var(--chart-4)" />}
                           </BarChart>
                         ) : chartType === "horizontalBar" ? (
                           <BarChart data={scaledChartData} layout="vertical" margin={{ top: 8, right: 15, left: 20, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#1e293b" />
-                            <XAxis type="number" tick={{ fontSize: 11, fill: "#94a3b8" }} tickFormatter={(val) => formatNumber(val)} stroke="#334155" />
-                            <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "#94a3b8" }} stroke="#334155" width={65} />
+                            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border-default)" />
+                            <XAxis type="number" tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} tickFormatter={(val) => formatNumber(val)} stroke="var(--border-strong)" />
+                            <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} stroke="var(--border-strong)" width={65} />
                             <Tooltip
                               formatter={(value: number) => `${formatNumber(value)} ${chartUnit > 1 ? chartUnitLabel : ""}`}
-                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#f8fafc" }}
+                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "var(--surface-default)", borderColor: "var(--border-default)", color: "var(--fg-primary)" }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "2px" }} />
                             <Bar
                               dataKey="value"
                               name={`${baseColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`}
                               radius={[0, 4, 4, 0]}
-                              fill="#6366f1"
+                              fill="var(--chart-1)"
                               className="cursor-pointer"
                               onClick={(data: any) => {
                                 const rowName = data?.name || data?.payload?.name;
@@ -3370,28 +3371,28 @@ export default function CEDashboard({
                                 );
                               }}
                             />
-                            {isCompActive && <Bar dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} radius={[0, 4, 4, 0]} fill="#38bdf8" />}
+                            {isCompActive && <Bar dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} radius={[0, 4, 4, 0]} fill="var(--chart-4)" />}
                           </BarChart>
                         ) : chartType === "line" ? (
                           <LineChart data={scaledChartData} margin={{ top: 12, right: 12, left: 0, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#94a3b8" }} angle={-25} textAnchor="end" height={36} stroke="#334155" interval={0} />
-                            <YAxis tick={{ fontSize: 11, fill: "#94a3b8" }} tickFormatter={(val) => formatNumber(val)} stroke="#334155" />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-default)" />
+                            <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} angle={-25} textAnchor="end" height={36} stroke="var(--border-strong)" interval={0} />
+                            <YAxis tick={{ fontSize: 11, fill: "var(--fg-secondary)" }} tickFormatter={(val) => formatNumber(val)} stroke="var(--border-strong)" />
                             <Tooltip
                               formatter={(value: number) => `${formatNumber(value)} ${chartUnit > 1 ? chartUnitLabel : ""}`}
-                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#f8fafc" }}
+                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "var(--surface-default)", borderColor: "var(--border-default)", color: "var(--fg-primary)" }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "2px" }} />
-                            <Line type="monotone" dataKey="value" name={`${baseColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} stroke="#818cf8" strokeWidth={3} dot={{ r: 3, fill: "#4f46e5" }} />
+                            <Line type="monotone" dataKey="value" name={`${baseColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} stroke="var(--chart-1)" strokeWidth={3} dot={{ r: 3, fill: "var(--chart-1)" }} />
                             {isCompActive && (
-                              <Line type="monotone" dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} stroke="#38bdf8" strokeWidth={3} strokeDasharray="4 4" dot={{ r: 3, fill: "#0284c7" }} />
+                              <Line type="monotone" dataKey="compValue" name={`${compColLabel} ${chartUnit > 1 ? chartUnitLabel : ""}`} stroke="var(--chart-4)" strokeWidth={3} strokeDasharray="4 4" dot={{ r: 3, fill: "var(--chart-4)" }} />
                             )}
                           </LineChart>
                         ) : (
                           <PieChart margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
                             <Tooltip
                               formatter={(value: number) => `${formatNumber(value)} ${chartUnit > 1 ? chartUnitLabel : ""}`}
-                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#f8fafc" }}
+                              contentStyle={{ fontSize: "12px", borderRadius: "8px", backgroundColor: "var(--surface-default)", borderColor: "var(--border-default)", color: "var(--fg-primary)" }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px" }} />
                             <Pie
@@ -3488,14 +3489,14 @@ export default function CEDashboard({
                       copyPanelToExcel(contextMenu.index);
                       closeMenu();
                     }}
-                    className="flex items-center gap-1 px-2.5 py-1 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                    className="flex items-center gap-1 px-2.5 py-1 bg-[var(--status-success-soft-bg)] hover:opacity-90 border border-[var(--status-success-border)] text-[var(--status-success-fg)] rounded-lg text-xs font-bold transition-all cursor-pointer"
                     title="이 위젯의 전체 내용(증액분 사유 포함)을 엑셀(TSV) 형식으로 클립보드에 복사"
                   >
                     <Copy size={13} />
                     <span>엑셀 복사</span>
                   </button>
                 )}
-                <button type="button" onClick={closeMenu} className="p-1 text-brand-on-surface-variant hover:text-white rounded hover:bg-white/10">
+                <button type="button" onClick={closeMenu} className="p-1 text-brand-on-surface-variant hover:text-[var(--fg-primary)] rounded hover:bg-[var(--surface-subtle)]">
                   <X size={16} />
                 </button>
               </div>
@@ -3601,7 +3602,7 @@ export default function CEDashboard({
                         onClick={() => setBulkKpiCurrency("USD")}
                         className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                           bulkKpiCurrency === "USD"
-                            ? "bg-brand-primary text-white border-brand-primary"
+                            ? "bg-brand-primary text-accent-on border-brand-primary"
                             : "bg-brand-surface text-brand-on-surface-variant hover:text-brand-on-surface border-brand-outline-variant"
                         }`}
                       >
@@ -3612,7 +3613,7 @@ export default function CEDashboard({
                         onClick={() => setBulkKpiCurrency("KRW")}
                         className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                           bulkKpiCurrency === "KRW"
-                            ? "bg-brand-primary text-white border-brand-primary"
+                            ? "bg-brand-primary text-accent-on border-brand-primary"
                             : "bg-brand-surface text-brand-on-surface-variant hover:text-brand-on-surface border-brand-outline-variant"
                         }`}
                       >
@@ -3772,7 +3773,7 @@ export default function CEDashboard({
                     <div className="pt-2 border-t border-brand-outline-variant/40">
                       <button
                         type="button"
-                        className="w-full text-center py-1.5 px-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 flex justify-center items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                        className="w-full text-center py-1.5 px-3 rounded-lg bg-[var(--status-danger-soft-bg)] hover:opacity-90 text-[var(--status-danger-fg)] flex justify-center items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
                         onClick={() => {
                           if (confirm("이 대시보드 위젯을 삭제하시겠습니까?")) {
                             const newConfigs = [...configs];
@@ -3802,7 +3803,7 @@ export default function CEDashboard({
 
       {/* 요약 항목 커스텀 편집 모달 */}
       {summaryEditModal?.isOpen && (
-        <div className="fixed inset-0 z-[9999999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[9999999] bg-[rgba(15,23,42,0.60)] backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-brand-surface border border-brand-outline-variant rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden text-brand-on-surface">
             <div className="px-5 py-4 border-b border-brand-outline-variant flex items-center justify-between bg-brand-surface-high">
               <div className="flex items-center gap-2">
@@ -3826,7 +3827,7 @@ export default function CEDashboard({
                   const pIdx = summaryEditModal.panelIndex;
                   updateConfig(pIdx, { summaryGroups: DEFAULT_SUMMARY_GROUPS });
                 }}
-                className="px-2 py-1 bg-brand-surface border border-brand-outline-variant rounded text-[11px] font-semibold text-brand-primary hover:bg-brand-surface-highest flex items-center gap-1 shrink-0 cursor-pointer"
+                className="px-2 py-1 bg-brand-surface border border-brand-outline-variant rounded type-caption font-semibold text-brand-primary hover:bg-brand-surface-highest flex items-center gap-1 shrink-0 cursor-pointer"
               >
                 <RefreshCw size={11} /> 기본 구성으로 초기화
               </button>
@@ -3880,12 +3881,12 @@ export default function CEDashboard({
                             placeholder="항목 이름 입력"
                             className="px-2.5 py-1 bg-brand-surface border border-brand-outline-variant rounded text-sm font-bold text-brand-on-surface flex-1 max-w-[240px] focus:outline-none focus:border-brand-primary"
                           />
-                          <span className="text-[11px] text-brand-on-surface-variant font-medium">({group.sourceFields.length}개 분야 선택됨)</span>
+                          <span className="type-caption text-brand-on-surface-variant font-medium">({group.sourceFields.length}개 분야 선택됨)</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleDeleteGroup(group.id)}
-                          className="p-1 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded transition-colors cursor-pointer"
+                          className="p-1 text-[var(--status-danger-fg)] hover:opacity-80 hover:bg-[var(--status-danger-soft-bg)] rounded transition-colors cursor-pointer"
                           title="항목 삭제"
                         >
                           <Trash2 size={15} />
@@ -3957,7 +3958,7 @@ export default function CEDashboard({
             <button
               type="button"
               onClick={() => setTopColContextMenu(null)}
-              className="p-0.5 text-brand-on-surface-variant hover:text-white rounded cursor-pointer"
+              className="p-0.5 text-brand-on-surface-variant hover:text-[var(--fg-primary)] rounded cursor-pointer"
             >
               <X size={13} />
             </button>
@@ -3966,8 +3967,8 @@ export default function CEDashboard({
           <div className="space-y-2">
             {/* 1. 열 이름 변경 */}
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-brand-on-surface-variant flex items-center gap-1">
-                <Edit3 size={12} className="text-amber-400" />
+              <label className="type-caption font-bold text-brand-on-surface-variant flex items-center gap-1">
+                <Edit3 size={12} className="text-[var(--status-warning-fg)]" />
                 <span>열 제목 편집 (이름 수정):</span>
               </label>
               <div className="flex items-center gap-1">
@@ -4006,7 +4007,7 @@ export default function CEDashboard({
             {/* 2. 차이 계산 방향 선택 (차이 열인 경우) 또는 데이터 항목 매핑 */}
             {topColContextMenu.extraColId?.startsWith("diff_") ? (
               <div className="space-y-1 pt-1 border-t border-brand-outline-variant/40">
-                <label className="text-[11px] font-bold text-brand-on-surface-variant flex items-center gap-1">
+                <label className="type-caption font-bold text-brand-on-surface-variant flex items-center gap-1">
                   <ArrowRightLeft size={12} className="text-brand-primary" />
                   <span>차이 계산 방향 선택:</span>
                 </label>
@@ -4025,7 +4026,7 @@ export default function CEDashboard({
                     }}
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
                       (configs[topColContextMenu.panelIndex]?.topAmountDiffDirections?.[topColContextMenu.extraColId] || "A_TO_B") === "A_TO_B"
-                        ? "bg-brand-primary text-white border-brand-primary"
+                        ? "bg-brand-primary text-accent-on border-brand-primary"
                         : "bg-brand-surface-high text-brand-on-surface border-brand-outline-variant hover:border-brand-primary"
                     }`}
                   >
@@ -4045,7 +4046,7 @@ export default function CEDashboard({
                     }}
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
                       configs[topColContextMenu.panelIndex]?.topAmountDiffDirections?.[topColContextMenu.extraColId] === "B_TO_A"
-                        ? "bg-brand-primary text-white border-brand-primary"
+                        ? "bg-brand-primary text-accent-on border-brand-primary"
                         : "bg-brand-surface-high text-brand-on-surface border-brand-outline-variant hover:border-brand-primary"
                     }`}
                   >
@@ -4055,7 +4056,7 @@ export default function CEDashboard({
               </div>
             ) : (
               <div className="space-y-1 pt-1">
-                <label className="text-[11px] font-bold text-brand-on-surface-variant">표시할 데이터 항목 선택:</label>
+                <label className="type-caption font-bold text-brand-on-surface-variant">표시할 데이터 항목 선택:</label>
                 <select
                   value={
                     topColContextMenu.colKey === "top_primary"
@@ -4164,7 +4165,7 @@ export default function CEDashboard({
                     updateConfig(pIdx, { topAmountSelectedCols: nextCols, topAmountColumnOrder: nextOrder });
                     setTopColContextMenu(null);
                   }}
-                  className="w-full py-1.5 px-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg text-left font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full py-1.5 px-2 bg-[var(--status-danger-soft-bg)] hover:opacity-90 text-[var(--status-danger-fg)] rounded-lg text-left font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Trash2 size={13} />
                   <span>이 열 삭제</span>
@@ -4218,7 +4219,7 @@ export default function CEDashboard({
             <button
               type="button"
               onClick={() => setKpiCardContextMenu(null)}
-              className="p-1 text-brand-on-surface-variant hover:text-white rounded hover:bg-white/10"
+              className="p-1 text-brand-on-surface-variant hover:text-[var(--fg-primary)] rounded hover:bg-[var(--surface-subtle)]"
             >
               <X size={14} />
             </button>
@@ -4248,12 +4249,12 @@ export default function CEDashboard({
               }}
               className={`w-full px-3 py-2 rounded-lg border text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${
                 kpiCardContextMenu.card.isMainShipHighlight
-                  ? "bg-sky-500/20 border-sky-400 text-sky-300 shadow-sm"
-                  : "bg-brand-surface-high border-brand-outline-variant text-brand-on-surface hover:border-sky-400/50"
+                  ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] shadow-sm"
+                  : "bg-brand-surface-high border-brand-outline-variant text-brand-on-surface hover:border-[var(--accent)]"
               }`}
             >
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-sky-400" />
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
                 <span>'본함' 카드로 강조 표시 (배지+테두리+배경)</span>
               </span>
               {kpiCardContextMenu.card.isMainShipHighlight && <Check size={14} />}
@@ -4264,7 +4265,7 @@ export default function CEDashboard({
           <div className="space-y-2 pb-2 border-b border-brand-outline-variant/40">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] font-bold text-zinc-300">카드 테두리 색상</span>
+                <span className="type-caption font-bold text-[var(--fg-primary)]">카드 테두리 색상</span>
                 {kpiCardContextMenu.card.borderColor && (
                   <button
                     type="button"
@@ -4274,7 +4275,7 @@ export default function CEDashboard({
                         prev ? { ...prev, card: { ...prev.card, borderColor: undefined } } : null
                       );
                     }}
-                    className="text-[10px] text-zinc-400 hover:text-white underline cursor-pointer"
+                    className="type-caption text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer"
                   >
                     초기화
                   </button>
@@ -4303,16 +4304,16 @@ export default function CEDashboard({
                         );
                       }}
                       className={`w-6 h-6 rounded-md border flex items-center justify-center cursor-pointer transition-transform hover:scale-110 ${
-                        isActive ? "ring-2 ring-white border-white" : "border-white/20"
+                        isActive ? "ring-2 ring-[var(--border-default)] border-[var(--border-default)]" : "border-[var(--border-default)]"
                       }`}
                       style={{ backgroundColor: preset.preview }}
                     >
-                      {isActive && <Check size={12} className="text-slate-950 stroke-[3]" />}
+                      {isActive && <Check size={12} className="text-[var(--surface-canvas)] stroke-[3]" />}
                     </button>
                   );
                 })}
                 <label
-                  className="w-6 h-6 rounded-md border border-white/30 flex items-center justify-center cursor-pointer bg-brand-surface-high text-[10px] font-bold hover:border-brand-primary"
+                  className="w-6 h-6 rounded-md border border-[var(--border-default)] flex items-center justify-center cursor-pointer bg-brand-surface-high type-caption font-bold hover:border-brand-primary"
                   title="테두리 색상 직접 선택"
                 >
                   +
@@ -4338,7 +4339,7 @@ export default function CEDashboard({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] font-bold text-zinc-300">카드 배경 색상</span>
+                <span className="type-caption font-bold text-[var(--fg-primary)]">카드 배경 색상</span>
                 {kpiCardContextMenu.card.bgColor && (
                   <button
                     type="button"
@@ -4348,7 +4349,7 @@ export default function CEDashboard({
                         prev ? { ...prev, card: { ...prev.card, bgColor: undefined } } : null
                       );
                     }}
-                    className="text-[10px] text-zinc-400 hover:text-white underline cursor-pointer"
+                    className="type-caption text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer"
                   >
                     초기화
                   </button>
@@ -4377,16 +4378,16 @@ export default function CEDashboard({
                         );
                       }}
                       className={`w-6 h-6 rounded-md border flex items-center justify-center cursor-pointer transition-transform hover:scale-110 ${
-                        isActive ? "ring-2 ring-white border-white" : "border-white/20"
+                        isActive ? "ring-2 ring-[var(--border-default)] border-[var(--border-default)]" : "border-[var(--border-default)]"
                       }`}
                       style={{ backgroundColor: preset.preview }}
                     >
-                      {isActive && <Check size={12} className="text-white stroke-[3]" />}
+                      {isActive && <Check size={12} className="text-[var(--fg-primary)] stroke-[3]" />}
                     </button>
                   );
                 })}
                 <label
-                  className="w-6 h-6 rounded-md border border-white/30 flex items-center justify-center cursor-pointer bg-brand-surface-high text-[10px] font-bold hover:border-brand-primary"
+                  className="w-6 h-6 rounded-md border border-[var(--border-default)] flex items-center justify-center cursor-pointer bg-brand-surface-high type-caption font-bold hover:border-brand-primary"
                   title="배경 색상 직접 선택"
                 >
                   +
@@ -4413,8 +4414,8 @@ export default function CEDashboard({
 
           {/* 2. 카드 제목 편집 (이름 수정) */}
           <div className="space-y-1 pb-1.5 border-b border-brand-outline-variant/40">
-            <label className="text-[10px] font-bold text-zinc-400 flex items-center gap-1">
-              <Edit3 size={11} className="text-amber-400" />
+            <label className="type-caption font-bold text-[var(--fg-secondary)] flex items-center gap-1">
+              <Edit3 size={11} className="text-[var(--status-warning-fg)]" />
               <span>카드 제목 편집 (이름 수정):</span>
             </label>
             <div className="flex items-center gap-1">
@@ -4455,7 +4456,7 @@ export default function CEDashboard({
             </div>
           </div>
 
-          <div className="text-[11px] font-semibold text-brand-on-surface-variant">
+          <div className="type-caption font-semibold text-brand-on-surface-variant">
             가져올 제목열(금액 열) 목록:
           </div>
 
@@ -4486,7 +4487,7 @@ export default function CEDashboard({
                   }}
                   className={`w-full text-left px-2 py-1.5 rounded-lg flex items-center justify-between text-xs transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-brand-primary text-white font-bold"
+                      ? "bg-brand-primary text-accent-on font-bold"
                       : "hover:bg-brand-surface-high text-brand-on-surface"
                   }`}
                 >
@@ -4499,7 +4500,7 @@ export default function CEDashboard({
 
           {kpiCardContextMenu.card.type === "diff" && (
             <div className="pt-1.5 border-t border-brand-outline-variant/40 space-y-1">
-              <div className="text-[10px] text-zinc-400 font-semibold">기준 열(Base) 선택:</div>
+              <div className="type-caption text-[var(--fg-secondary)] font-semibold">기준 열(Base) 선택:</div>
               <select
                 value={kpiCardContextMenu.card.baseColId || availableAmountCols[0]?.id || "amount_1"}
                 onChange={(e) => {
@@ -4534,7 +4535,7 @@ export default function CEDashboard({
                 handleDeleteKpiCard(kpiCardContextMenu.card.id);
                 setKpiCardContextMenu(null);
               }}
-              className="p-1 px-2 text-rose-400 hover:bg-rose-500/10 rounded text-xs font-semibold cursor-pointer transition-colors"
+              className="p-1 px-2 text-[var(--status-danger-fg)] hover:bg-[var(--status-danger-soft-bg)] rounded text-xs font-semibold cursor-pointer transition-colors"
             >
               삭제
             </button>
@@ -4544,8 +4545,8 @@ export default function CEDashboard({
 
       {/* 토스트 메시지 */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[999999] bg-zinc-900 border border-emerald-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm animate-bounce">
-          <Check size={18} className="text-emerald-400 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-[999999] bg-[var(--surface-default)] border border-[var(--status-success-border)] text-[var(--fg-primary)] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm animate-bounce">
+          <Check size={18} className="text-[var(--status-success-fg)] shrink-0" />
           <span className="font-medium">{toastMessage}</span>
         </div>
       )}
@@ -4599,7 +4600,7 @@ function ReasonPopupModal({
         <button
           type="button"
           onClick={handleSaveAndClose}
-          className="p-1 text-brand-on-surface-variant hover:text-white rounded hover:bg-brand-surface-highest transition-colors cursor-pointer"
+          className="p-1 text-brand-on-surface-variant hover:text-[var(--fg-primary)] rounded hover:bg-brand-surface-highest transition-colors cursor-pointer"
         >
           <X size={16} />
         </button>
@@ -4613,7 +4614,7 @@ function ReasonPopupModal({
         autoFocus
       />
       <div className="flex items-center justify-between pt-1">
-        <span className="text-[11px] text-brand-on-surface-variant">창을 닫거나 다른 곳을 클릭하면 자동 저장됩니다.</span>
+        <span className="type-caption text-brand-on-surface-variant">창을 닫거나 다른 곳을 클릭하면 자동 저장됩니다.</span>
         <button
           type="button"
           onClick={handleSaveAndClose}

@@ -1352,7 +1352,10 @@ export default function GACanvas({
   const selectedAnnoObj = selectedAnnoId ? annotations.find((a) => a.id === selectedAnnoId) : null;
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#0a0f1d] relative overflow-hidden select-none min-w-0 min-h-0">
+    <div
+      data-ui-v2="ga-canvas"
+      className="flex-1 flex flex-col h-full bg-[var(--surface-canvas)] relative overflow-hidden select-none min-w-0 min-h-0"
+    >
       {/* Hidden SVG Filter Definition for Real-Time Black Line Darkening, Thickening, Edge Sharpening & Color Remap */}
       <svg className="w-0 h-0 absolute pointer-events-none" aria-hidden="true">
         <defs>
@@ -1403,17 +1406,17 @@ export default function GACanvas({
         </defs>
       </svg>
 
-      {/* 1. Top Sub-header Toolbar - Clean, Optimized Layout & Soft Harmonious Gradients */}
-      <div className="min-h-10 h-auto py-1 px-3 border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-slate-850/80 to-slate-900/90 flex items-center justify-between gap-2 z-20 shrink-0 overflow-x-auto no-scrollbar">
+      {/* 1. Top Sub-header Toolbar */}
+      <div className="min-h-10 h-auto py-1 px-3 border-b border-[var(--border-default)] bg-[var(--surface-default)] flex items-center justify-between gap-2 z-20 shrink-0 overflow-x-auto no-scrollbar">
         {/* Left: Pane Badge + Sheet Switcher (도면-1, 도면-2... 기본 너비 4배 확대 + 마우스 드래그 위치 변경 + 맨 우측 삭제 버튼) */}
         <div className="flex items-center gap-1.5 shrink-0">
           {paneBadge && (
-            <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-bold text-[11px] shrink-0">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] border border-accent/40 text-[var(--accent)] font-bold type-caption shrink-0">
               {paneBadge}
             </span>
           )}
 
-          <div className="flex items-center gap-1.5 bg-slate-850/90 p-1 rounded-lg border border-slate-750/70 text-xs">
+          <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] p-1 rounded-lg border border-[var(--border-default)] type-caption">
             {allSheets.map((s, idx) => {
               const sheetLabel = formatGASheetTitle(s, idx);
               const isActive = s.id === sheet.id;
@@ -1424,7 +1427,7 @@ export default function GACanvas({
                 return (
                   <div
                     key={s.id}
-                    className="min-w-[240px] max-w-[360px] flex items-center justify-between gap-1.5 px-3 py-1 rounded-md bg-slate-900 border border-indigo-500 shadow-sm"
+                    className="min-w-[240px] max-w-[360px] flex items-center justify-between gap-1.5 px-3 py-1 rounded-md bg-[var(--surface-default)] border border-[var(--accent)] shadow-sm"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <input
@@ -1442,7 +1445,7 @@ export default function GACanvas({
                       }}
                       onBlur={() => handleSaveSheetTitle(s.id)}
                       autoFocus
-                      className="flex-1 min-w-0 bg-slate-950 text-white text-xs font-semibold px-2 py-0.5 rounded border border-slate-700 focus:outline-hidden focus:border-indigo-400"
+                      className="flex-1 min-w-0 bg-[var(--surface-subtle)] text-[var(--fg-primary)] type-caption font-semibold px-2 py-0.5 rounded border border-[var(--border-default)] focus:outline-hidden focus:border-[var(--accent)]"
                       placeholder="도면명 입력"
                     />
                     <button
@@ -1451,7 +1454,7 @@ export default function GACanvas({
                         e.preventDefault();
                         handleSaveSheetTitle(s.id);
                       }}
-                      className="p-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shrink-0"
+                      className="p-1 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] cursor-pointer shrink-0"
                       title="도면 이름 저장 (Enter)"
                     >
                       <Check className="w-3 h-3" />
@@ -1497,17 +1500,17 @@ export default function GACanvas({
                   onClick={() => onSwitchSheet(s.id)}
                   onDoubleClick={(e) => handleStartEditSheetTitle(s, idx, e)}
                   title={`${sheetLabel} (마우스로 드래그하여 도면 순서 이동 / 더블클릭하여 이름 편집)`}
-                  className={`min-w-[240px] max-w-[360px] px-3.5 py-1.5 rounded-md font-semibold text-xs transition-all cursor-grab active:cursor-grabbing flex items-center justify-between gap-2 group ${
+                  className={`min-w-[240px] max-w-[360px] px-3.5 py-1.5 rounded-md font-semibold type-caption transition-all cursor-grab active:cursor-grabbing flex items-center justify-between gap-2 group ${
                     isDragOver
-                      ? 'ring-2 ring-cyan-400 bg-cyan-900/40 text-cyan-100'
+                      ? 'ring-2 ring-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : isActive
-                      ? 'bg-gradient-to-r from-indigo-600/40 via-slate-750 to-slate-700 text-white border border-indigo-400/70 shadow-sm'
-                      : 'text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/50 shadow-sm'
+                      : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] bg-[var(--surface-default)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)]'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <GripVertical className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300 shrink-0" />
-                    <Layers className="w-3.5 h-3.5 text-indigo-400/90 shrink-0" />
+                    <GripVertical className="w-3.5 h-3.5 text-[var(--fg-muted)] group-hover:text-[var(--accent)] shrink-0" />
+                    <Layers className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
                     <span className="truncate flex-1 text-left">{sheetLabel}</span>
                   </div>
                   {/* 도면 탭 텍스트 편집 버튼 (탭 내부의 x 삭제 버튼은 실수 방지를 위해 제거하고 맨 오른쪽에만 배치) */}
@@ -1515,8 +1518,8 @@ export default function GACanvas({
                     type="button"
                     onClick={(e) => handleStartEditSheetTitle(s, idx, e)}
                     title="도면 탭 이름(텍스트) 편집"
-                    className={`p-1 rounded hover:bg-slate-600/60 transition-opacity cursor-pointer shrink-0 ${
-                      isActive ? 'opacity-90 hover:opacity-100 text-indigo-200' : 'opacity-40 group-hover:opacity-100 text-slate-300'
+                    className={`p-1 rounded hover:bg-[var(--surface-subtle)] transition-opacity cursor-pointer shrink-0 ${
+                      isActive ? 'opacity-90 hover:opacity-100 text-[var(--accent)]' : 'opacity-40 group-hover:opacity-100 text-[var(--fg-secondary)]'
                     }`}
                   >
                     <Edit3 className="w-3 h-3" />
@@ -1530,9 +1533,9 @@ export default function GACanvas({
               <button
                 onClick={onAddSheet}
                 title="새 프로젝트 도면 시트 추가"
-                className="px-3 py-1.5 rounded-md font-semibold text-xs text-slate-200 hover:text-white bg-slate-800/70 hover:bg-indigo-600/30 border border-slate-700/70 hover:border-indigo-500/40 transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                className="px-3 py-1.5 rounded-md font-semibold type-caption text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] bg-[var(--surface-default)] hover:bg-[var(--accent-soft)] border border-[var(--border-default)] hover:border-accent/40 transition-colors cursor-pointer flex items-center gap-1 shrink-0"
               >
-                <Plus className="w-3.5 h-3.5 text-indigo-400" />
+                <Plus className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>도면 추가</span>
               </button>
             )}
@@ -1546,28 +1549,28 @@ export default function GACanvas({
                   onRequestDeleteSheet(sheet.id);
                 }}
                 title={`현재 선택된 [${formatGASheetTitle(sheet, allSheets.findIndex((x) => x.id === sheet.id))}] 도면 삭제 (확인 팝업 표시)`}
-                className="ml-1 px-2.5 py-1.5 rounded-md font-semibold text-xs text-rose-300 hover:text-white bg-rose-500/10 hover:bg-rose-600/30 border border-rose-500/30 hover:border-rose-500/60 transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                className="ml-1 px-2.5 py-1.5 rounded-md font-semibold type-caption text-[var(--status-danger-fg)] bg-[var(--status-danger-soft-bg)] hover:bg-danger/25 border border-[var(--status-danger-border)] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
               >
-                <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                <Trash2 className="w-3.5 h-3.5 text-[var(--status-danger-fg)]" />
                 <span>도면 삭제</span>
               </button>
             )}
           </div>
 
-          <span className="hidden 2xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-slate-850/80 text-slate-400 border border-slate-750/60">
+          <span className="hidden 2xl:inline-block font-mono type-caption tabular-nums px-2 py-0.5 rounded bg-[var(--surface-subtle)] text-[var(--fg-muted)] border border-[var(--border-default)]">
             {sheet.width} x {sheet.height}
           </span>
         </div>
 
-        {/* Center: Drawing Tools Palette - Compact, Non-overflowing Pill */}
-        <div className="flex items-center gap-0.5 bg-slate-850/90 p-0.5 rounded-lg border border-slate-750/70 shrink-0">
+        {/* Center: Drawing Tools Palette */}
+        <div className="flex items-center gap-0.5 bg-[var(--surface-subtle)] p-0.5 rounded-lg border border-[var(--border-default)] shrink-0">
           <button
             onClick={() => setTool('select')}
             title="선택 / 이동 (Select)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'select'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <MousePointer className="w-3.5 h-3.5" />
@@ -1577,32 +1580,32 @@ export default function GACanvas({
             title="화면 이동 (Pan)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'hand'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Move className="w-3.5 h-3.5" />
           </button>
-          <div className="w-[1px] h-4 bg-slate-750 mx-0.5" />
+          <div className="w-[1px] h-4 bg-[var(--border-default)] mx-0.5" />
           <button
             onClick={() => setTool('note')}
             title="검토 노트 (Note)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-all cursor-pointer ${
               tool === 'note'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-rose-300 border border-rose-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] border border-[var(--status-danger-border)] shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <MessageSquarePlus className="w-3.5 h-3.5" />
           </button>
-          <div className="w-[1px] h-4 bg-slate-750 mx-0.5" />
+          <div className="w-[1px] h-4 bg-[var(--border-default)] mx-0.5" />
           <button
             onClick={() => setTool('rect')}
             title="직사각형 박스 (Rectangle)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'rect'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Square className="w-3.5 h-3.5" />
@@ -1612,8 +1615,8 @@ export default function GACanvas({
             title="원 / 타원 (Circle)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'circle'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Circle className="w-3.5 h-3.5" />
@@ -1623,8 +1626,8 @@ export default function GACanvas({
             title="지시선 / 화살표 (Arrow)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'arrow'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1634,8 +1637,8 @@ export default function GACanvas({
             title="개정 구름선 (Cloud)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'cloud'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Cloud className="w-3.5 h-3.5" />
@@ -1645,8 +1648,8 @@ export default function GACanvas({
             title="텍스트 라벨 추가 (더블클릭으로 기존 텍스트 편집 가능)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
               tool === 'text'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-indigo-300 border border-indigo-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-accent/40 shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Type className="w-3.5 h-3.5" />
@@ -1659,8 +1662,8 @@ export default function GACanvas({
             title="실측 치수 측정 (Measure)"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-all cursor-pointer ${
               tool === 'measure'
-                ? 'bg-gradient-to-b from-slate-700 to-slate-750 text-amber-300 border border-amber-500/40 shadow-xs'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)] shadow-xs'
+                : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--surface-default)]'
             }`}
           >
             <Ruler className="w-3.5 h-3.5" />
@@ -1671,7 +1674,7 @@ export default function GACanvas({
             <button
               onClick={() => openEditTextModal(selectedAnnoObj)}
               title="선택된 텍스트 라벨 수정"
-              className="ml-1 px-2 py-1 rounded-md bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+              className="ml-1 px-2 py-1 rounded-md bg-[var(--status-success-soft-bg)] hover:bg-success/25 border border-[var(--status-success-border)] text-[var(--status-success-fg)] type-caption font-bold flex items-center gap-1 cursor-pointer"
             >
               <Edit3 className="w-3 h-3" />
               <span>텍스트 수정</span>
@@ -1679,14 +1682,14 @@ export default function GACanvas({
           )}
 
           {/* Color Chooser */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-750 ml-0.5">
+          <div className="flex items-center gap-1 pl-1.5 border-l border-[var(--border-default)] ml-0.5">
             {COLOR_PALETTE.map((c) => (
               <button
                 key={c}
                 onClick={() => setSelectedColor(c)}
                 style={{ backgroundColor: c }}
-                className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${
-                  selectedColor === c ? 'scale-125 ring-1.5 ring-white/90 ring-offset-1 ring-offset-slate-900' : 'opacity-70 hover:opacity-100'
+                className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer border border-[var(--border-default)] ${
+                  selectedColor === c ? 'scale-125 ring-2 ring-[var(--accent)]' : 'opacity-70 hover:opacity-100'
                 }`}
               />
             ))}
@@ -1699,13 +1702,13 @@ export default function GACanvas({
           <button
             onClick={() => setShowLineEnhancer((prev) => !prev)}
             title="흐릿한 저해상도 PNG 도면의 해상도를 2배 업스케일 복원하거나 검은색 선을 더 진하고 선명하게 조절합니다"
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border type-caption font-semibold tabular-nums transition-all cursor-pointer ${
               showLineEnhancer || currentLineEnh.enabled
-                ? 'bg-gradient-to-r from-cyan-600/30 to-indigo-600/30 text-cyan-200 border-cyan-400/60 shadow-xs'
-                : 'bg-gradient-to-r from-slate-800 to-slate-750 hover:from-slate-700 hover:to-slate-650 border-slate-700/70 text-slate-200'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-accent/50 shadow-xs'
+                : 'bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
             }`}
           >
-            <Sliders className="w-3.5 h-3.5 text-cyan-400" />
+            <Sliders className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>
               선명도·해상도 보정{currentLineEnh.enabled ? ` (${currentLineEnh.darkness}%)` : ''}
             </span>
@@ -1720,20 +1723,20 @@ export default function GACanvas({
                 ? `현재 저장 경로: ${sheet.filePath}\n클릭하여 신규 도면 이미지 등록 및 교체`
                 : '신규 도면 이미지 등록 및 교체'
             }
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border type-caption font-medium transition-all cursor-pointer ${
               isUploadingImage
-                ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40 cursor-wait'
-                : 'bg-gradient-to-r from-slate-800 to-slate-750 hover:from-slate-700 hover:to-slate-650 border-slate-700/70 text-slate-200'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-accent/40 cursor-wait'
+                : 'bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
             }`}
           >
             {isUploadingImage ? (
               <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-400" />
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[var(--accent)]" />
                 <span>저장 중...</span>
               </>
             ) : (
               <>
-                <Upload className="w-3.5 h-3.5 text-indigo-400" />
+                <Upload className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>도면 교체</span>
               </>
             )}
@@ -1750,14 +1753,14 @@ export default function GACanvas({
           <button
             onClick={() => setCalibrationTargetSheet(sheet)}
             title="2점 기준점 절대좌표 보정"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-slate-800 to-slate-750 hover:from-slate-700 hover:to-slate-650 border border-slate-700/70 text-slate-200 text-xs font-medium transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] type-caption font-medium transition-all cursor-pointer"
           >
-            <Compass className="w-3.5 h-3.5 text-amber-400/90" />
+            <Compass className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
             <span>좌표 보정</span>
           </button>
 
           {/* Zoom Controls */}
-          <div className="flex items-center gap-1 bg-slate-800/80 rounded-lg border border-slate-700/60 px-1 py-0.5 text-slate-300">
+          <div className="flex items-center gap-1 bg-[var(--surface-subtle)] rounded-lg border border-[var(--border-default)] px-1 py-0.5 text-[var(--fg-secondary)]">
             <button
               onClick={() => {
                 const prevScale = viewportRef.current.scale;
@@ -1767,11 +1770,11 @@ export default function GACanvas({
                 emitViewportDelta(prevScale, prevPan, next, prevPan);
               }}
               title="축소"
-              className="p-1 hover:text-white cursor-pointer"
+              className="p-1 hover:text-[var(--fg-primary)] cursor-pointer"
             >
               <ZoomOut className="w-3 h-3" />
             </button>
-            <span className="text-[11px] font-mono min-w-8 text-center text-slate-200 font-medium">
+            <span className="type-caption font-mono tabular-nums min-w-8 text-center text-[var(--fg-primary)] font-medium">
               {Math.round(scale * 100)}%
             </span>
             <button
@@ -1783,14 +1786,14 @@ export default function GACanvas({
                 emitViewportDelta(prevScale, prevPan, next, prevPan);
               }}
               title="확대"
-              className="p-1 hover:text-white cursor-pointer"
+              className="p-1 hover:text-[var(--fg-primary)] cursor-pointer"
             >
               <ZoomIn className="w-3 h-3" />
             </button>
             <button
               onClick={() => handleFitToScreen()}
               title="화면 맞춤"
-              className="p-1 hover:text-white ml-0.5 cursor-pointer"
+              className="p-1 hover:text-[var(--fg-primary)] ml-0.5 cursor-pointer"
             >
               <Maximize2 className="w-3 h-3" />
             </button>
@@ -1801,7 +1804,7 @@ export default function GACanvas({
             onClick={handleExportPNG}
             disabled={isExportingImage}
             title="마크업이 합성된 고해상도 PNG 이미지 저장"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white text-xs font-medium transition-all border border-indigo-500/40 shadow-xs cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] type-caption font-medium transition-all border border-accent/40 shadow-xs cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{isExportingImage ? '저장 중...' : '이미지 저장'}</span>
@@ -1812,7 +1815,7 @@ export default function GACanvas({
             onClick={handleExportExcel}
             disabled={isExportingExcel}
             title="검토 의견 목록 실무용 엑셀(.xlsx) 파일 추출"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-600/90 to-teal-700/90 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-medium transition-all border border-emerald-500/30 shadow-xs cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--status-success-fg)] hover:opacity-90 text-[var(--fg-primary)] type-caption font-medium transition-all border border-[var(--status-success-border)] shadow-xs cursor-pointer disabled:opacity-50"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>{isExportingExcel ? '생성 중...' : 'Excel 내보내기'}</span>
@@ -1825,39 +1828,39 @@ export default function GACanvas({
         <div
           onMouseDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          className="absolute top-12 right-4 z-40 w-88 bg-slate-900/95 border border-cyan-500/50 rounded-2xl shadow-2xl p-3.5 text-xs text-slate-100 backdrop-blur-md animate-fade-slide-up flex flex-col gap-3 max-h-[82vh] overflow-y-auto"
+          className="absolute top-12 right-4 z-40 w-88 bg-[var(--surface-default)] border border-[var(--border-default)] rounded-2xl shadow-2xl p-3.5 type-caption text-[var(--fg-primary)] backdrop-blur-md animate-fade-slide-up flex flex-col gap-3 max-h-[82vh] overflow-y-auto"
         >
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-2">
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-cyan-400" />
-              <span className="font-bold text-slate-100">도면 해상도 향상 & 검은선 진하게 보정</span>
+              <Sliders className="w-4 h-4 text-[var(--accent)]" />
+              <span className="font-bold text-[var(--fg-primary)]">도면 해상도 향상 & 검은선 진하게 보정</span>
             </div>
             <button
               onClick={() => setShowLineEnhancer(false)}
-              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+              className="p-1 rounded hover:bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* 0. 저해상도 PNG 도면 2x 초해상도 업스케일 & 샤프닝 복원 섹션 */}
-          <div className="flex flex-col gap-2 p-2.5 rounded-xl bg-gradient-to-br from-indigo-950/70 via-slate-900 to-cyan-950/50 border border-cyan-500/40">
+          <div className="flex flex-col gap-2 p-2.5 rounded-xl bg-[var(--accent-soft)] border border-accent/40">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-cyan-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="type-caption font-bold text-[var(--accent)] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
                 저해상도 도면(PNG) 해상도 향상
               </span>
-              <span className="font-mono text-[10px] text-slate-300 bg-slate-800/90 px-1.5 py-0.5 rounded">
+              <span className="font-mono type-caption tabular-nums text-[var(--fg-secondary)] bg-[var(--surface-default)] px-1.5 py-0.5 rounded border border-[var(--border-default)]">
                 현재 {sheet.width}×{sheet.height}px
               </span>
             </div>
-            <p className="text-[10px] text-slate-300 leading-relaxed">
+            <p className="type-caption text-[var(--fg-secondary)] leading-relaxed">
               흐릿하게 보이는 저화질 도면 이미지를 고화질 바이큐빅 보간 및 언샤프 마스크(Unsharp Mask) 엣지 복원으로 선명도를 높입니다.
             </p>
 
             {/* 실시간 엣지 샤프닝 단계 */}
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-semibold text-slate-300">실시간 텍스트·세선 초점 선명화 (Edge Sharpening)</span>
+              <span className="type-caption font-semibold text-[var(--fg-secondary)]">실시간 텍스트·세선 초점 선명화 (Edge Sharpening)</span>
               <div className="grid grid-cols-4 gap-1">
                 {[
                   { lv: 0, label: '꺼짐' },
@@ -1881,11 +1884,11 @@ export default function GACanvas({
                         bgMode: currentLineEnh.bgMode === 'auto' ? 'white' : currentLineEnh.bgMode,
                       })
                     }
-                    className={`py-1 rounded-lg border text-[10px] font-semibold cursor-pointer transition-all ${
+                    className={`py-1 rounded-lg border type-caption font-semibold cursor-pointer transition-all ${
                       (currentLineEnh.sharpness || 0) === item.lv &&
                       (item.lv === 0 ? !currentLineEnh.sharpness : currentLineEnh.enabled)
-                        ? 'bg-cyan-500/30 text-cyan-100 border-cyan-400 shadow-xs'
-                        : 'bg-slate-850 text-slate-400 border-slate-800 hover:text-slate-200'
+                        ? 'bg-[var(--accent)] text-[var(--fg-primary)] border-[var(--accent)] shadow-xs'
+                        : 'bg-[var(--surface-default)] text-[var(--fg-muted)] border-[var(--border-default)] hover:text-[var(--fg-primary)]'
                     }`}
                   >
                     {item.label}
@@ -1899,7 +1902,7 @@ export default function GACanvas({
               type="button"
               disabled={isUpscalingImage}
               onClick={handleSuperResolutionUpscale}
-              className="mt-1 w-full py-2 px-3 rounded-lg bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all"
+              className="mt-1 w-full py-2 px-3 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 text-[var(--fg-primary)] font-bold type-caption tabular-nums flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-all"
             >
               {isUpscalingImage ? (
                 <>
@@ -1917,7 +1920,7 @@ export default function GACanvas({
 
           {/* 1. 원클릭 프리셋 */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold text-slate-300">원클릭 선명도 프리셋 (흰배경+검은선 최적화)</span>
+            <span className="type-caption font-semibold text-[var(--fg-secondary)]">원클릭 선명도 프리셋 (흰배경+검은선 최적화)</span>
             <div className="grid grid-cols-2 gap-1.5">
               <button
                 onClick={() =>
@@ -1930,10 +1933,10 @@ export default function GACanvas({
                     bgMode: 'auto',
                   })
                 }
-                className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                className={`py-1.5 px-2 rounded-lg border type-caption font-semibold cursor-pointer transition-all ${
                   !currentLineEnh.enabled
-                    ? 'bg-slate-700 text-white border-slate-500'
-                    : 'bg-slate-850 text-slate-400 border-slate-800 hover:text-slate-200'
+                    ? 'bg-[var(--accent)] text-[var(--fg-primary)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] border-[var(--border-default)] hover:text-[var(--fg-primary)]'
                 }`}
               >
                 원본 (보정 끔)
@@ -1949,10 +1952,10 @@ export default function GACanvas({
                     bgMode: 'white',
                   })
                 }
-                className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                className={`py-1.5 px-2 rounded-lg border type-caption font-semibold tabular-nums cursor-pointer transition-all ${
                   currentLineEnh.enabled && currentLineEnh.darkness === 55 && currentLineEnh.thickness === 1
-                    ? 'bg-cyan-600/30 text-cyan-200 border-cyan-400'
-                    : 'bg-slate-850 text-slate-300 border-slate-800 hover:border-cyan-500/40'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)] hover:border-accent/40'
                 }`}
               >
                 선명하게 (55% + 샤프닝)
@@ -1968,10 +1971,10 @@ export default function GACanvas({
                     bgMode: 'white',
                   })
                 }
-                className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                className={`py-1.5 px-2 rounded-lg border type-caption font-semibold tabular-nums cursor-pointer transition-all ${
                   currentLineEnh.enabled && currentLineEnh.darkness === 80 && currentLineEnh.thickness === 1
-                    ? 'bg-cyan-600/30 text-cyan-200 border-cyan-400'
-                    : 'bg-slate-850 text-slate-300 border-slate-800 hover:border-cyan-500/40'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)] hover:border-accent/40'
                 }`}
               >
                 매우 진하게 (80% + 고선명)
@@ -1987,10 +1990,10 @@ export default function GACanvas({
                     bgMode: 'white',
                   })
                 }
-                className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                className={`py-1.5 px-2 rounded-lg border type-caption font-semibold tabular-nums cursor-pointer transition-all ${
                   currentLineEnh.enabled && currentLineEnh.darkness === 100 && currentLineEnh.thickness === 2
-                    ? 'bg-cyan-600/30 text-cyan-200 border-cyan-400'
-                    : 'bg-slate-850 text-slate-300 border-slate-800 hover:border-cyan-500/40'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)] hover:border-accent/40'
                 }`}
               >
                 초고대비 + 굵은선 (100%)
@@ -2001,8 +2004,8 @@ export default function GACanvas({
           {/* 2. 검은선 진하기(농도) 슬라이더 */}
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-300">검은색 선 진하기 (농도 증폭)</span>
-              <span className="font-mono text-cyan-300 font-bold">{currentLineEnh.darkness}%</span>
+              <span className="type-caption font-semibold text-[var(--fg-secondary)]">검은색 선 진하기 (농도 증폭)</span>
+              <span className="font-mono tabular-nums text-[var(--accent)] font-bold">{currentLineEnh.darkness}%</span>
             </div>
             <input
               type="range"
@@ -2018,9 +2021,9 @@ export default function GACanvas({
                   bgMode: currentLineEnh.bgMode === 'auto' ? 'white' : currentLineEnh.bgMode,
                 });
               }}
-              className="w-full accent-cyan-400 cursor-pointer"
+              className="w-full accent-[var(--accent)] cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between type-caption tabular-nums text-[var(--fg-muted)]">
               <span>0% (원본)</span>
               <span>50% (진하게)</span>
               <span>100% (최대 블랙)</span>
@@ -2029,7 +2032,7 @@ export default function GACanvas({
 
           {/* 3. 가는 선 굵기 보강 (Morphology Dilation) */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold text-slate-300">가는 선 굵기 보강 (축소 시 선 끊김 방지)</span>
+            <span className="type-caption font-semibold text-[var(--fg-secondary)]">가는 선 굵기 보강 (축소 시 선 끊김 방지)</span>
             <div className="grid grid-cols-4 gap-1">
               {[
                 { lv: 0, label: '원본' },
@@ -2047,10 +2050,10 @@ export default function GACanvas({
                       bgMode: currentLineEnh.bgMode === 'auto' ? 'white' : currentLineEnh.bgMode,
                     })
                   }
-                  className={`py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition-all ${
+                  className={`py-1 rounded-lg border type-caption font-semibold cursor-pointer transition-all ${
                     currentLineEnh.thickness === item.lv && currentLineEnh.enabled
-                      ? 'bg-indigo-600/40 text-white border-indigo-400'
-                      : 'bg-slate-850 text-slate-400 border-slate-800 hover:text-slate-200'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                      : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] border-[var(--border-default)] hover:text-[var(--fg-primary)]'
                   }`}
                 >
                   {item.label}
@@ -2062,8 +2065,8 @@ export default function GACanvas({
           {/* 4. 도면 선 색상 변경 */}
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-300">도면 선 색상 지정</span>
-              <label className="flex items-center gap-1 text-[10px] text-cyan-300 cursor-pointer">
+              <span className="type-caption font-semibold text-[var(--fg-secondary)]">도면 선 색상 지정</span>
+              <label className="flex items-center gap-1 type-caption text-[var(--accent)] cursor-pointer">
                 <span>직접 선택</span>
                 <input
                   type="color"
@@ -2094,14 +2097,14 @@ export default function GACanvas({
                         bgMode: currentLineEnh.bgMode === 'auto' ? 'white' : currentLineEnh.bgMode,
                       })
                     }
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[10px] font-semibold cursor-pointer transition-all ${
+                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg border type-caption font-semibold cursor-pointer transition-all ${
                       isSel && currentLineEnh.enabled
-                        ? 'bg-slate-800 text-white border-cyan-400'
-                        : 'bg-slate-850 text-slate-300 border-slate-800 hover:border-slate-700'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                        : 'bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)] hover:border-accent/40'
                     }`}
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
+                      className="w-2.5 h-2.5 rounded-full border border-[var(--border-default)] shrink-0"
                       style={{ backgroundColor: preset.value }}
                     />
                     <span className="truncate">{preset.label}</span>
@@ -2112,8 +2115,8 @@ export default function GACanvas({
           </div>
 
           {/* 5. 도면 배경 표시 모드 */}
-          <div className="flex flex-col gap-1.5 pt-1 border-t border-slate-800">
-            <span className="text-[11px] font-semibold text-slate-300">도면 배경 모드</span>
+          <div className="flex flex-col gap-1.5 pt-1 border-t border-[var(--border-default)]">
+            <span className="type-caption font-semibold text-[var(--fg-secondary)]">도면 배경 모드</span>
             <div className="grid grid-cols-3 gap-1">
               {[
                 { mode: 'white' as const, label: '흰색 배경(원본)' },
@@ -2127,10 +2130,10 @@ export default function GACanvas({
                       bgMode: b.mode,
                     })
                   }
-                  className={`py-1 px-1.5 rounded-lg border text-[10px] font-semibold cursor-pointer transition-all ${
+                  className={`py-1 px-1.5 rounded-lg border type-caption font-semibold cursor-pointer transition-all ${
                     currentLineEnh.bgMode === b.mode
-                      ? 'bg-cyan-600/30 text-cyan-200 border-cyan-400'
-                      : 'bg-slate-850 text-slate-400 border-slate-800 hover:text-slate-200'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                      : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] border-[var(--border-default)] hover:text-[var(--fg-primary)]'
                   }`}
                 >
                   {b.label}
@@ -2150,14 +2153,14 @@ export default function GACanvas({
         onContextMenu={handleContextMenu}
         style={{ contain: 'layout style paint' }}
         className={`flex-1 relative overflow-hidden ${
-          !useDarkCadInvert ? 'bg-slate-200' : 'bg-[#000000]'
+          !useDarkCadInvert ? 'bg-[var(--surface-subtle)]' : 'bg-[rgba(15,23,42,0.65)]'
         } ${
           tool === 'hand' || isPanning ? 'cursor-grab active:cursor-grabbing' : tool === 'note' ? 'cursor-crosshair' : tool === 'measure' ? 'cursor-crosshair' : 'cursor-default'
         }`}
       >
         {/* Helper Banner for Measure Tool */}
         {tool === 'measure' && !activeMeasure && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-amber-500/90 text-slate-950 font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2 text-xs backdrop-blur-xs animate-fade-slide-up">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-[var(--status-warning-fg)] text-[var(--fg-primary)] font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2 type-caption backdrop-blur-xs animate-fade-slide-up">
             <Ruler className="w-4 h-4" />
             <span>
               {measurePt1
@@ -2170,7 +2173,7 @@ export default function GACanvas({
                 setMeasureHover(null);
                 setTool('select');
               }}
-              className="ml-2 hover:bg-black/20 rounded-full px-1.5 py-0.5 text-[10px]"
+              className="ml-2 hover:bg-[rgba(15,23,42,0.20)] rounded-full px-1.5 py-0.5 type-caption"
             >
               ✕ 취소
             </button>
@@ -2739,46 +2742,46 @@ export default function GACanvas({
             onMouseMove={(e) => e.stopPropagation()}
             onMouseUp={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 border-2 border-amber-500 rounded-2xl shadow-2xl p-4 z-30 flex flex-col gap-3 min-w-[420px] backdrop-blur-md animate-fade-slide-up text-xs"
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[var(--surface-default)] border-2 border-[var(--status-warning-fg)] rounded-2xl shadow-2xl p-4 z-30 flex flex-col gap-3 min-w-[420px] backdrop-blur-md animate-fade-slide-up type-caption"
           >
             {(() => {
               const mStats = calculateMeasuredDistance(activeMeasure.start, activeMeasure.end, sheet.calibration, sheet.width, sheet.height);
               return (
                 <>
-                  <div className="flex items-center justify-between border-b border-brand-outline/60 pb-2">
+                  <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="p-1 rounded-md bg-amber-500/20 text-amber-400">
+                      <span className="p-1 rounded-md bg-[var(--status-warning-soft-bg)] text-[var(--status-warning-fg)]">
                         <Ruler className="w-4 h-4" />
                       </span>
-                      <span className="font-bold text-sm text-white">도면 실측 치수 측정 결과</span>
+                      <span className="font-bold type-control text-[var(--fg-primary)]">도면 실측 치수 측정 결과</span>
                     </div>
                     <button
                       onClick={() => {
                         setActiveMeasure(null);
                         setIsCalibratingByMeasure(false);
                       }}
-                      className="text-slate-400 hover:text-white p-1 rounded cursor-pointer"
+                      className="text-[var(--fg-muted)] hover:text-[var(--fg-primary)] p-1 rounded cursor-pointer"
                       title="닫기"
                     >
                       ✕
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 bg-slate-800/80 p-2.5 rounded-xl border border-brand-outline/40">
+                  <div className="grid grid-cols-2 gap-2 bg-[var(--surface-subtle)] p-2.5 rounded-xl border border-[var(--border-default)]">
                     <div>
-                      <span className="text-[10px] text-slate-400">실제 선체 거리 (World)</span>
-                      <div className="font-mono text-base font-bold text-amber-400 mt-0.5">
+                      <span className="type-caption text-[var(--fg-muted)]">실제 선체 거리 (World)</span>
+                      <div className="font-mono type-section-title font-bold tabular-nums text-[var(--status-warning-fg)] mt-0.5">
                         {Math.round(mStats.worldDistMm).toLocaleString()} mm
-                        <span className="text-xs text-amber-200/70 ml-1.5 font-normal">
+                        <span className="type-caption text-[var(--fg-secondary)] ml-1.5 font-normal">
                           ({(mStats.worldDistMm / 1000).toFixed(2)} m)
                         </span>
                       </div>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400">도면 픽셀 거리 (Pixel)</span>
-                      <div className="font-mono text-sm font-semibold text-slate-200 mt-1">
+                      <span className="type-caption text-[var(--fg-muted)]">도면 픽셀 거리 (Pixel)</span>
+                      <div className="font-mono type-control font-semibold tabular-nums text-[var(--fg-primary)] mt-1">
                         {Math.round(mStats.pixelDist)} px
-                        <span className="text-[10px] text-slate-400 ml-1 font-normal">
+                        <span className="type-caption text-[var(--fg-muted)] ml-1 font-normal">
                           (ΔX: {Math.round(mStats.deltaXPx)}, ΔY: {Math.round(mStats.deltaYPx)})
                         </span>
                       </div>
@@ -2787,8 +2790,8 @@ export default function GACanvas({
 
                   {/* Inline Calibration Mode Toggle */}
                   {isCalibratingByMeasure ? (
-                    <div className="bg-amber-500/10 border border-amber-500/40 p-3 rounded-xl flex flex-col gap-2">
-                      <div className="text-[11px] text-amber-200 font-semibold">
+                    <div className="bg-[var(--status-warning-soft-bg)] border border-[var(--status-warning-border)] p-3 rounded-xl flex flex-col gap-2">
+                      <div className="type-caption text-[var(--status-warning-fg)] font-semibold">
                         이 구간의 실제 선체 치수를 입력하세요:
                       </div>
                       <div className="flex items-center gap-2">
@@ -2798,21 +2801,21 @@ export default function GACanvas({
                           onMouseDown={(e) => e.stopPropagation()}
                           onClick={(e) => e.stopPropagation()}
                           onChange={(e) => setMeasureCalibInput(e.target.value)}
-                          className="flex-1 bg-slate-950 border border-amber-500/60 rounded-lg px-3 py-1.5 text-xs text-white font-mono"
+                          className="flex-1 bg-[var(--surface-default)] border border-[var(--status-warning-border)] rounded-lg px-3 py-1.5 type-caption text-[var(--fg-primary)] font-mono tabular-nums"
                           placeholder="실제 mm (예: 15000)"
                           autoFocus
                         />
-                        <span className="text-xs text-amber-300 font-bold">mm</span>
+                        <span className="type-caption text-[var(--status-warning-fg)] font-bold">mm</span>
                         <button
                           onClick={handleCalibrateFromMeasure}
-                          className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg font-bold text-xs cursor-pointer shadow-sm transition-all"
+                          className="px-3 py-1.5 bg-[var(--status-warning-fg)] hover:opacity-90 text-[var(--fg-primary)] rounded-lg font-bold type-caption cursor-pointer shadow-sm transition-all"
                           title="입력한 실제 치수를 바탕으로 도면 배율(스케일)을 할당합니다"
                         >
                           배율 할당 (적용)
                         </button>
                         <button
                           onClick={handleSaveMeasureAsAnnotation}
-                          className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg font-medium text-xs cursor-pointer shadow-sm"
+                          className="px-2.5 py-1.5 bg-[var(--surface-default)] hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] border border-[var(--border-default)] rounded-lg font-medium type-caption cursor-pointer shadow-sm"
                           title="이 구간을 도면 상의 영구 치수선으로 저장합니다"
                         >
                           치수선 저장
@@ -2822,7 +2825,7 @@ export default function GACanvas({
                             setActiveMeasure(null);
                             setIsCalibratingByMeasure(false);
                           }}
-                          className="px-2.5 py-1.5 border border-brand-outline rounded-lg text-slate-300 hover:bg-slate-800 text-xs cursor-pointer"
+                          className="px-2.5 py-1.5 border border-[var(--border-default)] rounded-lg text-[var(--fg-secondary)] hover:bg-[var(--surface-default)] type-caption cursor-pointer"
                         >
                           닫기
                         </button>
@@ -2832,14 +2835,14 @@ export default function GACanvas({
                     <div className="flex items-center gap-2 pt-1">
                       <button
                         onClick={() => setIsCalibratingByMeasure(true)}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer shadow-md transition-all"
+                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[var(--status-warning-fg)] hover:opacity-90 text-[var(--fg-primary)] font-bold type-caption cursor-pointer shadow-md transition-all"
                       >
                         <Compass className="w-3.5 h-3.5" />
                         <span>이 치수로 도면 배율 설정</span>
                       </button>
                       <button
                         onClick={handleSaveMeasureAsAnnotation}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-brand-primary hover:brightness-110 text-white font-bold text-xs cursor-pointer shadow-md transition-all"
+                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] font-bold type-caption cursor-pointer shadow-md transition-all"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>도면에 치수선 영구 저장</span>
@@ -2856,12 +2859,12 @@ export default function GACanvas({
         {contextMenu && contextMenu.visible && (
           <div
             style={{ top: contextMenu.y, left: contextMenu.x }}
-            className="fixed z-50 bg-slate-900/95 border border-brand-outline rounded-xl p-1.5 shadow-2xl flex flex-col gap-1 min-w-[210px] text-xs backdrop-blur-md animate-fade-slide-up"
+            className="fixed z-50 bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-1.5 shadow-2xl flex flex-col gap-1 min-w-[210px] type-caption backdrop-blur-md animate-fade-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-2.5 py-1 text-[11px] font-bold text-brand-primary border-b border-brand-outline/60 flex items-center justify-between">
+            <div className="px-2.5 py-1 type-caption font-bold text-[var(--accent)] border-b border-[var(--border-default)] flex items-center justify-between">
               <span>도면 빠른 마크업 메뉴</span>
-              <span className="font-mono text-slate-400 text-[10px]">
+              <span className="font-mono tabular-nums text-[var(--fg-muted)] type-caption">
                 {Math.round(contextMenu.imgX)}, {Math.round(contextMenu.imgY)} px
               </span>
             </div>
@@ -2871,22 +2874,22 @@ export default function GACanvas({
                 createNoteAt(contextMenu.imgX, contextMenu.imgY);
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-brand-primary/20 text-brand-on-surface font-semibold text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--accent-soft)] text-[var(--fg-primary)] font-semibold text-left transition-colors cursor-pointer"
             >
-              <MessageSquarePlus className="w-4 h-4 text-rose-400" />
+              <MessageSquarePlus className="w-4 h-4 text-[var(--status-danger-fg)]" />
               <span>여기에 스마트 검토의견 추가</span>
             </button>
 
-            <div className="h-[1px] bg-brand-outline/60 my-0.5" />
+            <div className="h-[1px] bg-[var(--border-default)] my-0.5" />
 
             <button
               onClick={() => {
                 setTool('arrow');
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>지시선 / 화살표 그리기</span>
             </button>
             <button
@@ -2894,9 +2897,9 @@ export default function GACanvas({
                 setTool('rect');
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Square className="w-3.5 h-3.5 text-sky-400" />
+              <Square className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>직사각형 박스 그리기</span>
             </button>
             <button
@@ -2904,9 +2907,9 @@ export default function GACanvas({
                 setTool('circle');
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Circle className="w-3.5 h-3.5 text-sky-400" />
+              <Circle className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>원 / 타원 그리기</span>
             </button>
             <button
@@ -2914,9 +2917,9 @@ export default function GACanvas({
                 setTool('cloud');
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Cloud className="w-3.5 h-3.5 text-amber-400" />
+              <Cloud className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
               <span>개정 구름선(Cloud) 그리기</span>
             </button>
             <button
@@ -2924,9 +2927,9 @@ export default function GACanvas({
                 createTextAt(contextMenu.imgX, contextMenu.imgY);
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Type className="w-3.5 h-3.5 text-emerald-400" />
+              <Type className="w-3.5 h-3.5 text-[var(--status-success-fg)]" />
               <span>텍스트 라벨 기입</span>
             </button>
 
@@ -2936,23 +2939,23 @@ export default function GACanvas({
                   openEditTextModal(selectedAnnoObj);
                   setContextMenu(null);
                 }}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/20 text-emerald-300 font-semibold text-left transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--status-success-soft-bg)] text-[var(--status-success-fg)] font-semibold text-left transition-colors cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>선택된 텍스트 내용/크기 편집</span>
               </button>
             )}
 
-            <div className="h-[1px] bg-brand-outline/60 my-0.5" />
+            <div className="h-[1px] bg-[var(--border-default)] my-0.5" />
 
             <button
               onClick={() => {
                 setShowLineEnhancer(true);
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-cyan-300 text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--accent)] text-left transition-colors cursor-pointer"
             >
-              <Sliders className="w-3.5 h-3.5 text-cyan-400" />
+              <Sliders className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>검은선 진하게 / 색상 조절</span>
             </button>
             <button
@@ -2960,9 +2963,9 @@ export default function GACanvas({
                 handleFitToScreen();
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Maximize2 className="w-3.5 h-3.5 text-slate-400" />
+              <Maximize2 className="w-3.5 h-3.5 text-[var(--fg-muted)]" />
               <span>화면 맞춤 (Fit)</span>
             </button>
             <button
@@ -2970,9 +2973,9 @@ export default function GACanvas({
                 setCalibrationTargetSheet(sheet);
                 setContextMenu(null);
               }}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-brand-surface-high text-brand-on-surface text-left transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--surface-subtle)] text-[var(--fg-primary)] text-left transition-colors cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-yellow-400" />
+              <Compass className="w-3.5 h-3.5 text-[var(--status-warning-fg)]" />
               <span>2-Point 캘리브레이션 열기</span>
             </button>
 
@@ -2983,7 +2986,7 @@ export default function GACanvas({
                   setSelectedAnnoId(null);
                   setContextMenu(null);
                 }}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-rose-500/20 text-rose-400 text-left transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[var(--status-danger-soft-bg)] text-[var(--status-danger-fg)] text-left transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>선택된 마크업 삭제</span>
@@ -2997,30 +3000,30 @@ export default function GACanvas({
       {/* 도면 내 텍스트 라벨 생성 / 편집 모달 */}
       {textModalState && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[rgba(15,23,42,0.60)] backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setTextModalState(null)}
         >
           <div
-            className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-4 text-xs text-slate-100 flex flex-col gap-3 animate-fade-slide-up"
+            className="w-full max-w-md bg-[var(--surface-default)] border border-[var(--border-default)] rounded-2xl shadow-2xl p-4 type-caption text-[var(--fg-primary)] flex flex-col gap-3 animate-fade-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-2.5">
               <div className="flex items-center gap-2">
-                <Type className="w-4 h-4 text-indigo-400" />
-                <h3 className="font-bold text-sm text-white">
+                <Type className="w-4 h-4 text-[var(--accent)]" />
+                <h3 className="font-bold type-control text-[var(--fg-primary)]">
                   {textModalState.mode === 'create' ? '도면 텍스트 라벨 추가' : '도면 텍스트 라벨 편집'}
                 </h3>
               </div>
               <button
                 onClick={() => setTextModalState(null)}
-                className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1 rounded hover:bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-semibold text-slate-300">표시할 텍스트 내용</label>
+              <label className="type-caption font-semibold text-[var(--fg-secondary)]">표시할 텍스트 내용</label>
               <input
                 type="text"
                 value={textModalState.text}
@@ -3035,13 +3038,13 @@ export default function GACanvas({
                 }}
                 placeholder="도면에 표시할 텍스트를 입력하세요..."
                 autoFocus
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-hidden focus:border-indigo-500"
+                className="w-full bg-[var(--surface-subtle)] border border-[var(--border-default)] rounded-xl px-3 py-2 type-control text-[var(--fg-primary)] focus:outline-hidden focus:border-[var(--accent)]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-slate-300">
+                <label className="type-caption font-semibold tabular-nums text-[var(--fg-secondary)]">
                   글자 크기 ({textModalState.fontSize}px)
                 </label>
                 <div className="flex items-center gap-1 flex-wrap">
@@ -3050,10 +3053,10 @@ export default function GACanvas({
                       key={sz}
                       type="button"
                       onClick={() => setTextModalState({ ...textModalState, fontSize: sz })}
-                      className={`px-2 py-1 rounded-lg border text-[11px] font-mono cursor-pointer ${
+                      className={`px-2 py-1 rounded-lg border type-caption font-mono tabular-nums cursor-pointer ${
                         textModalState.fontSize === sz
-                          ? 'bg-indigo-600 text-white border-indigo-400 font-bold'
-                          : 'bg-slate-850 text-slate-300 border-slate-750 hover:bg-slate-800'
+                          ? 'bg-[var(--accent)] text-[var(--fg-primary)] border-[var(--accent)] font-bold'
+                          : 'bg-[var(--surface-subtle)] text-[var(--fg-secondary)] border-[var(--border-default)] hover:bg-[var(--surface-canvas)]'
                       }`}
                     >
                       {sz}
@@ -3063,7 +3066,7 @@ export default function GACanvas({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-semibold text-slate-300">글자 색상</label>
+                <label className="type-caption font-semibold text-[var(--fg-secondary)]">글자 색상</label>
                 <div className="flex items-center gap-1.5 flex-wrap pt-1">
                   {[...COLOR_PALETTE, '#000000', '#1d4ed8'].map((c) => (
                     <button
@@ -3071,8 +3074,8 @@ export default function GACanvas({
                       type="button"
                       onClick={() => setTextModalState({ ...textModalState, color: c })}
                       style={{ backgroundColor: c }}
-                      className={`w-5 h-5 rounded-full border border-white/30 cursor-pointer transition-transform ${
-                        textModalState.color === c ? 'scale-125 ring-2 ring-indigo-400' : 'opacity-80 hover:opacity-100'
+                      className={`w-5 h-5 rounded-full border border-[var(--border-default)] cursor-pointer transition-transform ${
+                        textModalState.color === c ? 'scale-125 ring-2 ring-[var(--accent)]' : 'opacity-80 hover:opacity-100'
                       }`}
                     />
                   ))}
@@ -3080,18 +3083,18 @@ export default function GACanvas({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-default)]">
               <button
                 type="button"
                 onClick={() => setTextModalState(null)}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 font-semibold cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-canvas)] border border-[var(--border-default)] text-[var(--fg-secondary)] font-semibold cursor-pointer"
               >
                 취소
               </button>
               <button
                 type="button"
                 onClick={handleSaveTextModal}
-                className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer shadow-md"
+                className="px-4 py-1.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--fg-primary)] font-bold cursor-pointer shadow-md"
               >
                 적용 (저장)
               </button>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { FullWorkspaceOverlay, Button, Badge } from "../shared/ui";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -343,25 +344,25 @@ export default function ServerSaveDebuggerModal({
     switch (status) {
       case "SUCCESS":
         return (
-          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-success-soft text-success border border-success/40">
             저장 성공
           </span>
         );
       case "FORCE_SUCCESS":
         return (
-          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-accent-soft text-accent border border-accent/40">
             강제 저장 완료
           </span>
         );
       case "CONFLICT":
         return (
-          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-warning-soft text-warning border border-warning/40">
             버전 차이 감지 (자동 병합 전환)
           </span>
         );
       case "FAILED":
         return (
-          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-danger-soft text-danger border border-danger/40">
             저장 실패
           </span>
         );
@@ -385,62 +386,65 @@ export default function ServerSaveDebuggerModal({
   const isLockFree = diagReport ? !diagReport.lockStatus.lockExists : true;
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden text-slate-100">
-        {/* 상단 헤더 */}
-        <div className="px-6 py-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
-                easyExplanation.tone === "healthy"
-                  ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-400"
-                  : easyExplanation.tone === "critical"
-                  ? "bg-rose-500/20 border-rose-500/40 text-rose-400"
-                  : "bg-amber-500/20 border-amber-500/40 text-amber-300"
-              }`}
-            >
-              {easyExplanation.tone === "healthy" ? (
-                <CheckCircle2 className="w-6 h-6" />
-              ) : (
-                <AlertTriangle className="w-6 h-6" />
-              )}
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-white">저장 상태 쉬운 진단 및 해결</h2>
-              <p className="text-xs text-slate-400 truncate max-w-md">
-                저장 파일 위치: <span className="font-mono text-slate-300">{dbPath || "data/workspace_active.json"}</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={runDiagnostics}
-              disabled={isDiagnosing}
-              className="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isDiagnosing ? "animate-spin" : ""}`} />
-              상태 새로고침
-            </button>
-            <button
-              onClick={onClose}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+    <FullWorkspaceOverlay
+      isOpen={isOpen}
+      onClose={onClose}
+      title="저장 상태 쉬운 진단 및 해결"
+      badge={
+        <div className="flex items-center gap-2 flex-wrap">
+          <Badge
+            tone={
+              easyExplanation.tone === "healthy"
+                ? "success"
+                : easyExplanation.tone === "critical"
+                ? "danger"
+                : "warning"
+            }
+          >
+            {easyExplanation.tone === "healthy"
+              ? "정상 동기화"
+              : easyExplanation.tone === "critical"
+              ? "저장 차단됨"
+              : "동기화 대기"}
+          </Badge>
+          <span className="text-xs font-mono tabular-nums text-[var(--fg-muted)] truncate max-w-md">
+            {dbPath || "data/workspace_active.json"}
+          </span>
         </div>
-
-        {/* 본문 */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+      }
+      headerActions={
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={runDiagnostics}
+          disabled={isDiagnosing}
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${isDiagnosing ? "animate-spin" : ""}`} />
+          상태 새로고침
+        </Button>
+      }
+      footer={
+        <div className="flex items-center justify-between gap-2 w-full">
+          <Button type="button" variant="secondary" size="sm" onClick={onRetryNormalSave}>
+            <RefreshCw className="w-3.5 h-3.5" />
+            일반 자동저장 다시 시도
+          </Button>
+          <Button type="button" variant="primary" size="sm" onClick={onClose}>
+            닫기
+          </Button>
+        </div>
+      }
+    >
+      <div className="max-w-4xl mx-auto p-6 space-y-5 text-[var(--fg-primary)]">
           {/* 1. 현재 상태 한눈에 보기 & 원클릭 해결 카드 */}
           <div
             className={`p-5 rounded-2xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 ${
               easyExplanation.tone === "healthy"
-                ? "bg-emerald-950/35 border-emerald-500/40"
+                ? "bg-success-soft border-success/40"
                 : easyExplanation.tone === "critical"
-                ? "bg-rose-950/40 border-rose-500/50"
-                : "bg-amber-950/35 border-amber-500/40"
+                ? "bg-danger-soft border-danger/50"
+                : "bg-warning-soft border-warning/40"
             }`}
           >
             <div className="space-y-1.5">
@@ -448,22 +452,22 @@ export default function ServerSaveDebuggerModal({
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                     easyExplanation.tone === "healthy"
-                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                      : "bg-amber-500/20 text-amber-200 border border-amber-400/30"
+                      ? "bg-success-soft text-success border border-success/30"
+                      : "bg-warning-soft text-warning border border-warning/30"
                   }`}
                 >
                   {easyExplanation.tone === "healthy" ? "정상 저장됨" : "조치 가능"}
                 </span>
                 {unsavedSince && (
-                  <span className="text-xs text-slate-300">
+                  <span className="text-xs text-[var(--fg-secondary)]">
                     ({Math.max(1, Math.floor((Date.now() - unsavedSince) / 1000))}초 전부터 대기 중)
                   </span>
                 )}
               </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-white">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--fg-primary)]">
                 {easyExplanation.statusTitle}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--fg-secondary)] leading-relaxed">
                 {easyExplanation.statusDesc}
               </p>
             </div>
@@ -472,7 +476,7 @@ export default function ServerSaveDebuggerModal({
               <button
                 onClick={handleForceSaveClick}
                 disabled={isForceSaving}
-                className="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
+                className="px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-[var(--fg-secondary)] font-bold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-50"
               >
                 <Zap className={`w-4 h-4 ${isForceSaving ? "animate-bounce" : ""}`} />
                 {isForceSaving ? "서버에 즉시 저장 중..." : "⚡ 지금 즉시 서버에 저장하기"}
@@ -481,7 +485,7 @@ export default function ServerSaveDebuggerModal({
                 <button
                   onClick={handleClearLockClick}
                   disabled={isClearingLock}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[var(--surface-default)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] text-[var(--fg-primary)] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   {isClearingLock ? "잠금 해제 중..." : "잠금 파일(.lock) 해제"}
@@ -495,14 +499,14 @@ export default function ServerSaveDebuggerModal({
             <div
               className={`p-4 rounded-xl border flex items-center gap-3 ${
                 forceSaveResult.success
-                  ? "bg-emerald-950/50 border-emerald-500/50 text-emerald-200"
-                  : "bg-rose-950/50 border-rose-500/50 text-rose-200"
+                  ? "bg-success-soft border-success/50 text-success"
+                  : "bg-danger-soft border-danger/50 text-danger"
               }`}
             >
               {forceSaveResult.success ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
               ) : (
-                <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
+                <XCircle className="w-5 h-5 text-danger shrink-0" />
               )}
               <div className="text-xs sm:text-sm">
                 <div className="font-bold">
@@ -511,7 +515,7 @@ export default function ServerSaveDebuggerModal({
                     : `❌ 강제 저장 실패: ${forceSaveResult.error}`}
                 </div>
                 {forceSaveResult.success && (
-                  <div className="text-xs text-emerald-300/80 mt-0.5">
+                  <div className="text-xs text-success mt-0.5">
                     이제 모든 데이터가 최신 상태로 안전하게 반영되었습니다. 창을 닫으셔도 됩니다.
                   </div>
                 )}
@@ -520,19 +524,19 @@ export default function ServerSaveDebuggerModal({
           )}
 
           {/* 2. 무엇이 문제인가요? (직관적인 한글 설명) */}
-          <div className="bg-slate-800/70 border border-slate-700 rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-sky-300">
+          <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-accent">
               <HelpCircle className="w-4 h-4" />
               <span>무엇이 문제인가요? (원인 및 해결 방법)</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div className="bg-slate-900/70 border border-slate-700/80 rounded-lg p-3.5">
-                <div className="text-xs font-bold text-slate-400 mb-1">📌 원인 설명</div>
-                <div className="text-slate-200 leading-relaxed">{easyExplanation.problemReason}</div>
+              <div className="bg-[var(--surface-canvas)] border border-[var(--border-default)] rounded-lg p-3.5">
+                <div className="text-xs font-bold text-[var(--fg-muted)] mb-1">📌 원인 설명</div>
+                <div className="text-[var(--fg-primary)] leading-relaxed">{easyExplanation.problemReason}</div>
               </div>
-              <div className="bg-slate-900/70 border border-slate-700/80 rounded-lg p-3.5">
-                <div className="text-xs font-bold text-sky-400 mb-1">💡 해결 방법</div>
-                <div className="text-slate-200 leading-relaxed">{easyExplanation.solutionGuide}</div>
+              <div className="bg-[var(--surface-canvas)] border border-[var(--border-default)] rounded-lg p-3.5">
+                <div className="text-xs font-bold text-accent mb-1">💡 해결 방법</div>
+                <div className="text-[var(--fg-primary)] leading-relaxed">{easyExplanation.solutionGuide}</div>
               </div>
             </div>
           </div>
@@ -540,26 +544,26 @@ export default function ServerSaveDebuggerModal({
           {/* 3. 핵심 상태 3가지 요약 카드 */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* ① 공유 폴더 연결 상태 */}
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+            <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-4">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
-                  <Server className="w-3.5 h-3.5 text-sky-400" />
+                <span className="text-xs font-bold text-[var(--fg-muted)] flex items-center gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-accent" />
                   1. 공유 폴더 연결
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                     isFolderConnected
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : "bg-rose-500/20 text-rose-300"
+                      ? "bg-success-soft text-success"
+                      : "bg-danger-soft text-danger"
                   }`}
                 >
                   {isFolderConnected ? "정상" : "점검 필요"}
                 </span>
               </div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-[var(--fg-primary)]">
                 {isFolderConnected ? "읽기/쓰기 정상 작동" : "폴더 권한 또는 연결 확인"}
               </div>
-              <div className="text-xs text-slate-400 mt-1">
+              <div className="text-xs text-[var(--fg-muted)] mt-1">
                 {diagReport?.mainFile?.isReadOnly
                   ? "파일이 읽기 전용으로 설정됨"
                   : "서버 파일에 정상 접근 가능"}
@@ -567,26 +571,26 @@ export default function ServerSaveDebuggerModal({
             </div>
 
             {/* ② 버전 일치 여부 */}
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+            <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-4">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
-                  <RefreshCw className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-xs font-bold text-[var(--fg-muted)] flex items-center gap-1.5">
+                  <RefreshCw className="w-3.5 h-3.5 text-warning" />
                   2. 버전 일치 여부
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                     isVersionMatched
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : "bg-amber-500/20 text-amber-300"
+                      ? "bg-success-soft text-success"
+                      : "bg-warning-soft text-warning"
                   }`}
                 >
                   {isVersionMatched ? "일치함" : "버전 차이"}
                 </span>
               </div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-[var(--fg-primary)]">
                 내 화면 v{clientVersion} / 서버 v{serverVer}
               </div>
-              <div className="text-xs text-slate-400 mt-1">
+              <div className="text-xs text-[var(--fg-muted)] mt-1">
                 {isVersionMatched
                   ? "내 화면과 서버 버전이 같습니다"
                   : "[지금 즉시 서버에 저장하기]로 맞춤"}
@@ -594,39 +598,39 @@ export default function ServerSaveDebuggerModal({
             </div>
 
             {/* ③ 다른 PC 잠금 상태 */}
-            <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+            <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl p-4">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-purple-400" />
+                <span className="text-xs font-bold text-[var(--fg-muted)] flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 text-chart-6" />
                   3. 파일 잠금(.lock)
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                     isLockFree
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : "bg-amber-500/20 text-amber-300"
+                      ? "bg-success-soft text-success"
+                      : "bg-warning-soft text-warning"
                   }`}
                 >
                   {isLockFree ? "잠금 없음" : "잠금 있음"}
                 </span>
               </div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-[var(--fg-primary)]">
                 {isLockFree
                   ? "자유롭게 저장 가능"
                   : `${diagReport?.lockStatus?.ownerMachine || "다른 PC"} (${diagReport?.lockStatus?.ageSeconds || 0}초 경과)`}
               </div>
-              <div className="text-xs text-slate-400 mt-1">
+              <div className="text-xs text-[var(--fg-muted)] mt-1">
                 {isLockFree ? "다른 PC의 저장 잠금이 없습니다" : "즉시 저장 시 자동 해제됩니다"}
               </div>
             </div>
           </div>
 
           {/* 4. 최근 저장 기록 (간편 보기) */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+          <div className="bg-[var(--surface-default)] border border-[var(--border-default)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 bg-[var(--surface-default)] border-b border-[var(--border-default)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-slate-400" />
-                <span className="text-xs sm:text-sm font-bold text-white">
+                <Clock className="w-4 h-4 text-[var(--fg-muted)]" />
+                <span className="text-xs sm:text-sm font-bold text-[var(--fg-primary)]">
                   최근 저장 처리 기록 ({cleanLogs.length}건)
                 </span>
               </div>
@@ -634,7 +638,7 @@ export default function ServerSaveDebuggerModal({
                 {saveAttemptLogs.length > 0 && (
                   <button
                     onClick={onClearLogs}
-                    className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-300 cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[var(--surface-subtle)] hover:bg-[var(--border-strong)] text-xs text-[var(--fg-secondary)] cursor-pointer"
                   >
                     기록 비우기
                   </button>
@@ -643,37 +647,37 @@ export default function ServerSaveDebuggerModal({
             </div>
 
             {cleanLogs.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-400">
+              <div className="p-6 text-center text-xs text-[var(--fg-muted)]">
                 최근 기록된 저장 이력이 없습니다.
               </div>
             ) : (
-              <div className="divide-y divide-slate-700/60 max-h-56 overflow-y-auto">
+              <div className="divide-y divide-[var(--border-default)] max-h-56 overflow-y-auto">
                 {cleanLogs.slice(0, 15).map((log) => (
                   <div
                     key={log.id}
-                    className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-slate-800/40"
+                    className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:bg-[var(--surface-default)]"
                   >
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="text-slate-400 font-mono">
+                      <span className="text-[var(--fg-muted)] font-mono tabular-nums">
                         {new Date(log.timestamp).toLocaleTimeString()}
                       </span>
-                      <span className="font-bold text-slate-200">
+                      <span className="font-bold text-[var(--fg-primary)]">
                         {getFriendlyModeLabel(log.mode)}
                       </span>
                       {getFriendlyStatusBadge(log.status)}
                       {log.repeatCount > 1 && (
-                        <span className="px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 text-[11px]">
+                        <span className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] text-[var(--fg-secondary)] text-xs">
                           {log.repeatCount}회 병합됨
                         </span>
                       )}
                     </div>
-                    <div className="text-slate-300 flex items-center gap-2">
+                    <div className="text-[var(--fg-secondary)] flex items-center gap-2">
                       <span>
                         버전: v{log.expectedVersion}
                         {log.newVersion ? ` → v${log.newVersion}` : ""}
                       </span>
                       {log.errorMessage && (
-                        <span className="text-amber-300/90 truncate max-w-xs">
+                        <span className="text-warning truncate max-w-xs">
                           ({getFriendlyErrorMessage(log.errorMessage)})
                         </span>
                       )}
@@ -685,11 +689,11 @@ export default function ServerSaveDebuggerModal({
           </div>
 
           {/* 5. 전문가용 상세 기술 정보 (접기/펼치기) */}
-          <div className="border border-slate-700/80 rounded-xl overflow-hidden">
+          <div className="border border-[var(--border-default)] rounded-xl overflow-hidden">
             <button
               type="button"
               onClick={() => setShowAdvancedDetails((prev) => !prev)}
-              className="w-full px-4 py-2.5 bg-slate-800/40 hover:bg-slate-800/70 flex items-center justify-between text-xs text-slate-400 cursor-pointer"
+              className="w-full px-4 py-2.5 bg-[var(--surface-default)] hover:bg-[var(--surface-default)] flex items-center justify-between text-xs text-[var(--fg-muted)] cursor-pointer"
             >
               <span>전문가용 상세 기술 정보 (파일 크기, PID, 리포트 복사)</span>
               {showAdvancedDetails ? (
@@ -699,31 +703,31 @@ export default function ServerSaveDebuggerModal({
               )}
             </button>
             {showAdvancedDetails && (
-              <div className="p-4 bg-slate-900/80 space-y-3 text-xs text-slate-300 border-t border-slate-700/80">
+              <div className="p-4 bg-[var(--surface-canvas)] space-y-3 text-xs text-[var(--fg-secondary)] border-t border-[var(--border-default)]">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <div className="p-2.5 rounded bg-slate-800/70">
-                    <div className="text-slate-400">내 화면 데이터 크기</div>
-                    <div className="font-mono font-bold mt-0.5">
+                  <div className="p-2.5 rounded bg-[var(--surface-default)]">
+                    <div className="text-[var(--fg-muted)]">내 화면 데이터 크기</div>
+                    <div className="font-mono tabular-nums font-bold mt-0.5">
                       {(currentPayloadBytes / 1024).toFixed(1)} KB ({currentTotalRowCount}행)
                     </div>
                   </div>
-                  <div className="p-2.5 rounded bg-slate-800/70">
-                    <div className="text-slate-400">서버 파일 크기</div>
-                    <div className="font-mono font-bold mt-0.5">
+                  <div className="p-2.5 rounded bg-[var(--surface-default)]">
+                    <div className="text-[var(--fg-muted)]">서버 파일 크기</div>
+                    <div className="font-mono tabular-nums font-bold mt-0.5">
                       {diagReport
                         ? `${(diagReport.mainFile.sizeBytes / 1024).toFixed(1)} KB (${diagReport.mainFile.diskRowCount}행)`
                         : "-"}
                     </div>
                   </div>
-                  <div className="p-2.5 rounded bg-slate-800/70">
-                    <div className="text-slate-400">내 PC 이름 / PID</div>
-                    <div className="font-mono font-bold mt-0.5">
+                  <div className="p-2.5 rounded bg-[var(--surface-default)]">
+                    <div className="text-[var(--fg-muted)]">내 PC 이름 / PID</div>
+                    <div className="font-mono tabular-nums font-bold mt-0.5">
                       {diagReport ? `${diagReport.machineName} (#${diagReport.pid})` : "-"}
                     </div>
                   </div>
-                  <div className="p-2.5 rounded bg-slate-800/70">
-                    <div className="text-slate-400">백업 파일(.bak)</div>
-                    <div className="font-mono font-bold mt-0.5">
+                  <div className="p-2.5 rounded bg-[var(--surface-default)]">
+                    <div className="text-[var(--fg-muted)]">백업 파일(.bak)</div>
+                    <div className="font-mono tabular-nums font-bold mt-0.5">
                       {diagReport?.backupStatus?.bakExists ? "정상 존재" : "없음"}
                     </div>
                   </div>
@@ -731,10 +735,10 @@ export default function ServerSaveDebuggerModal({
                 <div className="flex justify-end">
                   <button
                     onClick={handleCopyReport}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-slate-200 flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--surface-default)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] text-xs text-[var(--fg-primary)] flex items-center gap-1.5 cursor-pointer"
                   >
                     {copiedReport ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-success" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -744,24 +748,7 @@ export default function ServerSaveDebuggerModal({
               </div>
             )}
           </div>
-        </div>
-
-        {/* 하단 닫기 바 */}
-        <div className="px-6 py-3.5 bg-slate-800/90 border-t border-slate-700 flex items-center justify-between">
-          <button
-            onClick={onRetryNormalSave}
-            className="px-3.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold cursor-pointer"
-          >
-            🔄 일반 자동저장 다시 시도
-          </button>
-          <button
-            onClick={onClose}
-            className="px-5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-bold cursor-pointer"
-          >
-            닫기
-          </button>
-        </div>
       </div>
-    </div>
+    </FullWorkspaceOverlay>
   );
 }

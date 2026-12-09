@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Plus, Layers, ArrowRight, Check, Sparkles, AlertCircle } from "lucide-react";
+import { SideDrawer, Button } from "../../shared/ui";
 import { Column } from "../../types";
 
 interface BulkAddColumnSetModalProps {
@@ -96,44 +97,36 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-      <div className="bg-brand-surface border border-brand-outline-variant rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-brand-outline-variant bg-brand-surface-high/50">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-brand-on-surface">
-                신규 견적금액 차수 세트 추가
-              </h3>
-              <p className="text-[11px] text-brand-on-surface-variant">
-                14개 세부 분야 탭과 분석 탭에 새로운 차수 열을 일괄 생성하고 즉시 연동합니다.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 text-brand-on-surface-variant hover:text-brand-on-surface hover:bg-brand-surface-low rounded-lg transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+    <SideDrawer
+      isOpen={isOpen}
+      onClose={onClose}
+      title="신규 견적금액 차수 세트 추가"
+      subtitle="14개 세부 분야 탭과 분석 탭에 새로운 차수 열을 일괄 생성하고 즉시 연동합니다."
+      width={540}
+      footer={
+        <div className="flex items-center justify-end gap-2 w-full">
+          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+            취소
+          </Button>
+          <Button type="submit" form="bulk-add-colset-form" variant="primary" size="sm">
+            <Plus className="w-4 h-4" />
+            <span>차수 세트 추가 및 즉시 연동</span>
+          </Button>
         </div>
-
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4 text-xs">
+      }
+    >
+      {/* Form Body */}
+      <form id="bulk-add-colset-form" onSubmit={handleSubmit} className="p-5 flex flex-col gap-4 text-xs">
           {/* 차수 및 라벨 설정 */}
           <div className="bg-brand-surface-low border border-brand-outline-variant rounded-xl p-3.5 flex flex-col gap-3">
             <span className="font-semibold text-brand-on-surface flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-success" />
               1. 차수 및 열 이름 지정
             </span>
 
             <div className="grid grid-cols-3 gap-2.5 items-center">
               <div>
-                <label className="text-[11px] text-brand-on-surface-variant font-medium block mb-1">
+                <label className="text-xs text-brand-on-surface-variant font-medium block mb-1">
                   차수 번호
                 </label>
                 <div className="flex items-center gap-1">
@@ -150,7 +143,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] text-brand-on-surface-variant font-medium block mb-1">
+                <label className="text-xs text-brand-on-surface-variant font-medium block mb-1">
                   견적금액 열 제목
                 </label>
                 <input
@@ -163,7 +156,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] text-brand-on-surface-variant font-medium block mb-1">
+                <label className="text-xs text-brand-on-surface-variant font-medium block mb-1">
                   비율 열 제목
                 </label>
                 <input
@@ -190,7 +183,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                 <span className="font-semibold text-brand-on-surface block">
                   2. 14개 세부 분야 탭에 '{colLabel}' 열 일괄 생성 및 초기 구성 (권장)
                 </span>
-                <span className="text-[11px] text-brand-on-surface-variant block mt-0.5">
+                <span className="text-xs text-brand-on-surface-variant block mt-0.5">
                   선체, 방식, 선장, 공조 등 모든 세부탭에 열을 자동 추가하거나 이미 존재하는 수식 열과 자동 연결합니다.
                 </span>
               </div>
@@ -202,7 +195,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setInitMode("copy")}
-                    className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                       initMode === "copy"
                         ? "bg-brand-primary text-brand-on-primary border-brand-primary shadow-2xs"
                         : "bg-brand-surface text-brand-on-surface-variant border-brand-outline hover:text-brand-on-surface"
@@ -213,9 +206,9 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setInitMode("formula")}
-                    className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                       initMode === "formula"
-                        ? "bg-indigo-600 text-white border-indigo-500 shadow-2xs"
+                        ? "bg-accent text-accent-on border-accent/35 shadow-2xs"
                         : "bg-brand-surface text-brand-on-surface-variant border-brand-outline hover:text-brand-on-surface"
                     }`}
                   >
@@ -224,7 +217,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setInitMode("empty")}
-                    className={`py-1.5 px-2 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                       initMode === "empty"
                         ? "bg-brand-primary text-brand-on-primary border-brand-primary shadow-2xs"
                         : "bg-brand-surface text-brand-on-surface-variant border-brand-outline hover:text-brand-on-surface"
@@ -235,14 +228,14 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                 </div>
 
                 {initMode === "copy" && (
-                  <p className="text-[11px] text-brand-on-surface-variant">
+                  <p className="text-xs text-brand-on-surface-variant">
                     • 14개 세부탭의 <strong>견적금액({prevIdx})</strong> 값을 초기값으로 복사합니다. (이미 수식이 설정된 탭은 기존 수식을 보존합니다)
                   </p>
                 )}
 
                 {initMode === "formula" && (
-                  <div className="bg-brand-surface border border-indigo-500/40 rounded-lg p-2.5 space-y-2">
-                    <label className="text-[11px] font-semibold text-indigo-300 block">
+                  <div className="bg-brand-surface border border-accent/40 rounded-lg p-2.5 space-y-2">
+                    <label className="text-xs font-semibold text-accent block">
                       14개 세부탭 [{colLabel}] 열에 일괄 적용할 계산 수식 (𝑓x)
                     </label>
                     <input
@@ -250,10 +243,10 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                       value={batchFormula}
                       onChange={(e) => setBatchFormula(e.target.value)}
                       placeholder="예: [견적금액(2)] * [제원비율]"
-                      className="w-full bg-brand-surface-low border border-brand-outline rounded-lg px-2.5 py-1.5 font-mono text-xs text-brand-on-surface focus:outline-none focus:border-indigo-400"
+                      className="w-full bg-brand-surface-low border border-brand-outline rounded-lg px-2.5 py-1.5 font-mono tabular-nums text-xs text-brand-on-surface focus:outline-none focus:border-accent/35"
                     />
                     <div className="flex flex-wrap items-center gap-1">
-                      <span className="text-[10px] text-brand-on-surface-variant mr-1">빠른 공식:</span>
+                      <span className="text-xs text-brand-on-surface-variant mr-1">빠른 공식:</span>
                       {[
                         `[견적금액(${prevIdx})] * [제원비율]`,
                         `[견적금액(1)] * [제원비율]`,
@@ -264,7 +257,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                           key={preset}
                           type="button"
                           onClick={() => setBatchFormula(preset)}
-                          className="px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 font-mono text-[10px] cursor-pointer transition-colors"
+                          className="px-2 py-0.5 rounded bg-accent-soft hover:bg-accent-soft text-accent border border-accent/30 font-mono tabular-nums text-xs cursor-pointer transition-colors"
                         >
                           {preset}
                         </button>
@@ -274,7 +267,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                 )}
 
                 {initMode === "empty" && (
-                  <p className="text-[11px] text-brand-on-surface-variant">
+                  <p className="text-xs text-brand-on-surface-variant">
                     • 14개 세부탭에 빈 숫자 열을 생성하여 엑셀 붙여넣기 또는 수동 입력을 준비합니다.
                   </p>
                 )}
@@ -295,7 +288,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                 <span className="font-semibold text-brand-on-surface block">
                   견적금액 차이 및 증감율 비교열(B)로 즉시 자동 지정
                 </span>
-                <span className="text-[11px] text-brand-on-surface-variant block mt-0.5">
+                <span className="text-xs text-brand-on-surface-variant block mt-0.5">
                   추가된 '{colLabel}'을 분석 시트의 차이/증감율 비교 대상으로 바로 연결합니다.
                 </span>
               </div>
@@ -304,7 +297,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
             {setAsDiffCompare && (
               <div className="ml-6 grid grid-cols-2 gap-2 mt-1">
                 <div>
-                  <label className="text-[11px] text-brand-on-surface-variant block mb-1">
+                  <label className="text-xs text-brand-on-surface-variant block mb-1">
                     비교 기준열 (A)
                   </label>
                   <select
@@ -321,14 +314,14 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-brand-on-surface-variant block mb-1">
+                  <label className="text-xs text-brand-on-surface-variant block mb-1">
                     계산 방향
                   </label>
                   <div className="flex gap-1">
                     <button
                       type="button"
                       onClick={() => setDiffDirection("B_MINUS_A")}
-                      className={`flex-1 py-1 rounded text-[11px] font-semibold border transition-all ${
+                      className={`flex-1 py-1 rounded text-xs font-semibold border transition-all ${
                         diffDirection === "B_MINUS_A"
                           ? "bg-brand-primary text-brand-on-primary border-brand-primary"
                           : "bg-brand-surface text-brand-on-surface-variant border-brand-outline"
@@ -339,7 +332,7 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setDiffDirection("A_MINUS_B")}
-                      className={`flex-1 py-1 rounded text-[11px] font-semibold border transition-all ${
+                      className={`flex-1 py-1 rounded text-xs font-semibold border transition-all ${
                         diffDirection === "A_MINUS_B"
                           ? "bg-brand-primary text-brand-on-primary border-brand-primary"
                           : "bg-brand-surface text-brand-on-surface-variant border-brand-outline"
@@ -354,11 +347,11 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
           </div>
 
           {/* 작업 요약 프리뷰 배너 */}
-          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3 text-emerald-300 flex items-start gap-2">
-            <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-            <div className="text-[11px] leading-relaxed">
-              <span className="font-bold text-emerald-200">원클릭 작업 결과:</span>
-              <ul className="list-disc list-inside mt-0.5 space-y-0.5 text-emerald-300/90">
+          <div className="bg-success-soft border border-success/25 rounded-xl p-3 text-success flex items-start gap-2">
+            <Check className="w-4 h-4 shrink-0 mt-0.5 text-success" />
+            <div className="text-xs leading-relaxed">
+              <span className="font-bold text-success">원클릭 작업 결과:</span>
+              <ul className="list-disc list-inside mt-0.5 space-y-0.5 text-success">
                 {createInSubTabs && <li>14개 세부 분야 탭에 <strong>[{colLabel}]</strong> 열 생성 완료</li>}
                 <li>분석 세부탭에 <strong>[{colLabel}]</strong> 및 <strong>[{ratioColLabel}]</strong> 열 추가</li>
                 {setAsDiffCompare && (
@@ -372,26 +365,8 @@ export const BulkAddColumnSetModal: React.FC<BulkAddColumnSetModalProps> = ({
             </div>
           </div>
 
-          {/* Buttons */}
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-brand-outline-variant">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3.5 py-1.5 rounded-lg border border-brand-outline text-brand-on-surface-variant hover:bg-brand-surface-low transition-colors cursor-pointer font-medium"
-            >
-              취소
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>차수 세트 추가 및 즉시 연동</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+      </form>
+    </SideDrawer>
   );
 };
 

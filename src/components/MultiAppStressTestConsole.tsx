@@ -220,37 +220,37 @@ const ROOT_CAUSE_META: Record<
 > = {
   NONE_HEALTHY: {
     badge: "정상 반영",
-    colorClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    colorClass: "bg-success/15 text-success border-success/30",
     shortDesc: "디스크(JSON) 일치 또는 후속 버전 정상 갱신",
   },
   CAUSE_1_DEBOUNCE_PREEMPTED: {
     badge: "C1: 디바운스 선점",
-    colorClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    colorClass: "bg-warning/15 text-warning border-warning/30",
     shortDesc: "자동저장 대기 중 원격 폴링/다음 틱에 의해 취소",
   },
   CAUSE_2_CONFLICT_OVERWRITTEN: {
     badge: "C2: 경합 덮어쓰기",
-    colorClass: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    colorClass: "bg-danger/15 text-danger border-danger/30",
     shortDesc: "동시 버전 충돌 병합 중 타 앱 스냅샷이 덮어씀",
   },
   CAUSE_3_DELTA_VERIFY_RACE: {
     badge: "C3: 델타 검증 경합",
-    colorClass: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+    colorClass: "bg-chart-6/15 text-chart-6 border-chart-6/30",
     shortDesc: "저장 직후 100ms 내 타 앱 연속 저장으로 델타 경합",
   },
   CAUSE_4_RAM_ONLY_UNFLUSHED: {
     badge: "C4: 디스크 미플러시",
-    colorClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    colorClass: "bg-accent/15 text-accent border-accent/30",
     shortDesc: "메모리(RAM)만 반영 · 디스크 JSON 미기록",
   },
   CAUSE_5_SCHEMA_FIELD_MISMATCH: {
     badge: "C5: 스키마 불일치",
-    colorClass: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+    colorClass: "bg-warning/15 text-warning border-warning/30",
     shortDesc: "기본 필드 vs customColumns 경로 불일치 누락",
   },
   CAUSE_6_LOCK_OR_IO_FAILURE: {
     badge: "C6: 잠금/재시도 초과",
-    colorClass: "bg-red-500/15 text-red-300 border-red-500/30",
+    colorClass: "bg-danger/15 text-danger border-danger/30",
     shortDesc: ".lock 대기 타임아웃 또는 충돌 재시도 한도 초과",
   },
 };
@@ -3469,17 +3469,20 @@ export default function MultiAppStressTestConsole({
   }, [activeAiBriefingText, aiBriefingMode, activeAiBriefingLineCount, showBanner]);
 
   return (
-    <div className="space-y-3 text-brand-on-surface">
+    <div
+      data-ui-v2="multi-app-stress-test-console"
+      className="space-y-3 text-[var(--fg-primary)]"
+    >
       {/* Real-Time Infinite Loop / Version Ping-Pong Alert */}
       {pingPongLoopDetected && (
-        <div className="bg-rose-500/15 border border-rose-500/50 rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-danger/15 border border-danger/50 rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 animate-pulse" />
+            <ShieldAlert className="w-5 h-5 text-danger shrink-0 animate-pulse" />
             <div className="text-xs">
-              <span className="font-bold text-rose-200">
+              <span className="font-bold text-danger">
                 🚨 연속 자동저장 루프 감지 (6초 내 6회+)
               </span>
-              <span className="text-rose-200/80 ml-2">
+              <span className="text-danger/80 ml-2">
                 우측 버튼으로 루프 즉시 차단 및 디스크 정본 동기화
               </span>
             </div>
@@ -3487,7 +3490,7 @@ export default function MultiAppStressTestConsole({
           <button
             onClick={handleEmergencyStabilizeLoop}
             disabled={isStabilizing}
-            className="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow transition-all"
+            className="px-3 py-1.5 bg-danger hover:bg-danger/90 text-accent-on rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer shadow transition-all"
           >
             <Wrench className="w-3.5 h-3.5" />
             {isStabilizing ? "안정화 중..." : "🛑 루프 차단 · 정본 동기화"}
@@ -3503,7 +3506,7 @@ export default function MultiAppStressTestConsole({
             <h3 className="text-sm font-bold text-brand-on-surface">
               3-App 다중 프로세스 스트레스 테스트 & 무결성 디버거
             </h3>
-            <span className="text-[11px] text-brand-on-surface-variant font-mono bg-brand-surface-lowest px-2 py-0.5 rounded border border-brand-outline-variant/60">
+            <span className="type-caption text-brand-on-surface-variant font-mono tabular-nums bg-brand-surface-lowest px-2 py-0.5 rounded border border-brand-outline-variant/60">
               멱등 즉시 커밋 · 3-Way 인메모리 병합 · 6대 미저장 원인 자동 진단
             </span>
           </div>
@@ -3512,7 +3515,7 @@ export default function MultiAppStressTestConsole({
             <button
               onClick={handleEmergencyStabilizeLoop}
               disabled={isStabilizing}
-              className="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1.5 bg-warning/15 hover:bg-warning/25 border border-warning/40 text-warning rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap"
               title="디스크 정본(workspace_active.json)과 현재 앱 메모리를 즉시 100% 동기화"
             >
               <ShieldAlert className="w-3.5 h-3.5" />
@@ -3530,7 +3533,7 @@ export default function MultiAppStressTestConsole({
               <button
                 onClick={() => handleAutoRepairLostEntries()}
                 disabled={isRepairing}
-                className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap shadow"
+                className="px-2.5 py-1.5 bg-success hover:bg-success/90 text-accent-on rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap shadow"
               >
                 <Wrench className="w-3.5 h-3.5" />
                 {isRepairing ? "복구 중..." : `🔧 미반영 ${auditSummary.lost}건 즉시 복구`}
@@ -3541,7 +3544,7 @@ export default function MultiAppStressTestConsole({
               disabled={allJournals.length === 0 || isExportingReport}
               className="px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
             >
-              <FileJson className="w-3.5 h-3.5 text-sky-400" />
+              <FileJson className="w-3.5 h-3.5 text-accent" />
               JSON
             </button>
             <button
@@ -3549,13 +3552,13 @@ export default function MultiAppStressTestConsole({
               disabled={allJournals.length === 0 || isExportingReport}
               className="px-2.5 py-1.5 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-success" />
               CSV
             </button>
             <button
               onClick={handleCleanupStressTestData}
               disabled={isCleaningUp}
-              className="px-2.5 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1.5 bg-danger/15 hover:bg-danger/25 border border-danger/30 text-danger rounded-lg text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
               title="신규 [STRESS-ROW-*] 행 삭제 · 수정된 원본 셀 100% 초기값 복원 · 저널 초기화"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -3586,12 +3589,12 @@ export default function MultiAppStressTestConsole({
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-brand-on-surface">{meta.title}</span>
                     {isCurrentWindow && (
-                      <span className="px-1.5 py-0.2 rounded bg-brand-primary/20 text-[10px] font-bold text-brand-primary">
+                      <span className="px-1.5 py-0.2 rounded bg-brand-primary/20 type-caption font-bold text-brand-primary">
                         현재 창
                       </span>
                     )}
                   </div>
-                  <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                  <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                     {meta.roleDesc}
                   </div>
                 </div>
@@ -3599,7 +3602,7 @@ export default function MultiAppStressTestConsole({
                   <div className="text-xs font-bold text-brand-on-surface">
                     {slotEntries.length}건
                   </div>
-                  <div className="text-[10px] text-brand-on-surface-variant">
+                  <div className="type-caption text-brand-on-surface-variant">
                     {lastOp ? `v${lastOp.committedVersion} · ${new Date(lastOp.timestamp).toLocaleTimeString()}` : "대기 중"}
                   </div>
                 </div>
@@ -3614,12 +3617,12 @@ export default function MultiAppStressTestConsole({
         <div
           className={`px-3 py-2 rounded-lg border text-xs flex items-center justify-between gap-3 ${
             statusBanner.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              ? "bg-success/10 border-success/30 text-success"
               : statusBanner.type === "error"
-              ? "bg-rose-500/10 border-rose-500/30 text-rose-300"
+              ? "bg-danger/10 border-danger/30 text-danger"
               : statusBanner.type === "warning"
-              ? "bg-amber-500/10 border-amber-500/30 text-amber-300"
-              : "bg-sky-500/10 border-sky-500/30 text-sky-300"
+              ? "bg-warning/10 border-warning/30 text-warning"
+              : "bg-accent/10 border-accent/30 text-accent"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -3634,7 +3637,7 @@ export default function MultiAppStressTestConsole({
           </div>
           <button
             onClick={() => setStatusBanner(null)}
-            className="text-[11px] opacity-75 hover:opacity-100 cursor-pointer shrink-0"
+            className="type-caption opacity-75 hover:opacity-100 cursor-pointer shrink-0"
           >
             닫기
           </button>
@@ -3649,10 +3652,10 @@ export default function MultiAppStressTestConsole({
             {/* Header + Session Path */}
             <div className="flex items-center justify-between border-b border-brand-outline-variant pb-2">
               <h4 className="text-xs font-bold text-brand-on-surface flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <Zap className="w-3.5 h-3.5 text-warning" />
                 스트레스 실행 제어
               </h4>
-              <span className="text-[10px] font-mono text-brand-on-surface-variant truncate max-w-[260px]">
+              <span className="type-caption font-mono tabular-nums text-brand-on-surface-variant truncate max-w-[260px]">
                 ID: <strong className="text-brand-primary">{sessionStreamId}</strong> ·{" "}
                 {dbPath ? dbPath.split(/[\\/]/).pop() : "workspace_active.json"}
               </span>
@@ -3661,8 +3664,8 @@ export default function MultiAppStressTestConsole({
             {/* Scope Mode Toggle + Coverage Badges */}
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-brand-on-surface">검수 범위 모드</span>
-                <span className="text-[10px] font-mono text-brand-primary font-semibold">
+                <span className="type-caption font-bold text-brand-on-surface">검수 범위 모드</span>
+                <span className="type-caption font-mono tabular-nums text-brand-primary font-semibold">
                   {stressScopeMode === "FULL_RANDOM"
                     ? "전 탭 · 원본 전 행 · 전 컬럼 (정리 시 100% 복원)"
                     : "신규 행 · 상위 일부 셀 격리"}
@@ -3679,13 +3682,13 @@ export default function MultiAppStressTestConsole({
                       : "bg-brand-surface border-brand-outline-variant text-brand-on-surface-variant hover:border-brand-outline"
                   }`}
                 >
-                  <div className="text-[11px] font-bold flex items-center justify-between">
+                  <div className="type-caption font-bold flex items-center justify-between">
                     <span>🌐 전체 범위 풀 랜덤</span>
                     {stressScopeMode === "FULL_RANDOM" && (
-                      <span className="text-[9px] text-brand-primary font-mono">ON</span>
+                      <span className="type-caption text-brand-primary font-mono tabular-nums">ON</span>
                     )}
                   </div>
-                  <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                  <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                     전 탭·원본 전 행·벌크 15개·선가 전체
                   </div>
                 </button>
@@ -3695,22 +3698,22 @@ export default function MultiAppStressTestConsole({
                   onClick={() => handleSelectScopeMode("ISOLATED_SAFE")}
                   className={`px-2.5 py-1.5 rounded border text-left transition-all cursor-pointer ${
                     stressScopeMode === "ISOLATED_SAFE"
-                      ? "bg-amber-500/15 border-amber-500/50 text-brand-on-surface"
+                      ? "bg-warning/15 border-warning/50 text-brand-on-surface"
                       : "bg-brand-surface border-brand-outline-variant text-brand-on-surface-variant hover:border-brand-outline"
                   }`}
                 >
-                  <div className="text-[11px] font-bold flex items-center justify-between">
+                  <div className="type-caption font-bold flex items-center justify-between">
                     <span>🛡️ 제한 범위 안전 격리</span>
                     {stressScopeMode === "ISOLATED_SAFE" && (
-                      <span className="text-[9px] text-amber-400 font-mono">ON</span>
+                      <span className="type-caption text-warning font-mono tabular-nums">ON</span>
                     )}
                   </div>
-                  <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                  <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                     신규 행 및 상위 일부 행·지정 컬럼 제한
                   </div>
                 </button>
               </div>
-              <div className="pt-1.5 border-t border-brand-outline-variant/60 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-brand-on-surface-variant">
+              <div className="pt-1.5 border-t border-brand-outline-variant/60 flex flex-wrap items-center justify-between gap-1.5 type-caption font-mono tabular-nums text-brand-on-surface-variant">
                 <span>
                   커버리지 ▸ 탭 <strong className="text-brand-on-surface">{coverageStats.tabsCount}</strong>
                 </span>
@@ -3718,8 +3721,8 @@ export default function MultiAppStressTestConsole({
                   벌크탭 <strong className="text-brand-on-surface">{coverageStats.bulkSubTabsCount}</strong>/15
                 </span>
                 <span>
-                  원본행 <strong className="text-emerald-400">{coverageStats.originalRowsCount}</strong> · 신규행{" "}
-                  <strong className="text-sky-400">{coverageStats.stressRowsCount}</strong>
+                  원본행 <strong className="text-success">{coverageStats.originalRowsCount}</strong> · 신규행{" "}
+                  <strong className="text-accent">{coverageStats.stressRowsCount}</strong>
                 </span>
                 <span>
                   컬럼 <strong className="text-brand-on-surface">{coverageStats.colsCount}</strong>
@@ -3730,7 +3733,7 @@ export default function MultiAppStressTestConsole({
             {/* 4-Column Compact Execution Parameters */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
-                <label className="block text-[10px] font-medium text-brand-on-surface-variant mb-0.5">
+                <label className="block type-caption font-medium text-brand-on-surface-variant mb-0.5">
                   창 인스턴스
                 </label>
                 <select
@@ -3746,7 +3749,7 @@ export default function MultiAppStressTestConsole({
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium text-brand-on-surface-variant mb-0.5">
+                <label className="block type-caption font-medium text-brand-on-surface-variant mb-0.5">
                   목표 횟수
                 </label>
                 <select
@@ -3764,7 +3767,7 @@ export default function MultiAppStressTestConsole({
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium text-brand-on-surface-variant mb-0.5">
+                <label className="block type-caption font-medium text-brand-on-surface-variant mb-0.5">
                   최소 주기(ms)
                 </label>
                 <input
@@ -3780,7 +3783,7 @@ export default function MultiAppStressTestConsole({
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium text-brand-on-surface-variant mb-0.5">
+                <label className="block type-caption font-medium text-brand-on-surface-variant mb-0.5">
                   최대 주기(ms)
                 </label>
                 <input
@@ -3800,9 +3803,9 @@ export default function MultiAppStressTestConsole({
 
             {/* Compact Scenario Matrix (2-column grid for space efficiency) */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-brand-on-surface-variant">
+              <div className="flex items-center justify-between type-caption font-semibold text-brand-on-surface-variant">
                 <span>검수 시나리오 선택</span>
-                <span className="text-[10px] font-mono">멱등 커밋 · 스키마 정합성 보호</span>
+                <span className="type-caption font-mono tabular-nums">멱등 커밋 · 스키마 정합성 보호</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {(Object.keys(SCENARIO_META) as StressScenarioType[]).map((sKey, idx) => {
@@ -3833,14 +3836,14 @@ export default function MultiAppStressTestConsole({
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[11px] font-bold text-brand-on-surface truncate">
+                          <span className="type-caption font-bold text-brand-on-surface truncate">
                             {sMeta.label}
                           </span>
-                          <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-brand-surface-high text-brand-on-surface-variant shrink-0">
+                          <span className="type-caption font-mono tabular-nums px-1 py-0.2 rounded bg-brand-surface-high text-brand-on-surface-variant shrink-0">
                             {sMeta.targetTabLabel}
                           </span>
                         </div>
-                        <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                        <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                           {sMeta.desc}
                         </div>
                       </div>
@@ -3878,7 +3881,7 @@ export default function MultiAppStressTestConsole({
                     "info"
                   );
                 }}
-                className="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-3 bg-success hover:bg-success/90 text-accent-on rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 {appId} 스트레스 시작
@@ -3905,7 +3908,7 @@ export default function MultiAppStressTestConsole({
                   showBanner(`${appId} 스트레스 중지 완료 (잔여 타이머 차단됨)`, "warning");
                   await runAuditRef.current();
                 }}
-                className="flex-1 py-2 px-3 bg-rose-600 hover:bg-rose-500 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-3 bg-danger hover:bg-danger/90 text-accent-on rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Square className="w-3.5 h-3.5" />
                 중지 ({completedOpsCount}
@@ -3929,19 +3932,19 @@ export default function MultiAppStressTestConsole({
           <div className="space-y-3">
             <div className="flex items-center justify-between border-b border-brand-outline-variant pb-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
+                <Activity className="w-3.5 h-3.5 text-success" />
                 <h4 className="text-xs font-bold text-brand-on-surface">
                   실시간 무결성 · 병합 · 지연 텔레메트리
                 </h4>
-                <span className="text-[10px] font-mono text-brand-on-surface-variant">
+                <span className="type-caption font-mono tabular-nums text-brand-on-surface-variant">
                   대조: {lastAuditTime ? new Date(lastAuditTime).toLocaleTimeString() : "실시간"} · RAM v{currentVersion} / DISK v{lastObservedDiskVersion}
                 </span>
               </div>
               <div className="font-mono tabular-nums flex items-center gap-1.5">
-                <span className="text-[11px] text-brand-on-surface-variant">보존율</span>
+                <span className="type-caption text-brand-on-surface-variant">보존율</span>
                 <span
                   className={`text-sm font-bold ${
-                    auditSummary.lost === 0 ? "text-emerald-400" : "text-rose-400"
+                    auditSummary.lost === 0 ? "text-success" : "text-danger"
                   }`}
                 >
                   {auditSummary.integrityRate}%
@@ -3952,45 +3955,45 @@ export default function MultiAppStressTestConsole({
             {/* 4 Primary Integrity Counters (Compact Cards) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-                <div className="text-[10px] text-brand-on-surface-variant">3-App 누적 작업</div>
+                <div className="type-caption text-brand-on-surface-variant">3-App 누적 작업</div>
                 <div className="text-lg font-bold font-mono tabular-nums text-brand-on-surface">
                   {allJournals.length}건
                 </div>
-                <div className="text-[10px] text-brand-on-surface-variant font-mono tabular-nums">
+                <div className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
                   A1:{(journalsByApp["APP-1"] || []).length} · A2:{(journalsByApp["APP-2"] || []).length} · A3:{(journalsByApp["APP-3"] || []).length}
                 </div>
               </div>
 
               <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-                <div className="text-[10px] text-brand-on-surface-variant">디스크 실물 일치</div>
-                <div className="text-lg font-bold font-mono tabular-nums text-emerald-400">
+                <div className="type-caption text-brand-on-surface-variant">디스크 실물 일치</div>
+                <div className="text-lg font-bold font-mono tabular-nums text-success">
                   {auditSummary.verified}건
                 </div>
-                <div className="text-[10px] text-brand-on-surface-variant font-mono tabular-nums">
+                <div className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
                   후속 갱신: {auditSummary.superseded}건
                 </div>
               </div>
 
               <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-                <div className="text-[10px] text-brand-on-surface-variant">미반영 / 유실</div>
+                <div className="type-caption text-brand-on-surface-variant">미반영 / 유실</div>
                 <div
                   className={`text-lg font-bold font-mono tabular-nums ${
-                    auditSummary.lost === 0 ? "text-emerald-400" : "text-rose-400"
+                    auditSummary.lost === 0 ? "text-success" : "text-danger"
                   }`}
                 >
                   {auditSummary.lost}건
                 </div>
-                <div className="text-[10px] text-brand-on-surface-variant">
+                <div className="type-caption text-brand-on-surface-variant">
                   {auditSummary.lost === 0 ? "유실 없음 (정상)" : "상단 [즉시 복구] 가능"}
                 </div>
               </div>
 
               <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-                <div className="text-[10px] text-brand-on-surface-variant">3-Way 병합 / 재시도</div>
-                <div className="text-lg font-bold font-mono tabular-nums text-amber-400">
+                <div className="type-caption text-brand-on-surface-variant">3-Way 병합 / 재시도</div>
+                <div className="text-lg font-bold font-mono tabular-nums text-warning">
                   {conflictMergeCount}회
                 </div>
-                <div className="text-[10px] text-brand-on-surface-variant font-mono tabular-nums">
+                <div className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
                   경합 재시도: {lockRetryCount}회
                 </div>
               </div>
@@ -3999,14 +4002,14 @@ export default function MultiAppStressTestConsole({
             {/* 6 Root-Cause Classification Diagnostic Cards */}
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
               <div className="flex items-center justify-between mb-2">
-                <div className="text-[11px] font-bold text-brand-on-surface flex items-center gap-1.5">
-                  <Bug className="w-3.5 h-3.5 text-amber-400" />
+                <div className="type-caption font-bold text-brand-on-surface flex items-center gap-1.5">
+                  <Bug className="w-3.5 h-3.5 text-warning" />
                   6대 미저장·경합 원인 분류 (클릭 시 테이블 필터)
                 </div>
                 {filterCause !== "ALL" && (
                   <button
                     onClick={() => setFilterCause("ALL")}
-                    className="text-[10px] text-brand-primary hover:underline cursor-pointer"
+                    className="type-caption text-brand-primary hover:underline cursor-pointer"
                   >
                     필터 해제
                   </button>
@@ -4037,25 +4040,25 @@ export default function MultiAppStressTestConsole({
                         isSelected
                           ? "ring-1 ring-brand-primary bg-brand-surface-high border-brand-primary"
                           : count > 0
-                          ? "bg-rose-500/5 border-rose-500/30 hover:border-rose-400"
+                          ? "bg-danger/5 border-danger/30 hover:border-danger"
                           : "bg-brand-surface border-brand-outline-variant/60 opacity-75 hover:opacity-100"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-bold text-brand-on-surface truncate">
+                        <span className="type-caption font-bold text-brand-on-surface truncate">
                           {meta.badge}
                         </span>
                         <span
-                          className={`font-mono text-[11px] font-bold tabular-nums px-1.5 py-0.2 rounded ${
+                          className={`font-mono type-caption font-bold tabular-nums px-1.5 py-0.2 rounded ${
                             count > 0
-                              ? "bg-rose-500/20 text-rose-300"
+                              ? "bg-danger/20 text-danger"
                               : "bg-brand-surface-high text-brand-on-surface-variant"
                           }`}
                         >
                           {count}건
                         </span>
                       </div>
-                      <div className="text-[10px] text-brand-on-surface-variant truncate mt-0.5">
+                      <div className="type-caption text-brand-on-surface-variant truncate mt-0.5">
                         {meta.shortDesc}
                       </div>
                     </button>
@@ -4068,41 +4071,41 @@ export default function MultiAppStressTestConsole({
           {/* Storage Latency & App Runtime Health Strip (Single Dense Row) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant flex items-center justify-between gap-2">
-              <div className="text-[11px] font-semibold text-brand-on-surface flex items-center gap-1 shrink-0">
-                <Clock className="w-3.5 h-3.5 text-sky-400" />
+              <div className="type-caption font-semibold text-brand-on-surface flex items-center gap-1 shrink-0">
+                <Clock className="w-3.5 h-3.5 text-accent" />
                 저장 지연
               </div>
               <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
                 <span>
-                  <span className="text-[10px] text-brand-on-surface-variant mr-1">Avg</span>
+                  <span className="type-caption text-brand-on-surface-variant mr-1">Avg</span>
                   <strong>{latencyStats.avg}ms</strong>
                 </span>
                 <span>
-                  <span className="text-[10px] text-brand-on-surface-variant mr-1">P95</span>
-                  <strong className="text-sky-400">{latencyStats.p95}ms</strong>
+                  <span className="type-caption text-brand-on-surface-variant mr-1">P95</span>
+                  <strong className="text-accent">{latencyStats.p95}ms</strong>
                 </span>
                 <span>
-                  <span className="text-[10px] text-brand-on-surface-variant mr-1">Max</span>
-                  <strong className="text-amber-400">{latencyStats.max}ms</strong>
+                  <span className="type-caption text-brand-on-surface-variant mr-1">Max</span>
+                  <strong className="text-warning">{latencyStats.max}ms</strong>
                 </span>
               </div>
             </div>
 
             <div className="px-3 py-2 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant flex items-center justify-between gap-2">
-              <div className="text-[11px] font-semibold text-brand-on-surface flex items-center gap-1 shrink-0">
-                <Cpu className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="type-caption font-semibold text-brand-on-surface flex items-center gap-1 shrink-0">
+                <Cpu className="w-3.5 h-3.5 text-success" />
                 런타임 상태
               </div>
               <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
-                <span className="text-emerald-400 font-bold">{fps} FPS</span>
+                <span className="text-success font-bold">{fps} FPS</span>
                 <span>
-                  <span className="text-[10px] text-brand-on-surface-variant mr-1">Lag</span>
-                  <strong className={eventLoopLagMs < 100 ? "text-brand-on-surface" : "text-amber-400"}>
+                  <span className="type-caption text-brand-on-surface-variant mr-1">Lag</span>
+                  <strong className={eventLoopLagMs < 100 ? "text-brand-on-surface" : "text-warning"}>
                     {eventLoopLagMs}ms
                   </strong>
                 </span>
                 <span>
-                  <span className="text-[10px] text-brand-on-surface-variant mr-1">Heap</span>
+                  <span className="type-caption text-brand-on-surface-variant mr-1">Heap</span>
                   <strong>{heapUsedMb !== null ? `${heapUsedMb}MB` : "OK"}</strong>
                 </span>
               </div>
@@ -4112,25 +4115,25 @@ export default function MultiAppStressTestConsole({
       </div>
 
       {/* Compact AI Studio Diagnostic Summary & Drift Bar */}
-      <div className="bg-brand-surface border border-sky-500/40 rounded-xl p-3.5 space-y-2.5">
+      <div className="bg-brand-surface border border-accent/40 rounded-xl p-3.5 space-y-2.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <Terminal className="w-4 h-4 text-sky-400 shrink-0" />
+            <Terminal className="w-4 h-4 text-accent shrink-0" />
             <h4 className="text-xs font-bold text-brand-on-surface">
               AI Studio 전달용 핵심 진단 요약
             </h4>
-            <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 rounded bg-accent/15 border border-accent/30 text-accent type-caption font-mono tabular-nums font-bold">
               {aiBriefingMode === "compact"
                 ? `핵심 요약 (${activeAiBriefingLineCount}줄)`
                 : `상세 포렌식 (${activeAiBriefingLineCount}줄)`}
             </span>
-            <span className="text-[11px] text-brand-on-surface-variant font-mono">
+            <span className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
               · 종료후 자체추가:{" "}
-              <strong className="text-emerald-400">
+              <strong className="text-success">
                 {postStopDriftStats ? `${postStopDriftStats.myAppDelta}건` : "0건"}
               </strong>{" "}
               (좀비차단 {zombieOpsBlockedCount}건) · 타앱추가:{" "}
-              <strong className="text-sky-400">
+              <strong className="text-accent">
                 {postStopDriftStats ? `+${postStopDriftStats.otherAppsDelta}건` : "0건"}
               </strong>
             </span>
@@ -4141,9 +4144,9 @@ export default function MultiAppStressTestConsole({
               <button
                 type="button"
                 onClick={() => setAiBriefingMode("compact")}
-                className={`px-2 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded type-caption font-bold cursor-pointer transition-colors ${
                   aiBriefingMode === "compact"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-accent text-accent-on"
                     : "text-brand-on-surface-variant hover:text-brand-on-surface"
                 }`}
               >
@@ -4152,9 +4155,9 @@ export default function MultiAppStressTestConsole({
               <button
                 type="button"
                 onClick={() => setAiBriefingMode("detailed")}
-                className={`px-2 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded type-caption font-bold cursor-pointer transition-colors ${
                   aiBriefingMode === "detailed"
-                    ? "bg-sky-600 text-white"
+                    ? "bg-accent text-accent-on"
                     : "text-brand-on-surface-variant hover:text-brand-on-surface"
                 }`}
               >
@@ -4165,9 +4168,9 @@ export default function MultiAppStressTestConsole({
             <button
               type="button"
               onClick={() => setFreezeAuditOnStop((prev) => !prev)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 border cursor-pointer transition-all ${
+              className={`px-2.5 py-1 rounded-lg type-caption font-bold flex items-center gap-1 border cursor-pointer transition-all ${
                 freezeAuditOnStop
-                  ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
+                  ? "bg-warning/20 border-warning/50 text-warning"
                   : "bg-brand-surface-high border-brand-outline-variant text-brand-on-surface hover:bg-brand-surface-highest"
               }`}
               title="타 앱 실행 중에도 현재 화면의 대조 숫자를 고정"
@@ -4188,7 +4191,7 @@ export default function MultiAppStressTestConsole({
             <button
               type="button"
               onClick={handleCopyAiStudioPrompt}
-              className="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer shadow transition-all"
+              className="px-3 py-1 bg-accent hover:bg-accent/90 text-accent-on rounded-lg type-caption font-bold flex items-center gap-1 cursor-pointer shadow transition-all"
             >
               <Copy className="w-3 h-3" />
               {copiedAiPrompt ? "✅ 복사됨" : "📋 요약 복사"}
@@ -4197,7 +4200,7 @@ export default function MultiAppStressTestConsole({
             <button
               type="button"
               onClick={() => setShowAiStudioBriefing((prev) => !prev)}
-              className="px-2.5 py-1 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 bg-brand-surface-high hover:bg-brand-surface-highest border border-brand-outline-variant text-brand-on-surface rounded-lg type-caption font-semibold flex items-center gap-1 cursor-pointer"
             >
               {showAiStudioBriefing ? (
                 <>
@@ -4224,8 +4227,8 @@ export default function MultiAppStressTestConsole({
                 : 12
             }
             onClick={(e) => (e.target as HTMLTextAreaElement).select()}
-            className={`w-full font-mono leading-snug bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-2.5 text-brand-on-surface focus:outline-none focus:border-sky-400 ${
-              aiBriefingMode === "compact" ? "text-xs" : "text-[11px]"
+            className={`w-full font-mono tabular-nums leading-snug bg-brand-surface-lowest border border-brand-outline-variant rounded-lg p-2.5 text-brand-on-surface focus:outline-none focus:border-accent ${
+              aiBriefingMode === "compact" ? "text-xs" : "type-caption"
             }`}
           />
         )}
@@ -4236,23 +4239,23 @@ export default function MultiAppStressTestConsole({
         <div className="bg-brand-surface border-2 border-brand-primary/50 rounded-xl p-3.5 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-brand-outline-variant pb-2.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <Bug className="w-4 h-4 text-amber-400 shrink-0" />
+              <Bug className="w-4 h-4 text-warning shrink-0" />
               <span className="text-xs font-bold text-brand-on-surface">
-                인스펙터 ▸ <code className="font-mono text-brand-primary">{selectedDebugEntry.opId}</code>
+                인스펙터 ▸ <code className="font-mono tabular-nums text-brand-primary">{selectedDebugEntry.opId}</code>
               </span>
               <span
-                className={`px-2 py-0.5 rounded border text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded border type-caption font-bold ${
                   ROOT_CAUSE_META[selectedDebugEntry.rootCauseCode]?.colorClass
                 }`}
               >
                 {ROOT_CAUSE_META[selectedDebugEntry.rootCauseCode]?.badge}
               </span>
               {selectedDebugEntry.diskValueOwnerTag && (
-                <span className="px-2 py-0.5 rounded bg-brand-surface-high border border-brand-outline-variant text-[10px] font-mono text-brand-on-surface">
+                <span className="px-2 py-0.5 rounded bg-brand-surface-high border border-brand-outline-variant type-caption font-mono tabular-nums text-brand-on-surface">
                   점유: {selectedDebugEntry.diskValueOwnerTag}
                 </span>
               )}
-              <span className="text-[11px] text-brand-on-surface-variant font-mono">
+              <span className="type-caption text-brand-on-surface-variant font-mono tabular-nums">
                 · {selectedDebugEntry.appId} · {SCENARIO_META[selectedDebugEntry.scenario]?.label} ·{" "}
                 {selectedDebugEntry.tabId}
                 {selectedDebugEntry.subTabId ? `(${selectedDebugEntry.subTabId})` : ""} ▸{" "}
@@ -4265,7 +4268,7 @@ export default function MultiAppStressTestConsole({
                 <button
                   onClick={() => handleAutoRepairLostEntries([selectedDebugEntry])}
                   disabled={isRepairing}
-                  className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 bg-success hover:bg-success/90 text-accent-on rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Wrench className="w-3 h-3" />
                   즉시 재반영
@@ -4283,31 +4286,31 @@ export default function MultiAppStressTestConsole({
           {/* 3-Way Value Comparison Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-              <div className="text-[10px] font-semibold text-brand-on-surface-variant mb-1">
+              <div className="type-caption font-semibold text-brand-on-surface-variant mb-1">
                 ① 저널 기대값 (Expected)
               </div>
-              <div className="font-mono text-xs font-bold text-brand-on-surface break-all bg-brand-surface p-1.5 rounded border border-brand-outline-variant/60">
+              <div className="font-mono tabular-nums text-xs font-bold text-brand-on-surface break-all bg-brand-surface p-1.5 rounded border border-brand-outline-variant/60">
                 {selectedDebugEntry.expectedValue}
               </div>
-              <div className="text-[10px] text-brand-on-surface-variant mt-1 font-mono truncate">
+              <div className="type-caption text-brand-on-surface-variant mt-1 font-mono tabular-nums truncate">
                 이전 원본값: {selectedDebugEntry.originalValue || "(신규 행)"}
               </div>
             </div>
 
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-              <div className="text-[10px] font-semibold text-brand-on-surface-variant mb-1">
+              <div className="type-caption font-semibold text-brand-on-surface-variant mb-1">
                 ② 현재 창 RAM 값 (Live RAM)
               </div>
               <div
-                className={`font-mono text-xs font-bold break-all bg-brand-surface p-1.5 rounded border ${
+                className={`font-mono tabular-nums text-xs font-bold break-all bg-brand-surface p-1.5 rounded border ${
                   selectedDebugEntry.actualRamValue === selectedDebugEntry.expectedValue
-                    ? "text-emerald-400 border-emerald-500/30"
-                    : "text-amber-300 border-amber-500/30"
+                    ? "text-success border-success/30"
+                    : "text-warning border-warning/30"
                 }`}
               >
                 {selectedDebugEntry.actualRamValue}
               </div>
-              <div className="text-[10px] text-brand-on-surface-variant mt-1">
+              <div className="type-caption text-brand-on-surface-variant mt-1">
                 {selectedDebugEntry.actualRamValue === selectedDebugEntry.expectedValue
                   ? "RAM 기대값 일치"
                   : "타 버전 값으로 갱신됨"}
@@ -4315,21 +4318,21 @@ export default function MultiAppStressTestConsole({
             </div>
 
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant">
-              <div className="text-[10px] font-semibold text-brand-on-surface-variant mb-1">
+              <div className="type-caption font-semibold text-brand-on-surface-variant mb-1">
                 ③ 서버 디스크 값 (JSON)
               </div>
               <div
-                className={`font-mono text-xs font-bold break-all bg-brand-surface p-1.5 rounded border ${
+                className={`font-mono tabular-nums text-xs font-bold break-all bg-brand-surface p-1.5 rounded border ${
                   selectedDebugEntry.auditStatus === "VERIFIED_MATCH"
-                    ? "text-emerald-400 border-emerald-500/30"
+                    ? "text-success border-success/30"
                     : selectedDebugEntry.auditStatus === "SUPERSEDED_BY_NEWER_OP"
-                    ? "text-sky-400 border-sky-500/30"
-                    : "text-rose-400 border-rose-500/30"
+                    ? "text-accent border-accent/30"
+                    : "text-danger border-danger/30"
                 }`}
               >
                 {selectedDebugEntry.actualDiskValue}
               </div>
-              <div className="text-[10px] text-brand-on-surface-variant mt-1 font-mono">
+              <div className="type-caption text-brand-on-surface-variant mt-1 font-mono tabular-nums">
                 v{selectedDebugEntry.baseVersion ?? "-"} ➔ v{selectedDebugEntry.committedVersion} (
                 {selectedDebugEntry.latencyMs}ms · 재시도 {selectedDebugEntry.retryCount ?? 0}회)
               </div>
@@ -4347,12 +4350,12 @@ export default function MultiAppStressTestConsole({
                 </span>
               </div>
               {selectedDebugEntry.errorMessage && (
-                <div className="font-mono text-[11px] text-rose-300 break-all">
+                <div className="font-mono tabular-nums type-caption text-danger break-all">
                   Error: {selectedDebugEntry.errorMessage}
                 </div>
               )}
             </div>
-            <div className="text-[11px] text-emerald-300 font-medium shrink-0">
+            <div className="type-caption text-success font-medium shrink-0">
               💡 조치: {selectedDebugEntry.remediationAdvice}
             </div>
           </div>
@@ -4360,27 +4363,27 @@ export default function MultiAppStressTestConsole({
           {/* Attempt Traces & Suspected Overwriters */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 text-xs">
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant space-y-1.5">
-              <div className="font-bold text-brand-on-surface flex items-center justify-between text-[11px]">
+              <div className="font-bold text-brand-on-surface flex items-center justify-between type-caption">
                 <span>🔬 시도별 IPC 저장 & 리베이스 트레이스</span>
-                <span className="font-mono text-[10px] text-brand-on-surface-variant">
+                <span className="font-mono tabular-nums type-caption text-brand-on-surface-variant">
                   {(selectedDebugEntry.attemptTraces || []).length}회 시도
                 </span>
               </div>
               {!selectedDebugEntry.attemptTraces || selectedDebugEntry.attemptTraces.length === 0 ? (
-                <div className="text-[11px] text-brand-on-surface-variant py-1">
+                <div className="type-caption text-brand-on-surface-variant py-1">
                   기록된 시도 트레이스 없음
                 </div>
               ) : (
-                <div className="space-y-1 max-h-36 overflow-y-auto pr-1 font-mono text-[10px]">
+                <div className="space-y-1 max-h-36 overflow-y-auto pr-1 font-mono tabular-nums type-caption">
                   {selectedDebugEntry.attemptTraces.map((tr) => (
                     <div
                       key={tr.attempt}
                       className={`px-2 py-1 rounded border ${
                         tr.outcome === "SUCCESS"
-                          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                          ? "bg-success/10 border-success/30 text-success"
                           : tr.outcome === "VERSION_CONFLICT"
-                          ? "bg-amber-500/10 border-amber-500/30 text-amber-300"
-                          : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+                          ? "bg-warning/10 border-warning/30 text-warning"
+                          : "bg-danger/10 border-danger/30 text-danger"
                       }`}
                     >
                       <div className="flex items-center justify-between font-bold">
@@ -4400,7 +4403,7 @@ export default function MultiAppStressTestConsole({
                         {tr.rebaseError ? ` · 🚨${tr.rebaseError}` : ""}
                       </div>
                       {tr.rawError && (
-                        <div className="text-rose-200 truncate">↳ {tr.rawError}</div>
+                        <div className="text-danger truncate">↳ {tr.rawError}</div>
                       )}
                     </div>
                   ))}
@@ -4409,19 +4412,19 @@ export default function MultiAppStressTestConsole({
             </div>
 
             <div className="p-2.5 rounded-lg bg-brand-surface-lowest border border-brand-outline-variant space-y-1.5">
-              <div className="font-bold text-brand-on-surface flex items-center justify-between text-[11px]">
+              <div className="font-bold text-brand-on-surface flex items-center justify-between type-caption">
                 <span>⚔️ 직후 버전(v ~ v+3) 타 앱 경합 추적</span>
-                <span className="font-mono text-[10px] text-brand-on-surface-variant">
+                <span className="font-mono tabular-nums type-caption text-brand-on-surface-variant">
                   {(selectedDebugEntry.suspectedOverwriterOps || []).length}건 감지
                 </span>
               </div>
               {!selectedDebugEntry.suspectedOverwriterOps ||
               selectedDebugEntry.suspectedOverwriterOps.length === 0 ? (
-                <div className="text-[11px] text-brand-on-surface-variant py-1">
+                <div className="type-caption text-brand-on-surface-variant py-1">
                   직후 버전 경합 작업 없음
                 </div>
               ) : (
-                <div className="space-y-1 max-h-36 overflow-y-auto pr-1 font-mono text-[10px]">
+                <div className="space-y-1 max-h-36 overflow-y-auto pr-1 font-mono tabular-nums type-caption">
                   {selectedDebugEntry.suspectedOverwriterOps.map((ow) => (
                     <div
                       key={ow.opId}
@@ -4429,7 +4432,7 @@ export default function MultiAppStressTestConsole({
                     >
                       <span className="truncate">
                         <strong>{ow.appId}</strong> · {ow.opId}{" "}
-                        <span className={ow.sameTargetCell ? "text-sky-400" : "text-amber-300"}>
+                        <span className={ow.sameTargetCell ? "text-accent" : "text-warning"}>
                           ({ow.sameTargetCell ? "동일셀" : "타셀"})
                         </span>{" "}
                         · {ow.tabId}▸{ow.rowId}
@@ -4459,7 +4462,7 @@ export default function MultiAppStressTestConsole({
               <button
                 type="button"
                 onClick={() => setActiveBottomView("deep_debugger")}
-                className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+                className={`px-2 py-0.5 rounded type-caption font-bold cursor-pointer transition-colors ${
                   activeBottomView === "deep_debugger"
                     ? "bg-brand-primary text-brand-on-primary"
                     : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -4470,7 +4473,7 @@ export default function MultiAppStressTestConsole({
               <button
                 type="button"
                 onClick={() => setActiveBottomView("audit_table")}
-                className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+                className={`px-2 py-0.5 rounded type-caption font-bold cursor-pointer transition-colors ${
                   activeBottomView === "audit_table"
                     ? "bg-brand-primary text-brand-on-primary"
                     : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -4479,7 +4482,7 @@ export default function MultiAppStressTestConsole({
                 간략 뷰
               </button>
             </div>
-            <span className="text-[11px] text-brand-on-surface-variant">
+            <span className="type-caption text-brand-on-surface-variant">
               · 행 클릭 시 상세 인스펙터 열림
             </span>
           </div>
@@ -4491,7 +4494,7 @@ export default function MultiAppStressTestConsole({
                 <button
                   key={aid}
                   onClick={() => setFilterApp(aid)}
-                  className={`px-2 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer ${
+                  className={`px-2 py-1 rounded type-caption font-semibold transition-colors cursor-pointer ${
                     filterApp === aid
                       ? "bg-brand-primary text-brand-on-primary"
                       : "text-brand-on-surface-variant hover:text-brand-on-surface"
@@ -4505,7 +4508,7 @@ export default function MultiAppStressTestConsole({
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value as any)}
-              className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg px-2 py-1 text-[11px] text-brand-on-surface"
+              className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg px-2 py-1 type-caption text-brand-on-surface"
             >
               <option value="ALL">전체 상태 ({auditSummary.total})</option>
               <option value="DATA_LOSS_DETECTED">🚨 미반영 ({auditSummary.lost})</option>
@@ -4520,7 +4523,7 @@ export default function MultiAppStressTestConsole({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ID·행·값 검색..."
-                className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg pl-7 pr-2.5 py-1 text-[11px] text-brand-on-surface focus:outline-none focus:border-brand-primary w-40"
+                className="bg-brand-surface-lowest border border-brand-outline-variant rounded-lg pl-7 pr-2.5 py-1 type-caption text-brand-on-surface focus:outline-none focus:border-brand-primary w-40"
               />
             </div>
           </div>
@@ -4528,7 +4531,7 @@ export default function MultiAppStressTestConsole({
 
         <div className="max-h-[420px] overflow-y-auto">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-brand-surface-high text-brand-on-surface-variant sticky top-0 z-10 border-b border-brand-outline-variant text-[11px]">
+            <thead className="bg-brand-surface-high text-brand-on-surface-variant sticky top-0 z-10 border-b border-brand-outline-variant type-caption">
               <tr>
                 <th className="px-2.5 py-2 font-semibold whitespace-nowrap">시각 / 작업 ID</th>
                 <th className="px-2.5 py-2 font-semibold whitespace-nowrap">앱</th>
@@ -4566,12 +4569,12 @@ export default function MultiAppStressTestConsole({
                         isSelected
                           ? "bg-brand-primary/15"
                           : row.auditStatus === "DATA_LOSS_DETECTED"
-                          ? "bg-rose-500/5 hover:bg-rose-500/10"
+                          ? "bg-danger/5 hover:bg-danger/10"
                           : "hover:bg-brand-surface-high/60"
                       }`}
                     >
                       <td className="px-2.5 py-1.5 font-mono tabular-nums whitespace-nowrap">
-                        <div className="text-brand-on-surface font-semibold flex items-center gap-1 text-[11px]">
+                        <div className="text-brand-on-surface font-semibold flex items-center gap-1 type-caption">
                           <ChevronRight
                             className={`w-3 h-3 transition-transform ${
                               isSelected ? "rotate-90 text-brand-primary" : "opacity-40"
@@ -4579,21 +4582,21 @@ export default function MultiAppStressTestConsole({
                           />
                           {row.opId}
                         </div>
-                        <div className="text-[10px] text-brand-on-surface-variant pl-4">
+                        <div className="type-caption text-brand-on-surface-variant pl-4">
                           {new Date(row.timestamp).toLocaleTimeString()}
                         </div>
                       </td>
                       <td className="px-2.5 py-1.5 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[11px] text-brand-on-surface">
+                        <span className="font-mono tabular-nums font-bold type-caption text-brand-on-surface">
                           {row.appId}
                         </span>
                       </td>
                       <td className="px-2.5 py-1.5 max-w-[220px]">
-                        <div className="font-semibold text-[11px] text-brand-on-surface truncate">
+                        <div className="font-semibold type-caption text-brand-on-surface truncate">
                           {SCENARIO_META[row.scenario]?.label || row.scenario}
                         </div>
                         <div
-                          className="text-[10px] text-brand-on-surface-variant font-mono truncate"
+                          className="type-caption text-brand-on-surface-variant font-mono tabular-nums truncate"
                           title={`${row.tabId} ▸ ${row.rowId} (${row.colLabel})`}
                         >
                           {row.tabId}
@@ -4602,7 +4605,7 @@ export default function MultiAppStressTestConsole({
                       </td>
                       <td className="px-2.5 py-1.5 max-w-[160px]">
                         <div
-                          className="truncate font-mono text-[11px] text-brand-on-surface"
+                          className="truncate font-mono tabular-nums type-caption text-brand-on-surface"
                           title={row.expectedValue}
                         >
                           {row.expectedValue}
@@ -4611,10 +4614,10 @@ export default function MultiAppStressTestConsole({
                       {activeBottomView === "deep_debugger" && (
                         <td className="px-2.5 py-1.5 max-w-[150px]">
                           <div
-                            className={`truncate font-mono text-[11px] ${
+                            className={`truncate font-mono tabular-nums type-caption ${
                               row.actualRamValue === row.expectedValue
-                                ? "text-emerald-400"
-                                : "text-amber-300"
+                                ? "text-success"
+                                : "text-warning"
                             }`}
                             title={row.actualRamValue}
                           >
@@ -4624,11 +4627,11 @@ export default function MultiAppStressTestConsole({
                       )}
                       <td className="px-2.5 py-1.5 max-w-[160px]">
                         <div
-                          className={`truncate font-mono text-[11px] ${
+                          className={`truncate font-mono tabular-nums type-caption ${
                             row.auditStatus === "VERIFIED_MATCH"
-                              ? "text-emerald-400"
+                              ? "text-success"
                               : row.auditStatus === "DATA_LOSS_DETECTED"
-                              ? "text-rose-400 font-bold"
+                              ? "text-danger font-bold"
                               : "text-brand-on-surface-variant"
                           }`}
                           title={row.actualDiskValue}
@@ -4637,23 +4640,23 @@ export default function MultiAppStressTestConsole({
                         </div>
                       </td>
                       <td className="px-2.5 py-1.5 text-right font-mono tabular-nums whitespace-nowrap">
-                        <div className="font-bold text-[11px] text-brand-on-surface">
+                        <div className="font-bold type-caption text-brand-on-surface">
                           {row.baseVersion !== undefined ? `v${row.baseVersion}➔` : ""}v
                           {row.committedVersion}
                         </div>
-                        <div className="text-[10px] text-brand-on-surface-variant">
+                        <div className="type-caption text-brand-on-surface-variant">
                           {row.latencyMs}ms{row.hadConflictMerge ? " · 병합" : ""}
                         </div>
                       </td>
                       <td className="px-2.5 py-1.5 whitespace-nowrap">
                         {row.auditStatus === "VERIFIED_MATCH" ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-400 font-bold text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-success font-bold type-caption">
                             <CheckCircle2 className="w-3 h-3 shrink-0" />
                             일치
                           </span>
                         ) : row.auditStatus === "SUPERSEDED_BY_NEWER_OP" ? (
                           <span
-                            className="inline-flex items-center gap-1 text-sky-400 font-semibold text-[11px]"
+                            className="inline-flex items-center gap-1 text-accent font-semibold type-caption"
                             title={row.auditReason}
                           >
                             <GitMerge className="w-3 h-3 shrink-0" />
@@ -4661,14 +4664,14 @@ export default function MultiAppStressTestConsole({
                           </span>
                         ) : row.auditStatus === "DATA_LOSS_DETECTED" ? (
                           <span
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[10px] font-bold ${causeMeta.colorClass}`}
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border type-caption font-bold ${causeMeta.colorClass}`}
                             title={row.auditReason}
                           >
                             <XCircle className="w-3 h-3 shrink-0" />
                             {causeMeta.badge}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-brand-on-surface-variant text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-brand-on-surface-variant type-caption">
                             <Clock className="w-3 h-3 shrink-0" />
                             대기
                           </span>

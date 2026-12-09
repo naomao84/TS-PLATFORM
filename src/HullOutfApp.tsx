@@ -14,6 +14,8 @@ import { INITIAL_ASSIGNEES } from "./data";
 import { Assignee, Column, Requirement } from "./types";
 import ToastContainer from "./components/ToastContainer";
 import ComingSoonModal from "./components/ComingSoonModal";
+import { syncDocumentTheme } from "./utils/themeColorAdapter";
+import { syncDocumentDensity, useDocumentDensity } from "./shared/ui";
 
 function isBogusContainerPath(p?: string | null): boolean {
   if (!p || typeof p !== "string") return false;
@@ -199,13 +201,11 @@ export default function HullOutfApp() {
     [isEmbedded]
   );
 
-  // 테마 동기화
+  useDocumentDensity();
+
+  // 테마 동기화 (Dual-Sync: data-theme + .light-theme)
   useEffect(() => {
-    if (theme === "light") {
-      document.documentElement.classList.add("light-theme");
-    } else {
-      document.documentElement.classList.remove("light-theme");
-    }
+    syncDocumentTheme(theme === "light" ? "light" : "dark");
   }, [theme]);
 
   // 단독 실행 모드(Standalone)일 때 로컬 서버 또는 Tauri에서 데이터 로드
@@ -336,7 +336,14 @@ export default function HullOutfApp() {
       switch (data.type) {
         case "INIT_HULLOUTF_STATE":
         case "SYNC_HULLOUTF_STATE": {
-          if (data.theme) setTheme(data.theme);
+          if (data.theme) {
+            const nextTheme = data.theme === "light" ? "light" : "dark";
+            syncDocumentTheme(nextTheme);
+            setTheme(nextTheme);
+          }
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
           if (data.dbPath !== undefined) setDbPath(data.dbPath);
           if (data.tabId) setTabId(data.tabId);
           if (data.currentUser) setCurrentUser(data.currentUser);
@@ -381,7 +388,20 @@ export default function HullOutfApp() {
         }
 
         case "THEME_CHANGE":
-          if (data.theme) setTheme(data.theme);
+          if (data.theme) {
+            const nextTheme = data.theme === "light" ? "light" : "dark";
+            syncDocumentTheme(nextTheme);
+            setTheme(nextTheme);
+          }
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
+          break;
+
+        case "DENSITY_CHANGE":
+          if (data.density === "compact" || data.density === "comfortable") {
+            syncDocumentDensity(data.density);
+          }
           break;
 
         case "DB_PATH_CHANGE":
@@ -575,7 +595,7 @@ export default function HullOutfApp() {
   );
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-brand-surface text-brand-on-surface flex flex-col font-sans">
+    <div className="w-screen h-screen overflow-hidden bg-[var(--sys-surface-canvas)] text-[var(--sys-fg-primary)] flex flex-col font-sans">
       <div className="flex-1 overflow-auto p-1 flex flex-col min-h-0">
         <OutfittingContactsDashboard
           tabId={tabId}
