@@ -1,0 +1,101 @@
+                }
+                setContextMenuColId(null);
+              }}
+            >
+              <Edit2 className="w-3.5 h-3.5 text-brand-outline-variant" />
+              {selectedIds.length > 0 ? `선택 항목 데이터 일괄 입력 (${selectedIds.length}개)` : "데이터 일괄 입력 (전체)"}
+            </button>
+
+            {contextMenuColId === "status" && (
+              <div className="px-4 py-2 hover:bg-brand-surface flex flex-col gap-1 transition-colors group relative cursor-pointer text-brand-primary">
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5" />
+                  {selectedIds.length > 0 ? `선택 항목 상태 일괄 변경 (${selectedIds.length}개)` : "전체 상태 일괄 변경"}
+                </div>
+                <div className="absolute left-full top-0 ml-1 hidden group-hover:flex flex-col bg-[#2e3138] text-white rounded-lg shadow-2xl w-40 z-50 overflow-hidden border border-[#454a54]">
+                  <div className="px-3 py-1.5 bg-[#1e2025] text-brand-primary text-[10px] font-bold tracking-wider uppercase border-b border-[#454a54]">상태 일괄 적용</div>
+                  <button
+                    className="px-3 py-2 text-left hover:bg-white/10 text-xs font-semibold flex items-center gap-2 transition-colors"
+                    onClick={() => {
+                      setRequirements((prev) =>
+                        prev.map((req) => (selectedIds.length === 0 || selectedIds.includes(req.id)) ? { ...req, status: "TODO" } : req),
+                      );
+                      setContextMenuColId(null);
+                    }}
+                  >
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand-outline" />
+                    대기중
+                  </button>
+                  <button
+                    className="px-3 py-2 text-left hover:bg-white/10 text-xs font-semibold flex items-center gap-2 transition-colors"
+                    onClick={() => {
+                      setRequirements((prev) =>
+                        prev.map((req) => (selectedIds.length === 0 || selectedIds.includes(req.id)) ? { ...req, status: "IN_PROGRESS" } : req),
+                      );
+                      setContextMenuColId(null);
+                    }}
+                  >
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand-primary" />
+                    검토중
+                  </button>
+                  <button
+                    className="px-3 py-2 text-left hover:bg-white/10 text-xs font-semibold flex items-center gap-2 transition-colors"
+                    onClick={() => {
+                      setRequirements((prev) =>
+                        prev.map((req) => (selectedIds.length === 0 || selectedIds.includes(req.id)) ? { ...req, status: "DONE" } : req),
+                      );
+                      setContextMenuColId(null);
+                    }}
+                  >
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand-success" />
+                    검토완료
+                  </button>
+                </div>
+              </div>
+            )}
+            {contextMenuColId === "assignees" && (
+              <div className="px-4 py-2 hover:bg-brand-surface flex flex-col gap-1 transition-colors group relative cursor-pointer text-brand-primary">
+                <div className="flex items-center gap-2">
+                  <Users className="w-3.5 h-3.5" />
+                  {selectedIds.length > 0 ? `선택 항목 담당자 일괄 변경 (${selectedIds.length}개)` : "전체 담당자 일괄 변경"}
+                </div>
+                <div className="absolute left-full top-0 ml-1 hidden group-hover:flex flex-col bg-[#2e3138] text-white rounded-lg shadow-2xl w-52 z-50 overflow-hidden border border-[#454a54]">
+                  <div className="px-3 py-1.5 bg-[#1e2025] text-brand-primary text-[10px] font-bold tracking-wider uppercase border-b border-[#454a54]">담당자 일괄 배정 (덮어쓰기)</div>
+                  <div className="max-h-48 overflow-y-auto">
+                    {assigneesPool.map((member) => (
+                      <button
+                        key={member.id}
+                        className="w-full px-3 py-2 text-left hover:bg-white/10 text-xs font-semibold flex items-center gap-2 transition-colors"
+                        onClick={() => {
+                          setRequirements((prev) =>
+                            prev.map((req) => (selectedIds.length === 0 || selectedIds.includes(req.id)) ? { ...req, assignees: [member] } : req),
+                          );
+                          setContextMenuColId(null);
+                        }}
+                      >
+                        <div className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[9px] bg-white/5">
+                          {member.name.charAt(0)}
+                        </div>
+                        {member.name}
+                      </button>
+                    ))}
+                    <button
+                        className="w-full px-3 py-2 text-left hover:bg-white/10 text-xs font-semibold flex items-center gap-2 border-t border-white/10 transition-colors"
+                        onClick={() => {
+                          setRequirements((prev) =>
+                            prev.map((req) => (selectedIds.length === 0 || selectedIds.includes(req.id)) ? { ...req, assignees: [] } : req),
+                          );
+                          setContextMenuColId(null);
+                        }}
+                      >
+                        <div className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[9px] bg-white/5" />
+                        <span className="italic opacity-70">담당자 초기화 (비우기)</span>
+                      </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {contextMenuColId === "hierarchy_level" && (
+              <div className="px-4 py-2 hover:bg-brand-surface flex flex-col gap-1 transition-colors group relative cursor-pointer text-brand-primary">
+                <div className="flex items-center gap-2">

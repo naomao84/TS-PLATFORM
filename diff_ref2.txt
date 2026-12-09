@@ -1,0 +1,56 @@
+async fn check_ollama() -> Result<String, String> {
+    let host = if TcpStream::connect("127.0.0.1:11434").is_ok() {
+        "127.0.0.1:11434"
+    } else if TcpStream::connect("localhost:11434").is_ok() {
+        "localhost:11434"
+    } else {
+        let err = TcpStream::connect("127.0.0.1:11434").unwrap_err();
+        return Ok(format!("fail: TCP connect failed (127.0.0.1:11434) - {}", err));
+    };
+
+    let mut stream = match TcpStream::connect(host) {
+        Ok(s) => s,
+        Err(e) => return Ok(format!("fail: connect error ({})", e)),
+    };
+
+    let request = format!(
+        "GET /api/tags HTTP/1.0\r\n\
+         Host: {}\r\n\
+         Connection: close\r\n\
+         \r\n",
+        host
+    );
+
+    if let Err(e) = stream.write_all(request.as_bytes()) {
+        return Ok(format!("fail: write_all error ({})", e));
+    }
+
+    let mut response = String::new();
+    if let Err(e) = stream.read_to_string(&mut response) {
+        return Ok(format!("fail: read_to_string error ({})", e));
+    }
+
+    let parts: Vec<&str> = response.splitn(2, "\r\n\r\n").collect();
+    let body = if parts.len() == 2 { parts[1] } else { "" };
+    let json_start = body.find('{').unwrap_or(0);
+    let clean_body = &body[json_start..];
+
+    if response.contains("HTTP/1.1 200") || response.contains("HTTP/1.0 200") {
+        let mut models_info = String::new();
+        if let Ok(json) = serde_json::from_str::<serde_json::Value>(clean_body) {
+            if let Some(models) = json.get("models").and_then(|v| v.as_array()) {
+                let model_names: Vec<String> = models.iter().filter_map(|m| m.get("name").and_then(|n| n.as_str()).map(|s| s.to_string())).collect();
+                if !model_names.is_empty() {
+                    models_info = format!(" (Models: {})", model_names.join(", "));
+                } else {
+                    models_info = " (No models installed)".to_string();
+                }
+            }
+        }
+        Ok(format!("ok: {}{}", host, models_info))
+    } else {
+        let status_line = response.lines().next().unwrap_or("Empty Response");
+        Ok(format!("fail: Invalid HTTP status ({}) - Body: {:.100}", status_line, clean_body))
+    }
+}
+

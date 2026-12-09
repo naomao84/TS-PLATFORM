@@ -1,0 +1,41 @@
+{
+  "productName": "Business Requirements",
+  "version": "0.1.0",
+  "identifier": "com.business.requirements",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "node scripts/build_hulloutf.cjs --keep-dist-html",
+    "devUrl": "http://localhost:3000",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Business Requirements",
+        "width": 1280,
+        "height": 800,
+        "decorations": true,
+        "resizable": true,
+        "maximized": true,
+        "fullscreen": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

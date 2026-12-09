@@ -1,0 +1,146 @@
+                <div className="p-5 bg-brand-error/10 border border-brand-error/20 rounded-xl flex items-start gap-4">
+                  <AlertCircle className="w-6 h-6 flex-shrink-0 text-brand-error mt-0.5" />
+                  <div>
+                    <h3 className="font-semibold text-sm mb-1 text-brand-error">Error</h3>
+                    <p className="text-sm text-brand-error/80">{error}</p>
+                  </div>
+                </div>
+              )}
+              
+              {isProcessing && (
+                <div className="p-8 bg-brand-surface border border-brand-outline-variant rounded-xl flex flex-col space-y-8 animate-fade-slide-up">
+                  <div className="flex flex-col md:flex-row justify-between items-center pb-4 border-b border-brand-outline-variant">
+                    <div>
+                      <h2 className="text-lg font-bold text-brand-on-surface flex items-center gap-2">
+                        <Loader2 className="w-5 h-5 text-brand-primary animate-spin" />
+                        문서 구조 정합성 검증 및 추출 중
+                      </h2>
+                      <p className="text-sm text-brand-on-surface-variant mt-1">AI가 문서 구조를 해체하고 검증합니다.</p>
+                    </div>
+                    <div className="text-right mt-4 md:mt-0">
+                      <div className="text-3xl font-mono text-brand-primary font-bold">
+                        {Math.floor((processingProgress?.current || 0))} <span className="text-lg text-brand-on-surface-variant">%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    {/* 정합성 원장 패널 */}
+                    <div className="bg-brand-surface-high border border-brand-outline-variant rounded-lg p-5">
+                      <h3 className="text-sm font-bold text-brand-on-surface mb-4">정합성 원장 (Ledger)</h3>
+                      
+                      <div className="space-y-3 font-mono text-sm">
+                        <div className="flex justify-between items-center text-brand-on-surface font-semibold bg-brand-surface p-2 rounded">
+                          <span>총 원문(Raw) 문자수</span>
+                          <span>{pipelineState.ledger.raw.toLocaleString()}</span>
+                        </div>
+                        
+                        <div className="pl-4 space-y-2 text-brand-on-surface-variant border-l-2 border-brand-outline-variant">
+                          <div className="flex justify-between items-center">
+                            <span><span className="text-brand-success mr-2">(+)</span>본문 (Body)</span>
+                            <span>{pipelineState.ledger.body.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span><span className="text-brand-success mr-2">(+)</span>표 (Table)</span>
+                            <span>{pipelineState.ledger.table.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span><span className="text-brand-success mr-2">(+)</span>캡션 (Caption)</span>
+                            <span>{pipelineState.ledger.caption.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span><span className="text-brand-error mr-2">(-)</span>머리말/꼬리말</span>
+                            <span>{pipelineState.ledger.header_footer.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span><span className="text-brand-error mr-2">(-)</span>페이지 번호</span>
+                            <span>{pipelineState.ledger.page_number.toLocaleString()}</span>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center pt-3 border-t border-brand-outline-variant font-bold">
+                          <span>미분류 (Unknown) 누수</span>
+                          <span className={pipelineState.ledger.unknown > 0 ? "text-brand-error" : "text-brand-success"}>
+                            {pipelineState.ledger.unknown.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 진행 상황 및 스테퍼 */}
+                    <div className="space-y-6">
+                      <div className="bg-brand-surface-high border border-brand-outline-variant rounded-lg p-5">
+                        <h3 className="text-sm font-bold text-brand-on-surface mb-3">진행 단계</h3>
+                        <div className="relative pt-1">
+                          <div className="overflow-hidden h-2 mb-4 text-xs flex rounded bg-brand-surface-highest">
+                            <div style={{ width: `${Math.floor(processingProgress?.current || 0)}%` }} className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-brand-primary transition-all duration-300"></div>
+                          </div>
+                        </div>
+                        <div className="text-sm font-medium text-brand-primary animate-pulse flex items-center justify-between">
+                          <span>[{pipelineState.phase}] {pipelineState.title}</span>
+                          <span className="text-brand-on-surface-variant text-xs">{processingProgress?.current}%</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-brand-surface-high border border-brand-outline-variant rounded-lg p-5">
+                        <h3 className="text-sm font-bold text-brand-on-surface mb-3">구조 파편 집계</h3>
+                        <div className="grid grid-cols-3 gap-3 text-center">
+                          <div className="bg-brand-surface p-2 rounded border border-brand-outline-variant">
+                            <div className="text-xs text-brand-on-surface-variant mb-1">장/절/항</div>
+                            <div className="font-mono text-brand-on-surface font-bold">{(pipelineState.counters.chapter + pipelineState.counters.section + pipelineState.counters.subsection).toLocaleString()}</div>
+                          </div>
+                          <div className="bg-brand-surface p-2 rounded border border-brand-outline-variant">
+                            <div className="text-xs text-brand-on-surface-variant mb-1">표</div>
+                            <div className="font-mono text-brand-on-surface font-bold">{pipelineState.counters.table.toLocaleString()}</div>
+                          </div>
+                          <div className="bg-brand-surface p-2 rounded border border-brand-outline-variant">
+                            <div className="text-xs text-brand-on-surface-variant mb-1">AI 보완</div>
+                            <div className="font-mono text-brand-on-surface font-bold">{pipelineState.counters.ai.toLocaleString()}</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {pipelineState.exclusions.length > 0 && (
+                        <div className="bg-brand-surface-high border border-brand-outline-variant rounded-lg p-5">
+                          <h3 className="text-sm font-bold text-brand-on-surface mb-3">제외 내역 (Exclusions)</h3>
+                          <div className="max-h-32 overflow-y-auto custom-scrollbar space-y-2">
+                            {pipelineState.exclusions.map((ex, idx) => (
+                              <div key={idx} className="flex justify-between items-center text-xs p-2 bg-brand-surface rounded border border-brand-outline-variant">
+                                <div className="flex flex-col truncate mr-2">
+                                  <span className="font-semibold text-brand-on-surface truncate" title={ex.text}>{ex.text}</span>
+                                  <span className="text-brand-on-surface-variant text-[10px] uppercase">{ex.category} • {ex.zone || "전체"}</span>
+                                </div>
+                                <div className="flex flex-col items-end shrink-0 font-mono">
+                                  <span className="text-brand-error font-medium">-{ex.chars}자</span>
+                                  <span className="text-brand-on-surface-variant text-[10px]">{ex.count}건</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Results Table */}
+          {!isProcessing && sentences.length > 0 && (
+            <section className={`${showInputArea ? 'col-span-12 lg:col-span-8 xl:col-span-9' : 'col-span-12'} bg-brand-surface border border-brand-outline-variant rounded-xl p-5 flex flex-col overflow-hidden min-h-[600px] h-[calc(100vh-160px)] max-h-full animate-fade-slide-up transition-all duration-300`}>
+              <div className="flex justify-between items-center mb-5">
+                <div>
+                  <h3 className="text-xs font-semibold uppercase text-brand-on-surface-variant tracking-wider">Extraction Results</h3>
+                  <div className="flex items-center gap-3 mt-1">
+                    {pipelineStats && pipelineStats.match_rate !== undefined && (
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${pipelineStats.match_rate >= 95 ? 'bg-green-500/10 text-green-600' : pipelineStats.match_rate >= 80 ? 'bg-amber-500/10 text-amber-600' : 'bg-red-500/10 text-red-600'}`} title="문서 정합성(Match Rate): 원본 PDF 텍스트 대비 추출된 텍스트 비율 (90% 이상 권장)">
+                        정합성: {pipelineStats.match_rate}%
+                      </span>
+                    )}
+                    <p className="font-medium text-sm text-brand-on-surface truncate max-w-xs" title={fileName || ''}>{fileName}</p>
+                    <span className="px-2 py-0.5 bg-brand-primary/10 text-brand-primary text-xs rounded-full font-medium border border-brand-primary/20">
+                      {filteredSentences.length.toLocaleString()} 문장
+                    </span>
+                  </div>
+                </div>

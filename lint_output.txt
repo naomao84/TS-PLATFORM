@@ -1,0 +1,8 @@
+
+> react-example@0.0.0 lint
+> tsc --noEmit
+
+src/components/Spreadsheet.tsx(4134,37): error TS1002: Unterminated string literal.
+src/components/Spreadsheet.tsx(4135,1): error TS1005: ',' expected.
+src/components/Spreadsheet.tsx(4135,3): error TS1002: Unterminated string literal.
+src/components/Spreadsheet.tsx(4137,45): error TS1005: ')' expected.

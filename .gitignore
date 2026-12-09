@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# WebView2 Fixed Version Large Binaries
+src-tauri/WebView2FixedRuntime/*
+!src-tauri/WebView2FixedRuntime/README.md
+src-tauri/*.cab
+src-tauri/temp_extracted/
+
+# Python virtual environment & large runtime test binaries (prevents GitHub API size limit failure)
+venv/
+data/drawings/
+*.bak
+

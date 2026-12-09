@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "2.0",
+  "document": {
+    "fileName": "dummy.pdf",
+    "pageCount": 1,
+    "parserVersion": "2.0",
+    "ocr": false
+  },
+  "processing": {
+    "startedAt": "2026-08-24T09:08:48.123921+00:00",
+    "completedAt": "2026-08-24T09:08:48.126777+00:00",
+    "parserVersion": "2.0",
+    "status": "success"
+  },
+  "status": "success",
+  "rows": [
+    {
+      "id": "dummy-p001-s00001",
+      "seq": 1,
+      "hierarchy": {
+        "chapter": null,
+        "section": null,
+        "subsection": null,
+        "path": null
+      },
+      "category": "BODY",
+      "text": "Hello World. This is a very long text that contains more than 30 characters.",
+      "contentType": "text",
+      "font": {
+        "size": 12,
+        "relativeSize": 1.0,
+        "boldRatio": 0.0
+      },
+      "structure": {
+        "number": null,
+        "numberDepth": 0,
+        "headingScore": -0.35,
+        "style": null
+      },
+      "bbox": [
+        50,
+        50,
+        200,
+        100
+      ],
+      "confidence": 1.0,
+      "confidenceDetail": {
+        "layout": 0.6,
+        "font": 1.0,
+        "numbering": 0.5,
+        "llm": 0.0
+      },
+      "status": "미검토",
+      "page": 1
+    }
+  ],
+  "debug": {
+    "processingCompleted": true,
+    "documentProfile": {
+      "bodyFontSize": 12,
+      "repeatedHeaderFooters": [],
+      "fontClusters": {
+        "Body": 1
+      },
+      "numberingPatterns": [],
+      "bodyFontConfidence": 1.0
+    }
+  }
+}

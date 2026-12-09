@@ -1,0 +1,464 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #6366f1;
+  --color-brand-on-primary: #ffffff;
+  --color-brand-bg: #020617;
+  --color-brand-surface: #0f172a;
+  --color-brand-surface-low: #090d16;
+  --color-brand-surface-high: #1e293b;
+  --color-brand-surface-highest: #334155;
+  --color-brand-surface-lowest: #020617;
+  --color-brand-outline: #1e293b;
+  --color-brand-outline-variant: #334155;
+  --color-brand-on-surface: #e2e8f0;
+  --color-brand-on-surface-variant: #94a3b8;
+  --color-brand-success: #10b981;
+  --color-brand-success-container: #064e3b;
+  --color-brand-error: #f43f5e;
+  --color-brand-error-container: #4c0519;
+  --color-brand-primary-container: #4f46e5;
+  --color-brand-on-error-container: #ffe4e6;
+  --color-brand-tertiary: #c084fc;
+  --color-brand-tertiary-container: #6b21a8;
+
+  --font-sans: "Pretendard", "Inter", "Noto Sans KR", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 5-Tier Standard Typography Scale (Fixed px to prevent html 13px rem compression) */
+  --text-xs: 12px;
+  --text-xs--line-height: 1.45;
+  --text-sm: 13.5px;
+  --text-sm--line-height: 1.5;
+  --text-base: 15px;
+  --text-base--line-height: 1.55;
+  --text-lg: 17px;
+  --text-lg--line-height: 1.45;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 1.25;
+}
+
+/* Custom Webkit scrollbars for professional spreadsheet look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Enhanced thicker & distinct horizontal scrollbar for Spreadsheet */
+#spreadsheet-table-container::-webkit-scrollbar {
+  width: 10px;
+  height: 15px; /* Thicker and comfortable for grabbing and scrolling */
+}
+#spreadsheet-table-container::-webkit-scrollbar-track {
+  background: #090d16;
+  border-top: 1.5px solid #1e293b;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+#spreadsheet-table-container::-webkit-scrollbar-thumb {
+  background: #475569;
+  border: 2.5px solid #090d16;
+  border-radius: 9999px;
+  min-width: 60px;
+  transition: background-color 0.2s ease;
+}
+#spreadsheet-table-container::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+#spreadsheet-table-container::-webkit-scrollbar-thumb:active {
+  background: #4f46e5;
+}
+
+:root.light-theme #spreadsheet-table-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-top: 1.5px solid #cbd5e1;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+:root.light-theme #spreadsheet-table-container::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border: 2.5px solid #f1f5f9;
+}
+:root.light-theme #spreadsheet-table-container::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+:root.light-theme #spreadsheet-table-container::-webkit-scrollbar-thumb:active {
+  background: #4f46e5;
+}
+
+/* Base body & typography styling */
+html {
+  font-size: 13px; /* Preserve rem spacing scale across layout containers */
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-on-surface);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================================
+ * Typography Standardization & Minimum Legibility Floor (Design Agent System)
+ * Prevents fragmented micro-fonts (8px~11px) from harming readability
+ * ============================================================================ */
+.text-\[8px\],
+.text-\[9px\],
+.text-\[10px\],
+.text-\[10\.5px\] {
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.005em;
+}
+
+.text-\[11px\],
+.text-\[11\.5px\] {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.text-\[12px\] {
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+
+.text-\[13px\] {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+
+:root.light-theme {
+  /* 1. 화이트 모드 전용 배경·표면·테두리 위계 (쿨 그레이 캔버스 위 순백색 카드 대비) */
+  --color-brand-bg: #f1f5f9;
+  --color-brand-surface: #ffffff;
+  --color-brand-surface-lowest: #ffffff;
+  --color-brand-surface-low: #f8fafc;
+  --color-brand-surface-high: #e2e8f0;
+  --color-brand-surface-highest: #cbd5e1;
+  --color-brand-outline: #cbd5e1;
+  --color-brand-outline-variant: #94a3b8;
+
+  /* 2. 화이트 모드 전용 본문 및 보조 텍스트 (고대비 잉크 컬러 - WCAG AAA/AA 충족) */
+  --color-brand-on-surface: #0f172a;
+  --color-brand-on-surface-variant: #334155;
+
+  /* 3. 화이트 모드 전용 시맨틱 강조색 (밝은 배경 위에서도 선명한 700~800 딥 톤) */
+  --color-brand-primary: #4338ca;
+  --color-brand-on-primary: #ffffff;
+  --color-brand-primary-container: #e0e7ff;
+  --color-brand-success: #047857;
+  --color-brand-success-container: #d1fae5;
+  --color-brand-error: #be123c;
+  --color-brand-error-container: #ffe4e6;
+  --color-brand-on-error-container: #881337;
+  --color-brand-tertiary: #6d28d9;
+  --color-brand-tertiary-container: #ede9fe;
+
+  /* 4. 독립 위젯 박스(slate/zinc/gray) 및 내부 텍스트의 화이트 모드 전용 매핑 */
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #475569;
+  --color-slate-400: #334155;
+  --color-slate-300: #1e293b;
+  --color-slate-200: #0f172a;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #020617;
+
+  --color-zinc-950: #f8fafc;
+  --color-zinc-900: #ffffff;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-600: #71717a;
+  --color-zinc-500: #52525b;
+  --color-zinc-400: #3f3f46;
+  --color-zinc-300: #27272a;
+  --color-zinc-200: #18181b;
+  --color-zinc-100: #09090b;
+
+  --color-gray-950: #f9fafb;
+  --color-gray-900: #ffffff;
+  --color-gray-800: #e5e7eb;
+  --color-gray-700: #d1d5db;
+  --color-gray-600: #6b7280;
+  --color-gray-500: #4b5563;
+  --color-gray-400: #374151;
+  --color-gray-300: #1f2937;
+  --color-gray-200: #111827;
+  --color-gray-100: #030712;
+
+  /* 5. 컬러 배경(950/900) 파스텔 틴트 변환 & 컬러 텍스트(100~400) 고대비 잉크 변환 */
+  --color-emerald-50: #064e3b;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #059669;
+  --color-emerald-900: #d1fae5;
+  --color-emerald-950: #ecfdf5;
+
+  --color-green-100: #14532d;
+  --color-green-200: #166534;
+  --color-green-300: #15803d;
+  --color-green-400: #15803d;
+  --color-green-900: #dcfce7;
+  --color-green-950: #f0fdf4;
+
+  --color-teal-100: #134e4a;
+  --color-teal-200: #115e59;
+  --color-teal-300: #0f766e;
+  --color-teal-400: #0f766e;
+  --color-teal-900: #ccfbf1;
+  --color-teal-950: #f0fdfa;
+
+  --color-amber-50: #78350f;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #b45309;
+  --color-amber-500: #d97706;
+  --color-amber-900: #fef3c7;
+  --color-amber-950: #fffbeb;
+
+  --color-yellow-100: #713f12;
+  --color-yellow-200: #854d0e;
+  --color-yellow-300: #a16207;
+  --color-yellow-400: #a16207;
+  --color-yellow-900: #fef9c3;
+  --color-yellow-950: #fefce8;
+
+  --color-orange-100: #7c2d12;
+  --color-orange-200: #9a3412;
+  --color-orange-300: #c2410c;
+  --color-orange-400: #ea580c;
+  --color-orange-900: #ffedd5;
+  --color-orange-950: #fff7ed;
+
+  --color-sky-50: #0c4a6e;
+  --color-sky-100: #0c4a6e;
+  --color-sky-200: #075985;
+  --color-sky-300: #0369a1;
+  --color-sky-400: #0284c7;
+  --color-sky-900: #e0f2fe;
+  --color-sky-950: #f0f9ff;
+
+  --color-cyan-100: #164e63;
+  --color-cyan-200: #155e75;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0891b2;
+  --color-cyan-900: #cffafe;
+  --color-cyan-950: #ecfeff;
+
+  --color-blue-50: #1e3a8a;
+  --color-blue-100: #1e3a8a;
+  --color-blue-200: #1e40af;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #2563eb;
+  --color-blue-900: #dbeafe;
+  --color-blue-950: #eff6ff;
+
+  --color-indigo-50: #312e81;
+  --color-indigo-100: #312e81;
+  --color-indigo-200: #3730a3;
+  --color-indigo-300: #4338ca;
+  --color-indigo-400: #4f46e5;
+  --color-indigo-900: #e0e7ff;
+  --color-indigo-950: #eef2ff;
+
+  --color-violet-100: #4c1d95;
+  --color-violet-200: #5b21b6;
+  --color-violet-300: #5b21b6;
+  --color-violet-400: #6d28d9;
+  --color-violet-900: #ede9fe;
+  --color-violet-950: #f5f3ff;
+
+  --color-purple-100: #581c87;
+  --color-purple-200: #6b21a8;
+  --color-purple-300: #6b21a8;
+  --color-purple-400: #7e22ce;
+  --color-purple-900: #f3e8ff;
+  --color-purple-950: #faf5ff;
+
+  --color-fuchsia-100: #701a75;
+  --color-fuchsia-200: #86198f;
+  --color-fuchsia-300: #a21caf;
+  --color-fuchsia-400: #c026d3;
+  --color-fuchsia-900: #fae8ff;
+  --color-fuchsia-950: #fdf4ff;
+
+  --color-pink-100: #831843;
+  --color-pink-200: #9d174d;
+  --color-pink-300: #be185d;
+  --color-pink-400: #db2777;
+  --color-pink-900: #fce7f3;
+  --color-pink-950: #fdf2f8;
+
+  --color-rose-50: #881337;
+  --color-rose-100: #881337;
+  --color-rose-200: #9f1239;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+  --color-rose-900: #ffe4e6;
+  --color-rose-950: #fff1f2;
+
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-900: #fee2e2;
+  --color-red-950: #fef2f2;
+}
+
+/* ============================================================================
+ * Light Mode Colored-Background & Surface Readability Protection Rules
+ * Ensures white text on inverted light surfaces (slate-800/900/950, surface,
+ * pastel 900/950 containers) automatically switches to high-contrast dark ink,
+ * while solid accent buttons (bg-brand-primary, bg-*-600, bg-*-500) keep #fff.
+ * ============================================================================ */
+:root.light-theme [class*="bg-slate-9"].text-white,
+:root.light-theme [class*="bg-slate-8"].text-white,
+:root.light-theme [class*="bg-slate-7"].text-white,
+:root.light-theme [class*="bg-zinc-9"].text-white,
+:root.light-theme [class*="bg-zinc-8"].text-white,
+:root.light-theme [class*="bg-zinc-7"].text-white,
+:root.light-theme [class*="bg-gray-9"].text-white,
+:root.light-theme [class*="bg-gray-8"].text-white,
+:root.light-theme [class*="bg-brand-surface"].text-white,
+:root.light-theme [class*="bg-brand-bg"].text-white,
+:root.light-theme [class*="bg-indigo-9"].text-white,
+:root.light-theme [class*="bg-blue-9"].text-white,
+:root.light-theme [class*="bg-sky-9"].text-white,
+:root.light-theme [class*="bg-cyan-9"].text-white,
+:root.light-theme [class*="bg-emerald-9"].text-white,
+:root.light-theme [class*="bg-green-9"].text-white,
+:root.light-theme [class*="bg-teal-9"].text-white,
+:root.light-theme [class*="bg-amber-9"].text-white,
+:root.light-theme [class*="bg-yellow-9"].text-white,
+:root.light-theme [class*="bg-orange-9"].text-white,
+:root.light-theme [class*="bg-rose-9"].text-white,
+:root.light-theme [class*="bg-red-9"].text-white,
+:root.light-theme [class*="bg-purple-9"].text-white,
+:root.light-theme [class*="bg-violet-9"].text-white,
+:root.light-theme [class*="bg-fuchsia-9"].text-white,
+:root.light-theme [class*="bg-pink-9"].text-white {
+  color: var(--color-brand-on-surface);
+}
+
+/* Preserve pure white text on solid saturated accent backgrounds in Light Mode */
+:root.light-theme .bg-brand-primary.text-white,
+:root.light-theme [class*="bg-indigo-600"].text-white,
+:root.light-theme [class*="bg-indigo-500"].text-white,
+:root.light-theme [class*="bg-blue-600"].text-white,
+:root.light-theme [class*="bg-blue-500"].text-white,
+:root.light-theme [class*="bg-sky-600"].text-white,
+:root.light-theme [class*="bg-sky-500"].text-white,
+:root.light-theme [class*="bg-cyan-600"].text-white,
+:root.light-theme [class*="bg-cyan-500"].text-white,
+:root.light-theme [class*="bg-emerald-600"].text-white,
+:root.light-theme [class*="bg-emerald-500"].text-white,
+:root.light-theme [class*="bg-green-600"].text-white,
+:root.light-theme [class*="bg-green-500"].text-white,
+:root.light-theme [class*="bg-teal-600"].text-white,
+:root.light-theme [class*="bg-teal-500"].text-white,
+:root.light-theme [class*="bg-amber-600"].text-white,
+:root.light-theme [class*="bg-amber-500"].text-white,
+:root.light-theme [class*="bg-orange-600"].text-white,
+:root.light-theme [class*="bg-orange-500"].text-white,
+:root.light-theme [class*="bg-rose-600"].text-white,
+:root.light-theme [class*="bg-rose-500"].text-white,
+:root.light-theme [class*="bg-red-600"].text-white,
+:root.light-theme [class*="bg-red-500"].text-white,
+:root.light-theme [class*="bg-purple-600"].text-white,
+:root.light-theme [class*="bg-purple-500"].text-white,
+:root.light-theme [class*="bg-violet-600"].text-white,
+:root.light-theme [class*="bg-violet-500"].text-white,
+:root.light-theme [class*="bg-fuchsia-600"].text-white,
+:root.light-theme [class*="bg-pink-600"].text-white {
+  color: #ffffff !important;
+}
+
+/* Prevent hover:text-white from turning text invisible on light-mode hover surfaces */
+:root.light-theme .hover\:text-white:hover:not([class*="hover:bg-indigo-6"]):not([class*="hover:bg-indigo-5"]):not([class*="hover:bg-rose-6"]):not([class*="hover:bg-rose-5"]):not([class*="hover:bg-emerald-6"]):not([class*="hover:bg-emerald-5"]):not([class*="hover:bg-blue-6"]):not([class*="hover:bg-blue-5"]):not([class*="hover:bg-amber-6"]):not([class*="hover:bg-amber-5"]):not([class*="hover:bg-purple-6"]):not([class*="hover:bg-violet-6"]):not([class*="hover:bg-sky-6"]):not([class*="hover:bg-red-6"]):not([class*="bg-indigo-6"]):not([class*="bg-emerald-6"]):not([class*="bg-rose-6"]):not([class*="bg-blue-6"]):not([class*="bg-brand-primary"]) {
+  color: #0f172a !important;
+}
+
+:root.light-theme ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+:root.light-theme ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+:root.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.spreadsheet-row {
+  --row-bg: var(--color-brand-surface);
+  background-color: var(--row-bg);
+}
+
+.spreadsheet-row:hover {
+  --row-bg: var(--color-brand-surface-high);
+  background-color: var(--row-bg) !important;
+}
+
+.spreadsheet-row.done-row {
+  --row-bg: var(--color-brand-surface-low);
+  background-color: var(--row-bg);
+  color: rgba(113, 113, 122, 0.7);
+}
+
+:root.light-theme .spreadsheet-row.done-row {
+  color: #64748b;
+}
+
+.spreadsheet-row.done-row:hover {
+  --row-bg: var(--color-brand-surface-high);
+  background-color: var(--row-bg) !important;
+}
+
+
+/* Animation presets */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+}
+

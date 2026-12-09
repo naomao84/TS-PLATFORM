@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "2.0",
+  "document": {
+    "fileName": "dummy.pdf",
+    "pageCount": 1,
+    "parserVersion": "2.0",
+    "ocr": false
+  },
+  "processing": {
+    "startedAt": "2026-08-24T09:08:48.123921+00:00",
+    "completedAt": "2026-08-24T09:08:48.126777+00:00",
+    "parserVersion": "2.0",
+    "status": "success"
+  },
+  "status": "success",
+  "rows": [
+    {
+      "id": "dummy-p001-s00001",
+      "seq": 1,
+      "page": 1,
+      "category": "BODY",
+      "hierarchy": {
+        "chapter": null,
+        "section": null,
+        "subsection": null,
+        "path": null
+      },
+      "text": "Hello World. This is a very long text that contains more than 30 characters.",
+      "contentType": "text",
+      "confidence": 1.0,
+      "status": "미검토"
+    }
+  ]
+}

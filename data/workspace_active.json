@@ -1,0 +1,4491 @@
+{
+  "tabDataMap": {
+    "ce_dashboard_example": {
+      "requirements": [],
+      "columns": [
+        {
+          "id": "id",
+          "label": "Req.ID"
+        },
+        {
+          "id": "apply",
+          "label": "적용",
+          "isCustom": true,
+          "type": "checkbox"
+        },
+        {
+          "id": "custom_index",
+          "label": "순번",
+          "isCustom": true
+        },
+        {
+          "id": "status",
+          "label": "상태"
+        },
+        {
+          "id": "role",
+          "label": "직능",
+          "isCustom": true
+        },
+        {
+          "id": "assignees",
+          "label": "담당자"
+        },
+        {
+          "id": "budget_code",
+          "label": "예산코드",
+          "isCustom": true
+        },
+        {
+          "id": "wbs",
+          "label": "wbs",
+          "isCustom": true
+        },
+        {
+          "id": "item",
+          "label": "item(국문)",
+          "isCustom": true
+        },
+        {
+          "id": "spec_qty",
+          "label": "주요사양/세부 수량",
+          "isCustom": true
+        },
+        {
+          "id": "currency",
+          "label": "화폐",
+          "isCustom": true
+        },
+        {
+          "id": "maker",
+          "label": "제작사명",
+          "isCustom": true
+        },
+        {
+          "id": "note",
+          "label": "비고",
+          "isCustom": true
+        },
+        {
+          "id": "time_diff",
+          "label": "시점차이(개월수)",
+          "isCustom": true
+        },
+        {
+          "id": "amount_quote",
+          "label": "금액(견적화폐)",
+          "isCustom": true
+        },
+        {
+          "id": "currency_quote",
+          "label": "화폐(견적)",
+          "isCustom": true
+        }
+      ]
+    },
+    "requirements": {
+      "requirements": [],
+      "columns": [
+        {
+          "id": "id",
+          "label": "Req.ID"
+        },
+        {
+          "id": "custom_index",
+          "label": "순번",
+          "isCustom": true
+        },
+        {
+          "id": "hierarchy_level",
+          "label": "Lv."
+        },
+        {
+          "id": "serial_number",
+          "label": "Serial Number",
+          "isCustom": true
+        },
+        {
+          "id": "custom_en",
+          "label": "Req.Description(영문)",
+          "isCustom": true
+        },
+        {
+          "id": "title",
+          "label": "Req.Description(국문)"
+        },
+        {
+          "id": "priority",
+          "label": "우선순위"
+        },
+        {
+          "id": "status",
+          "label": "상태"
+        },
+        {
+          "id": "custom_role",
+          "label": "직능",
+          "isCustom": true,
+          "type": "select",
+          "options": [
+            "선체",
+            "기장",
+            "전장",
+            "선장",
+            "통신",
+            "제어",
+            "배관",
+            "의장"
+          ]
+        },
+        {
+          "id": "assignees",
+          "label": "담당자"
+        },
+        {
+          "id": "review_result",
+          "label": "검토결과",
+          "isCustom": true
+        },
+        {
+          "id": "query_ko",
+          "label": "질의(국문)",
+          "isCustom": true
+        },
+        {
+          "id": "query_en",
+          "label": "질의(영문)",
+          "isCustom": true
+        }
+      ],
+      "statsCardConfigs": [
+        {
+          "id": "card_assignees",
+          "config": "assignees",
+          "columns": 4
+        },
+        {
+          "id": "card_status",
+          "config": "status"
+        },
+        {
+          "id": "card_compliance",
+          "config": "compliance"
+        },
+        {
+          "id": "card_design_impact",
+          "config": "design_impact"
+        }
+      ]
+    },
+    "inflation_dates": {
+      "requirements": [],
+      "columns": [
+        {
+          "id": "id",
+          "label": "ID"
+        },
+        {
+          "id": "title",
+          "label": "호선"
+        },
+        {
+          "id": "ship_name",
+          "label": "호선명",
+          "isCustom": true,
+          "type": "text"
+        },
+        {
+          "id": "ship_type",
+          "label": "함종",
+          "isCustom": true,
+          "type": "text"
+        },
+        {
+          "id": "wc_date",
+          "label": "W/C",
+          "isCustom": true,
+          "type": "date"
+        },
+        {
+          "id": "kl_date",
+          "label": "K/L",
+          "isCustom": true,
+          "type": "date"
+        },
+        {
+          "id": "lc_date",
+          "label": "L/C",
+          "isCustom": true,
+          "type": "date"
+        },
+        {
+          "id": "dl_date",
+          "label": "D/L",
+          "isCustom": true,
+          "type": "date"
+        },
+        {
+          "id": "quote_date",
+          "label": "본함 견적일 기준",
+          "isCustom": true,
+          "type": "date"
+        },
+        {
+          "id": "show_in_timeline",
+          "label": "타임라인 표시",
+          "isCustom": true,
+          "type": "checkbox"
+        }
+      ]
+    },
+    "ship_info": {
+      "requirements": [
+        {
+          "id": "PROJ-001",
+          "title": "프로젝트 1 (FFX-I 인천급)",
+          "status": "DONE",
+          "priority": "HIGH",
+          "assignees": [],
+          "dueDate": "",
+          "customColumns": {
+            "spec_type": "FFX",
+            "spec_1": "114.0",
+            "spec_2": "105.0",
+            "spec_3": "14.0",
+            "spec_4": "7.5",
+            "spec_5": "3.8",
+            "spec_6": "0.48",
+            "spec_7": "4.2",
+            "spec_8": "0.49",
+            "spec_9": "7.50",
+            "spec_10": "14.00",
+            "spec_11": "6174",
+            "spec_12": "1200",
+            "spec_13": "2300",
+            "spec_14": "800",
+            "spec_15": "3100",
+            "spec_16": "2800",
+            "spec_17": "CODOG",
+            "spec_18": "5.2",
+            "spec_19": "27000",
+            "spec_20": "30.0",
+            "spec_21": "18.0",
+            "spec_22": "4500",
+            "spec_23": "1대 (LYNX)"
+          }
+        },
+        {
+          "id": "PROJ-002",
+          "title": "프로젝트 2 (FFX-II 대구급)",
+          "status": "DONE",
+          "priority": "HIGH",
+          "assignees": [],
+          "dueDate": "",
+          "customColumns": {
+            "spec_type": "FFX",
+            "spec_1": "122.0",
+            "spec_2": "113.0",
+            "spec_3": "14.2",
+            "spec_4": "7.8",
+            "spec_5": "4.15",
+            "spec_6": "0.49",
+            "spec_7": "4.5",
+            "spec_8": "0.50",
+            "spec_9": "7.96",
+            "spec_10": "14.49",
+            "spec_11": "7221",
+            "spec_12": "1450",
+            "spec_13": "2800",
+            "spec_14": "850",
+            "spec_15": "3650",
+            "spec_16": "3100",
+            "spec_17": "CODLOG",
+            "spec_18": "5.4",
+            "spec_19": "42000",
+            "spec_20": "30.0",
+            "spec_21": "18.0",
+            "spec_22": "4500",
+            "spec_23": "1대 (AW159)"
+          }
+        },
+        {
+          "id": "PROJ-003",
+          "title": "프로젝트 3 (FFX-III 충남급)",
+          "status": "IN_PROGRESS",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "customColumns": {
+            "spec_type": "FFX",
+            "spec_1": "129.0",
+            "spec_2": "120.0",
+            "spec_3": "14.8",
+            "spec_4": "8.2",
+            "spec_5": "4.4",
+            "spec_6": "0.50",
+            "spec_7": "4.8",
+            "spec_8": "0.51",
+            "spec_9": "8.11",
+            "spec_10": "14.63",
+            "spec_11": "8525",
+            "spec_12": "1700",
+            "spec_13": "3600",
+            "spec_14": "950",
+            "spec_15": "4550",
+            "spec_16": "3600",
+            "spec_17": "CODLOG",
+            "spec_18": "5.6",
+            "spec_19": "45000",
+            "spec_20": "30.0",
+            "spec_21": "18.0",
+            "spec_22": "4500",
+            "spec_23": "1대 (MH-60R)"
+          }
+        },
+        {
+          "id": "PROJ-004",
+          "title": "프로젝트 4 (KDX-II 이순신급)",
+          "status": "DONE",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "customColumns": {
+            "spec_type": "KDX",
+            "spec_1": "150.0",
+            "spec_2": "140.0",
+            "spec_3": "17.4",
+            "spec_4": "9.5",
+            "spec_5": "4.8",
+            "spec_6": "0.52",
+            "spec_7": "5.2",
+            "spec_8": "0.53",
+            "spec_9": "8.05",
+            "spec_10": "14.74",
+            "spec_11": "12678",
+            "spec_12": "2200",
+            "spec_13": "4500",
+            "spec_14": "1200",
+            "spec_15": "5700",
+            "spec_16": "4400",
+            "spec_17": "CODOG",
+            "spec_18": "6.1",
+            "spec_19": "58000",
+            "spec_20": "30.0",
+            "spec_21": "18.0",
+            "spec_22": "5500",
+            "spec_23": "2대 (Super Lynx)"
+          }
+        }
+      ],
+      "columns": [
+        {
+          "id": "spec_type",
+          "label": "TYPE",
+          "isGroup": true
+        },
+        {
+          "id": "spec_1",
+          "label": "L.O.A",
+          "description": "m"
+        },
+        {
+          "id": "spec_2",
+          "label": "L.B.P",
+          "description": "m"
+        },
+        {
+          "id": "spec_3",
+          "label": "Breadth(max)",
+          "description": "m"
+        },
+        {
+          "id": "spec_4",
+          "label": "Depth",
+          "description": "m"
+        },
+        {
+          "id": "spec_5",
+          "label": "dd(Design d.)",
+          "description": "m"
+        },
+        {
+          "id": "spec_6",
+          "label": "Cb at dd"
+        },
+        {
+          "id": "spec_7",
+          "label": "ds (scant d.)",
+          "description": "m"
+        },
+        {
+          "id": "spec_8",
+          "label": "Cb at ds"
+        },
+        {
+          "id": "spec_9",
+          "label": "L/B"
+        },
+        {
+          "id": "spec_10",
+          "label": "L/D"
+        },
+        {
+          "id": "spec_11",
+          "label": "LxBxds"
+        },
+        {
+          "id": "spec_12",
+          "label": "Cargo Vol",
+          "description": "m3"
+        },
+        {
+          "id": "spec_13",
+          "label": "LWT",
+          "description": "ton"
+        },
+        {
+          "id": "spec_14",
+          "label": "PAYLOAD",
+          "description": "ton"
+        },
+        {
+          "id": "spec_15",
+          "label": "LWT+PAYLOAD",
+          "description": "ton"
+        },
+        {
+          "id": "spec_16",
+          "label": "Disp at dd",
+          "description": "ton"
+        },
+        {
+          "id": "spec_17",
+          "label": "Propulsion system"
+        },
+        {
+          "id": "spec_18",
+          "label": "LWT VCG",
+          "description": "m"
+        },
+        {
+          "id": "spec_19",
+          "label": "TRIAL POWER",
+          "description": "BHP"
+        },
+        {
+          "id": "spec_20",
+          "label": "SPEED(Max.)",
+          "description": "KTS"
+        },
+        {
+          "id": "spec_21",
+          "label": "SPEED(Crusing)",
+          "description": "KTS"
+        },
+        {
+          "id": "spec_22",
+          "label": "Cruising Range",
+          "description": "NM"
+        },
+        {
+          "id": "spec_23",
+          "label": "Hangar"
+        }
+      ],
+      "shipInfoConfig": {
+        "isCompareMode": false,
+        "baselineProjectId": "PROJ-002",
+        "selectedProjectIds": [
+          "PROJ-001",
+          "PROJ-002",
+          "PROJ-003",
+          "PROJ-004"
+        ],
+        "selectedTypeFilter": "ALL"
+      }
+    },
+    "bulk_analysis": {
+      "activeSubTab": "analysis",
+      "metrics": {
+        "usdKrw": 1340,
+        "usdEur": 1.16,
+        "usdJpy": 159,
+        "usdGbp": 1.3,
+        "inflationRate": 3,
+        "discountRate": 0,
+        "baseYear": 2024,
+        "targetYear": 2030,
+        "targetDate": "2030-06-01",
+        "laborRatio": 15,
+        "indirectRatio": 12,
+        "inflationRatesList": [
+          {
+            "word": "선체",
+            "rate": 3,
+            "baseShip": "H1001",
+            "note": "선체구조용 고장력강재 물가지수"
+          },
+          {
+            "word": "방식",
+            "rate": 2.8,
+            "baseShip": "H1002",
+            "note": "도장 및 부식방지재 물가지수"
+          },
+          {
+            "word": "선장",
+            "rate": 3.1,
+            "baseShip": "H1003",
+            "note": "계류/양묘 및 선체의장품 물가지수"
+          },
+          {
+            "word": "공조",
+            "rate": 3,
+            "baseShip": "H1004",
+            "note": "공조기 및 덕트류 물가지수"
+          },
+          {
+            "word": "시스템",
+            "rate": 3.5,
+            "baseShip": "H1005",
+            "note": "통합제어시스템 및 소프트웨어"
+          },
+          {
+            "word": "선실",
+            "rate": 2.7,
+            "baseShip": "H1006",
+            "note": "선실 내장재 및 단열재"
+          },
+          {
+            "word": "기장장비",
+            "rate": 3.2,
+            "baseShip": "H1007",
+            "note": "주기관 및 추진축계 기자재"
+          },
+          {
+            "word": "기장배관",
+            "rate": 3.4,
+            "baseShip": "H1008",
+            "note": "기관실 연료유/윤활유 배관재"
+          },
+          {
+            "word": "선장배관",
+            "rate": 3.3,
+            "baseShip": "H1009",
+            "note": "갑판 소화/발라스트 배관재"
+          },
+          {
+            "word": "기장철의장",
+            "rate": 3,
+            "baseShip": "H1010",
+            "note": "기관실 발판 및 구조철의장"
+          },
+          {
+            "word": "무장",
+            "rate": 3.6,
+            "baseShip": "H1011",
+            "note": "전투체계 및 무장연동품"
+          },
+          {
+            "word": "전장",
+            "rate": 3.3,
+            "baseShip": "H1012",
+            "note": "주배전반 및 전력케이블"
+          },
+          {
+            "word": "장치",
+            "rate": 2.9,
+            "baseShip": "H1013",
+            "note": "특수보기 및 임무장치류"
+          },
+          {
+            "word": "함수품",
+            "rate": 3.1,
+            "baseShip": "H1014",
+            "note": "함수/함미 특수구조 및 부착품 물가지수"
+          }
+        ]
+      },
+      "notes": {
+        "common": "# 벌크재 분석 공통 노트\n\n- 본 시트는 선체, 기장, 배관 등 14개 주요 분야별 벌크재 견적금액과 물량을 종합 관리합니다.\n- 상단 **지표** 패널에서 환율, 물가상승률(3.5%), 현가화 할인율(5.0%)을 설정할 수 있습니다.\n- 엑셀에서 제목열을 포함한 데이터를 복사하여 **'엑셀 붙여넣기(제목열 포함)'** 기능을 실행하면 시트가 자동으로 재구성됩니다.\n- **'자동 집계 동기화'** 버튼을 누르면 14개 분야 시트의 합계와 SWBS별 금액이 '분석' 시트에 실시간 반영됩니다.",
+        "analysis": "## 종합 분석 검토의견\n\n1. 선체 및 배관 분야의 고장력강/특수합금재 비중이 전선 대비 약 35% 차지.\n2. 2027년 발주 시점 기준 인플레이션 보정 후 예산 한도 내 적합 여부 지속 검토 필요."
+      },
+      "subTabs": {
+        "hull": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-HULL-001",
+              "title": "선체 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-101",
+                "budget_name": "선체 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "110"
+              }
+            },
+            {
+              "id": "REQ-HULL-002",
+              "title": "선체 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-102",
+                "budget_name": "선체 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "120"
+              }
+            },
+            {
+              "id": "REQ-HULL-003",
+              "title": "선체 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-103",
+                "budget_name": "선체 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "130"
+              }
+            }
+          ]
+        },
+        "anticorrosion": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-ANTICORROSION-001",
+              "title": "방식 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-201",
+                "budget_name": "방식 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "210"
+              }
+            },
+            {
+              "id": "REQ-ANTICORROSION-002",
+              "title": "방식 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-202",
+                "budget_name": "방식 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "220"
+              }
+            },
+            {
+              "id": "REQ-ANTICORROSION-003",
+              "title": "방식 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-203",
+                "budget_name": "방식 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "230"
+              }
+            }
+          ]
+        },
+        "outfitting": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-OUTFITTING-001",
+              "title": "선장 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-301",
+                "budget_name": "선장 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "310"
+              }
+            },
+            {
+              "id": "REQ-OUTFITTING-002",
+              "title": "선장 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-302",
+                "budget_name": "선장 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "320"
+              }
+            },
+            {
+              "id": "REQ-OUTFITTING-003",
+              "title": "선장 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-303",
+                "budget_name": "선장 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "330"
+              }
+            }
+          ]
+        },
+        "hvac": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-HVAC-001",
+              "title": "공조 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-401",
+                "budget_name": "공조 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "410"
+              }
+            },
+            {
+              "id": "REQ-HVAC-002",
+              "title": "공조 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-402",
+                "budget_name": "공조 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "420"
+              }
+            },
+            {
+              "id": "REQ-HVAC-003",
+              "title": "공조 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-403",
+                "budget_name": "공조 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "430"
+              }
+            }
+          ]
+        },
+        "system": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-SYSTEM-001",
+              "title": "시스템 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-501",
+                "budget_name": "시스템 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "510"
+              }
+            },
+            {
+              "id": "REQ-SYSTEM-002",
+              "title": "시스템 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-502",
+                "budget_name": "시스템 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "520"
+              }
+            },
+            {
+              "id": "REQ-SYSTEM-003",
+              "title": "시스템 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-503",
+                "budget_name": "시스템 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "530"
+              }
+            }
+          ]
+        },
+        "accommodation": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-ACCOMMODATION-001",
+              "title": "선실 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-601",
+                "budget_name": "선실 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "610"
+              }
+            },
+            {
+              "id": "REQ-ACCOMMODATION-002",
+              "title": "선실 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-602",
+                "budget_name": "선실 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "620"
+              }
+            },
+            {
+              "id": "REQ-ACCOMMODATION-003",
+              "title": "선실 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-603",
+                "budget_name": "선실 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "630"
+              }
+            }
+          ]
+        },
+        "mach_equip": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-MACH_EQUIP-001",
+              "title": "기장장비 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-701",
+                "budget_name": "기장장비 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "710"
+              }
+            },
+            {
+              "id": "REQ-MACH_EQUIP-002",
+              "title": "기장장비 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-702",
+                "budget_name": "기장장비 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "720"
+              }
+            },
+            {
+              "id": "REQ-MACH_EQUIP-003",
+              "title": "기장장비 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-703",
+                "budget_name": "기장장비 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "730"
+              }
+            }
+          ]
+        },
+        "mach_pipe": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-MACH_PIPE-001",
+              "title": "기장배관 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-101",
+                "budget_name": "기장배관 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "110"
+              }
+            },
+            {
+              "id": "REQ-MACH_PIPE-002",
+              "title": "기장배관 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-102",
+                "budget_name": "기장배관 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "120"
+              }
+            },
+            {
+              "id": "REQ-MACH_PIPE-003",
+              "title": "기장배관 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-103",
+                "budget_name": "기장배관 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "130"
+              }
+            }
+          ]
+        },
+        "outfit_pipe": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-OUTFIT_PIPE-001",
+              "title": "선장배관 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-201",
+                "budget_name": "선장배관 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "210"
+              }
+            },
+            {
+              "id": "REQ-OUTFIT_PIPE-002",
+              "title": "선장배관 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-202",
+                "budget_name": "선장배관 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "220"
+              }
+            },
+            {
+              "id": "REQ-OUTFIT_PIPE-003",
+              "title": "선장배관 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-203",
+                "budget_name": "선장배관 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "230"
+              }
+            }
+          ]
+        },
+        "mach_steel": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-MACH_STEEL-001",
+              "title": "기장철의장 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-301",
+                "budget_name": "기장철의장 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "310"
+              }
+            },
+            {
+              "id": "REQ-MACH_STEEL-002",
+              "title": "기장철의장 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-302",
+                "budget_name": "기장철의장 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "320"
+              }
+            },
+            {
+              "id": "REQ-MACH_STEEL-003",
+              "title": "기장철의장 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-303",
+                "budget_name": "기장철의장 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "330"
+              }
+            }
+          ]
+        },
+        "weapon": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-WEAPON-001",
+              "title": "무장 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-401",
+                "budget_name": "무장 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "410"
+              }
+            },
+            {
+              "id": "REQ-WEAPON-002",
+              "title": "무장 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-402",
+                "budget_name": "무장 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "420"
+              }
+            },
+            {
+              "id": "REQ-WEAPON-003",
+              "title": "무장 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-403",
+                "budget_name": "무장 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "430"
+              }
+            }
+          ]
+        },
+        "electrical": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-ELECTRICAL-001",
+              "title": "전장 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-501",
+                "budget_name": "전장 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "510"
+              }
+            },
+            {
+              "id": "REQ-ELECTRICAL-002",
+              "title": "전장 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-502",
+                "budget_name": "전장 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "520"
+              }
+            },
+            {
+              "id": "REQ-ELECTRICAL-003",
+              "title": "전장 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-503",
+                "budget_name": "전장 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "530"
+              }
+            }
+          ]
+        },
+        "apparatus": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-APPARATUS-001",
+              "title": "장치 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-601",
+                "budget_name": "장치 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "610"
+              }
+            },
+            {
+              "id": "REQ-APPARATUS-002",
+              "title": "장치 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-602",
+                "budget_name": "장치 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "620"
+              }
+            },
+            {
+              "id": "REQ-APPARATUS-003",
+              "title": "장치 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-603",
+                "budget_name": "장치 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "630"
+              }
+            }
+          ]
+        },
+        "stern_bow": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "custom_index",
+              "label": "순번",
+              "width": 65,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_type",
+              "label": "물량 구분",
+              "width": 120,
+              "isCustom": true
+            },
+            {
+              "id": "quantity_sub_type",
+              "label": "세부 물량 구분",
+              "width": 140,
+              "isCustom": true
+            },
+            {
+              "id": "budget_code",
+              "label": "예산코드",
+              "width": 110,
+              "isCustom": true
+            },
+            {
+              "id": "budget_name",
+              "label": "예산코드명",
+              "width": 150,
+              "isCustom": true
+            },
+            {
+              "id": "unit",
+              "label": "단위",
+              "width": 75,
+              "isCustom": true
+            },
+            {
+              "id": "quantity",
+              "label": "물량",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "material_unit",
+              "label": "단위(재료비)",
+              "width": 95,
+              "isCustom": true
+            },
+            {
+              "id": "material_qty",
+              "label": "물량(재료비)",
+              "width": 95,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "qty_rationale",
+              "label": "물량추정 근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "base_price",
+              "label": "기준단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "base_price_date",
+              "label": "기준단가 기준일",
+              "width": 125,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "order_date_estimate",
+              "label": "발주 시점(예상)",
+              "width": 130,
+              "isCustom": true,
+              "type": "date"
+            },
+            {
+              "id": "quote_price",
+              "label": "견적 단가",
+              "width": 120,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "price_rationale",
+              "label": "단가 추정근거",
+              "width": 160,
+              "isCustom": true
+            },
+            {
+              "id": "quote_amount",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2) (비교견적)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_code",
+              "label": "swbs code",
+              "width": 110,
+              "isCustom": true
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-STERN_BOW-001",
+              "title": "함수품 기본자재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "1",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "기본자재",
+                "budget_code": "B-701",
+                "budget_name": "함수품 기본자재 예산",
+                "unit": "TON",
+                "quantity": "120",
+                "material_unit": "TON",
+                "material_qty": "120",
+                "qty_rationale": "선형 기본설계 물량 산출서 기준",
+                "base_price": "1250000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "1385897",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "166307640",
+                "amount_2": "159655334",
+                "swbs_code": "710"
+              }
+            },
+            {
+              "id": "REQ-STERN_BOW-002",
+              "title": "함수품 가공 및 블록재",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "2",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "가공 및 블록재",
+                "budget_code": "B-702",
+                "budget_name": "함수품 가공 및 블록재 예산",
+                "unit": "EA",
+                "quantity": "45",
+                "material_unit": "EA",
+                "material_qty": "45",
+                "qty_rationale": "유사 선박 실적선 투입물량 대비 105%",
+                "base_price": "4200000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "4656615",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "209547675",
+                "amount_2": "201165768",
+                "swbs_code": "720"
+              }
+            },
+            {
+              "id": "REQ-STERN_BOW-003",
+              "title": "함수품 의장 및 조립품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "2027-06-30",
+              "status": "IN_PROGRESS",
+              "customColumns": {
+                "custom_index": "3",
+                "quantity_type": "벌크재",
+                "quantity_sub_type": "의장 및 조립품",
+                "budget_code": "B-703",
+                "budget_name": "함수품 의장 및 조립품 예산",
+                "unit": "SET",
+                "quantity": "12",
+                "material_unit": "SET",
+                "material_qty": "12",
+                "qty_rationale": "제작사 RFI 공식 견적 회신가",
+                "base_price": "18500000",
+                "base_price_date": "2024-03-15",
+                "order_date_estimate": "2027-02-28",
+                "quote_price": "20511281",
+                "price_rationale": "기준단가 대비 연 3.5% 물가상승률 적용(3개년)",
+                "quote_amount": "246135372",
+                "amount_2": "236289957",
+                "swbs_code": "730"
+              }
+            }
+          ]
+        },
+        "analysis": {
+          "columns": [
+            {
+              "id": "id",
+              "label": "Req.ID",
+              "width": 90
+            },
+            {
+              "id": "field",
+              "label": "분야",
+              "width": 130,
+              "isCustom": true
+            },
+            {
+              "id": "amount_1",
+              "label": "견적금액(1)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "amount_2",
+              "label": "견적금액(2)",
+              "width": 140,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "remarks",
+              "label": "장비수량",
+              "width": 80,
+              "isCustom": true
+            },
+            {
+              "id": "swbs_100",
+              "label": "SWBS(100)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_200",
+              "label": "SWBS(200)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_300",
+              "label": "SWBS(300)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_400",
+              "label": "SWBS(400)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_500",
+              "label": "SWBS(500)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_600",
+              "label": "SWBS(600)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            },
+            {
+              "id": "swbs_700",
+              "label": "SWBS(700)",
+              "width": 125,
+              "isCustom": true,
+              "type": "number"
+            }
+          ],
+          "requirements": [
+            {
+              "id": "REQ-001",
+              "title": "선체",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "선체",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "621990687",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-002",
+              "title": "방식",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "방식",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "621990687",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-003",
+              "title": "선장",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "선장",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "621990687",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-004",
+              "title": "공조",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "공조",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "621990687",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-005",
+              "title": "시스템",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "시스템",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "621990687",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-006",
+              "title": "선실",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "선실",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "621990687",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-007",
+              "title": "기장장비",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "기장장비",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "621990687"
+              }
+            },
+            {
+              "id": "REQ-008",
+              "title": "기장배관",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "기장배관",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "621990687",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-009",
+              "title": "선장배관",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "선장배관",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "621990687",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-010",
+              "title": "기장철의장",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "기장철의장",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "621990687",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-011",
+              "title": "무장",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "무장",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "621990687",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-012",
+              "title": "전장",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "전장",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "621990687",
+                "swbs_600": "0",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-013",
+              "title": "장치",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "장치",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "621990687",
+                "swbs_700": "0"
+              }
+            },
+            {
+              "id": "REQ-014",
+              "title": "함수품",
+              "priority": "MEDIUM",
+              "assignees": [],
+              "dueDate": "",
+              "status": "TODO",
+              "customColumns": {
+                "field": "함수품",
+                "amount_1": "621990687",
+                "amount_2": "597111059",
+                "remarks": "3개",
+                "swbs_100": "0",
+                "swbs_200": "0",
+                "swbs_300": "0",
+                "swbs_400": "0",
+                "swbs_500": "0",
+                "swbs_600": "0",
+                "swbs_700": "621990687"
+              }
+            }
+          ]
+        }
+      },
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "title": "선체",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "선체",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "621990687",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-002",
+          "title": "방식",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "방식",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "621990687",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-003",
+          "title": "선장",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "선장",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "621990687",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-004",
+          "title": "공조",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "공조",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "621990687",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-005",
+          "title": "시스템",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "시스템",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "621990687",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-006",
+          "title": "선실",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "선실",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "621990687",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-007",
+          "title": "기장장비",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "기장장비",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "621990687"
+          }
+        },
+        {
+          "id": "REQ-008",
+          "title": "기장배관",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "기장배관",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "621990687",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-009",
+          "title": "선장배관",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "선장배관",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "621990687",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-010",
+          "title": "기장철의장",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "기장철의장",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "621990687",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-011",
+          "title": "무장",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "무장",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "621990687",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-012",
+          "title": "전장",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "전장",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "621990687",
+            "swbs_600": "0",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-013",
+          "title": "장치",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "장치",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "621990687",
+            "swbs_700": "0"
+          }
+        },
+        {
+          "id": "REQ-014",
+          "title": "함수품",
+          "priority": "MEDIUM",
+          "assignees": [],
+          "dueDate": "",
+          "status": "TODO",
+          "customColumns": {
+            "field": "함수품",
+            "amount_1": "621990687",
+            "amount_2": "597111059",
+            "remarks": "3개",
+            "swbs_100": "0",
+            "swbs_200": "0",
+            "swbs_300": "0",
+            "swbs_400": "0",
+            "swbs_500": "0",
+            "swbs_600": "0",
+            "swbs_700": "621990687"
+          }
+        }
+      ],
+      "columns": [
+        {
+          "id": "id",
+          "label": "Req.ID",
+          "width": 90
+        },
+        {
+          "id": "field",
+          "label": "분야",
+          "width": 130,
+          "isCustom": true
+        },
+        {
+          "id": "amount_1",
+          "label": "견적금액(1)",
+          "width": 140,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "amount_2",
+          "label": "견적금액(2)",
+          "width": 140,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "remarks",
+          "label": "장비수량",
+          "width": 80,
+          "isCustom": true
+        },
+        {
+          "id": "swbs_100",
+          "label": "SWBS(100)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_200",
+          "label": "SWBS(200)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_300",
+          "label": "SWBS(300)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_400",
+          "label": "SWBS(400)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_500",
+          "label": "SWBS(500)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_600",
+          "label": "SWBS(600)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        },
+        {
+          "id": "swbs_700",
+          "label": "SWBS(700)",
+          "width": 125,
+          "isCustom": true,
+          "type": "number"
+        }
+      ]
+    }
+  },
+  "tabs": [
+    {
+      "id": "requirements",
+      "sidebarLabel": "요구조건 분석",
+      "dashboardTitle": "요구조건 분석",
+      "dashboardDesc": "요구조건을 분석하고 현황을 추적합니다.",
+      "iconName": "BarChart3",
+      "dashboardWidgets": [
+        "stats",
+        "spreadsheet"
+      ]
+    },
+    {
+      "id": "ce_dashboard_example",
+      "sidebarLabel": "CE 대시보드",
+      "dashboardTitle": "CE 대시보드",
+      "dashboardDesc": "원가 및 증액 분석 대시보드입니다.",
+      "iconName": "PieChart",
+      "dashboardWidgets": [
+        "ce_dashboard",
+        "spreadsheet"
+      ],
+      "ceDashboardConfigs": [
+        {
+          "criteriaColId": "wbs",
+          "sumColId": "usd_amount",
+          "filterColId": "apply",
+          "currencyColId": "currency",
+          "usdAmountColId": "usd_amount",
+          "layoutCount": 5,
+          "aggMode": "wbs",
+          "wbsColId": "wbs"
+        },
+        {
+          "chartType": "comparisonTable",
+          "title": "비교호선1",
+          "isLinked": true
+        },
+        {
+          "chartType": "comparisonTable",
+          "title": "비교호선2",
+          "isLinked": true
+        },
+        {
+          "chartType": "horizontalBar",
+          "title": "견적비교",
+          "isLinked": true,
+          "comparisonPanels": [
+            1,
+            2
+          ]
+        },
+        {
+          "chartType": "table",
+          "title": "WBS별 비용",
+          "isLinked": true,
+          "aggMode": "wbs",
+          "wbsColId": "wbs"
+        }
+      ]
+    },
+    {
+      "id": "bulk_analysis",
+      "sidebarLabel": "벌크재 분석",
+      "dashboardTitle": "벌크재 분석",
+      "dashboardDesc": "선체, 기장, 배관 등 14개 주요 분야별 벌크재 물량 및 견적금액을 종합 분석합니다.",
+      "iconName": "Boxes",
+      "dashboardWidgets": [
+        "ce_dashboard",
+        "bulk_analysis_dashboard"
+      ],
+      "ceDashboardConfigs": [
+        {
+          "criteriaColId": "field",
+          "sumColId": "amount",
+          "filterColId": "field",
+          "currencyColId": "amount",
+          "usdAmountColId": "amount",
+          "layoutCount": 5,
+          "aggMode": "criteria",
+          "wbsColId": "swbs_100"
+        },
+        {
+          "chartType": "comparisonTable",
+          "title": "비교호선1 (분야별)",
+          "isLinked": true
+        },
+        {
+          "chartType": "comparisonTable",
+          "title": "비교호선2 (분야별)",
+          "isLinked": true
+        },
+        {
+          "chartType": "horizontalBar",
+          "title": "분야별 견적비교",
+          "isLinked": true,
+          "comparisonPanels": [
+            1,
+            2
+          ]
+        },
+        {
+          "chartType": "table",
+          "title": "SWBS별 비용",
+          "isLinked": true,
+          "aggMode": "criteria",
+          "wbsColId": "swbs_100"
+        }
+      ]
+    },
+    {
+      "id": "inflation_dates",
+      "sidebarLabel": "호선일정",
+      "dashboardTitle": "호선일정",
+      "dashboardDesc": "선박별 견적일 및 발주일 관리 탭",
+      "iconName": "Calendar",
+      "dashboardWidgets": [
+        "timeline",
+        "spreadsheet"
+      ]
+    },
+    {
+      "id": "ship_info",
+      "sidebarLabel": "호선기본정보",
+      "dashboardTitle": "호선기본정보",
+      "dashboardDesc": "선박에 대한 기본정보와 사양을 여러 프로젝트 간에 횡렬로 비교 분석합니다.",
+      "iconName": "Table",
+      "dashboardWidgets": [
+        "ship_info_dashboard"
+      ]
+    },
+    {
+      "id": "ga_drawing",
+      "sidebarLabel": "호선일반배치(G/A)",
+      "dashboardTitle": "호선일반배치 (General Arrangement)",
+      "dashboardDesc": "배치도면 이미지를 업로드하여 검토하고, 절대좌표계 기반으로 마크업을 관리합니다.",
+      "iconName": "Compass",
+      "dashboardWidgets": [
+        "ga_dashboard"
+      ]
+    }
+  ],
+  "assigneesPool": [
+    {
+      "id": "USR-ZYN0YS",
+      "name": "User_ZYN0YS",
+      "avatarUrl": ""
+    }
+  ],
+  "appName": "Technical sales management",
+  "boardItems": [],
+  "tipsItems": [],
+  "quoteExchangeRates": {
+    "USD_KRW": 1340,
+    "USD_EUR": 1.16,
+    "USD_JPY": 159,
+    "USD_GBP": 1.3,
+    "KRW": 1340,
+    "USD": 1340,
+    "EUR": 1.16,
+    "JPY": 159,
+    "GBP": 1.3
+  }
+}

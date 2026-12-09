@@ -1,0 +1,51 @@
+7:  useState,
+8:  useEffect,
+9:  useRef,
+10:  useMemo,
+11:  useCallback,
+264:  const [tabs, setTabs] = useState<TabItem[]>(DEFAULT_TABS);
+265:  const [tabDataMap, setTabDataMap] = useState<Record<string, TabData>>({});
+266:  const [assigneesPool, setAssigneesPool] = useState<Assignee[]>([]);
+267:  const [appName, setAppName] = useState<string>("Business Management System");
+268:  const [boardItems, setBoardItems] = useState<any[]>([]);
+269:  const [currentTab, setCurrentTab] = useState<string>("requirements");
+270:  const [showChangelogViewer, setShowChangelogViewer] = useState(false);
+271:  const [isExportingHtml, setIsExportingHtml] = useState(false);
+272:  const [showConflictModal, setShowConflictModal] = useState(false);
+273:  const [showLockManager, setShowLockManager] = useState(false);
+274:  const [conflictDetails, setConflictDetails] = useState<any[]>([]);
+275:  const [pendingMergeData, setPendingMergeData] = useState<any>(null);
+276:  const [activeLocks, setActiveLocks] = useState<Record<string, any>>({});
+277:  const [showWidgetMenu, setShowWidgetMenu] = useState(false);
+294:    useState<DashboardFilterCommand | null>(null);
+295:  const widgetMenuRef = useRef<HTMLDivElement>(null);
+298:  useEffect(() => {
+316:  useEffect(() => {
+350:  useEffect(() => {
+368:  const statesRef = useRef({
+377:  const [currentUser] = useState(() => {
+390:  const [dbPath, setDbPath] = useState<string>("");
+391:  const [serverUrl, setServerUrl] = useState<string>("");
+392:  const [syncError, setSyncError] = useState<string | null>(null);
+393:  const lastSaveRef = useRef<number>(0);
+395:  const [socket, setSocket] = useState<Socket | null>(null);
+397:  const initCompleteData = useRef(false);
+398:  const lastSavedPayload = useRef("");
+401:  const dataPayloadRef = useRef("");
+402:  const syncTimerRef = useRef<any>(null);
+405:  const [comingSoonFeature, setComingSoonFeature] = useState<string | null>(
+408:  const [feedbackText, setFeedbackText] = useState("");
+409:  const [showSuccessToast, setShowSuccessToast] = useState(false);
+700:  const activeLocksRef = useRef(activeLocks);
+701:  useEffect(() => { activeLocksRef.current = activeLocks; }, [activeLocks]);
+702:  const dbPathRef = useRef(dbPath);
+703:  useEffect(() => { dbPathRef.current = dbPath; }, [dbPath]);
+705:  const releaseMyLocks = useCallback(async () => {
+724:  useEffect(() => {
+735:  useEffect(() => {
+741:  useEffect(() => {
+763:  useEffect(() => {
+1020:  useEffect(() => {
+1086:  useEffect(() => {
+1404:  useEffect(() => {
+1413:  const handleSetRequirements = useCallback(

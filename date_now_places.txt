@@ -1,0 +1,78 @@
+src/App.tsx:1154: const id = `toast-${Date.now()}-${toastCounterRef.current}-${Math.random().toString(36).slice(2, 7)}`;
+src/App.tsx:1631: lastSavedTimeRef.current = Date.now();
+src/App.tsx:1934: if (isSavingRef.current || Date.now() - lastSavedTimeRef.current < 2500) {
+src/App.tsx:2083: lastSavedTimeRef.current = Date.now();
+src/App.tsx:2177: timestamp: Date.now(),
+src/App.tsx:2300: if (isSavingRef.current || Date.now() - lastSavedTimeRef.current < 3000) return;
+src/App.tsx:2380: lastSaveRef.current = Number(newModified) || Date.now();
+src/App.tsx:2381: lastSavedTimeRef.current = Date.now();
+src/App.tsx:2404: if (isSavingRef.current || Date.now() - lastSavedTimeRef.current < 2500) {
+src/App.tsx:2505: lastSaveRef.current = response.lastModified || Date.now();
+src/App.tsx:2520: if (isSavingRef.current || Date.now() - lastSavedTimeRef.current < 2500) {
+src/App.tsx:3063: id: `USR-${Date.now().toString(36).toUpperCase()}`,
+src/components/DraggableFormatPopup.tsx:56: const now = Date.now();
+src/components/Spreadsheet.tsx:2819: const now = Date.now();
+src/components/Spreadsheet.tsx:3645: ? `spec_ratio_name_${Date.now()}`
+src/components/Spreadsheet.tsx:3649: ? `spec_ratio_val_${Date.now()}`
+src/components/Spreadsheet.tsx:5008: timestamp: Date.now(),
+src/components/Spreadsheet.tsx:5040: const baseTime = Date.now();
+src/components/Spreadsheet.tsx:5823: const newColId = `custom_keyword_${Date.now()}`;
+src/components/Spreadsheet.tsx:5898: const startTime = Date.now();
+src/components/Spreadsheet.tsx:5910: elapsedSeconds: Math.floor((Date.now() - startTime) / 1000),
+src/components/Spreadsheet.tsx:5920: elapsedSeconds: Math.floor((Date.now() - startTime) / 1000),
+src/components/Spreadsheet.tsx:5940: const itemStart = Date.now();
+src/components/Spreadsheet.tsx:5971: durationMs: Date.now() - itemStart,
+src/components/Spreadsheet.tsx:5983: durationMs: Date.now() - itemStart,
+src/components/Spreadsheet.tsx:6503: const baseTimestamp = Date.now();
+src/components/Spreadsheet.tsx:6640: const newAssigneeId = `USR-${Date.now().toString().slice(-6)}-${Math.floor(Math.random() * 1000)}`;
+src/components/Spreadsheet.tsx:6826: const baseTime = Date.now();
+src/components/Spreadsheet.tsx:11522: const newId = `USR-${Date.now().toString().slice(-6)}`;
+src/components/Spreadsheet.tsx:11539: const newId = `USR-${Date.now().toString().slice(-6)}`;
+src/components/Spreadsheet.tsx:15700: const [now, setNow] = React.useState(Math.floor(Date.now() / 1000));
+src/components/Spreadsheet.tsx:15703: setNow(Math.floor(Date.now() / 1000));
+src/components/CEDashboard.tsx:375: const newId = `kpi-${Date.now()}`;
+src/components/CEDashboard.tsx:3646: const newId = `custom_${Date.now()}`;
+src/components/TimelineDashboard.tsx:20: end: Date.now(),
+src/components/TimelineDashboard.tsx:27: end: Date.now(),
+src/components/TimelineDashboard.tsx:179: const now = Date.now();
+src/components/TimelineDashboard.tsx:186: : Date.now();
+src/components/TimelineDashboard.tsx:200: allBaseDates.length > 0 ? Math.max(...allBaseDates) : Date.now();
+src/components/TimelineDashboard.tsx:410: width: `${Math.max(0, Math.min(100, getLeftPct(Date.now())))}%`,
+src/components/TimelineDashboard.tsx:456: const now = Date.now();
+src/components/TimelineDashboard.tsx:491: const now = Date.now();
+src/components/LockManagerModal.tsx:15: const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+src/components/LockManagerModal.tsx:19: setNow(Math.floor(Date.now() / 1000));
+src/components/StatsCards.tsx:181: id: `card_${colId}_${Date.now()}`,
+src/components/ShipInfoDashboard.tsx:145: const typeSpecId = `GRP-TYPE-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:893: const newSpecId = `SPEC-${Date.now()}-${extraIdx}`;
+src/components/ShipInfoDashboard.tsx:925: const newProjId = `PROJ-${Date.now()}-${projIndex}`;
+src/components/ShipInfoDashboard.tsx:992: const newProjId = `PROJ-${Date.now()}-${targetProjIdx}`;
+src/components/ShipInfoDashboard.tsx:1076: const newId = `PROJ-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1127: const newId = `GRP-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1138: const newId = `SPEC-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1169: const newId = `SPEC-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1185: const newId = `SPEC-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1264: const newId = `SPEC-${Date.now()}`;
+src/components/ShipInfoDashboard.tsx:1388: const filename = `호선기본정보_${Date.now()}.json`;
+src/components/ShipInfoDashboard.tsx:1486: const newFileName = `proj_${uploadTargetProjId}_${Date.now()}.${ext}`;
+src/components/ShipInfoDashboard.tsx:1604: const filename = `호선기본정보_${Date.now()}.xlsx`;
+src/components/ActiveUsersModal.tsx:44: timestamp: Date.now(),
+src/components/pdfsplit/PdfProcessor.tsx:979: id: req.id || `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}`,
+src/components/pdfsplit/PdfProcessor.tsx:1083: const newId = 'req-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+src/components/pdfsplit/PdfProcessor.tsx:1297: const newId = 'req-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+src/components/pdfsplit/PdfProcessor.tsx:1525: const newId = `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}`;
+src/components/pdfsplit/PdfProcessor.tsx:1697: id: `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}-${i}`,
+src/components/pdfsplit/PdfProcessor.tsx:1731: id: `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}-${i}`,
+src/components/pdfsplit/PdfProcessor.tsx:1852: if (newSentences.length === 0) newSentences = [{ id: 'req-' + Date.now(), text: '', wbsGroup: '', assignee: '' }];
+src/components/pdfsplit/PdfProcessor.tsx:1871: if (newSentences.length === 0) newSentences = [{ id: 'req-' + Date.now(), text: '', wbsGroup: '', assignee: '' }];
+src/components/pdfsplit/PdfProcessor.tsx:2369: id: `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}`,
+src/components/pdfsplit/PdfProcessor.tsx:2378: newReqs = extracted.map((s: string) => ({ id: `req-${Math.random().toString(36).substr(2, 9)}-${Date.now()}`, text: s, wbsGroup: '', assignee: '', headingLevel: 0 }));
+src/components/pdfsplit/PdfProcessor.tsx:3517: newSentences = [{ id: 'req-' + Date.now(), text: '', wbsGroup: '', assignee: '' }];
+src/components/ga/GACanvas.tsx:429: id: `note-${Date.now()}`,
+src/components/ga/GACanvas.tsx:464: id: `text-${Date.now()}`,
+src/components/ga/GACanvas.tsx:671: id: `shape-${Date.now()}`,
+src/components/ga/GACanvas.tsx:702: id: `shape-${Date.now()}`,
+src/components/ga/GACanvas.tsx:822: id: `dim-${Date.now()}`,
+src/components/ga/gaStorage.ts:226: createdAt: new Date(Date.now() - 86400000).toISOString(),
+src/components/ga/GADashboard.tsx:221: id: `sheet-${Date.now()}`,
+src/components/ga/GALayoutModal.tsx:92: id: `layout-${Date.now()}`,

@@ -1,0 +1,113 @@
+153:    if (parsed.tabs) {
+155:        if (t.id === "ce_dashboard_example" && !t.ceDashboardConfigs) {
+201:    if (parsed.tabDataMap) {
+203:      if (
+220:      if (!loadedDataMap.ce_dashboard_example) {
+252:    if (parsed.assigneesPool) setAssigneesPool(parsed.assigneesPool);
+253:    if (parsed.appName) setAppName(parsed.appName);
+254:    if (parsed.boardItems) setBoardItems(parsed.boardItems);
+257:    if (!parsed.assigneesPool) parsed.assigneesPool = INITIAL_ASSIGNEES;
+258:    if (!parsed.appName) parsed.appName = "Business Management System";
+259:    if (!parsed.boardItems) parsed.boardItems = [];
+260:    if (!parsed.tabs) parsed.tabs = DEFAULT_TABS;
+300:      if (
+307:    if (showWidgetMenu) {
+320:        if (!t.dashboardWidgets) {
+326:      if (!newTabs.find((t) => t.id === "ce_dashboard_example")) {
+336:      if (!prev["ce_dashboard_example"]) {
+353:      if (e.ctrlKey || e.metaKey) {
+379:    if (!user) {
+417:      if (!theirData) return;
+437:        if (idx === -1) finalTabs.push(theirT);
+444:        if (idx === -1) finalTabs.push(myT);
+448:          if (JSON.stringify(baseT) !== JSON.stringify(myT)) {
+486:            if (idx === -1) mergedCols.push(tc);
+493:            if (idx === -1) mergedCols.push(mc);
+497:              if (JSON.stringify(baseCol) !== JSON.stringify(mc)) {
+519:            if (!baseReq) {
+520:              if (theirReqIndex === -1) {
+525:                if (mergedReqs.length > 0) {
+527:                  if (prefixMatch) prefix = prefixMatch[1] + "-";
+538:              if (theirReqIndex !== -1) {
+547:                  if (
+551:                    if (
+570:                if (myReq.customColumns) {
+575:                    if (myVal !== baseVal) {
+576:                      if (theirVal !== baseVal && myVal !== theirVal) {
+585:                        if (!mergedReq.customColumns)
+593:                if (
+597:                  if (
+622:            if (key === "requirements" || key === "columns") return;
+623:            if (JSON.stringify(myTab[key as keyof typeof myTab]) !== JSON.stringify(baseTab[key as keyof typeof baseTab])) {
+638:      if (conflicts.length > 0) {
+663:        if (mergedPayload.tabs) setTabs(mergedPayload.tabs);
+664:        if (mergedPayload.tabDataMap) setTabDataMap(mergedPayload.tabDataMap);
+665:        if (mergedPayload.assigneesPool) setAssigneesPool(mergedPayload.assigneesPool);
+667:        if (normalizedMergedPayloadStr === normalizedTheirDataStr) {
+707:    if (!window.__TAURI_INTERNALS__ || !dbPathRef.current) return;
+712:      for (const [itemId, _] of myLocks) {
+744:    if (isTauri && dbPath) {
+754:            if (JSON.stringify(prev) === JSON.stringify(newLocks)) return prev;
+773:        if (isTauri) {
+785:            if (!rawConfig || !rawConfig.activeDataPath) {
+790:            if (rawConfig && rawConfig.activeDataPath) {
+816:                if (fileDateStr !== todayStr) {
+822:                if (match) {
+824:                  if (fileDateStr !== todayStr) {
+830:              if (shouldPrompt) {
+837:                if (wantBackup) {
+839:                  if (/_(\d{6})\.json$/i.test(rawConfig.activeDataPath)) {
+848:                    if (!fileExists) {
+874:            if (configStr) config = JSON.parse(configStr);
+882:            if (resConfig.ok) {
+886:              if (configStr) config = JSON.parse(configStr);
+889:            if (configStr) config = JSON.parse(configStr);
+893:        if (config && config.activeDataPath) {
+899:          if (localDataStr) {
+913:        if (localDataStr) {
+928:      if (!fetchPath) return;
+938:        if (isTauri) {
+953:              if (e.payload === fetchPath) {
+959:                  if (check.lastModified > lastSaveRef.current + 500) {
+973:        if (parsed) {
+979:          if (localDataStr) {
+982:            if (parsed.appName) setAppName(parsed.appName);
+994:        if (localDataStr) {
+997:          if (parsed.appName) setAppName(parsed.appName);
+1021:    if (!initCompleteData.current) return;
+1035:      if (newPayload === lastSavedPayload.current) return; // Prevent double save
+1043:        if (isTauri && dbPath) {
+1052:            if (newModified) lastSaveRef.current = newModified;
+1065:            if (String(e).includes("VERSION_CONFLICT")) {
+1094:      if (document.hidden) flush();
+1110:    if (!feedbackText.trim()) return;
+1123:    if (!(("__TAURI_INTERNALS__" in window) || ("__TAURI_IPC__" in window))) return;
+1146:      if (filePath) {
+1175:              if (e.payload === filePath) {
+1180:                  if (check.lastModified > lastSaveRef.current + 500) {
+1211:    if (!(("__TAURI_INTERNALS__" in window) || ("__TAURI_IPC__" in window))) return;
+1223:      if (!isConfirmed) return;
+1230:      if (filePath && typeof filePath === "string") {
+1235:        if (dbPath && dbPath !== filePath) {
+1241:          if (overwriteCurrent) {
+1276:              if (e.payload === filePath) {
+1281:                  if (check.lastModified > lastSaveRef.current + 500) {
+1317:      if (!isTauri) {
+1328:        if (!res.ok) throw new Error("Offline download failed");
+1357:        if (htmlText.includes("window.OFFLINE_DATA")) {
+1375:        if (filePath) {
+1386:      if (
+1406:    if (window.OFFLINE_DATA) {
+1888:            if (strategy === "mine") {
+1890:              if (dataPayload === lastSavedPayload.current) return; // Bypass double save block
+1899:            } else if (strategy === "theirs") {
+1904:              if (parsed) {
+1911:              if (pendingMergeData) {
+1915:                if (choices && conflictDetails.length > 0) {
+1917:                    if (choices[idx] === "local") {
+1924:                      if (localReq && targetReq) {
+1925:                        if (c.field === "assignees")
+1927:                        else if (c.field.startsWith("customColumns.")) {
+1929:                          if (!targetReq.customColumns)
+1941:                if (finalMergedData.tabs) setTabs(finalMergedData.tabs);
+1942:                if (finalMergedData.tabDataMap)

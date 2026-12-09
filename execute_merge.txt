@@ -1,0 +1,241 @@
+            const idx = mergedCols.findIndex((c) => c.id === tc.id);
+            if (idx === -1) mergedCols.push(tc);
+            else mergedCols[idx] = { ...mergedCols[idx], ...tc };
+          });
+
+          // Apply my changes
+          myTab.columns?.forEach((mc: any) => {
+            const idx = mergedCols.findIndex((c) => c.id === mc.id);
+            if (idx === -1) mergedCols.push(mc);
+            else {
+              // If I changed it from base, apply my change (my changes win on columns for simplicity unless we want column conflicts)
+              const baseCol = baseTab.columns?.find((c: any) => c.id === mc.id);
+              if (JSON.stringify(baseCol) !== JSON.stringify(mc)) {
+                mergedCols[idx] = { ...mergedCols[idx], ...mc };
+              }
+            }
+          });
+
+          // Remove deleted columns
+          mergedCols = mergedCols.filter((c) => {
+            const inBase = baseColIds.includes(c.id);
+            const deletedByThem = inBase && !theirColIds.includes(c.id);
+            const deletedByMe = inBase && !myColIds.includes(c.id);
+            return !(deletedByThem || deletedByMe);
+          });
+
+          myTab.requirements.forEach((myReq) => {
+            const baseReq = baseTab.requirements.find(
+              (r: any) => r.id === myReq.id,
+            );
+            const theirReqIndex = mergedReqs.findIndex(
+              (r: any) => r.id === myReq.id,
+            );
+
+            if (!baseReq) {
+              if (theirReqIndex === -1) {
+                mergedReqs.push(myReq);
+              } else {
+                // Duplicate ID collision
+                let prefix = "REQ-";
+                if (mergedReqs.length > 0) {
+                  const prefixMatch = String(mergedReqs[0].id).match(/^([a-zA-Z]+)-/);
+                  if (prefixMatch) prefix = prefixMatch[1] + "-";
+                }
+                
+                let maxNumericId = mergedReqs.reduce((max, r) => {
+                  const match = String(r.id).match(new RegExp(`^${prefix}(\\d+)`));
+                  return match ? Math.max(max, parseInt(match[1], 10)) : max;
+                }, 0);
+                const nextId = `${prefix}${String(maxNumericId + 1).padStart(3, "0")}`;
+                mergedReqs.push({ ...myReq, id: nextId });
+              }
+            } else {
+              if (theirReqIndex !== -1) {
+                const theirReq = mergedReqs[theirReqIndex];
+                const mergedReq = {
+                  ...theirReq,
+                  customColumns: { ...theirReq.customColumns },
+                };
+                const fields = Array.from(new Set([...Object.keys(myReq), ...Object.keys(theirReq)])).filter(
+                  (k) => k !== "customColumns" && k !== "assignees" && k !== "id" && k !== "richText" && k !== "indent"
+                );
+
+                fields.forEach((f) => {
+                  if (
+                    myReq[f as keyof Requirement] !==
+                    baseReq[f as keyof Requirement]
+                  ) {
+                    if (
+                      theirReq[f as keyof Requirement] !==
+                        baseReq[f as keyof Requirement] &&
+                      myReq[f as keyof Requirement] !==
+                        theirReq[f as keyof Requirement]
+                    ) {
+                      conflicts.push({
+                        reqId: myReq.id,
+                        field: f,
+                        mine: myReq[f as keyof Requirement],
+                        theirs: theirReq[f as keyof Requirement],
+                        tabId,
+                      });
+                    } else {
+                      (mergedReq as any)[f] = myReq[f as keyof Requirement];
+                    }
+                  }
+                });
+
+                if (myReq.customColumns) {
+                  Object.keys(myReq.customColumns).forEach((colId) => {
+                    const myVal = myReq.customColumns[colId];
+                    const baseVal = baseReq.customColumns?.[colId];
+                    const theirVal = theirReq.customColumns?.[colId];
+                    if (myVal !== baseVal) {
+                      if (theirVal !== baseVal && myVal !== theirVal) {
+                        conflicts.push({
+                          reqId: myReq.id,
+                          field: `customColumns.${colId}`,
+                          mine: myVal,
+                          theirs: theirVal,
+                          tabId,
+                        });
+                      } else {
+                        if (!mergedReq.customColumns)
+                          mergedReq.customColumns = {};
+                        mergedReq.customColumns[colId] = myVal;
+                      }
+                    }
+                  });
+                }
+
+                if (
+                  JSON.stringify(myReq.assignees) !==
+                  JSON.stringify(baseReq.assignees)
+                ) {
+                  if (
+                    JSON.stringify(theirReq.assignees) !==
+                      JSON.stringify(baseReq.assignees) &&
+                    JSON.stringify(myReq.assignees) !==
+                      JSON.stringify(theirReq.assignees)
+                  ) {
+                    conflicts.push({
+                      reqId: myReq.id,
+                      field: "assignees",
+                      mine: myReq.assignees.map((a) => a.name).join(","),
+                      theirs: theirReq.assignees.map((a) => a.name).join(","),
+                      tabId,
+                    });
+                  } else {
+                    mergedReq.assignees = myReq.assignees;
+                  }
+                }
+
+                if (myReq.richText) {
+                  Object.keys(myReq.richText).forEach((colId) => {
+                    const myVal = JSON.stringify(myReq.richText![colId]);
+                    const baseVal = baseReq.richText ? JSON.stringify(baseReq.richText[colId]) : undefined;
+                    const theirVal = theirReq.richText ? JSON.stringify(theirReq.richText[colId]) : undefined;
+                    if (myVal !== baseVal) {
+                      if (theirVal !== baseVal && myVal !== theirVal) {
+                        conflicts.push({
+                          reqId: myReq.id,
+                          field: `richText.${colId}`,
+                          mine: "(Rich Text Edits)",
+                          theirs: "(Rich Text Edits)",
+                          tabId,
+                        });
+                      } else {
+                        if (!mergedReq.richText) mergedReq.richText = {};
+                        mergedReq.richText[colId] = myReq.richText![colId];
+                      }
+                    }
+                  });
+                }
+                
+                if (myReq.indent) {
+                  Object.keys(myReq.indent).forEach((colId) => {
+                    const myVal = myReq.indent![colId];
+                    const baseVal = baseReq.indent?.[colId];
+                    const theirVal = theirReq.indent?.[colId];
+                    if (myVal !== baseVal) {
+                      if (theirVal !== baseVal && myVal !== theirVal) {
+                        conflicts.push({
+                          reqId: myReq.id,
+                          field: `indent.${colId}`,
+                          mine: String(myVal),
+                          theirs: String(theirVal),
+                          tabId,
+                        });
+                      } else {
+                        if (!mergedReq.indent) mergedReq.indent = {};
+                        mergedReq.indent[colId] = myVal;
+                      }
+                    }
+                  });
+                }
+
+                mergedReqs[theirReqIndex] = mergedReq;
+              }
+            }
+          });
+
+          const mergedTabConfig = { ...theirTab };
+          Object.keys(myTab).forEach((key) => {
+            if (key === "requirements" || key === "columns") return;
+            if (JSON.stringify(myTab[key as keyof typeof myTab]) !== JSON.stringify(baseTab[key as keyof typeof baseTab])) {
+              mergedTabConfig[key] = myTab[key as keyof typeof myTab];
+            }
+          });
+
+          mergedMap[tabId] = { ...mergedTabConfig, requirements: mergedReqs, columns: mergedCols };
+        },
+      );
+
+      const mergedPayload = {
+        ...theirData,
+        tabDataMap: mergedMap,
+        tabs: finalTabs,
+      };
+
+      if (conflicts.length > 0) {
+        setConflictDetails(conflicts);
+        setPendingMergeData({
+          mergedData: mergedPayload,
+          version: response.lastModified,
+        });
+        setShowConflictModal(true);
+      } else {
+        // Auto merged!
+        const normalizedTheirDataStr = JSON.stringify({
+          tabDataMap: theirData.tabDataMap,
+          tabs: theirData.tabs,
+          assigneesPool: theirData.assigneesPool,
+          appName: theirData.appName || statesRef.current.appName,
+          boardItems: theirData.boardItems || statesRef.current.boardItems || [],
+        });
+
+        const normalizedMergedPayloadStr = JSON.stringify({
+          tabDataMap: mergedPayload.tabDataMap,
+          tabs: mergedPayload.tabs,
+          assigneesPool: mergedPayload.assigneesPool,
+          appName: mergedPayload.appName || statesRef.current.appName,
+          boardItems: mergedPayload.boardItems || statesRef.current.boardItems || [],
+        });
+
+        if (mergedPayload.tabs) setTabs(mergedPayload.tabs);
+        if (mergedPayload.tabDataMap) setTabDataMap(mergedPayload.tabDataMap);
+        if (mergedPayload.assigneesPool) setAssigneesPool(mergedPayload.assigneesPool);
+
+        // Update the expected version to the server's version
+        lastSaveRef.current = response.lastModified;
+
+        if (normalizedMergedPayloadStr === normalizedTheirDataStr) {
+          lastSavedPayload.current = normalizedTheirDataStr;
+          return;
+        }
+
+        // We set the base payload to the server's data. 
+        // This ensures the upcoming useEffect (triggered by the state update above) 
+        // will detect a change (merged vs server) and execute the standard auto-save loop.
+        lastSavedPayload.current = normalizedTheirDataStr;
+      }
